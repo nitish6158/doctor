@@ -11,7 +11,8 @@ import { useTranslation } from '../../../components/customhooks';
 import { ToastMsg } from '../../../components/Toast';
 import { validateEmail, validatePassword } from '../../../utility/Validator';
 import * as Keychain from 'react-native-keychain';
-
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { firebapushnotification } from '../../../components/firebase/FirebasePushNotification';
 // import { LoginAction, ClearErrorStatus } from '../../../Redux/actions/auth';
 import {
     LoginAction,
@@ -29,6 +30,7 @@ const LoginScreen = (props) => {
     const [isModal, setIsmodal] = useState(false);
     const [isInvalidCredentails, setIsInvalidCredentails] = useState(false);
     const [rememberMe, setRememberMe] = useState(false);
+    const [deviceToken, setDeviceToken] = useState('');
 
     const handleGoBack = () => {
         props.navigation.goBack();
@@ -37,6 +39,26 @@ const LoginScreen = (props) => {
     useEffect(() => {
         loadCredentials();
     }, []);
+
+
+    useEffect(() => {
+        const initializeFCM = async () => {
+            try {
+                await firebapushnotification.requestUserPermission();
+                await firebapushnotification.getFcmToken();
+                const token = await AsyncStorage.getItem('playerID');
+                if (token) {
+                    setDeviceToken(token);
+                } else {
+                    console.warn('Device token is null after fetching.');
+                }
+            } catch (error) {
+                console.error('Error initializing FCM:', error);
+            }
+        };
+        initializeFCM();
+    }, []);
+
 
     const loadCredentials = async () => {
         try {
@@ -52,35 +74,37 @@ const LoginScreen = (props) => {
         }
     };
 
-    const handleLogin = async () => {
-        if (!email) {
-            ToastMsg(t('PleaseEmailId'), 'bottom');
-            return false;
-        }
-        if (!validateEmail(email)) {
-            ToastMsg(t('ValidEmailId'), 'bottom');
-            return false;
-        }
-        if (!password) {
-            ToastMsg(t('PleasePassword'), 'bottom');
-            return false;
-        }
+        const handleLogin = async () => {
+            if (!email) {
+                ToastMsg(t('PleaseEmailId'), 'bottom');
+                return false;
+            }
+            if (!validateEmail(email)) {
+                ToastMsg(t('ValidEmailId'), 'bottom');
+                return false;
+            }
+            if (!password) {
+                ToastMsg(t('PleasePassword'), 'bottom');
+                return false;
+            }
 
-        if (rememberMe) {
-            await Keychain.setGenericPassword(email, password);
-            console.log('Credentials saved');
-        } else {
-            await Keychain.resetGenericPassword();
-            console.log('Credentials cleared');
-        }
+            if (rememberMe) {
+                await Keychain.setGenericPassword(email, password);
+                console.log('Credentials saved');
+            } else {
+                await Keychain.resetGenericPassword();
+                console.log('Credentials cleared');
+            }
 
-        const reqParams = {
-            email,
-            password,
+            const reqParams = {
+                email,
+                password,
+                deviceToken,
+                deviceType: Platform.OS,
+            };
+            console.log(reqParams)
+            await props.LoginAction(reqParams);
         };
-
-        await props.LoginAction(reqParams);
-    };
 
 
 

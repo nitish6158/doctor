@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "489169935813",
+    "project_id": "doctorapp-bf126",
+    "storage_bucket": "doctorapp-bf126.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:489169935813:android:05288b37f9a516c1363fac",
+        "android_client_info": {
+          "package_name": "com.doctor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAj3juaMCP_H625ThTOYHCKdqR7urw4UDU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

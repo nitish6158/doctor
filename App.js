@@ -8,27 +8,16 @@ import CustomStatusBar from './src/components/status_bar/CustomStatusBar';
 if (__DEV__) {
   import('./ReactronConfig').then(() => console.log('Reactotron Configured'));
 }
-
 import SplashScreen from 'react-native-splash-screen';
-import { StripeProvider } from '@stripe/stripe-react-native';
-
-const SP_KEY="YOUR_KEY"
-const SECRET_KEY="YOUR_SECRET_KEY"
-
+import { firebapushnotification } from './src/components/firebase/FirebasePushNotification';
 const App = () => {
   useEffect(() => {
+    firebapushnotification.requestUserPermission();
+    firebapushnotification.NotificationsListener();
     SplashScreen.hide();
-    console.log("splash")
   }, []);
 
-  //console
-
   return (
-    <StripeProvider
-      publishableKey={SP_KEY}
-      merchantIdentifier="merchant.identifier" // required for Apple Pay
-      urlScheme="your-url-scheme" // required for 3D Secure and bank redirects
-    >
       <Provider store={store}>
         <PersistGate loading={null} persistor={persistor}>
           <CustomStatusBar />
@@ -37,7 +26,6 @@ const App = () => {
           </View>
         </PersistGate>
       </Provider>
-    </StripeProvider>
   )
 };
 
