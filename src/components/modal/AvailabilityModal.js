@@ -18,6 +18,8 @@ export const AvailabilityModal = ({
       onRequestClose={
         onClose
       }
+      presentationStyle="overFullScreen"
+      statusBarTranslucent={true}
     >
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: Colors.shadow }}>
         <Pressable style={{
@@ -42,6 +44,12 @@ export const AvailabilityModal = ({
 
                 type == "matching" ?
                   Images.MatchingAdd
+                  :
+                type == "questionerAdded" ?
+                  Images.sucessQuestion
+                  :
+                type == "accessAdded" ?
+                  Images.access_Icon
                   :
                   type == "blockImage" ?
                     Images.AvailabilityBlocked

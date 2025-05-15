@@ -72,6 +72,22 @@ const ProfileScreen = (props) => {
 
         },
         {
+            icon: Images.icon_question,
+            label:'My Questions',
+            screenName: 'MyquestionsScreen',
+            isProtected: true
+
+
+        },
+        {
+            icon: Images.icon_rolemanagement,
+            label:'Set Access',
+            screenName: 'AccessScreen',
+            isProtected: true
+
+
+        },
+        {
             icon: Images.icon_lock,
             label: t('Security'),
             screenName: 'ChangePasswordScreen',
