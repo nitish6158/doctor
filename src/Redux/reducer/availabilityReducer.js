@@ -151,14 +151,14 @@ const availabilityReducer = (state = initialState, action) => {
     case AVAILABILITY.TEAM_AVAILABILITY_LIST_SUCCESS:
       return Object.assign({}, state, {
         responseCodeOfTeamAvailabilityList: action?.payload?.status,
-        errMsg: action?.payload?.message,
+        // errMsg: action?.payload?.message,
         loading: false,
         teamAvailabilityListData: action?.payload?.data,
       });
     case AVAILABILITY.TEAM_AVAILABILITY_LIST_FAIL:
       return Object.assign({}, state, {
         responseCodeOfTeamAvailabilityList: action?.payload?.status,
-        errMsg: action?.payload?.message,
+        // errMsg: action?.payload?.message,
         loading: false,
         teamAvailabilityListData: null
       });

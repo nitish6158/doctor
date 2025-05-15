@@ -22,6 +22,10 @@ export const SignupAction = data => {
       "address": data.address,
       "language": data.language,
       "gender": data.gender,
+      "code": data?.code,
+      "mrnDoc": data.mrnDoc,
+      "mrnImage": data.mrnImage,
+      "sector": data.sector,
       "clinicId": 0,
       "id": 0,
       "experience": "",
@@ -29,9 +33,16 @@ export const SignupAction = data => {
       "description": "",
       "image": "",
       "fees": "",
-      "code": data?.code,
+      "clinicFees": "",
+      "dateOfBirth": "",
+      "knowLanguages": [],
+
     };
 
+    {
+
+
+    }
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.signup;
     try {
@@ -80,13 +91,12 @@ export const UpdateUserProfileAction = data => {
       "id": data.id,
       "firstName": data.firstName,
       "lastName": data.lastName,
-      "dateOfBirth":data.dateOfBirth,
+      "dateOfBirth": data.dateOfBirth,
       "profile": data.profile,
       "cv": data.cv,
       "specialization": data.specialization,
       "country": data.country,
       "address": data.address,
-      "language": data.language,
       "gender": data.gender,
       "experience": data.experience,
       "review": data.review,
@@ -96,10 +106,13 @@ export const UpdateUserProfileAction = data => {
       "code": data?.code,
       "clinicId": 0,
       "password": "Doctor@gmail.net45",
-      "email":data.email,
+      "email": data.email,
       "mobileNo": data?.mobileNo,
+      "knowLanguages": data.language,
+      "sector": data.sector,
+      "clinicFees": "",
     };
-    
+
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.signup;
     try {

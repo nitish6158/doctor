@@ -4,8 +4,8 @@ const initialState = {
   appLanguage: 'EN', // can be "AR" and "FN"
   profileImageUrl: null,
   loginStatus: false,
-  selectedClinicId: null,
-  selectedClinicName: null,
+  selectedClinicId: 0,
+  selectedClinicName: 'self',
   isJobAdded: null,
   responseCode: null,
   updateUseResponseCode: null,

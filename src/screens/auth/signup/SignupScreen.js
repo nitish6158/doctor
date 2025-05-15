@@ -18,7 +18,7 @@ import { ResponsiveFont, Colors, Images } from '../../../assets';
 import { CustomButton, UploadFileButton } from '../../../components/button';
 import { ProgressBar } from 'react-native-paper';
 import { CustomDropdown } from '../../../components/dropdown';
-import { SuccessModal, Loader } from '../../../components/modal';
+import { SuccessModal, Loader, Cameragallery } from '../../../components/modal';
 import { connect } from 'react-redux';
 import { useTranslation } from '../../../components/customhooks';
 import { ToastMsg } from '../../../components/Toast';
@@ -33,7 +33,7 @@ import {
 } from '../../../utility/Validator';
 import { useFileUpload } from '../../../components/customhooks';
 import { PRIVACY_POLICY, TERM_CONDITIONS, SERVER_URL } from '../../../Redux/config';
-
+import { useMediaSelectorAndUploader } from '../../../components/customhooks';
 // import { SignupAction, ClearStatusSignup } from '../../../Redux/actions/auth';
 import {
     SignupAction,
@@ -85,13 +85,24 @@ const SignupScreen = (props) => {
     const [lastName, setLastName] = useState('');
     const [email, setEmail] = useState('');
     const [phone, setPhone] = useState('');
+    const [uploadPicMRN, setUploadPicMRN] = useState(null);
+
     const [otherProfile, setOtherProfile] = useState(false);
+    const [mediamodal, setmediamodal] = useState(false)
+    const { handleImageUpload,
+        isUploading
+    } = useMediaSelectorAndUploader(
+        (uploadedUrl) => {
+            setUploadPicMRN(uploadedUrl);
+        },
+        () => setmediamodal(false)
+    );
     // const [selectedCode, setSelectedCode] = useState(countryArr?.[0] || {
     //     "name": "SAUDI ARABIA",
     //     "code": "+966"
     // }
     // );
-    const [selectedCode, setSelectedCode] = useState('select');
+    const [selectedCode, setSelectedCode] = useState(null);
     // default to first from API
     const { uploadFile, loading, fileUrl, error } = useFileUpload(END_POINT.fileUpload);
     const [uploadedFile, setUploadedFile] = useState(null);
@@ -136,7 +147,7 @@ const SignupScreen = (props) => {
             return false;
         }
 
-        if (profile=='OTHER' && otherProfile == '' ) {
+        if (profile == 'OTHER' && otherProfile == '') {
             ToastMsg(t('EnterProfileName'), 'bottom');
             return false;
         }
@@ -173,6 +184,9 @@ const SignupScreen = (props) => {
             "gender": selectedGender,
             "fees": "",
             "code": selectedCode?.code,
+            "mrnDoc": uploadMedicalDocument,
+            "mrnImage": uploadPicMRN,
+            "sector": selectedSector,
         }
         await props.SignupAction(reqParams);
     }
@@ -215,10 +229,10 @@ const SignupScreen = (props) => {
             return false;
         }
         const cleanedPhone = phone.replace(/^0+/, ''); // remove leading zeros
-        if (!validatePhoneNumber(selectedCode?.code, cleanedPhone)) {
-            ToastMsg(t('ValidMobileNumber'), 'bottom');
-            return false;
-        }
+        // if (!validatePhoneNumber(selectedCode?.code, cleanedPhone)) {
+        //     ToastMsg(t('ValidMobileNumber'), 'bottom');
+        //     return false;
+        // }
 
         if (!password) {
             ToastMsg(t('PleasePassword'), 'bottom');
@@ -340,6 +354,11 @@ const SignupScreen = (props) => {
         if (response?.success) {
             setUploadMedicalDocument(response?.fileUrl); // Store uploaded file URL
         }
+    };
+
+    const handleUploadPicture = async (value) => {
+        setmediamodal(true);
+        handleImageUpload(value)
     };
 
 
@@ -513,6 +532,14 @@ const SignupScreen = (props) => {
                                     fileurl={uploadMedicalDocument}
                                     required={true}
                                 />
+                                <UploadFileButton
+                                    heading={t('MRNDocument')}
+                                    title={t('UploadMRNDocument')}
+                                    onPress={()=>setmediamodal(true)}
+                                    width='100%'
+                                    fileurl={uploadPicMRN}
+                                    required={true}
+                                />
                                 <CustomDropdown
                                     heading={t('SelectProfile')}
                                     placeholder={t('Select')}
@@ -649,6 +676,20 @@ const SignupScreen = (props) => {
                             }}
                         />
 
+                        <Cameragallery
+                            mediamodal={mediamodal}
+                            Camerapopen={() => {
+                                handleUploadPicture(true)
+                            }}
+                            Galleryopen={() => {
+                                handleUploadPicture(false)
+
+                            }}
+                            Canclemedia={() => {
+                                setmediamodal(false);
+                            }}
+                        />
+
                         {responseData && (
                             <View style={{ marginTop: 20, padding: 10, backgroundColor: "#f0f0f0", borderRadius: 8 }}>
                                 <Text style={{ fontWeight: "bold" }}>Response Data:</Text>
@@ -658,7 +699,7 @@ const SignupScreen = (props) => {
 
                     </View>
                     <Loader
-                        visible={props.loading || loading}
+                        visible={props.loading || loading || isUploading}
                     />
                 </ScrollView>
             </KeyboardAvoidingView>

@@ -21,7 +21,8 @@ export const CustomTextInput = ({
   isInvalidCredentails = false,
   editIcon = false,
   editable=true,
-  onPressEditIcon
+  onPressEditIcon,
+  icon=true,
 }) => {
   const [isFocused, setIsFocused] = useState(false);
   const [secureText, setSecureText] = useState(type === 'password' ? true : false); // Default: true for password
@@ -75,7 +76,7 @@ export const CustomTextInput = ({
         height,
         borderRadius
       }]}>
-        <Image source={getIcons()} style={styles.icon} />
+       { icon && <Image source={getIcons()} style={styles.icon} />}
         <TextInput
           style={styles.input}
           placeholder={placeholder}

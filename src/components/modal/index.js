@@ -11,6 +11,7 @@ import { DeleteLocationModal } from "./DeleteLocationModal";
 import { BlockAvailabilityModal } from "./BlockAvailabilityModal";
 import { Cameragallery } from "./Cameragallery";
 import { MakePaymentModal } from "./MakePaymentModal";
+import { SuccessFailModal } from "./SuccessFailModal";
 export {
     SuccessModal,
     LogoutModal,
@@ -25,4 +26,5 @@ export {
     BlockAvailabilityModal,
     Cameragallery,
     MakePaymentModal,
+    SuccessFailModal,
 }

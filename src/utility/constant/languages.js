@@ -1368,6 +1368,23 @@ ResetPassword: {
   AR: "إعادة تعيين كلمة المرور",
   FN: "Réinitialiser le mot de passe",
 },
+Fees: {
+  EN: "Fees",
+  AR: "الرسوم",
+  FN: "Frais",
+},
+
+EnterFees: {
+  EN: "Enter Fees",
+  AR: "أدخل الرسوم",
+  FN: "Entrez les frais",
+},
+EnterFeesForLocation: {
+  EN: "Please enter your fees for this location",
+  AR: "يرجى إدخال الرسوم الخاصة بك لهذا الموقع",
+  FN: "Veuillez entrer vos frais pour cet emplacement",
+},
+
 EnterNewPassword: {
   EN: "Enter New Password",
   AR: "أدخل كلمة مرور جديدة",
@@ -1421,9 +1438,8 @@ MRNDocument: {
   AR: "مستند MRN",
   FN: "Document MRN",
 },
-
 UploadMRNDocument: {
-  EN: "Upload Your MSelectSpecializationRN Document",
+  EN: "Upload your MRN document",
   AR: "قم بتحميل مستند MRN الخاص بك",
   FN: "Téléchargez votre document MRN",
 },

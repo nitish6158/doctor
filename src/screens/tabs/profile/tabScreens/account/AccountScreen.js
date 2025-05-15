@@ -28,10 +28,10 @@ import {
   DateOfBirth
 } from '../../../../../components/input';
 import { WindowWidth as wp } from '../../../../../assets';
-import { CustomDropdown } from '../../../../../components/dropdown';
+import { CustomDropdown, MultiSelectDropdown } from '../../../../../components/dropdown';
 import { useTranslation } from '../../../../../components/customhooks';
 import { useFileUpload } from '../../../../../components/customhooks';
-import { END_POINT } from '../../../../../Redux/config';
+import { API_METHODS, ApiHandler, BASE_URL, END_POINT } from '../../../../../Redux/config';
 import { SignupStyles } from '../../../../auth/signup/SignupStyles';
 import { Colors, ResponsiveFont, Fonts } from '../../../../../assets';
 import { usePdfDownloader, useApi } from '../../../../../components/customhooks';
@@ -72,6 +72,12 @@ const AccountScreen = (props) => {
     { label: t('Other'), icon: Images.other },
   ];
 
+  const sectorOptions = [
+    { label: 'Private', icon: Images.Online_Icon },
+    { label: 'Public', icon: Images.Online_Icon },
+    { label: 'Both', icon: Images.Online_Icon },
+  ];
+
   const {
     downloadFile,
     loading: downloadLoading,
@@ -90,13 +96,14 @@ const AccountScreen = (props) => {
   const lang = props?.appLanguage?.toLowerCase()
   const [specializationArr, setSpecializationArr] = useState(null)
   const [profileArr, setProfileArr] = useState(null)
+  const [languageArr, setLanguageArr] = useState(null)
   const [countryArr, setCountryArr] = useState([])
   const [firstName, setFirstName] = useState(props?.userData?.firstName);
   const [lastName, setLastName] = useState(props?.userData?.lastName);
   const [email, setEmail] = useState(props?.userData?.email);
   const [phone, setPhone] = useState(props?.userData?.mobileNo);
   const [showDate, setShowDate] = useState('');
-  const [dob, setDob] = useState('');
+  const [dob, setDob] = useState(props.userData?.dateOfBirth);
   const [selectedCode, setSelectedCode] = useState({
     "code": props?.userData?.code,
     "name": 'something',
@@ -108,12 +115,14 @@ const AccountScreen = (props) => {
   const [country, setCountry] = useState(props?.userData?.country);
   const [fees, setFees] = useState(props?.userData?.fees);
   const [experience, setExperience] = useState(props?.userData?.experience)
-  const [language, setLanguage] = useState();
+  const [language, setLanguage] = useState(props?.userData?.knowLanguages);
   const [description, setDescription] = useState(props?.userData?.description);
   const [selectedGender, setSelectedGender] = useState(props?.userData?.gender);
   const [profileImage, setProfileImage] = useState(props?.profileImageUrl);
   const [cv, setCv] = useState(props?.userData?.cv)
   const [pdfUrl, setPdfUrl] = useState(null)
+  const [selectedSector, setSelectedSector] = useState(props?.userData?.sector);
+
   //
   const [fullName, setFullName] = useState(props?.userData?.bankDetailsResponse?.doctorName);
   const [bankAccountNumber, setBankAccountNumber] = useState(props?.userData?.bankDetailsResponse?.accountNumber);
@@ -166,6 +175,7 @@ const AccountScreen = (props) => {
 
   useEffect(() => {
     fetchDoctorProfile();
+    fetchLangueges();
     fetchDoctorSpecialization();
     fetchDoctorCountry();
     if (!pdfUrl) {
@@ -174,11 +184,21 @@ const AccountScreen = (props) => {
   }, []);
   const fetchDoctorProfile = async () => {
     try {
-      const data = await getRequest(END_POINT.getDoctorProfile(lang)); // No params needed
+      const data = await getRequest(END_POINT.getDoctorProfile(lang));
       console.log("Doctor profile Data:", data);
       setProfileArr(data?.data);
     } catch (err) {
       console.warn("Error fetching Profile :", err);
+    }
+  };
+  const fetchLangueges = async () => {
+    try {
+      const data = await getRequest(END_POINT.getLanguages);
+      if (data && data?.data) {
+        setLanguageArr(data.data)
+      }
+    } catch (err) {
+      console.warn("Error fetching Languegaes :", err);
     }
   };
   const fetchDoctorSpecialization = async () => {
@@ -233,10 +253,10 @@ const AccountScreen = (props) => {
       return false;
     }
     const cleanedPhone = phone.replace(/^0+/, ''); // remove leading zeros
-    if (!validatePhoneNumber(selectedCode?.code, cleanedPhone)) {
-      ToastMsg(t('ValidMobileNumber'), 'bottom');
-      return false;
-    }
+    // if (!validatePhoneNumber(selectedCode?.code, cleanedPhone)) {
+    //   ToastMsg(t('ValidMobileNumber'), 'bottom');
+    //   return false;
+    // }
 
     if (profileImage == '' || !profileImage) {
       ToastMsg("Please Upload Your Picture", 'bottom');
@@ -309,7 +329,7 @@ const AccountScreen = (props) => {
       "id": props.userId,
       "firstName": firstName,
       "lastName": lastName,
-      "dateOfBirth": "",
+      "dateOfBirth": dob,
       "profile": profile,
       "cv": cv,
       "specialization": specialization,
@@ -325,7 +345,20 @@ const AccountScreen = (props) => {
       "fees": fees,
       "email": email,
       "mobileNo": phone,
+      "knowLanguages": [language],
+      "sector": selectedSector,
+
+      "clinicId": 0,
+      "review": "",
+      "description": "",
+      "image": "",
+      "fees": "",
+      "clinicFees": "",
+      "dateOfBirth": "",
+      "knowLanguages": [],
+      
     }
+    // console.log(reqParams)
     await props.UpdateUserProfileAction(reqParams);
 
   }
@@ -359,6 +392,7 @@ const AccountScreen = (props) => {
       "sirenNo": sirenNo,
       "id": bankId
     }
+    // console.log(reqParam)
     await props.BankFormAction(reqParam);
 
   }
@@ -369,6 +403,7 @@ const AccountScreen = (props) => {
       contractURL: uploadedFile,
       type: "DOCTOR"
     };
+    // console.log(contractData)
     props.SendContract(contractData)
 
   };
@@ -545,12 +580,17 @@ const AccountScreen = (props) => {
                         countries={countryArr}
                         // editable={false}
                         codeDisable={false}
+                        dropdown={true}
                       />
                     </View>
                     {/* <View style={{ width: '100%', marginVertical: '1%',backgroundColor:'red'}}> */}
                     <DateOfBirth
-                      onDateChange={(dobString) => console.log('Selected DOB:', dobString)}
+                      value={dob}
+                      onDateChange={(newDob) => {
+                        setDob(newDob);
+                      }}
                     />
+
                     {/* </View> */}
 
                     <View style={{ marginVertical: '1%' }}>
@@ -677,7 +717,7 @@ const AccountScreen = (props) => {
                       isEditable={false}
                     />
                     <View style={{ width: '100%', marginVertical: '1%' }}>
-                      <AddressInput
+                      {/* <AddressInput
                         heading={t('LanguageKnown')}
                         placeholder={t('EnterLanguages')}
                         value={language}
@@ -685,7 +725,18 @@ const AccountScreen = (props) => {
                         width='100%'
                         autocapitalize="words"
                         editIcon={true}
+                      /> */}
+
+                      <MultiSelectDropdown
+                        heading="Languages"
+                        placeholder="Choose languages"
+                        options={languageArr}
+                        selectedItems={language}
+                        onSelectionChange={(selectedArray) => {
+                          setLanguage(selectedArray); // 🔄 Update the state
+                        }}
                       />
+
                     </View>
                     <View style={{ width: '100%', marginVertical: '1%' }}>
                       <AddressInput
@@ -696,6 +747,20 @@ const AccountScreen = (props) => {
                         width='100%'
                         autocapitalize="sentence"
                       />
+                    </View>
+                    <View style={SignupStyles.genderContainer}>
+                      {sectorOptions.map((option, index) => (
+                        <TouchableOpacity
+                          key={index}
+                          style={[
+                            SignupStyles.selectGender,
+                            selectedSector === option.label && SignupStyles.selectedGender,
+                          ]}
+                          onPress={() => setSelectedSector(option.label)}>
+                          <Image source={option.icon} style={SignupStyles.icon} />
+                          <Text style={SignupStyles.genderText}>{option.label}</Text>
+                        </TouchableOpacity>
+                      ))}
                     </View>
                     {props?.isVerified == 1 &&
                       <DownloadButton
@@ -708,6 +773,8 @@ const AccountScreen = (props) => {
                         paddingVertical="0%"
                       />
                     }
+
+
                   </>
                 }
 
@@ -885,13 +952,14 @@ const AccountScreen = (props) => {
           <View style={AccountStyle.header1}>
             <View style={{ position: 'relative' }}>
               <Image
-                source={{
-                  uri: profileImage && profileImage != ""
-                    ?
-                    FILE_BASE_URL + profileImage
+                source={
+                  profileImage && profileImage != "" ?
+                    {
+                      uri: FILE_BASE_URL + profileImage
+                    }
                     :
-                    FILE_BASE_URL + dummyImage
-                }}
+                    Images.Thumbnail
+                }
                 style={AccountStyle.profilePic}
               />
               <TouchableOpacity

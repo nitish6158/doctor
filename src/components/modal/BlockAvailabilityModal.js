@@ -35,6 +35,8 @@ export const BlockAvailabilityModal = ({
             transparent
             visible={visible}
             onRequestClose={onCloseBlockAvailabilityModal}
+            presentationStyle="overFullScreen"
+            statusBarTranslucent={true}
         >
             <View style={styles.overlay}>
 
