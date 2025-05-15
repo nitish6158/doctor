@@ -15,7 +15,10 @@ export const MakePaymentModal = ({
             animationType='fade'
             onRequestClose={
                 onClose
-            } >
+            }
+            presentationStyle="overFullScreen"
+            statusBarTranslucent={true}
+             >
             <View style={
                 styles.modalmainView}>
                 <Pressable

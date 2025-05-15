@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState ,useCallback} from 'react';
 import { View, Text, ImageBackground, FlatList, Image, TouchableOpacity, ScrollView } from 'react-native';
 import { MatchingStyles } from './MatchingStyles';
 import { FloatingBackgroundCard, ListingCard } from '../../../components/card';
@@ -8,6 +8,7 @@ import { useTranslation } from '../../../components/customhooks';
 import { CustomDropdown } from '../../../components/dropdown';
 import { AddressInput, CustomTextInput } from '../../../components/input';
 import { getRequest } from '../../../Redux/config';
+import { useFocusEffect } from '@react-navigation/native';
 import {
     addMatchingAction,
     ClearStatusMatching,
@@ -334,6 +335,37 @@ const MatchingScreen = (props) => {
         }
     };
     
+    useFocusEffect(
+        useCallback(() => {
+          // This will run whenever you navigate back to MatchingScreen
+      
+          // 1. Reset your local states
+          setSpecialization("");
+          setAddress("");
+          setCountry("");
+          setExperience("");
+          setConsultationType("online");
+          setProfile("");
+          setIsAddMatchingprogress(false);
+          setMobileNumber("");
+          setEmail("");
+          setIsMatchingModalVisible(false);
+          setIsMakePaymentModalVisible(false);
+          setIsModalVisible(false);
+      
+          // 2. Re-fetch job data and matching list
+          fetchJobData();
+      
+          if (props?.isJobAdded == 1) {
+            fetchMatchingList();
+          }
+      
+          return () => {
+            // Optional cleanup if needed
+          };
+        }, [props?.isJobAdded])
+      );
+      
 
 
     return (

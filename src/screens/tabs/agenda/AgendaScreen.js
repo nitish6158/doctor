@@ -22,7 +22,14 @@ import {
     CustomTimeInput,
     TimePicker
 } from '../../../components/input';
-import { AvailabilityModal, DeleteSlotModal, EditSlotModal, Loader, BlockAvailabilityModal } from '../../../components/modal';
+import {
+    AvailabilityModal,
+    DeleteSlotModal,
+    EditSlotModal,
+    Loader,
+    BlockAvailabilityModal,
+    SuccessFailModal
+} from '../../../components/modal';
 import {
     AddAvailabilityAction,
     getAvailabilityAction,
@@ -39,11 +46,19 @@ import {
 } from '../../../Redux/actions';
 import { connect } from 'react-redux';
 import moment from 'moment';
-import { Fonts, Colors, ResponsiveFont, Images, opacityOfButton } from '../../../assets';
+import {
+    Fonts,
+    Colors,
+    ResponsiveFont,
+    Images,
+    opacityOfButton
+} from '../../../assets';
 import { CustomDropdown } from '../../../components/dropdown';
 import DoctorCard from './DoctorCard';
 import { ToastMsg } from '../../../components/Toast';
 import { AvailabilityList } from './AvailabilityList';
+import { useFocusEffect } from '@react-navigation/native';
+
 const buttonTextStyle1 = {
     fontFamily: Fonts.Medium,
     fontSize: ResponsiveFont(16),
@@ -78,6 +93,11 @@ const MyAgenda = (props) => {
 
     const [selectedSlot, setSelectedSlot] = useState(null);
     const [editModalOpen, setEditModalOpen] = useState(false)
+
+
+    const [modalVisible, setModalVisible] = useState(false);
+    const [modalMessage, setModalMessage] = useState('');
+
 
     const [editMode, setEditMode] = useState(selectedSlot?.editMode || "online")
     const [editStartTime, setEditStartTime] = useState(selectedSlot?.editStartTime)
@@ -147,7 +167,8 @@ const MyAgenda = (props) => {
             clearResponseCode()
         }
         else if (props.errMsg && props.errMsg != null) {
-            ToastMsg(props.errMsg, 'bottom')
+            // ToastMsg(props.errMsg, 'bottom')
+            showToastModal(props.errMsg);
             clearResponseCode()
         }
         if (blockAvailabilityInProgress) {
@@ -318,12 +339,14 @@ const MyAgenda = (props) => {
                 (slot.type === 'offline' && !slot.location?.trim())
         );
         if (timeSlots.length == 0) {
-            ToastMsg(t('AddTimeSlotsFirst'), "bottom");
+            // ToastMsg(t('AddTimeSlotsFirst'), "bottom");
+            showToastModal(t('AddTimeSlotsFirst'));
             return;
         }
 
         if (invalidSlot) {
-            ToastMsg(t('CompleteTimeSlotsFirst'), "bottom");
+            // ToastMsg(t('CompleteTimeSlotsFirst'), "bottom");
+            showToastModal(t('CompleteTimeSlotsFirst'));
             return;
         }
 
@@ -476,7 +499,9 @@ const MyAgenda = (props) => {
     }
     const onEditPress = (slot) => {
         if (!slot) {
-            ToastMsg(t('SelectValidSlot'), "bottom");
+            // ToastMsg(t('SelectValidSlot'), "bottom");
+            showToastModal(t('SelectValidSlot'));
+
             return;
         }
         setSelectedSlot(slot);
@@ -496,16 +521,17 @@ const MyAgenda = (props) => {
     };
     const onDeletePress = (slot) => {
         if (!slot) {
-            ToastMsg(t('SelectSlotToDelete'), "bottom");
+            // ToastMsg(t('SelectSlotToDelete'), "bottom");
+            showToastModal(t('SelectSlotToDelete'));
             return;
         }
-
         setSelectedSlot(slot); // in case you want to store for confirmation
         setRemoveSlotModalVisible(true);
     };
     const onConfirmDelete = async (data) => {
         if (!selectedSlot) {
-            ToastMsg(t('NoSlotSelectedForDeletion'), "bottom");
+            // ToastMsg(t('NoSlotSelectedForDeletion'), "bottom");
+            showToastModal(t('NoSlotSelectedForDeletion'));
             return;
         }
         const reqParam = {
@@ -563,6 +589,64 @@ const MyAgenda = (props) => {
         setBlockTimeSlotId(null)
         setSelectedSlot(null)
     }
+
+    useFocusEffect(
+        React.useCallback(() => {
+            // reset all your state here
+            resetAgendaScreen();
+            const matchedClinic = props.allClinics?.find(
+                c => c.id === props.GlobalSelectedClinicId
+              );
+              setClinic(matchedClinic || { id: 0, clinicName: "Self" });
+              setClinicForTeam(matchedClinic || { id: 0, clinicName: "Self" });
+              
+            // setClinicForTeam(
+            //     {
+            //         id: props.GlobalSelectedClinicId || 0,
+            //         clinicName: props.GlobalSelectedClinicName || "",
+            //     }
+            // )
+            // setClinic(
+            //     {
+            //         id: props.GlobalSelectedClinicId || 0,
+            //         clinicName: props.GlobalSelectedClinicName || "",
+            //     }
+            // )
+            return () => {
+                
+            };
+        }, [])
+    );
+
+    const resetAgendaScreen = () => {
+        setIsMyAvailabilityTabActive(true);
+        setAddAvailabilityInProgress(false);
+        setBlockAvailabilityInProgress(false);
+        setWeekInitialized(false);
+        setRemoveSlotModalVisible(false);
+        setSelectedDate(today);
+        setAddAvailabilitySelectedDate(today);
+        setSelectedDateForTeamAvailability(today);
+        setIsRepeat(1);
+        setIsBlockByDate(true);
+        setSelectedBlockStartDate(formatDateDDMMYYYY);
+        setSelectedBlockEndDate(formatDateDDMMYYYY);
+        setSelectedDates([today]);
+        setMarkedDates({ [today]: { selected: true, selectedColor: Colors.blue } });
+        setSelectedSlot(null);
+        setEditModalOpen(false);
+        setSlots([{ fromTime: '', toTime: '', type: 'online', location: '' }]);
+        setBlockStartTime('');
+        setBlockEndTime('');
+        setReason('');
+        setModalVisible(false)
+        setModalMessage('')
+    };
+
+    const showToastModal = (msg) => {
+        setModalMessage(msg);
+        setModalVisible(true);
+    };
 
     return (
         <ImageBackground
@@ -783,15 +867,16 @@ const MyAgenda = (props) => {
                                                 <View style={{ width: '100%', alignItems: 'center', marginVertical: '2%' }}>
                                                     <CustomDropdown
                                                         heading={t('SelectClinic')}
-                                                        placeholder={
-                                                            clinic?.clinicName || 'Select Clinic'
-                                                        }
-                                                        selectedValue={clinic?.clinicName}
+                                                        placeholder={clinic?.clinicName || 'Select Clinic'}
+                                                        selectedValue={clinic}
                                                         onValueChange={setClinic}
                                                         options={[{ id: 0, clinicName: 'Self' }, ...(props?.allClinics || [])]}
                                                         width='90%'
                                                         type="clinic"
+                                                        key={clinic?.id || 'self'}
+
                                                     />
+
                                                 </View>
                                             }
                                             <View style={{ width: '90%', }}>
@@ -994,15 +1079,15 @@ const MyAgenda = (props) => {
                                     <View style={{ width: '100%', alignItems: 'center', marginVertical: '2%' }}>
                                         <CustomDropdown
                                             heading={t('SelectClinic')}
-                                            placeholder={
-                                                clinicForTeam?.clinicName || 'Select Clinic'
-                                            }
-                                            selectedValue={clinicForTeam?.clinicName}
+                                            placeholder={clinicForTeam?.clinicName || 'Select Clinic'}
+                                            selectedValue={clinicForTeam}
                                             onValueChange={setClinicForTeam}
                                             options={props?.allClinics || []}
                                             width='90%'
                                             type="clinic"
+                                            key={clinicForTeam?.id || 'self'}
                                         />
+
                                     </View>
 
                                     <View style={{ width: '90%', }}>
@@ -1134,6 +1219,13 @@ const MyAgenda = (props) => {
                 minimumDate={new Date()} // optional
                 icon="calender"
             /> */}
+
+            <SuccessFailModal
+                visible={modalVisible}
+                onClose={() => setModalVisible(false)}
+                massage={modalMessage}
+            />
+
         </ImageBackground >
     );
 };

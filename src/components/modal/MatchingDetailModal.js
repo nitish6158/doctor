@@ -17,6 +17,8 @@ export const MatchingDetailModal = ({ visible, onClose,mobileNumber,email }) => 
       transparent
       visible={visible}
       onRequestClose={onClose}
+      presentationStyle="overFullScreen"
+      statusBarTranslucent={true}
     >
       <View style={styles.overlay}>
 

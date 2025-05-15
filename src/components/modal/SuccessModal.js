@@ -17,6 +17,8 @@ export const SuccessModal = ({
       onRequestClose={
         onClose
       }
+      presentationStyle="overFullScreen"
+      statusBarTranslucent={true}
     >
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: Colors.shadow }}>
         <TouchableOpacity style={{

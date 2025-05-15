@@ -43,6 +43,8 @@ export const EditSlotModal = ({
       transparent
       visible={visible}
       onRequestClose={onClose}
+      presentationStyle="overFullScreen"
+      statusBarTranslucent={true}
     >
       <View style={styles.overlay}>
 

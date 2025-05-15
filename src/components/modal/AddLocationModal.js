@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity, StyleSheet, Modal, Image, } from 'react-n
 import { Images, Colors, WindowWidth as wp, WindowHeight as hp, Fonts, ResponsiveFont } from '../../assets';
 import { ToastMsg } from '../Toast';
 import { ListingCard } from '../card';
-import { CustomTimeInput, AddressInput } from '../input';
+import { CustomTimeInput, AddressInput, CustomTextInput } from '../input';
 import { CustomButton } from '../button';
 import { useTranslation } from '../customhooks';
 export const AddLocationModal = ({
@@ -17,8 +17,10 @@ export const AddLocationModal = ({
   address,
   setAddress,
   isUpdate,
+  fees,
+  setFees,
 }) => {
-  const t=useTranslation();
+  const t = useTranslation();
 
   return (
     <Modal
@@ -26,6 +28,8 @@ export const AddLocationModal = ({
       transparent
       visible={visible}
       onRequestClose={onClose}
+      presentationStyle="overFullScreen"
+      statusBarTranslucent={true}
     >
       <View style={styles.overlay}>
 
@@ -64,7 +68,16 @@ export const AddLocationModal = ({
             onChangeText={setAddress}
             width='100%'
             containerstyle={styles.containerstyle}
-
+          />
+          <CustomTextInput
+            placeholder={t('EnterFees')}
+            value={fees}
+            onChangeText={setFees}
+            type='numeric'
+            width='100%'
+            heading={t('Fees')}
+            icon={false}
+            height={  hp * 0.063  }
           />
           <TouchableOpacity
             onPress={onAddNewLocation}

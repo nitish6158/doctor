@@ -14,6 +14,7 @@ export const END_POINT = {
   specilization: lang => `/admin/getSpecializationByType?lang=${lang}`,
   getDoctorProfile: leng => `/doctor/get_doctor_profile?type=${leng}`,
   getCountry: leng => `/doctor/get_country?type=${leng}`,
+  getLanguages:"/doctor/getLanguages",
   bankform: '/doctor/addBankDetails',
   getContractUrl: userId => `/doctor/download_contract?doctorId=${userId}&type=${"DOCTOR"}`,
   // uploadContract: '/doctor/upload_contract_file',
