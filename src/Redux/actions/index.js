@@ -60,7 +60,7 @@ import {
 
 import { GetAllRatingAction } from "./getAllRatingAction";
 import { ImageAction } from "./auth/ImageAction";
-
+import { AppointmentData } from "./AppointmentAction";
 export {
     LanguageAction,
     UpdateIsVerifiedAction,
@@ -103,5 +103,6 @@ export {
     GetAllRatingAction,
     ImageAction,
     UpdateIsJobAddedAction,
+    AppointmentData
 }
 

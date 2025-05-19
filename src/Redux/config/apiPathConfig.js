@@ -40,6 +40,7 @@ export const END_POINT = {
 
   //rating
   getAllRating:'/clinic/getAllRating',
+  getAppointment: '/doctor/viewAllDoctorAvailability',
 
 }
 
