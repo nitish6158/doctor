@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Modal, Image, FlatList, Pressable } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
 import { Colors, Fonts, ResponsiveFont, WindowWidth as wp, WindowHeight as hp, opacityOfButton, Images } from '../../assets';
+import { FILE_BASE_URL } from '../../Redux/config';
 
 export const CustomDropdown = ({
   heading = "Select",
@@ -20,8 +21,10 @@ export const CustomDropdown = ({
   type = 'profile',
   containerstyle = {},
   required = false,
-  editable=true
-
+  editable = true,
+  headingLine = true,
+  borderWidth = 1,
+  extraStyle,
 }) => {
   const [modalVisible, setModalVisible] = useState(false);
   const getIcons = () => {
@@ -47,28 +50,18 @@ export const CustomDropdown = ({
       onPress={() => {
         onValueChange(
           type === 'profile'
-            ?
-            item
-            :
-            type === 'specialization'
-              ?
-              item?.specializationName
-              :
-              type === 'country'
-                ?
-                item?.name
-                :
-                type === 'clinic'
-                  ?
-                  {
-                    id: item?.id,
-                    clinicName: item?.clinicName
-                  }
-                  :
-                  item
+            ? item
+            : type === 'specialization'
+              ? item?.specializationName
+              : type === 'country'
+                ? item?.name
+                : type === 'clinic'
+                  ? item  // ✅ Use item directly to preserve reference equality
+                  : item
         );
         setModalVisible(false);
       }}
+
     >
       <Text style={styles.optionStyle}>{
         type === 'profile'
@@ -98,49 +91,67 @@ export const CustomDropdown = ({
 
   return (
     <View style={containerstyle}>
-      <View style={{ flexDirection: "row", alignItems: 'center' }}>
-        <Text style={styles.heading}>{heading}</Text>
-        {required &&
-          <Text style={styles.heading3}>*</Text>
-        }
-      </View>
+      {headingLine &&
+        <View style={{ flexDirection: "row", alignItems: 'center' }}>
+          <Text style={styles.heading}>{heading}</Text>
+          {required &&
+            <Text style={styles.heading3}>*</Text>
+          }
+        </View>}
       <TouchableOpacity
-        style={[
-          styles.dropdownButton,
-          { backgroundColor, borderRadius, width, height, borderColor },
-          style,
-        ]}
-        onPress={() =>{ 
-          if(editable){
+        style={
+          [
+            styles.dropdownButton,
+            { backgroundColor, borderRadius, width, height, borderColor, borderWidth },
+            style,
+          ]
+        }
+        onPress={() => {
+          if (editable) {
             setModalVisible(true)
           }
         }
         }
         activeOpacity={1}
       >
-        <View style={styles.dropsownTextContainer}>
-          <Image source={getIcons()} style={styles.icon} />
+        <View style={[styles.dropsownTextContainer, extraStyle]}>
+
+          {type == "phone" ?
+            <Image
+              source={{
+                uri: FILE_BASE_URL +
+                  (
+                    selectedValue?.logo ||
+                    (options?.find(opt => opt.code === selectedValue?.code)?.logo ?? "")
+                  ),
+              }}
+              style={styles.flag}
+            /> :
+            <Image source={getIcons()} style={styles.icon} />
+          }
           {type == "phone" ?
             <Text style={[styles.dropdownText, { color: textColor }, textStyle]}>
-              {selectedValue?.code|| placeholder}
+              {selectedValue?.code || placeholder}
             </Text>
             :
             <Text style={[styles.dropdownText, { color: textColor }, textStyle]}>
-              {selectedValue || placeholder}
+              {type === 'clinic' ? selectedValue?.clinicName || placeholder : selectedValue || placeholder}
             </Text>
           }
         </View>
-        <Image source={Images.icon_dropdown} style={styles.icon2} />
+        {!(type == "phone") && <Image source={Images.icon_dropdown} style={styles.icon2} />}
       </TouchableOpacity>
       <Modal
         visible={modalVisible}
         transparent={true}
         animationType='fade'
         onRequestClose={() => setModalVisible(false)}
+        presentationStyle="overFullScreen"
+        statusBarTranslucent={true}
       >
-        <Pressable 
-        style={styles.modalContainer}
-        onPress={()=>setModalVisible(false)}
+        <Pressable
+          style={styles.modalContainer}
+          onPress={() => setModalVisible(false)}
         >
           <View style={styles.pickerContainer}>
             {/* <Picker
@@ -175,17 +186,23 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+
+
     // borderLeftWidth: 1,
     // borderRightWidth: 1,
     // borderBottomWidth: 1,
-    borderWidth: 1,
+
+
+    // borderWidth: 1,
     paddingHorizontal: wp * 2.5 / 100,
     marginVertical: hp * 0.5 / 100,
+    backgroundColor: 'red'
+
   },
   dropsownTextContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    width: '60%'
+    width: '60%',
   },
   dropdownText: {
     fontFamily: Fonts.Regular,
@@ -249,5 +266,10 @@ const styles = StyleSheet.create({
     width: (wp * 4) / 100,
     height: (wp * 4) / 100,
     resizeMode: 'contain',
-  }
+  },
+  flag: {
+    width: (wp * 8) / 100,
+    height: (wp * 8) / 100,
+    borderRadius: wp * 30 / 100,
+  },
 });

@@ -1,9 +1,9 @@
 //import liraries
 import React, { useState } from 'react';
-import { View, Text, Image, TouchableOpacity, FlatList, ImageBackground } from 'react-native';
+import { View, Text, Image, TouchableOpacity, FlatList, ImageBackground, Alert } from 'react-native';
 import { ProfileStyles } from './ProfileStyles';
 import { Images } from '../../../assets';
-import { Loader, LogoutModal } from '../../../components/modal';
+import { Loader, LogoutModal, SuccessFailModal } from '../../../components/modal';
 import { useTranslation } from '../../../components/customhooks';
 import { connect } from 'react-redux';
 // import { LogoutAction } from '../../../Redux/actions/auth';
@@ -72,6 +72,22 @@ const ProfileScreen = (props) => {
 
         },
         {
+            icon: Images.icon_question,
+            label: 'My Questions',
+            screenName: 'MyquestionsScreen',
+            isProtected: true
+
+
+        },
+        {
+            icon: Images.icon_rolemanagement,
+            label: 'Set Access',
+            screenName: 'AccessScreen',
+            isProtected: true
+
+
+        },
+        {
             icon: Images.icon_lock,
             label: t('Security'),
             screenName: 'ChangePasswordScreen',
@@ -97,11 +113,13 @@ const ProfileScreen = (props) => {
 
     ];
     const [isLogoutModalVisible, setLogoutModalVisible] = useState(false);
+    const [modalVisible, setModalVisible] = useState(false);
+    const [modalMessage, setModalMessage] = useState('');
 
     const handleLogoutPress = () => {
         setLogoutModalVisible(!isLogoutModalVisible);
     };
-    const setProfileImageInReducer = async(data) => {
+    const setProfileImageInReducer = async (data) => {
         await props.ImageAction(data);
     };
 
@@ -132,7 +150,20 @@ const ProfileScreen = (props) => {
         // setmediamodal(true);
         handleImageUpload(false)
     };
+    const allowAccess = () => {
+        // if (!individual) return true;
+        // return isVerified === 1;
+        if (props.GlobalSelectedClinicId && props.GlobalSelectedClinicId  !== 0 ) return true;
+        if (props.GlobalSelectedClinicId == 0 && props.isVerified !== 1) return false;
+        if (props.GlobalSelectedClinicId == 0 && props.isVerified == 1) return true;
+        // if (props.GlobalSelectedClinicId !== 0 && !props.individual) return true;
+        return false;
+    };
 
+    const showToastModal = (msg) => {
+        setModalMessage(msg);
+        setModalVisible(true);
+    };
     const renderItem = ({ item }) => (
         item?.isLogout ?
             <View style={ProfileStyles.buttonContainer}>
@@ -148,8 +179,19 @@ const ProfileScreen = (props) => {
             <View style={ProfileStyles.menuItemcontainer}>
                 <TouchableOpacity
                     onPress={() => {
-                        if (item?.isProtected && props?.isVerified != 1 && !item.isLogout) {
-                            ToastMsg(t('AccessDeniedFeature'), 'bottom')
+                        console.log(
+                            "global selected id", props.GlobalSelectedClinicId,
+                            "isVerified  id", props.isVerified,
+                            "individual  ", props.individual
+                        )
+                        if (
+                            // item?.isProtected &&
+                            !allowAccess()
+                        ) {
+                            // ToastMsg(t('AccessDeniedFeature'), 'bottom')
+                            // showToastModal(t('AccessDeniedFeature'));
+                            Alert.alert(t('AccessDeniedFeature'))
+
                         } else if (item.screenName != '') {
                             props.navigation.navigate(item.screenName)
                         }
@@ -200,7 +242,7 @@ const ProfileScreen = (props) => {
                                         uri:
                                             FILE_BASE_URL + profileImage
                                     }
-                                    : Images.user_icon_active
+                                    : Images.Thumbnail
                             }
                             style={ProfileStyles.profilePic}
                         />
@@ -251,10 +293,15 @@ const ProfileScreen = (props) => {
                 onLogout={handleConfirmLogout}
                 onClose={handleCancelLogout}
             />
-              <Loader
-                    visible={isUploading
-                    }
-                  />
+            <Loader
+                visible={isUploading
+                }
+            />
+            <SuccessFailModal
+                visible={modalVisible}
+                onClose={() => setModalVisible(false)}
+                massage={modalMessage}
+            />
 
         </View >
     );
@@ -270,7 +317,9 @@ const mapStateToProps = state => {
         isVerified: state.authReducer.isVerified,
         userData: state.authReducer?.userData,
         profileImageUrl: state.authReducer.profileImageUrl,
-
+        GlobalSelectedClinicId: state.authReducer.selectedClinicId,
+        GlobalSelectedClinicName: state.authReducer.selectedClinicName,
+        individual: state.authReducer.individual,
 
     };
 };

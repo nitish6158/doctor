@@ -12,7 +12,9 @@ export const getAvailabilityAction = data => {
         const reqParam =
         {
             "doctorId": data.doctorId,
-            "date": data.date
+            "date": data.date,
+            "clinicId": data.clinicId,
+
         }
 
         const method = API_METHODS.POST;

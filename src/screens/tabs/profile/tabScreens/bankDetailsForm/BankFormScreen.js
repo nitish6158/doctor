@@ -69,7 +69,7 @@ const BankFormScreen = (props) => {
     const [selectedCode, setSelectedCode] = useState({
         "code": props?.userData?.code,
         "name": 'Select',
-    } || {}); 
+    } || {});
     const [phone, setPhone] = useState(props?.bankDetailsResponse?.mobileNumber);
     const [country, setCountry] = useState(props?.bankDetailsResponse?.countryName)
     const [bankCode, setBankCode] = useState(props?.bankDetailsResponse?.bankCode);
@@ -80,7 +80,7 @@ const BankFormScreen = (props) => {
     const [countryArr, setCountryArr] = useState([])
 
     const getVisibleFields = (countryName = '') => {
-        const upperCountry = countryName.trim().toUpperCase();
+        const upperCountry = countryName?.trim().toUpperCase();
 
         return {
             showIban: ['FRANCE', 'GERMANY'].includes(upperCountry),
@@ -97,21 +97,21 @@ const BankFormScreen = (props) => {
         const cleanedPhone = phone.replace(/^0+/, '');
 
         return (
-            fullName.trim() &&
-            bankAccountNumber.trim() &&
-            bankName.trim() &&
-            bankAccountType.trim() &&
-            (!showNationalId || nationalId.trim()) &&
+            fullName?.trim() &&
+            bankAccountNumber?.trim() &&
+            bankName?.trim() &&
+            bankAccountType?.trim() &&
+            (!showNationalId || nationalId?.trim()) &&
             // nationalId.trim() &&
-            address.trim() &&
-            email.trim() &&
+            address?.trim() &&
+            email?.trim() &&
             validateEmail(email) &&
-            phone.trim() &&
+            phone?.trim() &&
             validatePhoneNumber(selectedCode?.code, cleanedPhone) &&
-            country.trim() &&
-            branchName.trim() &&
-            bankCode.trim()
-                (!showBankCode || bankCode.trim())
+            country?.trim() &&
+            branchName?.trim() &&
+            bankCode?.trim() &&
+            (!showBankCode || bankCode?.trim())
         );
     };
 
@@ -220,20 +220,20 @@ const BankFormScreen = (props) => {
                 <Text style={BankFormStyles.tabName}>{t('AddBankDetails')}</Text>
             </View> */}
 
-               <View style={BankFormStyles.topView}>
-                    <TouchableOpacity
-                      style={BankFormStyles.tabNameContainer1}
-                      onPress={() => props.navigation.goBack()}
-                    >
-                      <Image
+            <View style={BankFormStyles.topView}>
+                <TouchableOpacity
+                    style={BankFormStyles.tabNameContainer1}
+                    onPress={() => props.navigation.goBack()}
+                >
+                    <Image
                         source={Images.back_Icon}
                         style={BankFormStyles.backIcon}
-                      />
-                    </TouchableOpacity>
-                    <View style={BankFormStyles.tabNameContainer}>
-                      <Text style={BankFormStyles.tabName}>{t('AddBankDetails')}</Text>
-                    </View>
-                  </View>
+                    />
+                </TouchableOpacity>
+                <View style={BankFormStyles.tabNameContainer}>
+                    <Text style={BankFormStyles.tabName}>{t('AddBankDetails')}</Text>
+                </View>
+            </View>
 
             <FloatingBackgroundCard customStyles={BankFormStyles.bottomView} >
                 <KeyboardAvoidingView
@@ -330,7 +330,7 @@ const BankFormScreen = (props) => {
                                 onChangePhone={setPhone}
                                 selectedCode={selectedCode}
                                 onChangeCode={setSelectedCode}
-                                countries={countryArr}
+                                countries={countryArr || []}
                                 codeDisable={true}
                                 editable={false}
                             />

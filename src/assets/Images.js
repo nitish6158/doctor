@@ -65,7 +65,14 @@ export const Images = {
   light_right_arrow: require('./icons/light_right_arrow.png'),
 
   icon_done: require('./icons/done.png'),
+  icon_rolemanagement: require('./icons/RoleManagement.png'),
   icon_profileBackground: require('./images/profileBackground.png'),
+  icon_question: require('./icons/Question.png'),
+  icon_question_add: require('./icons/questionAdd.png'),
+  sucessQuestion: require('./icons/sucessQuestion.png'),
+  access_Icon: require('./icons/access.png'),
+  rightArrow: require('./icons/rightArrow.png'),
+
 
 
   //bottom tab icons

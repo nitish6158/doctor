@@ -24,7 +24,8 @@ import ChangePasswordScreen from '../screens/tabs/profile/tabScreens/changepassw
 import LanguageScreen from '../screens/tabs/profile/tabScreens/language/LanguageScreen';
 import AboutScreen from '../screens/tabs/profile/tabScreens/about/AboutScreen';
 import PaymentScreen from '../screens/tabs/profile/tabScreens/payment/PaymentScreen';
-
+import MyquestionsScreen from '../screens/tabs/profile/tabScreens/questions/MyquestionsScreen';
+import AccessScreen from '../screens/tabs/profile/tabScreens/access/AccessScreen';
 const Stack = createStackNavigator();
 const AppNavigator = () => {
   const loginStatus = useSelector(state => state.authReducer.loginStatus);
@@ -132,6 +133,14 @@ const AppNavigator = () => {
         <Stack.Screen
           name="PaymentScreen"
           component={PaymentScreen}
+        />
+        <Stack.Screen
+          name="MyquestionsScreen"
+          component={MyquestionsScreen}
+        />
+        <Stack.Screen
+          name="AccessScreen"
+          component={AccessScreen}
         />
       
       </Stack.Navigator>

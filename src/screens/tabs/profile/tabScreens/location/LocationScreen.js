@@ -66,6 +66,7 @@ const LocationScreen = (props) => {
     const [locationName, setLocationName] = useState('');
     const [buildingDetail, setBuildingDetail] = useState('');
     const [address, setAddress] = useState('');
+    const [fees, setFees] = useState('');
     const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
     const [updateLocationId, setUpdateLocationId] = useState(0);
 
@@ -88,6 +89,7 @@ const LocationScreen = (props) => {
                 <Text style={LocationStyles.title}>{item.locationName}</Text>
                 <Text style={LocationStyles.buildingName}>{item.buildingName}</Text>
                 <Text style={LocationStyles.buildingName}>{item.address}</Text>
+                <Text style={LocationStyles.buildingName}>{item.fees}</Text>
             </View>
             <View style={LocationStyles.ButtonParent}>
                 <TouchableOpacity
@@ -131,12 +133,20 @@ const LocationScreen = (props) => {
             ToastMsg(t('EnterAddress'), 'bottom');
             return false;
         }
+
+        
+        if (!fees) {
+            ToastMsg(t('EnterFeesForLocation'), 'bottom');
+            return false;
+        }
+
         let reqParam = {
             "id": updateLocationId,
             "doctorId": props.userId,
             "locationName": locationName,
             "buildingName": buildingDetail,
-            "address": address
+            "address": address,
+            "fees":fees
         }
         onAddNewLocation(reqParam);
     }
@@ -289,6 +299,9 @@ const LocationScreen = (props) => {
                 address={address}
                 setAddress={setAddress}
                 isUpdate={isUpdate}
+
+                fees={fees}
+                setFees={setFees}
             />
             <DeleteLocationModal
                 isModalOpen={isDeleteModalVisible}

@@ -28,10 +28,10 @@ import {
   DateOfBirth
 } from '../../../../../components/input';
 import { WindowWidth as wp } from '../../../../../assets';
-import { CustomDropdown } from '../../../../../components/dropdown';
+import { CustomDropdown, MultiSelectDropdown } from '../../../../../components/dropdown';
 import { useTranslation } from '../../../../../components/customhooks';
 import { useFileUpload } from '../../../../../components/customhooks';
-import { END_POINT } from '../../../../../Redux/config';
+import { API_METHODS, ApiHandler, BASE_URL, END_POINT } from '../../../../../Redux/config';
 import { SignupStyles } from '../../../../auth/signup/SignupStyles';
 import { Colors, ResponsiveFont, Fonts } from '../../../../../assets';
 import { usePdfDownloader, useApi } from '../../../../../components/customhooks';
@@ -45,6 +45,7 @@ import {
   ImageAction,
   SendContract,
   UpdateIsVerifiedAction,
+  UpdateUserInfo,
   UpdateUserProfileAction,
 } from '../../../../../Redux/actions';
 import { connect } from 'react-redux';
@@ -54,8 +55,11 @@ import { useMediaSelectorAndUploader } from '../../../../../components/customhoo
 import { ToastMsg } from '../../../../../components/Toast';
 import { validatePhoneNumber } from '../../../../../utility/Validator';
 import { DateOfBirthPicker } from '../../../../../components/input/DateOfBirthPicker';
-
-
+import {
+  validateFirstName,
+  validateLastName,
+  validateEmail,
+} from '../../../../../utility/Validator';
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
   lineHeight: ResponsiveFont(49),
@@ -70,6 +74,12 @@ const AccountScreen = (props) => {
     { label: t('Male'), icon: Images.male },
     { label: t('Female'), icon: Images.female },
     { label: t('Other'), icon: Images.other },
+  ];
+
+  const sectorOptions = [
+    { label: 'Private', icon: Images.Online_Icon },
+    { label: 'Public', icon: Images.Online_Icon },
+    { label: 'Both', icon: Images.Online_Icon },
   ];
 
   const {
@@ -90,13 +100,14 @@ const AccountScreen = (props) => {
   const lang = props?.appLanguage?.toLowerCase()
   const [specializationArr, setSpecializationArr] = useState(null)
   const [profileArr, setProfileArr] = useState(null)
+  const [languageArr, setLanguageArr] = useState(null)
   const [countryArr, setCountryArr] = useState([])
   const [firstName, setFirstName] = useState(props?.userData?.firstName);
   const [lastName, setLastName] = useState(props?.userData?.lastName);
   const [email, setEmail] = useState(props?.userData?.email);
   const [phone, setPhone] = useState(props?.userData?.mobileNo);
   const [showDate, setShowDate] = useState('');
-  const [dob, setDob] = useState('');
+  const [dob, setDob] = useState(props.userData?.dateOfBirth);
   const [selectedCode, setSelectedCode] = useState({
     "code": props?.userData?.code,
     "name": 'something',
@@ -108,12 +119,14 @@ const AccountScreen = (props) => {
   const [country, setCountry] = useState(props?.userData?.country);
   const [fees, setFees] = useState(props?.userData?.fees);
   const [experience, setExperience] = useState(props?.userData?.experience)
-  const [language, setLanguage] = useState();
+  const [language, setLanguage] = useState(props?.userData?.knowLanguages);
   const [description, setDescription] = useState(props?.userData?.description);
   const [selectedGender, setSelectedGender] = useState(props?.userData?.gender);
   const [profileImage, setProfileImage] = useState(props?.profileImageUrl);
   const [cv, setCv] = useState(props?.userData?.cv)
   const [pdfUrl, setPdfUrl] = useState(null)
+  const [selectedSector, setSelectedSector] = useState(props?.userData?.sector);
+
   //
   const [fullName, setFullName] = useState(props?.userData?.bankDetailsResponse?.doctorName);
   const [bankAccountNumber, setBankAccountNumber] = useState(props?.userData?.bankDetailsResponse?.accountNumber);
@@ -126,6 +139,8 @@ const AccountScreen = (props) => {
   const [iban, setIban] = useState(props?.userData?.bankDetailsResponse?.iban);
   const [swiftBicCode, setSwiftBicCode] = useState(props?.userData?.bankDetailsResponse?.swiftBicCode);
   const [sirenNo, setSirenNo] = useState(props?.userData?.bankDetailsResponse?.sirenNo);
+  const [mrnDoc, setMrnDoc] = useState(props?.userData?.mrnDoc);
+  const [mrnImage, setMrnImage] = useState(props?.userData?.mrnImage);
 
   const setProfileImageInReducer = async (data) => {
     await props.ImageAction(data);
@@ -166,6 +181,7 @@ const AccountScreen = (props) => {
 
   useEffect(() => {
     fetchDoctorProfile();
+    fetchLangueges();
     fetchDoctorSpecialization();
     fetchDoctorCountry();
     if (!pdfUrl) {
@@ -174,11 +190,21 @@ const AccountScreen = (props) => {
   }, []);
   const fetchDoctorProfile = async () => {
     try {
-      const data = await getRequest(END_POINT.getDoctorProfile(lang)); // No params needed
+      const data = await getRequest(END_POINT.getDoctorProfile(lang));
       console.log("Doctor profile Data:", data);
       setProfileArr(data?.data);
     } catch (err) {
       console.warn("Error fetching Profile :", err);
+    }
+  };
+  const fetchLangueges = async () => {
+    try {
+      const data = await getRequest(END_POINT.getLanguages);
+      if (data && data?.data) {
+        setLanguageArr(data.data)
+      }
+    } catch (err) {
+      console.warn("Error fetching Languegaes :", err);
     }
   };
   const fetchDoctorSpecialization = async () => {
@@ -219,30 +245,22 @@ const AccountScreen = (props) => {
     await props.ClearBankStatus()
     await props.ClearUpdateUerStatus()
   }
-
   const handleFileUpload = async () => {
     const response = await uploadFile();
     if (response?.success) {
       setUploadedFile(response?.fileUrl);
     }
   };
-
   const handleFinishSetup = async () => {
     if (!phone) {
       ToastMsg(t('PleaseMobileNumber'), 'bottom');
       return false;
     }
-    const cleanedPhone = phone.replace(/^0+/, ''); // remove leading zeros
-    if (!validatePhoneNumber(selectedCode?.code, cleanedPhone)) {
-      ToastMsg(t('ValidMobileNumber'), 'bottom');
-      return false;
-    }
-
+    const cleanedPhone = phone.replace(/^0+/, '');
     if (profileImage == '' || !profileImage) {
-      ToastMsg("Please Upload Your Picture", 'bottom');
+      ToastMsg(t('UploadYourPicture'), 'bottom');
       return false;
     }
-
 
     if (fees == '' || !fees) {
       ToastMsg(t('EnterYourFees'), 'bottom');
@@ -255,7 +273,7 @@ const AccountScreen = (props) => {
     }
 
     if (language == '' || !language) {
-      ToastMsg("Please Enter Language", 'bottom');
+      ToastMsg(t('SelectKnownLanguages'), 'bottom');
       return false;
     }
 
@@ -263,7 +281,6 @@ const AccountScreen = (props) => {
       ToastMsg(t('EnterDescription'), 'bottom');
       return false;
     }
-
 
     if (uploadedFile == null || !uploadedFile || uploadedFile == '') {
       ToastMsg(t('UploadSignedContract'), 'bottom');
@@ -287,7 +304,7 @@ const AccountScreen = (props) => {
       return false;
     }
     if (address == '' || !address) {
-      ToastMsg(tr('EnterAddress'), 'bottom');
+      ToastMsg(t('EnterAddress'), 'bottom');
       return false;
     }
     if (branchName == '' || !branchName) {
@@ -309,7 +326,7 @@ const AccountScreen = (props) => {
       "id": props.userId,
       "firstName": firstName,
       "lastName": lastName,
-      "dateOfBirth": "",
+      "dateOfBirth": dob,
       "profile": profile,
       "cv": cv,
       "specialization": specialization,
@@ -319,13 +336,19 @@ const AccountScreen = (props) => {
       "gender": selectedGender,
       "code": selectedCode?.code,
       "experience": experience,
-      "review": "",
       "description": description,
       "image": profileImage,
       "fees": fees,
       "email": email,
       "mobileNo": phone,
+      "knowLanguages": language,
+      "sector": selectedSector,
+      "clinicId": 0,
+      "clinicFees": "",
+      "mrnDoc": mrnDoc,
+      "mrnImage": mrnImage,
     }
+    // console.log(reqParams)
     await props.UpdateUserProfileAction(reqParams);
 
   }
@@ -359,6 +382,7 @@ const AccountScreen = (props) => {
       "sirenNo": sirenNo,
       "id": bankId
     }
+    // console.log(reqParam)
     await props.BankFormAction(reqParam);
 
   }
@@ -369,6 +393,7 @@ const AccountScreen = (props) => {
       contractURL: uploadedFile,
       type: "DOCTOR"
     };
+    // console.log(contractData)
     props.SendContract(contractData)
 
   };
@@ -456,6 +481,88 @@ const AccountScreen = (props) => {
   useEffect(() => {
     console.log("update", props.updateUseResponseCode, props.errMsg)
   }, [props.updateUseResponseCode])
+
+  const updateUserData = async () => {
+    await props.UpdateUserInfo(props.userId);
+  }
+
+  useEffect(() => {
+    updateUserData()
+  }, [props.updateUseResponseCode])
+
+  const handleNextPage = () => {
+    if (selectedStep == 0) {
+      if (!firstName) {
+        ToastMsg(t('PleaseFirstName'), 'bottom');
+        return false;
+      }
+      if (!validateFirstName(firstName)) {
+        ToastMsg(t('ValidFirstName'), 'bottom');
+        return false;
+      }
+      if (!lastName) {
+        ToastMsg(t('PleaseLastName'), 'bottom');
+        return false;
+      }
+      if (!validateLastName(lastName)) {
+        ToastMsg(t('ValidLastName'), 'bottom');
+        return false;
+      }
+      if (!email) {
+        ToastMsg(t('PleaseEmailId'), 'bottom');
+        return false;
+      }
+      if (!validateEmail(email)) {
+        ToastMsg(t('ValidEmailId'), 'bottom');
+        return false;
+      }
+      if (!phone) {
+        ToastMsg(t('PleaseMobileNumber'), 'bottom');
+        return false;
+      }
+      if (!dob) {
+        ToastMsg(t('SelectDateOfBirth'), 'bottom');
+        return false;
+      }
+      if (!selectedGender) {
+        ToastMsg(t('PleaseSelectGender'), 'bottom');
+        return false;
+      }
+      setSelectedStep(selectedStep + 1);
+    } else if (selectedStep == 1) {
+      if (profileImage == '' || !profileImage) {
+        ToastMsg(t('UploadYourPicture'), 'bottom');
+        return false;
+      }
+      if (fees == '' || !fees) {
+        ToastMsg(t('EnterYourFees'), 'bottom');
+        return false;
+      }
+      if (experience == '' || !experience) {
+        ToastMsg(t('EnterExperience'), 'bottom');
+        return false;
+      }
+      if (language == '' || !language) {
+        ToastMsg(t('SelectKnownLanguages'), 'bottom');
+        return false;
+      }
+      if (description == '' || !description) {
+        ToastMsg(t('EnterDescription'), 'bottom');
+        return false;
+      }
+      if (selectedSector == '' || !selectedSector) {
+        ToastMsg(t('ChooseYourSector'), 'bottom');
+        return false;
+      }
+      setSelectedStep(selectedStep + 1);
+    } else if (selectedStep == 2) {
+      if (!uploadedFile) {
+        ToastMsg(t('UploadSignedContract'), 'bottom');
+        return false;
+      }
+      setSelectedStep(selectedStep + 1);
+    }
+  }
 
   return (
     <ImageBackground
@@ -545,12 +652,17 @@ const AccountScreen = (props) => {
                         countries={countryArr}
                         // editable={false}
                         codeDisable={false}
+                        dropdown={true}
                       />
                     </View>
                     {/* <View style={{ width: '100%', marginVertical: '1%',backgroundColor:'red'}}> */}
                     <DateOfBirth
-                      onDateChange={(dobString) => console.log('Selected DOB:', dobString)}
+                      value={dob}
+                      onDateChange={(newDob) => {
+                        setDob(newDob);
+                      }}
                     />
+
                     {/* </View> */}
 
                     <View style={{ marginVertical: '1%' }}>
@@ -677,7 +789,7 @@ const AccountScreen = (props) => {
                       isEditable={false}
                     />
                     <View style={{ width: '100%', marginVertical: '1%' }}>
-                      <AddressInput
+                      {/* <AddressInput
                         heading={t('LanguageKnown')}
                         placeholder={t('EnterLanguages')}
                         value={language}
@@ -685,6 +797,16 @@ const AccountScreen = (props) => {
                         width='100%'
                         autocapitalize="words"
                         editIcon={true}
+                      /> */}
+
+                      <MultiSelectDropdown
+                        heading="Languages"
+                        placeholder="Choose languages"
+                        options={languageArr}
+                        selectedItems={language} // This is a string array: ['English', 'Hindi']
+                        onSelectionChange={(selectedArray) => {
+                          setLanguage(selectedArray); // ✅ Receives updated string array
+                        }}
                       />
                     </View>
                     <View style={{ width: '100%', marginVertical: '1%' }}>
@@ -697,6 +819,20 @@ const AccountScreen = (props) => {
                         autocapitalize="sentence"
                       />
                     </View>
+                    <View style={SignupStyles.genderContainer}>
+                      {sectorOptions.map((option, index) => (
+                        <TouchableOpacity
+                          key={index}
+                          style={[
+                            SignupStyles.selectGender,
+                            selectedSector === option.label && SignupStyles.selectedGender,
+                          ]}
+                          onPress={() => setSelectedSector(option.label)}>
+                          <Image source={option.icon} style={SignupStyles.icon} />
+                          <Text style={SignupStyles.genderText}>{option.label}</Text>
+                        </TouchableOpacity>
+                      ))}
+                    </View>
                     {props?.isVerified == 1 &&
                       <DownloadButton
                         heading={t('CV')}
@@ -708,6 +844,8 @@ const AccountScreen = (props) => {
                         paddingVertical="0%"
                       />
                     }
+
+
                   </>
                 }
 
@@ -730,16 +868,8 @@ const AccountScreen = (props) => {
                       }}
                       width='100%'
                       fileurl={uploadedFile}
+                      disabled={pdfUrl == null}
                     />
-                    {/* <CustomButton
-                    title={t('FinishSetup')}
-                    onPress={sendContract}
-                    backgroundColor={Colors.blue}
-                    textColor={Colors.white}
-                    textStyle={NexttextStyle}
-                    width='100%'
-                    disabled={uploadedFileURL ? false : true}
-                  /> */}
                   </>
                 }
 
@@ -856,11 +986,14 @@ const AccountScreen = (props) => {
                 (selectedStep <= 2) ?
                   <CustomButton
                     title={t('Next')}
-                    onPress={() => {
-                      if (selectedStep < 3) {
-                        setSelectedStep(prev => prev + 1);
-                      }
-                    }}
+                    // onPress={() => {
+                    //   if (selectedStep < 3) {
+                    //     setSelectedStep(prev => prev + 1);
+                    //   }
+                    // }}
+                    onPress={() =>
+                      handleNextPage()
+                    }
                     backgroundColor={Colors.blue}
                     textColor={Colors.white}
                     textStyle={NexttextStyle}
@@ -885,13 +1018,14 @@ const AccountScreen = (props) => {
           <View style={AccountStyle.header1}>
             <View style={{ position: 'relative' }}>
               <Image
-                source={{
-                  uri: profileImage && profileImage != ""
-                    ?
-                    FILE_BASE_URL + profileImage
+                source={
+                  profileImage && profileImage != "" ?
+                    {
+                      uri: FILE_BASE_URL + profileImage
+                    }
                     :
-                    FILE_BASE_URL + dummyImage
-                }}
+                    Images.Thumbnail
+                }
                 style={AccountStyle.profilePic}
               />
               <TouchableOpacity
@@ -980,7 +1114,9 @@ const mapDispatchToProps = {
   UpdateUserProfileAction,
   ClearUpdateUerStatus,
   UpdateIsVerifiedAction,
-  ImageAction
+  ImageAction,
+  UpdateUserInfo,
+
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(AccountScreen);

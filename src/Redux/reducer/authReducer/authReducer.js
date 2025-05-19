@@ -4,8 +4,8 @@ const initialState = {
   appLanguage: 'EN', // can be "AR" and "FN"
   profileImageUrl: null,
   loginStatus: false,
-  selectedClinicId: null,
-  selectedClinicName: null,
+  selectedClinicId: 0,
+  selectedClinicName: 'self',
   isJobAdded: null,
   responseCode: null,
   updateUseResponseCode: null,
@@ -36,6 +36,11 @@ const initialState = {
   country: null,
   address: null,
   userType: null,
+
+  individualRequestLoading: false,
+  individualRequestData: null,
+  individualRequestStatus: null,
+
 };
 
 const authReducer = (state = initialState, action) => {
@@ -204,8 +209,8 @@ const authReducer = (state = initialState, action) => {
         address: null,
         userType: null,
         isJobAdded: null,
-        selectedClinicId: null,
-        selectedClinicName: null,
+        selectedClinicId: 0,
+        selectedClinicName: 'self',
       });
 
     case AUTH.UPDATE_USER_REQUEST:
@@ -265,6 +270,26 @@ const authReducer = (state = initialState, action) => {
         changePasswordResponseCode: action?.payload?.status,
         errMsg: action?.payload?.message,
         loading: false,
+      });
+
+    case AUTH.INDIVIDUAL_REQUEST_REQUEST:
+      return Object.assign({}, state, {
+        errMsg: null,
+        individualRequestLoading: true,
+        individualRequestData: null,
+        individualRequestStatus: null,
+      });
+    case AUTH.INDIVIDUAL_REQUEST_SUCCESS:
+      return Object.assign({}, state, {
+        individualRequestLoading: false,
+        individualRequestData: action?.payload?.data,
+        individualRequestStatus: action?.payload?.status,
+      });
+    case AUTH.INDIVIDUAL_REQUEST_FAIL:
+      return Object.assign({}, state, {
+        individualRequestLoading: false,
+        individualRequestData:action?.payload?.data,
+        individualRequestStatus: action?.payload?.status,
       });
 
 

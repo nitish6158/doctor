@@ -44,7 +44,7 @@ import {
     RestoreSlotAction
 } from "./AvailabilityAction";
 import { UpdateClinicIdAction } from "./updateClinicIdAction";
-
+import { SendIndividualRequest } from "./auth/SendIndividualRequest";
 import {
     addMatchingAction,
     getMyJobData,
@@ -57,10 +57,12 @@ import {
     AddLocationAction,
     GetLocationAction
 } from "./LocationAction";
-
+import { AddQuestionerAction } from "./AddQuestionerAction";
+ 
 import { GetAllRatingAction } from "./getAllRatingAction";
 import { ImageAction } from "./auth/ImageAction";
 import { AppointmentData } from "./AppointmentAction";
+import { GetCountsAction } from "./HomeActions";
 export {
     LanguageAction,
     UpdateIsVerifiedAction,
@@ -104,5 +106,8 @@ export {
     ImageAction,
     UpdateIsJobAddedAction,
     AppointmentData
+    SendIndividualRequest,
+    AddQuestionerAction,
+    GetCountsAction,
 }
 
