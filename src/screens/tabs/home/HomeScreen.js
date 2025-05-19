@@ -422,7 +422,7 @@ const HomeScreen = (props) => {
                                             height={'15%'}
                                             textStyle={HomeStyles.buttonTextStyle}
                                             type={'home'}
-                                            onPress={() => { props.navigation.navigate('AppointmentScreen') }}
+                                            onPress={() => { props.navigation.navigate('MyAppointment') }}
                                         />
                                     </View>
                                     <View style={HomeStyles.dashboardBox}>

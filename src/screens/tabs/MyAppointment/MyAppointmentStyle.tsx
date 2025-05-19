@@ -1,12 +1,11 @@
 import {StyleSheet} from 'react-native';
-import {
-  verticalScale,
+
+import {  verticalScale,
   horizontalScale,
   verticalMarginScale,
   fontScale,
-  radiusScale,
-} from '../../utils/DimensionConstant';
-import {Colors, Fonts} from '../../utils/Constants';
+  radiusScale, } from '../../../utility/DimensionConstant';
+import { Colors,Fonts } from '../../../assets';
 const styles = StyleSheet.create({
   bg: {
     flex: 1,
@@ -42,7 +41,7 @@ const styles = StyleSheet.create({
     marginBottom:verticalMarginScale(15)
   },
   tabs: {
-    color: Colors.MyApntmntTextColor,
+    color: Colors.black,
     fontSize: fontScale(16),
     fontFamily: Fonts.Bold,
     lineHeight: 22,
@@ -116,6 +115,7 @@ const styles = StyleSheet.create({
     fontSize: fontScale(12),
     fontFamily: Fonts.Regular,
     lineHeight: 13.2,
+    color:Colors.gray
   },
   upcoming: {
     width: horizontalScale(68),
@@ -186,14 +186,14 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   slectedTab: {
-    backgroundColor: Colors.lightblue,
+    backgroundColor: Colors.font_blue,
     paddingVertical: 15,
     paddingHorizontal: 20,
     borderRadius: radiusScale(25),
     marginTop: verticalScale(10),
   },
   unslectedTab: {
-    backgroundColor: Colors.whitegrey,
+    backgroundColor: Colors.light_gray,
     paddingVertical: 15,
     paddingHorizontal: 20,
     borderRadius: radiusScale(25),
@@ -206,7 +206,7 @@ const styles = StyleSheet.create({
   },
   otpContainer: {
     flexDirection: 'row',
-    backgroundColor: Colors.backGround, // Light blue
+    backgroundColor: Colors.upload_background, // Light blue
     borderRadius: radiusScale(10),
     paddingHorizontal: horizontalScale(10),
     paddingVertical: verticalScale(5),
@@ -215,14 +215,14 @@ const styles = StyleSheet.create({
   },
   digit: {
     fontSize: fontScale(18),
-    color: Colors.lightblue, // Blue
+    color: Colors.font_blue, // Blue
     paddingHorizontal: horizontalScale(5),
     fontFamily:Fonts.Medium
   },
   separator: {
     width: 1,
     height: 20,
-    backgroundColor: Colors.lightblue, // Blue
+    backgroundColor: Colors.font_blue, // Blue
     marginHorizontal: horizontalScale(2),
   },
   flexdrctnRow: {flexDirection: 'row'},

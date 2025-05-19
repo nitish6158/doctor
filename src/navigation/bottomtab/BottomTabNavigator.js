@@ -3,7 +3,7 @@ import { Image, View, TouchableOpacity, Alert, StyleSheet, Platform } from 'reac
 import { ToastMsg } from '../../components/Toast';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import HomeScreen from '../../screens/tabs/home/HomeScreen';
-import AppointmentScreen from '../../screens/tabs/appointment/AppointmentScreen';
+import MyAppointment from '../../screens/tabs/MyAppointment/MyAppointment';
 import AgendaScreen from '../../screens/tabs/agenda/AgendaScreen';
 import MatchingScreen from '../../screens/tabs/matching/MatchingScreen';
 import ProfileScreen from '../../screens/tabs/profile/ProfileScreen';
@@ -18,7 +18,7 @@ const tabIcons = {
     active: Images.icon_home_enable,
     inactive: Images.icon_home_disable,
   },
-  AppointmentScreen: {
+  MyAppointment: {
     active: Images.icon_appointment_enable,
     inactive: Images.icon_appointment_disable,
   },
@@ -57,7 +57,7 @@ const BottomTabNavigator = ({ navigation }) => {
     return true;
 
   };
-  const protectedRoutes = ['AppointmentScreen', 'AgendaScreen', 'MatchingScreen',];
+  const protectedRoutes = ['MyAppointment', 'AgendaScreen', 'MatchingScreen',];
   const [modalVisible, setModalVisible] = useState(false);
   const [modalMessage, setModalMessage] = useState('');
   const showToastModal = (msg) => {
@@ -105,7 +105,7 @@ const BottomTabNavigator = ({ navigation }) => {
         })}
       >
         <Tab.Screen name="HomeScreen" component={HomeScreen} />
-        <Tab.Screen name="AppointmentScreen" component={AppointmentScreen} />
+        <Tab.Screen name="MyAppointment" component={MyAppointment} />
         <Tab.Screen
           name="AgendaScreen"
           component={AgendaScreen}

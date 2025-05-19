@@ -18,7 +18,7 @@ const appointmentReducer = (state = initialState, action) => {
       });
     case APPOINTMENT.GET_APPOINTMENT_SUCCESS:
       return Object.assign({}, state, {
-        appointmentListData: action?.payload?.status,
+        appointmentListData: action?.payload?.data?.myAppointmentResponseList,
         errMsg: action?.payload?.message,
         loading: false,
         data: action?.payload?.data,

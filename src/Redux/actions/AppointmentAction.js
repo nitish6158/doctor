@@ -1,6 +1,5 @@
 import {
     API_METHODS,
-    AVAILABILITY,
     END_POINT,
     ApiHandler,
     BASE_URL,
@@ -11,9 +10,11 @@ import {
 
 
 export const AppointmentData = reqParam => {
+    console.log("check ", reqParam)
     return async (dispatch, getState) => {
+       
         dispatch({ type: APPOINTMENT.GET_APPOINTMENT_REQUEST });
-        console.log(data)
+       
       
         const method = API_METHODS.POST;
         const endPoint = BASE_URL + END_POINT.getAppointment;

@@ -1776,6 +1776,80 @@ Self: {
   AR: 'ذاتي',
   FN: 'Soi',
 },
-
+MyAppointments: {
+  EN: 'My Appointments',
+  AR: 'مواعيدي',
+  FN: 'Mes rendez-vous',
+},
+CancelAppointments: {
+  EN: 'Cancel Appointments',
+  AR: 'إلغاء المواعيد',
+  FN: 'Annuler les rendez-vous',
+},
+PleaseEnterValidReasonForCancellation: {
+  EN: 'Please Enter Valid Reason For Cancellation',
+  AR: 'يرجى إدخال سبب صالح للإلغاء',
+  FN: 'Veuillez entrer une raison valable pour l\'annulation',
+},
+ReasonForCancellation: {
+  EN: 'Reason for cancellation',
+  AR: 'سبب الإلغاء',
+  FN: 'Raison de l\'annulation',
+},
+EnterReason: {
+  EN: 'Enter Reason',
+  AR: 'أدخل السبب',
+  FN: 'Entrez la raison',
+},
+Reschedule: {
+  EN: 'Reschedule',
+  AR: 'إعادة الجدولة',
+  FN: 'Replanifier',
+},
+StartTime: {
+  EN: 'Start Time',
+  AR: 'وقت البدء',
+  FN: 'Heure de début',
+},
+EndTime: {
+  EN: 'End Time',
+  AR: 'وقت الانتهاء',
+  FN: 'Heure de fin',
+},
+ViewPrescription: {
+  EN: 'View Prescription',
+  AR: 'عرض الوصفة الطبية',
+  FN: 'Voir l\'ordonnance',
+},
+Upcoming: {
+  EN: 'Upcoming',
+  AR: 'القادمة',
+  FN: 'À venir',
+},
+Completed: {
+  EN: 'Completed',
+  AR: 'مكتمل',
+  FN: 'Terminé',
+},
+Expired: {
+  EN: 'Expired',
+  AR: 'منتهي الصلاحية',
+  FN: 'Expiré',
+},
+CancelledByMe: {
+  EN: 'Cancelled By Me',
+  AR: 'ألغيت من قبلي',
+  FN: 'Annulé par moi',
+},
+CancelledByPatient: {
+  EN: 'Cancelled By Patient',
+  AR: 'ألغيت من قبل المريض',
+  FN: 'Annulé par le patient',
+},
+Cancelled: {
+  EN: 'Cancelled',
+  AR: 'ملغاة',
+  FN: 'Annulé',
+},
 };
 

@@ -16,100 +16,54 @@ import {
   MyAppointmentInterface,
   renderItemInterface,
 } from './MyAppointmentInterface';
-'rimport { Images } from '../../../assets';
+import {Images} from '../../../assets';
 import styles from './MyAppointmentStyle';
-import LanguageSelected from '../../utils/LanguageSelected';
-import AuthStore from '../../zustand/store/AuthStore';
-import {backarrowStyle, Colors, Fonts} from '../../utils/Constants';
+
+import {Colors, Fonts} from '../../../assets';
 import {
   fontScale,
   horizontalScale,
   radiusScale,
   verticalScale,
-} from '../../utils/DimensionConstant';
+} from '../../../utility/DimensionConstant';
 import {format} from 'date-fns';
-import CustomTextInput from '../../Component/CustomTextinput';
-import AppButton from '../../Component/CustomButton';
-import AppointmentStore from '../../zustand/store/Appointment';
-import HomeStore from '../../zustand/store/HomeStore';
-import Loader from '../../Component/Loader';
+import CustomTextInput from '../../../components/CustomTextinput';
+import AppButton from '../../../components/CustomButton';
+
+import {useTranslation} from '../../../components/customhooks';
+import {Loader} from '../../../components/modal';
 import moment from 'moment';
-const appointmentsData = {
-  Upcoming: [
-    {
-      id: '1',
-      doctor: 'Dr. Sara Williams',
-      bookindid: 'ID112122',
-      time: '16:00 PM',
-      date: '10-04-2025',
-      message: 'Your appointment is confirmed.',
-      image: IMAGES.doctorImg,
-      Mode: 'Video',
-      status: '1',
-      adress: '123 Main St, City, Country',
-      otp: '',
-    },
-    {
-      id: '2',
-      doctor: 'Dr. John Doe',
-      bookindid: 'ID1121576',
-      time: '10:00 AM',
-      date: '16-04-2025',
-      message: 'Your appointment is confirmed.',
-      image: IMAGES.doctorImg,
-      Mode: 'Voice',
-      status: '2',
-      adress: '123 old St, City, Country',
-      otp: '',
-    },
-    {
-      id: '3',
-      doctor: 'Dr. Elisha boss',
-      bookindid: 'ID1121578',
-      time: '11:00 AM',
-      date: '17-04-2025',
-      message: 'Your appointment is confirmed.',
-      image: IMAGES.doctorImg,
-      Mode: 'Ofline',
-      status: '1',
-      adress: '125 new St, City, Country',
-      otp: '6765',
-    },
-  ],
-  Completed: [],
-  Cancelled: [],
-};
+import {connect} from 'react-redux';
+import {AppointmentData} from '../../../Redux/actions';
+
 const SESSION_ID =
   '1_MX5hYjMyN2YyZS1hODZlLTRhMDQtYmZjZC0wYWM0MWM0MzFhZDJ-fjE3MjI5NDQ2Mjk4MDB-VDllWVdGOGRtUnZ2emlRcnhZMHhqcENWfn5-';
 const TOKEN =
   'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBsaWNhdGlvbl9pZCI6ImFiMzI3ZjJlLWE4NmUtNGEwNC1iZmNkLTBhYzQxYzQzMWFkMiIsImV4cCI6MTcyMzAzMTAzMiwicm9sZSI6InB1Ymxpc2hlciIsInNlc3Npb25faWQiOiIxX01YNWhZak15TjJZeVpTMWhPRFpsTFRSaE1EUXRZbVpqWkMwd1lXTTBNV00wTXpGaFpESi1makUzTWpJNU5EUTJNams0TURCLVZEbGxXVmRHT0dSdFVuWjJlbWxSY25oWk1IaHFjRU5XZm41LSIsInNjb3BlIjoic2Vzc2lvbi5jb25uZWN0IiwiaWF0IjoxNzIyOTQ0NjMyLCJqdGkiOiJmZDFmM2Y3ZC00NDZhLTQ4ZDItOGI0YS1hODI5NmU5ZjMwNjcifQ.sOmLd6htQW5s2EvBB59XQ55OB4gI2lAB4_StBu4t7SxIK2_YQ5v4dv6WQYrC0nTkxeQeS51QnCsKcoVjBF6n1gXgS9uFg3Im2vQf-MoNyAGHouf-XWC5cgwsw-M1z_S1Nnxt-PsbaYkbV2rj1DnqkSlZvWheUYJYldkvu0zJkP8j_9p7P3WQ1JwfLfmRrjyGJiTHaO3wCVWOxOIpj6WFEdIvdyN16aH6UMqozHfzjvUCsfeW-TwbmbCmsddVO6kVkaZ82R6Fb7jx7U6e-P3JBPULsnoZj17qRq-9piUnYHBpRB5gd68eKqJPk1TB-OV5psi3YWW1ra3pW8pa7vtb9g';
 
 const MyAppointment: React.FC<MyAppointmentInterface> = props => {
-  const {language, LoginPetientData} = AuthStore();
-  const {apointmentList, apointmentListData, loading} = HomeStore();
-
-  const languageKey = language as keyof typeof LanguageSelected.Medicine;
+  const t = useTranslation();
 
   //   const styles = FirstScreenStyle();
   const tabs = [
     {
-      label: LanguageSelected.upcoming[languageKey],
+      label: t('Upcoming'),
       status: 1,
     },
     {
-      label: LanguageSelected.completed[languageKey],
+      label: t('Completed'),
       status: 2,
     },
     {
-      label: LanguageSelected.cancelled[languageKey],
+      label: t('Cancelled'),
       status: 3,
     },
     {
-      label: LanguageSelected.cancelledByMe[languageKey],
+      label: t('CancelledByMe'),
       status: 4,
     },
     {
-      label: LanguageSelected.cancelledByDoctor[languageKey],
+      label: t('CancelledByPatient'),
       status: 5,
     },
   ];
@@ -122,7 +76,8 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
   const tabWidths = useRef([]);
   const tabPositions = useRef([]);
   const [isFilterModalVisible, setIsFilterModalVisible] = useState(false);
-  const [isAboutDoctorModalVisible, setIsAboutDoctorModalVisible] = useState(false);
+  const [isAboutDoctorModalVisible, setIsAboutDoctorModalVisible] =
+    useState(false);
   const [reasion, setReasion] = useState('');
   const isButtonVisible = (bookingDate: any, slotStartFrom: any) => {
     const sessionDateTime = moment(
@@ -181,7 +136,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
       <View style={styles.card}>
         <View style={styles.topView}>
           <View>
-            <Image source={IMAGES.doctorImg} style={styles.image} />
+            <Image source={Images.doctor2} style={styles.image} />
           </View>
           <View style={styles.infoContainer}>
             <View style={[styles.flexdrctnRow, styles.nameView]}>
@@ -203,8 +158,8 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
             )} */}
             </View>
 
-            <Text style={styles.msgTxt}>{item.bookindid}</Text>
-            {item.appointmentType == 'offline' && (
+            <Text style={styles.msgTxt}>ID{item.id}</Text>
+            {item.appointmentType == 'Online' && (
               <View style={styles.upcoming}>
                 <Text style={styles.upcomingTxt}>{item.appointmentType}</Text>
               </View>
@@ -221,7 +176,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
             {item.appointmentType == 'offline' && (
               <View style={styles.flexdrctnRow}>
                 <Image
-                  source={IMAGES.Address}
+                  source={Images.Address}
                   resizeMode="contain"
                   style={styles.adress}
                 />
@@ -240,14 +195,10 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                 <TouchableOpacity
                   onPress={() => setIsFilterModalVisible(true)}
                   style={styles.cancelButton}>
-                  <Text style={styles.cancelText}>
-                    {LanguageSelected.cancel[languageKey]}
-                  </Text>
+                  <Text style={styles.cancelText}>{t('Cancel')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.rescheduleButton}>
-                  <Text style={styles.rescheduleText}>
-                    {LanguageSelected.reschedule[languageKey]}
-                  </Text>
+                  <Text style={styles.rescheduleText}>{t('Reschedule')}</Text>
                 </TouchableOpacity>
               </View>
             ) : (
@@ -261,9 +212,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                   props.navigation.navigate('VideoCall', session);
                 }}
                 style={styles.join}>
-                <Text style={styles.rescheduleText}>
-                  {LanguageSelected.join[languageKey]}
-                </Text>
+                <Text style={styles.rescheduleText}>{t('Join')}</Text>
               </TouchableOpacity>
             )}
           </>
@@ -293,21 +242,21 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                     style={{
                       fontFamily: Fonts.Regular,
                       fontSize: fontScale(8),
-                      color: Colors.fontColor,
+                      color: Colors.black,
                     }}>
-                    {LanguageSelected.startTime[languageKey]}
+                    {t('StartTime')}
                   </Text>
                   <Text
                     style={{
                       fontFamily: Fonts.Regular,
                       fontSize: fontScale(12),
-                      color: Colors.fontColor,
+                      color: Colors.black,
                     }}>
                     12:30 PM
                   </Text>
                 </View>
                 <Image
-                  source={IMAGES.blueArrowhorizontol}
+                  source={Images.blueArrowhorizontol}
                   resizeMode="contain"
                   style={{
                     width: horizontalScale(25),
@@ -320,15 +269,15 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                     style={{
                       fontFamily: Fonts.Regular,
                       fontSize: fontScale(8),
-                      color: Colors.fontColor,
+                      color: Colors.black,
                     }}>
-                    {LanguageSelected.endTime[languageKey]}
+                    {t('EndTime')}
                   </Text>
                   <Text
                     style={{
                       fontFamily: Fonts.Regular,
                       fontSize: fontScale(12),
-                      color: Colors.fontColor,
+                      color: Colors.black,
                     }}>
                     12:30 PM
                   </Text>
@@ -336,7 +285,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
               </View>
               <TouchableOpacity
                 style={{
-                  backgroundColor: Colors.lightblue,
+                  backgroundColor: Colors.font_blue,
                   paddingHorizontal: 10,
                   height: verticalScale(50),
                   borderRadius: radiusScale(10),
@@ -350,15 +299,14 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                     fontFamily: Fonts.Medium,
                     fontSize: fontScale(12),
                   }}>
-                  {LanguageSelected.viewPrescription[languageKey]}
+                  {t('Join')}
                 </Text>
               </TouchableOpacity>
             </View>
             <TouchableOpacity
-            onPress={()=>setIsAboutDoctorModalVisible(true)
-            }
+              onPress={() => setIsAboutDoctorModalVisible(true)}
               style={{
-                backgroundColor: Colors.backGround,
+                backgroundColor: Colors.upload_background,
                 width: '100%',
                 height: verticalScale(40),
                 marginVertical: verticalScale(10),
@@ -369,10 +317,10 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
               <Text
                 style={{
                   fontFamily: Fonts.Medium,
-                  color: Colors.lightblue,
+                  color: Colors.font_blue,
                   fontSize: fontScale(10),
                 }}>
-                {LanguageSelected.knowUsMoreAboutDoctor[languageKey]}
+                {t('ViewPrescription')}
               </Text>
             </TouchableOpacity>
           </>
@@ -385,26 +333,30 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
       getAllAppointment();
     }, [selectedStatus]),
   );
+  useEffect(()=>{
+    getAllAppointment();
+  },[selectedStatus])
   const getAllAppointment = () => {
     const data = {
       pageIndex: 0,
       pageSize: 100,
+      searchText: "",
+      direction: "",
+      filterByFieldName: "",
       status: selectedStatus,
-      doctorId: 0,
-      patientId: LoginPetientData?.id,
+      doctorId: props.userId,
+      patientId:0,
       clinicId: 0,
       type: '',
     };
-
-    apointmentList(data);
+  
+    props.AppointmentData(data);
   };
   return (
-    <ImageBackground source={IMAGES.bg} style={styles.bg}>
+    <ImageBackground source={Images.backgroundImage} style={styles.bg}>
       <View style={styles.mainContainer}>
         <View style={styles.header}>
-          <Text style={styles.headerTxt}>
-            {LanguageSelected.myAppointment[languageKey]}
-          </Text>
+          <Text style={styles.headerTxt}>{t('MyAppointments')}</Text>
         </View>
         <ScrollView
           showsVerticalScrollIndicator={false}
@@ -434,7 +386,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
           </View>
 
           <FlatList
-            data={apointmentListData}
+            data={props.appointmentListData}
             keyExtractor={item => item.id}
             renderItem={renderAppointment}
             nestedScrollEnabled={true}
@@ -452,53 +404,58 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
           <TouchableOpacity onPress={() => setIsFilterModalVisible(false)}>
             <Image
               resizeMode="contain"
-              source={IMAGES.crossIcon}
+              source={Images.crossIcon}
               style={styles.cross}
             />
           </TouchableOpacity>
           <View style={styles.modalContent}>
             <Image
               resizeMode="contain"
-              source={IMAGES.cancelImage}
+              source={Images.cancelImage}
               style={styles.cancelImage}
             />
 
             <Text
               style={{
                 fontSize: fontScale(29),
-                color: Colors.fontColor,
+                color: Colors.black,
                 fontFamily: Fonts.Bold,
               }}>
-              {LanguageSelected.cancelAppointments[languageKey]}
+              {t('cancelAppointments')}
             </Text>
             <Text
               style={{
                 fontSize: fontScale(16),
-                color: Colors.fontColor,
+                color: Colors.black,
                 fontFamily: Fonts.Medium,
                 marginTop: verticalScale(10),
               }}>
-              {LanguageSelected.validReasonForCancellation[languageKey]}
+              {t('PleaseEnterValidReasonForCancellation')}
             </Text>
             <Text
               style={{
                 fontSize: fontScale(14),
-                color: Colors.fontColor,
+                color: Colors.black,
                 fontFamily: Fonts.Medium,
                 alignSelf: 'flex-start',
                 marginTop: verticalScale(30),
                 marginBottom: verticalScale(10),
               }}>
-              {LanguageSelected.reasonForCancellation[languageKey]}
+              {t('ReasonForCancellation')}
             </Text>
             <CustomTextInput
-              placeholder={LanguageSelected.enterReason[languageKey]}
+              placeholder={t('EnterReason')}
               keyboardType="email-address"
-              onChangeText={text => setReasion(text)}
-              eyeicon={false} countrycode={undefined} countrycodeicon={undefined}            />
+              onChangeText={(text: React.SetStateAction<string>) =>
+                setReasion(text)
+              }
+              eyeicon={false}
+              countrycode={undefined}
+              countrycodeicon={undefined}
+            />
             <AppButton
               style={{marginTop: verticalScale(70)}}
-              title={LanguageSelected.cancelAppointments[languageKey]}
+              title={t('CancelAppointments')}
               onPress={() => ''}
             />
           </View>
@@ -513,33 +470,33 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
           <TouchableOpacity onPress={() => setIsAboutDoctorModalVisible(false)}>
             <Image
               resizeMode="contain"
-              source={IMAGES.crossIcon}
+              source={Images.crossIcon}
               style={styles.cross}
             />
           </TouchableOpacity>
           <View style={styles.modalContent}>
             <Image
               resizeMode="contain"
-              source={IMAGES.doctorrating}
+              source={Images.doctorrating}
               style={styles.cancelImage}
             />
 
             <Text
               style={{
                 fontSize: fontScale(29),
-                color: Colors.fontColor,
+                color: Colors.black,
                 fontFamily: Fonts.Bold,
               }}>
-              {LanguageSelected.knowUsMoreAboutDoctor[languageKey]}
+              {t('CancelAppointments')}
             </Text>
             <Text
               style={{
                 fontSize: fontScale(16),
-                color: Colors.fontColor,
+                color: Colors.black,
                 fontFamily: Fonts.Medium,
                 marginTop: verticalScale(10),
               }}>
-              {LanguageSelected.giveStarRatingToDoctor[languageKey]}
+              {t('CancelAppointments')}
             </Text>
             {/* <Text
               style={{
@@ -560,15 +517,29 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
             /> */}
             <AppButton
               style={{marginTop: verticalScale(70)}}
-              title={LanguageSelected.submit[languageKey]}
+              title={t('CancelAppointments')}
               onPress={() => ''}
             />
           </View>
         </View>
       </Modal>
-      {loading && <Loader />}
+      {props.loading && <Loader />}
     </ImageBackground>
   );
 };
 
-export default MyAppointment;
+const mapStateToProps = (state: {
+  appointmentReducer: any;
+  authReducer: {userId: any};
+}) => {
+  return {
+    userId: state.authReducer?.userId,
+    appointmentListData: state.appointmentReducer?.appointmentListData,
+    loading: state.appointmentReducer?.loading,
+  };
+};
+
+const mapDispatchToProps = {
+  AppointmentData,
+};
+export default connect(mapStateToProps, mapDispatchToProps)(MyAppointment);

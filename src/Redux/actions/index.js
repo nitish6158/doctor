@@ -105,7 +105,7 @@ export {
     GetAllRatingAction,
     ImageAction,
     UpdateIsJobAddedAction,
-    AppointmentData
+    AppointmentData,
     SendIndividualRequest,
     AddQuestionerAction,
     GetCountsAction,

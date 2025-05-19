@@ -72,6 +72,11 @@ export const Images = {
   sucessQuestion: require('./icons/sucessQuestion.png'),
   access_Icon: require('./icons/access.png'),
   rightArrow: require('./icons/rightArrow.png'),
+  rightArrow: require('./icons/rightArrow.png'),
+  blueArrowhorizontol: require('./icons/blueArrowhorizontol.png'),
+  crossIcon: require('./icons/Frame758531022.png'),
+  cancelImage: require('./icons/cancelImage.png'),
+  doctorrating: require('./icons/doctorrating.png'),
 
 
 
@@ -152,4 +157,5 @@ export const Images = {
   call_Icon: require('./icons/call.png'),
   checked: require('./icons/checked.png'),
   unchecked: require('./icons/unchecked.png'),
+  Address: require('./icons/Frame.png'),
 };

@@ -24,6 +24,7 @@
     "@stripe/stripe-react-native": "^0.45.0",
     "axios": "^1.8.4",
     "base-64": "^1.0.0",
+    "date-fns": "^4.1.0",
     "i": "^0.3.7",
     "jetifier": "^2.0.0",
     "moment": "^2.30.1",

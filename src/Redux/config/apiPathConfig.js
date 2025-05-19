@@ -43,7 +43,7 @@ export const END_POINT = {
 
   //rating
   getAllRating:'/clinic/getAllRating',
-  getAppointment: '/doctor/viewAllDoctorAvailability',
+  getAppointment: '/doctor/getMyAppointmentList',
 
   addQuestions:'/doctor/add_pre_appointment_questionNew',
 }
