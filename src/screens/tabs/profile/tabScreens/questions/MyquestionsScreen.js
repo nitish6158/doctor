@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, {useState} from 'react';
 import {
   View,
   Text,
@@ -14,11 +14,16 @@ import {
   ResponsiveFont,
   WindowWidth as wp,
 } from '../../../../../assets';
-import { MyquestionsStyles } from './MyquestionsStyles';
-import { FloatingBackgroundCard, ListingCard } from '../../../../../components/card';
-import { useTranslation } from '../../../../../components/customhooks';
+import {MyquestionsStyles} from './MyquestionsStyles';
+import {
+  FloatingBackgroundCard,
+  ListingCard,
+} from '../../../../../components/card';
+import {useTranslation} from '../../../../../components/customhooks';
 import AddQuestionModal from '../../../../../components/modal/AddQuestionModal';
-import { AvailabilityModal } from '../../../../../components/modal';
+import {AvailabilityModal} from '../../../../../components/modal';
+import {AddQuestionerAction} from '../../../../../Redux/actions';
+import {connect} from 'react-redux';
 
 const sampleQuestions = [
   {
@@ -38,7 +43,7 @@ const sampleQuestions = [
   },
 ];
 
-const MyquestionsScreen = (props) => {
+const MyquestionsScreen = props => {
   const t = useTranslation();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [question, setQuestion] = useState('');
@@ -47,37 +52,83 @@ const MyquestionsScreen = (props) => {
 
   const handleAddNewQuestion = () => {
     if (question.trim() && options.filter(o => o.trim()).length >= 2) {
-      const newQuestion = {
-        id: Date.now().toString(),
-        question,
-        options: options.filter(o => o.trim()),
+      const reqParam = {
+        doctorId: props.userId, // From Redux
+        appointmentQuestionList: [
+          {
+            id: 0,
+            questionName: question.trim(),
+            questionDescription: '', // Optional, or add description field in modal
+            optionRequestList: options
+              .filter(o => o.trim())
+              .map(opt => ({
+                id: 0,
+                description: opt.trim(),
+              })),
+          },
+        ],
       };
-      sampleQuestions.push(newQuestion); // Replace with actual state/update logic
+
+      props.AddQuestionerAction(reqParam);
 
       setIsModalOpen(false);
       setQuestion('');
       setOptions(['', '']);
-
       setIsSuccessModalVisible(true);
       setTimeout(() => setIsSuccessModalVisible(false), 1200);
     } else {
-      alert("Please enter a question and at least 2 options.");
+      alert('Please enter a question and at least 2 options.');
     }
   };
 
-  const renderQuestionItem = ({ item }) => (
+  // const handleAddNewQuestion = () => {
+  //   if (question.trim() && options.filter(o => o.trim()).length >= 2) {
+  //     const newQuestion = {
+  //       id: Date.now().toString(),
+  //       question,
+  //       options: options.filter(o => o.trim()),
+  //     };
+  //     sampleQuestions.push(newQuestion); // Replace with actual state/update logic
+
+  //     setIsModalOpen(false);
+  //     setQuestion('');
+  //     setOptions(['', '']);
+
+  //     setIsSuccessModalVisible(true);
+  //     setTimeout(() => setIsSuccessModalVisible(false), 1200);
+  //   } else {
+  //     alert("Please enter a question and at least 2 options.");
+  //   }
+  // };
+
+  const renderQuestionItem = ({item}) => (
     <ListingCard customStyles={MyquestionsStyles.card1}>
       <View style={MyquestionsStyles.questionHeader}>
         <View style={MyquestionsStyles.iconWithText}>
-          <Image source={Images.questionMarkIcon} style={MyquestionsStyles.questionIcon} />
+          <Image
+            source={Images.questionMarkIcon}
+            style={MyquestionsStyles.questionIcon}
+          />
           <Text style={MyquestionsStyles.questionText}>{item.question}</Text>
         </View>
         <View style={MyquestionsStyles.actionIcons}>
-          <TouchableOpacity style={MyquestionsStyles.DeleteButtonContainer} onPress={()=>{}}>
-            <Image source={Images.icon_delete} style={MyquestionsStyles.actionIcon} resizeMode="contain" />
+          <TouchableOpacity
+            style={MyquestionsStyles.DeleteButtonContainer}
+            onPress={() => {}}>
+            <Image
+              source={Images.icon_delete}
+              style={MyquestionsStyles.actionIcon}
+              resizeMode="contain"
+            />
           </TouchableOpacity>
-          <TouchableOpacity style={MyquestionsStyles.ButtonContainer} onPress={() => { }}>
-            <Image source={Images.edit} style={MyquestionsStyles.actionIcon} resizeMode="contain" />
+          <TouchableOpacity
+            style={MyquestionsStyles.ButtonContainer}
+            onPress={() => {}}>
+            <Image
+              source={Images.edit}
+              style={MyquestionsStyles.actionIcon}
+              resizeMode="contain"
+            />
           </TouchableOpacity>
         </View>
       </View>
@@ -93,10 +144,11 @@ const MyquestionsScreen = (props) => {
     <ImageBackground
       source={Images.backgroundImage}
       style={MyquestionsStyles.background}
-      resizeMode="cover"
-    >
+      resizeMode="cover">
       <View style={MyquestionsStyles.topView}>
-        <TouchableOpacity style={MyquestionsStyles.tabNameContainer1} onPress={() => props.navigation.goBack()}>
+        <TouchableOpacity
+          style={MyquestionsStyles.tabNameContainer1}
+          onPress={() => props.navigation.goBack()}>
           <Image source={Images.back_Icon} style={MyquestionsStyles.backIcon} />
         </TouchableOpacity>
         <View style={MyquestionsStyles.tabNameContainer}>
@@ -112,10 +164,10 @@ const MyquestionsScreen = (props) => {
             </Text>
             <FlatList
               data={sampleQuestions}
-              keyExtractor={(item) => item.id}
+              keyExtractor={item => item.id}
               renderItem={renderQuestionItem}
               showsVerticalScrollIndicator={false}
-              contentContainerStyle={{ paddingBottom: wp * 40 / 100 }}
+              contentContainerStyle={{paddingBottom: (wp * 40) / 100}}
             />
           </View>
           <TouchableOpacity
@@ -124,9 +176,10 @@ const MyquestionsScreen = (props) => {
               setIsModalOpen(true);
               setQuestion('');
               setOptions(['', '']);
-            }}
-          >
-            <Text style={MyquestionsStyles.addButtonText}>Add New Question</Text>
+            }}>
+            <Text style={MyquestionsStyles.addButtonText}>
+              Add New Question
+            </Text>
           </TouchableOpacity>
         </FloatingBackgroundCard>
       </View>
@@ -140,18 +193,31 @@ const MyquestionsScreen = (props) => {
         options={options}
         setOptions={setOptions}
         onAddQuestion={handleAddNewQuestion}
+        loading={props.loading}
       />
       <AvailabilityModal
         heading={'Question Added'}
         isModalOpen={isSuccessModalVisible}
         onClose={() => {
-          setIsSuccessModalVisible(false)
+          setIsSuccessModalVisible(false);
         }}
         type={'questionerAdded'}
       />
-
     </ImageBackground>
   );
 };
 
-export default MyquestionsScreen;
+const mapStateToProps = state => {
+  return {
+    userId: state.authReducer.userId,
+    loading: state.questionerReducer.loading,
+    addQuestionerResponseCode:state.questionerReducer.addQuestionerResponseCode,
+    addQuestionerData: state.questionerReducer.addQuestionerData,
+    errMsg: state.questionerReducer.errMsg,
+  };
+};
+
+const mapDispatchToProps = {
+  AddQuestionerAction,
+};
+export default connect(mapStateToProps, mapDispatchToProps)(MyquestionsScreen);
