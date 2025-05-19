@@ -108,9 +108,13 @@ export const UpdateUserProfileAction = data => {
       "password": "Doctor@gmail.net45",
       "email": data.email,
       "mobileNo": data?.mobileNo,
-      "knowLanguages": data.language,
+      "knowLanguages": data.knowLanguages,
       "sector": data.sector,
       "clinicFees": "",
+      "mrnDoc": data.mrnDoc,
+      "mrnImage": data.mrnImage,
+      "language": data.language,
+
     };
 
     const method = API_METHODS.POST;

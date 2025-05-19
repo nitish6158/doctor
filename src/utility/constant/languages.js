@@ -481,6 +481,22 @@ export const Languages = {
     AR: 'يرجى إكمال ملفك الشخصي',
     FN: 'Veuillez compléter votre profil',
   },  
+  YouDontHaveIndividualAccount: {
+    EN: "You Don't Have an Individual Account",
+    AR: 'ليس لديك حساب فردي',
+    FN: "Vous n'avez pas de compte individuel",
+  },
+  
+  SendRequestForIndividualAccount: {
+    EN: 'Send a Request for an Individual Account',
+    AR: 'أرسل طلبًا للحصول على حساب فردي',
+    FN: 'Envoyez une demande pour un compte individuel',
+  },
+  RequestSent: {
+    EN: 'Request Sent',
+    AR: 'تم إرسال الطلب',
+    FN: 'Demande envoyée',
+  },  
   Cancel: {
     EN: 'Cancel',
     AR: 'إلغاء',
@@ -683,6 +699,41 @@ export const Languages = {
     EN: "Please Enter Mobile Number",
     AR: "يرجى إدخال رقم الهاتف المحمول",
     FN: "Veuillez entrer votre numéro de téléphone portable",
+  },
+  SelectDateOfBirth: {
+    EN: 'Please select your date of birth',
+    AR: 'يرجى تحديد تاريخ ميلادك',
+    FN: 'Veuillez sélectionner votre date de naissance',
+  },
+  EnterCompleteDOB: {
+    EN: 'Enter complete date of birth',
+    AR: 'أدخل تاريخ الميلاد الكامل',
+    FN: 'Entrez la date de naissance complète',
+  },
+  UploadYourPicture: {
+    EN: 'Please upload your picture',
+    AR: 'يرجى تحميل صورتك',
+    FN: 'Veuillez télécharger votre photo',
+  },
+  SelectKnownLanguages: {
+    EN: 'Please select your known languages',
+    AR: 'يرجى تحديد اللغات التي تعرفها',
+    FN: 'Veuillez sélectionner les langues que vous connaissez',
+  },
+  IndividualProfileUnderReview: {
+    EN: 'Your Individual Profile is under review',
+    AR: 'ملفك الفردي قيد المراجعة',
+    FN: 'Votre profil individuel est en cours de vérification',
+  },  
+  ChooseYourSector: {
+    EN: 'Please choose your sector',
+    AR: 'يرجى اختيار القطاع الخاص بك',
+    FN: 'Veuillez choisir votre secteur',
+  },  
+  UploadSignedContract: {
+    EN: 'Upload your signed contract',
+    AR: 'قم بتحميل العقد الموقع الخاص بك',
+    FN: 'Téléchargez votre contrat signé',
   },
   ValidMobileNumber: {
     EN: "Please Enter Valid Mobile Number",
@@ -1720,6 +1771,11 @@ EnterConfirmNewPassword: {
   FN: "Entrez la confirmation du nouveau mot de passe",
 },
 
+Self: {
+  EN: 'Self',
+  AR: 'ذاتي',
+  FN: 'Soi',
+},
 
 };
 

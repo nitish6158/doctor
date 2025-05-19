@@ -533,8 +533,8 @@ const SignupScreen = (props) => {
                                     required={true}
                                 />
                                 <UploadFileButton
-                                    heading={t('MRNDocument')}
-                                    title={t('UploadMRNDocument')}
+                                    heading={"Upload Picture "}
+                                    title={"Upload Picture For MRN Document"}
                                     onPress={()=>setmediamodal(true)}
                                     width='100%'
                                     fileurl={uploadPicMRN}

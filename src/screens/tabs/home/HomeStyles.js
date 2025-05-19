@@ -291,6 +291,15 @@ export const HomeStyles = StyleSheet.create({
         width: '70%',
         marginVertical: '3%'
     },
+    text3: {
+        fontFamily: Fonts.SemiBold,
+        fontSize: ResponsiveFont(22),
+        lineHeight: ResponsiveFont(28),
+        color: Colors.black,
+        textAlign: 'center',
+        width: '95%',
+        marginVertical: '3%'
+    },
 
     resiontextContainer: {
         backgroundColor: Colors.shadowBlue,

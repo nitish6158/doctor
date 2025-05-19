@@ -64,7 +64,7 @@ export const UpdateUserInfo = id => {
     try {
       console.log("before api call")
       const response = await ApiHandler({ endPoint, method, reqParam });
-      console.log("after api call")
+      console.log("after api call",response)
       if (response?.data?.status === 200) {
         if (response?.data?.data) {
           dispatch({

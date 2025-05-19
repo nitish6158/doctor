@@ -88,9 +88,11 @@ const BottomTabNavigator = ({ navigation }) => {
                     //   'bottom'
                     // );
                     console.log("NO")
-                    showToastModal(
-                      'Access Denied, Your Profile is under review'
-                    );
+                    // showToastModal(
+                    //   'Access Denied, Your Profile is under review'
+                    // );
+                     Alert.alert('Access Denied, Your Profile is under review')
+                    
                     return;
                   }
                   props.onPress();

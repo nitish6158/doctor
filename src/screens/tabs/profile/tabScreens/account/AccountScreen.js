@@ -45,6 +45,7 @@ import {
   ImageAction,
   SendContract,
   UpdateIsVerifiedAction,
+  UpdateUserInfo,
   UpdateUserProfileAction,
 } from '../../../../../Redux/actions';
 import { connect } from 'react-redux';
@@ -54,8 +55,11 @@ import { useMediaSelectorAndUploader } from '../../../../../components/customhoo
 import { ToastMsg } from '../../../../../components/Toast';
 import { validatePhoneNumber } from '../../../../../utility/Validator';
 import { DateOfBirthPicker } from '../../../../../components/input/DateOfBirthPicker';
-
-
+import {
+  validateFirstName,
+  validateLastName,
+  validateEmail,
+} from '../../../../../utility/Validator';
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
   lineHeight: ResponsiveFont(49),
@@ -135,6 +139,8 @@ const AccountScreen = (props) => {
   const [iban, setIban] = useState(props?.userData?.bankDetailsResponse?.iban);
   const [swiftBicCode, setSwiftBicCode] = useState(props?.userData?.bankDetailsResponse?.swiftBicCode);
   const [sirenNo, setSirenNo] = useState(props?.userData?.bankDetailsResponse?.sirenNo);
+  const [mrnDoc, setMrnDoc] = useState(props?.userData?.mrnDoc);
+  const [mrnImage, setMrnImage] = useState(props?.userData?.mrnImage);
 
   const setProfileImageInReducer = async (data) => {
     await props.ImageAction(data);
@@ -239,30 +245,22 @@ const AccountScreen = (props) => {
     await props.ClearBankStatus()
     await props.ClearUpdateUerStatus()
   }
-
   const handleFileUpload = async () => {
     const response = await uploadFile();
     if (response?.success) {
       setUploadedFile(response?.fileUrl);
     }
   };
-
   const handleFinishSetup = async () => {
     if (!phone) {
       ToastMsg(t('PleaseMobileNumber'), 'bottom');
       return false;
     }
-    const cleanedPhone = phone.replace(/^0+/, ''); // remove leading zeros
-    // if (!validatePhoneNumber(selectedCode?.code, cleanedPhone)) {
-    //   ToastMsg(t('ValidMobileNumber'), 'bottom');
-    //   return false;
-    // }
-
+    const cleanedPhone = phone.replace(/^0+/, '');
     if (profileImage == '' || !profileImage) {
-      ToastMsg("Please Upload Your Picture", 'bottom');
+      ToastMsg(t('UploadYourPicture'), 'bottom');
       return false;
     }
-
 
     if (fees == '' || !fees) {
       ToastMsg(t('EnterYourFees'), 'bottom');
@@ -275,7 +273,7 @@ const AccountScreen = (props) => {
     }
 
     if (language == '' || !language) {
-      ToastMsg("Please Enter Language", 'bottom');
+      ToastMsg(t('SelectKnownLanguages'), 'bottom');
       return false;
     }
 
@@ -283,7 +281,6 @@ const AccountScreen = (props) => {
       ToastMsg(t('EnterDescription'), 'bottom');
       return false;
     }
-
 
     if (uploadedFile == null || !uploadedFile || uploadedFile == '') {
       ToastMsg(t('UploadSignedContract'), 'bottom');
@@ -307,7 +304,7 @@ const AccountScreen = (props) => {
       return false;
     }
     if (address == '' || !address) {
-      ToastMsg(tr('EnterAddress'), 'bottom');
+      ToastMsg(t('EnterAddress'), 'bottom');
       return false;
     }
     if (branchName == '' || !branchName) {
@@ -339,24 +336,17 @@ const AccountScreen = (props) => {
       "gender": selectedGender,
       "code": selectedCode?.code,
       "experience": experience,
-      "review": "",
       "description": description,
       "image": profileImage,
       "fees": fees,
       "email": email,
       "mobileNo": phone,
-      "knowLanguages": [language],
+      "knowLanguages": language,
       "sector": selectedSector,
-
       "clinicId": 0,
-      "review": "",
-      "description": "",
-      "image": "",
-      "fees": "",
       "clinicFees": "",
-      "dateOfBirth": "",
-      "knowLanguages": [],
-      
+      "mrnDoc": mrnDoc,
+      "mrnImage": mrnImage,
     }
     // console.log(reqParams)
     await props.UpdateUserProfileAction(reqParams);
@@ -491,6 +481,88 @@ const AccountScreen = (props) => {
   useEffect(() => {
     console.log("update", props.updateUseResponseCode, props.errMsg)
   }, [props.updateUseResponseCode])
+
+  const updateUserData = async () => {
+    await props.UpdateUserInfo(props.userId);
+  }
+
+  useEffect(() => {
+    updateUserData()
+  }, [props.updateUseResponseCode])
+
+  const handleNextPage = () => {
+    if (selectedStep == 0) {
+      if (!firstName) {
+        ToastMsg(t('PleaseFirstName'), 'bottom');
+        return false;
+      }
+      if (!validateFirstName(firstName)) {
+        ToastMsg(t('ValidFirstName'), 'bottom');
+        return false;
+      }
+      if (!lastName) {
+        ToastMsg(t('PleaseLastName'), 'bottom');
+        return false;
+      }
+      if (!validateLastName(lastName)) {
+        ToastMsg(t('ValidLastName'), 'bottom');
+        return false;
+      }
+      if (!email) {
+        ToastMsg(t('PleaseEmailId'), 'bottom');
+        return false;
+      }
+      if (!validateEmail(email)) {
+        ToastMsg(t('ValidEmailId'), 'bottom');
+        return false;
+      }
+      if (!phone) {
+        ToastMsg(t('PleaseMobileNumber'), 'bottom');
+        return false;
+      }
+      if (!dob) {
+        ToastMsg(t('SelectDateOfBirth'), 'bottom');
+        return false;
+      }
+      if (!selectedGender) {
+        ToastMsg(t('PleaseSelectGender'), 'bottom');
+        return false;
+      }
+      setSelectedStep(selectedStep + 1);
+    } else if (selectedStep == 1) {
+      if (profileImage == '' || !profileImage) {
+        ToastMsg(t('UploadYourPicture'), 'bottom');
+        return false;
+      }
+      if (fees == '' || !fees) {
+        ToastMsg(t('EnterYourFees'), 'bottom');
+        return false;
+      }
+      if (experience == '' || !experience) {
+        ToastMsg(t('EnterExperience'), 'bottom');
+        return false;
+      }
+      if (language == '' || !language) {
+        ToastMsg(t('SelectKnownLanguages'), 'bottom');
+        return false;
+      }
+      if (description == '' || !description) {
+        ToastMsg(t('EnterDescription'), 'bottom');
+        return false;
+      }
+      if (selectedSector == '' || !selectedSector) {
+        ToastMsg(t('ChooseYourSector'), 'bottom');
+        return false;
+      }
+      setSelectedStep(selectedStep + 1);
+    } else if (selectedStep == 2) {
+      if (!uploadedFile) {
+        ToastMsg(t('UploadSignedContract'), 'bottom');
+        return false;
+      }
+      setSelectedStep(selectedStep + 1);
+    }
+  }
 
   return (
     <ImageBackground
@@ -731,12 +803,11 @@ const AccountScreen = (props) => {
                         heading="Languages"
                         placeholder="Choose languages"
                         options={languageArr}
-                        selectedItems={language}
+                        selectedItems={language} // This is a string array: ['English', 'Hindi']
                         onSelectionChange={(selectedArray) => {
-                          setLanguage(selectedArray); // 🔄 Update the state
+                          setLanguage(selectedArray); // ✅ Receives updated string array
                         }}
                       />
-
                     </View>
                     <View style={{ width: '100%', marginVertical: '1%' }}>
                       <AddressInput
@@ -797,16 +868,8 @@ const AccountScreen = (props) => {
                       }}
                       width='100%'
                       fileurl={uploadedFile}
+                      disabled={pdfUrl == null}
                     />
-                    {/* <CustomButton
-                    title={t('FinishSetup')}
-                    onPress={sendContract}
-                    backgroundColor={Colors.blue}
-                    textColor={Colors.white}
-                    textStyle={NexttextStyle}
-                    width='100%'
-                    disabled={uploadedFileURL ? false : true}
-                  /> */}
                   </>
                 }
 
@@ -923,11 +986,14 @@ const AccountScreen = (props) => {
                 (selectedStep <= 2) ?
                   <CustomButton
                     title={t('Next')}
-                    onPress={() => {
-                      if (selectedStep < 3) {
-                        setSelectedStep(prev => prev + 1);
-                      }
-                    }}
+                    // onPress={() => {
+                    //   if (selectedStep < 3) {
+                    //     setSelectedStep(prev => prev + 1);
+                    //   }
+                    // }}
+                    onPress={() =>
+                      handleNextPage()
+                    }
                     backgroundColor={Colors.blue}
                     textColor={Colors.white}
                     textStyle={NexttextStyle}
@@ -1048,7 +1114,9 @@ const mapDispatchToProps = {
   UpdateUserProfileAction,
   ClearUpdateUerStatus,
   UpdateIsVerifiedAction,
-  ImageAction
+  ImageAction,
+  UpdateUserInfo,
+
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(AccountScreen);
