@@ -6,9 +6,7 @@ import {
     ImageBackground,
     TouchableOpacity,
     Image,
-    Pressable,
     BackHandler,
-    TouchableWithoutFeedback,
     RefreshControl,
     FlatList
 } from 'react-native';
@@ -20,11 +18,14 @@ import { connect } from 'react-redux';
 import { useTranslation } from '../../../components/customhooks';
 import { useFocusEffect } from '@react-navigation/native';
 import { BankModal, Loader, SuccessFailModal } from '../../../components/modal';
-import { Provider as PaperProvider } from 'react-native-paper';
-import { Menu } from 'react-native-paper';
-import { UpdateUserInfo, GetAllClinicAction, UpdateClinicIdAction, SendIndividualRequest } from '../../../Redux/actions'
+import {
+    UpdateUserInfo,
+    GetAllClinicAction,
+    UpdateClinicIdAction,
+    SendIndividualRequest,
+    GetCountsAction
+} from '../../../Redux/actions'
 import { FILE_BASE_URL } from '../../../Redux/config';
-import ChatCallHistoryScreen from '../../container/history/ChatCallHistoryScreen';
 const localclinic = [
     {
         "id": '1',
@@ -48,15 +49,39 @@ const localclinic = [
     },
 ]
 const HomeScreen = (props) => {
+    const t = useTranslation();
+
     const [refreshing, setRefreshing] = useState(false);
 
     const userProfilePicture = FILE_BASE_URL + props?.profileImageUrl;
     const [menuVisible, setMenuVisible] = useState(false);
-    const [selectedClinicName, setSelectedClinicName] = useState(props.GlobalSelectedClinicName || "Self");
-    const [selectedClinicId, setSelectedClinicId] = useState(props.GlobalSelectedClinicId || 0);
+
+
+    const [selectedClinicName, setSelectedClinicName]
+        = useState(
+            props?.userData?.clinicResponseList?.length > 0
+                ?
+                props?.userData?.clinicResponseList?.[0].clinicName
+                :
+                t('Self'))
+
+    const [selectedClinicId, setSelectedClinicId]
+        =
+        useState(
+            props?.userData?.clinicResponseList?.length > 0
+                ?
+                props?.userData?.clinicResponseList?.[0].id
+                :
+                0
+        )
+    const [allClinics, setAllClinics] = useState(
+        [
+            ...(props.userData?.clinicResponseList?.filter(item => item.id !== selectedClinicId) || []),
+            { id: 0, clinicName: 'Self' }
+        ]
+    )
     const openMenu = () => { setMenuVisible(true); }
     const closeMenu = () => setMenuVisible(false);
-    const t = useTranslation();
     const handleBankDetails = () => {
         setIsBankModalOpen(false)
         props.navigation.navigate('BankFormScreen');
@@ -151,7 +176,6 @@ const HomeScreen = (props) => {
         setIsBankModalOpen(false)
     }
 
-
     const renderclinicname = ({ item }) => {
         console.log("itemm", item);
         if (item.id == selectedClinicId) {
@@ -192,23 +216,24 @@ const HomeScreen = (props) => {
             </TouchableOpacity>
         );
     };
-    useEffect(() => {
-        if (props?.userData?.clinicResponseList?.length > 0 ) {
-            setSelectedClinicName(props?.userData?.clinicResponseList?.[0].clinicName);
-            setGlobalClinicId({
-                ClinicId: props?.userData?.clinicResponseList?.[0].id,
-                ClinicName: props?.userData?.clinicResponseList?.[0].clinicName,
-            })
-        }
-    }, [])
+
 
     const updateUserData = useCallback(async () => {
         await props.UpdateUserInfo(props.userId);
     }, [props.userId, props.UpdateUserInfo]);
 
+
+    const getConsultationCounts = useCallback(async () => {
+        await props.GetCountsAction({
+            clinicId: selectedClinicId,
+            userId: props.userId,
+        });
+    }, [props.userId, props.GetCountsAction, selectedClinicId]);
+
     const onRefresh = async () => {
         setRefreshing(true);
         await updateUserData();
+        await getConsultationCounts();
         setRefreshing(false);
     };
 
@@ -246,6 +271,16 @@ const HomeScreen = (props) => {
 
         return items;
     };
+
+    useEffect(() => {
+        if (props?.userData?.clinicResponseList?.length > 0) {
+            setGlobalClinicId({
+                ClinicId: props?.userData?.clinicResponseList?.[0].id,
+                ClinicName: props?.userData?.clinicResponseList?.[0].clinicName,
+            })
+            getConsultationCounts()
+        }
+    }, [])
     return (
         <ImageBackground
             source={Images.backgroundImage}
@@ -268,7 +303,7 @@ const HomeScreen = (props) => {
                                     HomeStyles.buttonContainer,
                                     {
                                         justifyContent: props.userData?.clinicResponseList?.length > 0
-                                        ?
+                                            ?
                                             'space-between'
                                             :
                                             'flex-end'
@@ -279,7 +314,7 @@ const HomeScreen = (props) => {
                                 <View style={HomeStyles.buttonSubContainer}>
                                     <View style={HomeStyles.dropdownWrapper}>
                                         {
-                                           props.userData?.clinicResponseList?.length > 0 &&
+                                            props.userData?.clinicResponseList?.length > 0 &&
                                             <TouchableOpacity onPress={() => openMenu()}
                                                 style={HomeStyles.dropdownContainer}>
                                                 <View style={HomeStyles.dropdownIMGText}>
@@ -373,11 +408,11 @@ const HomeScreen = (props) => {
                                         <View style={HomeStyles.dashboardUnderBox}>
                                             <View style={[HomeStyles.totalArea, { borderRightWidth: 0.5, width: '40%', }]}>
                                                 <Text style={HomeStyles.totalText}>{t('Total')}</Text>
-                                                <Text style={HomeStyles.totalValue}>0</Text>
+                                                <Text style={HomeStyles.totalValue}>{props?.countObject?.total}</Text>
                                             </View>
                                             <View style={[HomeStyles.totalArea, { borderLeftWidth: 0.5, width: '60%', }]}>
                                                 <Text style={HomeStyles.totalText}>{t('Completed')}</Text>
-                                                <Text style={HomeStyles.totalValue}>0</Text>
+                                                <Text style={HomeStyles.totalValue}>{props?.countObject?.completed}</Text>
                                             </View>
                                         </View>
 
@@ -531,7 +566,7 @@ const HomeScreen = (props) => {
                     }}>
                         <FlatList
                             data={
-          [{ id: 0, clinicName: 'Self' }, ...(props.userData?.clinicResponseList?.filter(item => item.id !== selectedClinicId) || [])]
+                                [{ id: 0, clinicName: 'Self' }, ...(props.userData?.clinicResponseList?.filter(item => item.id !== selectedClinicId) || [])]
                             }
                             keyExtractor={(item) => item.id.toString()}
                             renderItem={renderclinicname}
@@ -563,8 +598,17 @@ const mapStateToProps = state => {
 
         individualRequestLoading: state.authReducer.individualRequestLoading,
         individualRequestStatus: state.authReducer.individualRequestStatus,
-
-
+        countObject: state.HomeReducer.data,
+        // countObject:
+        // {
+        //     "loading": false,
+        //     "upcoming": 0,
+        //     "completed": 999999,
+        //     "expired": 0,
+        //     "cancelledbypatient": 0,
+        //     "cancelledbydoctor": 0,
+        //     "total": 999999,
+        // },
     };
 };
 
@@ -572,6 +616,8 @@ const mapDispatchToProps = {
     UpdateUserInfo,
     GetAllClinicAction,
     UpdateClinicIdAction,
-    SendIndividualRequest
+    SendIndividualRequest,
+    GetCountsAction,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(HomeScreen);
+

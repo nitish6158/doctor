@@ -153,10 +153,10 @@ const ProfileScreen = (props) => {
     const allowAccess = () => {
         // if (!individual) return true;
         // return isVerified === 1;
-
+        if (props.GlobalSelectedClinicId && props.GlobalSelectedClinicId  !== 0 ) return true;
         if (props.GlobalSelectedClinicId == 0 && props.isVerified !== 1) return false;
         if (props.GlobalSelectedClinicId == 0 && props.isVerified == 1) return true;
-        if (props.GlobalSelectedClinicId !== 0 && !props.individual) return true;
+        // if (props.GlobalSelectedClinicId !== 0 && !props.individual) return true;
         return false;
     };
 
@@ -242,7 +242,7 @@ const ProfileScreen = (props) => {
                                         uri:
                                             FILE_BASE_URL + profileImage
                                     }
-                                    : Images.user_icon_active
+                                    : Images.Thumbnail
                             }
                             style={ProfileStyles.profilePic}
                         />

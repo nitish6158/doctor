@@ -1771,6 +1771,11 @@ EnterConfirmNewPassword: {
   FN: "Entrez la confirmation du nouveau mot de passe",
 },
 
+Self: {
+  EN: 'Self',
+  AR: 'ذاتي',
+  FN: 'Soi',
+},
 
 };
 

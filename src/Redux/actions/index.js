@@ -61,7 +61,7 @@ import { AddQuestionerAction } from "./AddQuestionerAction";
  
 import { GetAllRatingAction } from "./getAllRatingAction";
 import { ImageAction } from "./auth/ImageAction";
-
+import { GetCountsAction } from "./HomeActions";
 export {
     LanguageAction,
     UpdateIsVerifiedAction,
@@ -106,5 +106,6 @@ export {
     UpdateIsJobAddedAction,
     SendIndividualRequest,
     AddQuestionerAction,
+    GetCountsAction,
 }
 

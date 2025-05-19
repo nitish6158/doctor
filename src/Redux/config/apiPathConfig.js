@@ -38,6 +38,7 @@ export const END_POINT = {
   //location api's
   addLocation:'/doctor/location/add',
   getLocation: id => `/doctor/location/list?id=${id}`,
+  allCounts: data => `/doctor/getDoctorConsultationCount?doctorId=${data.userId}&clinicId=${data.clinicId}`,  
   deleteLocation: id => `/doctor/location/delete/{id}?id=${id}`,
 
   //rating
