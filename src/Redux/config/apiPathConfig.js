@@ -11,6 +11,7 @@ export const END_POINT = {
   changePassword:'/authController/changePassword',
   forgotpassword: '/authController/forgotPassword',
   fileUpload: '/authController/uploadPost',
+  sendIndividualRequest: id =>`/doctor/individualRequest?doctorId=${id}`,
   specilization: lang => `/admin/getSpecializationByType?lang=${lang}`,
   getDoctorProfile: leng => `/doctor/get_doctor_profile?type=${leng}`,
   getCountry: leng => `/doctor/get_country?type=${leng}`,
@@ -41,6 +42,6 @@ export const END_POINT = {
 
   //rating
   getAllRating:'/clinic/getAllRating',
-
+  addQuestions:'/doctor/add_pre_appointment_questionNew',
 }
 

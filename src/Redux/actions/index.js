@@ -44,7 +44,7 @@ import {
     RestoreSlotAction
 } from "./AvailabilityAction";
 import { UpdateClinicIdAction } from "./updateClinicIdAction";
-
+import { SendIndividualRequest } from "./auth/SendIndividualRequest";
 import {
     addMatchingAction,
     getMyJobData,
@@ -57,7 +57,8 @@ import {
     AddLocationAction,
     GetLocationAction
 } from "./LocationAction";
-
+import { AddQuestionerAction } from "./AddQuestionerAction";
+ 
 import { GetAllRatingAction } from "./getAllRatingAction";
 import { ImageAction } from "./auth/ImageAction";
 
@@ -103,5 +104,7 @@ export {
     GetAllRatingAction,
     ImageAction,
     UpdateIsJobAddedAction,
+    SendIndividualRequest,
+    AddQuestionerAction,
 }
 

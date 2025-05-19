@@ -225,6 +225,7 @@ const MyAgenda = (props) => {
         const formatDate = moment(selectedDate).format("DD-MM-YYYY");
         const reqParam = {
             doctorId: props.userId,
+            clinicId: props.GlobalSelectedClinicId,
             date: formatDate,
         };
         await props.getAvailabilityAction(reqParam)
@@ -235,6 +236,7 @@ const MyAgenda = (props) => {
         const reqParam = {
             doctorId: props.userId,
             date: formatDate,
+            clinicId: props.GlobalSelectedClinicId,
         };
         await props.getAvailabilityAction(reqParam)
     };

@@ -58,11 +58,12 @@ export const UploadFileButton = ({
             style={styles.iconStyle}
           />
           <Text style={[styles.buttonText,
+          
+            textStyle,
           {
-            color: textColor,
+            color: disabled ? Colors.white : textColor,
             fontSize: fontSize
           },
-            textStyle
           ]}>
             {fileurl ? t('FileUploaded') : title}
           </Text>

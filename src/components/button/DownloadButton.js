@@ -6,7 +6,7 @@ export const DownloadButton = ({
   onPress,
   backgroundColor = Colors.shadowBlue,
   textColor = Colors.black,
-  fontSize = ResponsiveFont(20),
+  fontSize = ResponsiveFont(14),
   disabled = false,
   style = {},
   textStyle = {},
@@ -52,7 +52,11 @@ export const DownloadButton = ({
             color: textColor,
             fontSize: fontSize
           },
-            textStyle
+            textStyle,
+            {
+              color: disabled ? Colors.white :textColor,
+              fontSize: fontSize
+            },
           ]}>
             {title}
           </Text>

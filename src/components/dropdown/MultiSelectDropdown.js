@@ -1,6 +1,10 @@
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Modal, FlatList, Pressable, Image } from 'react-native';
-import { Colors, Fonts, ResponsiveFont, WindowWidth as wp, WindowHeight as hp, Images } from '../../assets';
+import React, { useState, useEffect } from 'react';
+import {
+  View, Text, TouchableOpacity, StyleSheet, Modal, FlatList, Pressable, Image
+} from 'react-native';
+import {
+  Colors, Fonts, ResponsiveFont, WindowWidth as wp, WindowHeight as hp, Images
+} from '../../assets';
 
 export const MultiSelectDropdown = ({
   heading = "Select Options",
@@ -26,6 +30,11 @@ export const MultiSelectDropdown = ({
   const [modalVisible, setModalVisible] = useState(false);
   const [localSelection, setLocalSelection] = useState(selectedItems || []);
 
+  // Sync when props.selectedItems change
+  useEffect(() => {
+    setLocalSelection(selectedItems || []);
+  }, [selectedItems]);
+
   const toggleSelection = (itemName) => {
     if (localSelection.includes(itemName)) {
       setLocalSelection(localSelection.filter(name => name !== itemName));
@@ -35,23 +44,24 @@ export const MultiSelectDropdown = ({
   };
 
   const renderOptions = ({ item }) => {
-    const isSelected = localSelection.includes(item.name);
+    const itemName = item?.name || item;
+    const isSelected = localSelection.includes(itemName);
+
     return (
       <TouchableOpacity
         style={styles.optionContainer}
-        onPress={() => toggleSelection(item.name)}
+        onPress={() => toggleSelection(itemName)}
       >
         <View style={styles.optionRow}>
           <Image
             source={isSelected ? Images.icon_checkbox_enable : Images.icon_checkbox}
             style={styles.icon}
           />
-          <Text style={styles.optionStyle}>{item.name}</Text>
+          <Text style={styles.optionStyle}>{itemName}</Text>
         </View>
       </TouchableOpacity>
     );
   };
-  console.log(options)
 
   return (
     <View style={containerStyle}>
@@ -100,7 +110,7 @@ export const MultiSelectDropdown = ({
             <TouchableOpacity
               style={styles.confirmButton}
               onPress={() => {
-                onSelectionChange(localSelection);
+                onSelectionChange(localSelection); // 🚀 Send string array up
                 setModalVisible(false);
               }}
             >

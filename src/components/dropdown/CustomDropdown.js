@@ -122,7 +122,7 @@ export const CustomDropdown = ({
                 uri: FILE_BASE_URL +
                   (
                     selectedValue?.logo ||
-                    (options.find(opt => opt.code === selectedValue?.code)?.logo ?? "")
+                    (options?.find(opt => opt.code === selectedValue?.code)?.logo ?? "")
                   ),
               }}
               style={styles.flag}

@@ -22,7 +22,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { BankModal, Loader, SuccessFailModal } from '../../../components/modal';
 import { Provider as PaperProvider } from 'react-native-paper';
 import { Menu } from 'react-native-paper';
-import { UpdateUserInfo, GetAllClinicAction, UpdateClinicIdAction } from '../../../Redux/actions'
+import { UpdateUserInfo, GetAllClinicAction, UpdateClinicIdAction, SendIndividualRequest } from '../../../Redux/actions'
 import { FILE_BASE_URL } from '../../../Redux/config';
 import ChatCallHistoryScreen from '../../container/history/ChatCallHistoryScreen';
 const localclinic = [
@@ -54,7 +54,7 @@ const HomeScreen = (props) => {
     const [menuVisible, setMenuVisible] = useState(false);
     const [selectedClinicName, setSelectedClinicName] = useState(props.GlobalSelectedClinicName || "Self");
     const [selectedClinicId, setSelectedClinicId] = useState(props.GlobalSelectedClinicId || 0);
-    const openMenu = () => { setMenuVisible(true); console.log(props?.allClinics) }
+    const openMenu = () => { setMenuVisible(true); }
     const closeMenu = () => setMenuVisible(false);
     const t = useTranslation();
     const handleBankDetails = () => {
@@ -64,6 +64,10 @@ const HomeScreen = (props) => {
     const handleContractDetails = () => {
         //props.navigation.navigate('ContractScreen');
         props.navigation.navigate('AccountScreen');
+    }
+
+    const handleRequstSend = async () => {
+        await props.SendIndividualRequest(props.userId)
     }
 
     const [isBankModalOpen, setIsBankModalOpen] = useState(false)
@@ -120,13 +124,6 @@ const HomeScreen = (props) => {
             return () => backHandler.remove();
         }, []),
     );
-    useEffect(() => {
-        if (!props.individual) {
-            fetchAllClinics();
-        }
-    }, [props.isVerified])
-
-
 
     // useFocusEffect(
     //     useCallback(() => {
@@ -154,12 +151,6 @@ const HomeScreen = (props) => {
         setIsBankModalOpen(false)
     }
 
-
-    // useEffect(() => {
-    //     if (props.GlobalSelectedClinicName == null && props.individual == false) {
-
-    //     }
-    // }, [])
 
     const renderclinicname = ({ item }) => {
         console.log("itemm", item);
@@ -202,7 +193,7 @@ const HomeScreen = (props) => {
         );
     };
     useEffect(() => {
-        if (props?.userData?.clinicResponseList?.length > 0 && props.GlobalSelectedClinicId == null && props.individual == false) {
+        if (props?.userData?.clinicResponseList?.length > 0 ) {
             setSelectedClinicName(props?.userData?.clinicResponseList?.[0].clinicName);
             setGlobalClinicId({
                 ClinicId: props?.userData?.clinicResponseList?.[0].id,
@@ -218,12 +209,8 @@ const HomeScreen = (props) => {
     const onRefresh = async () => {
         setRefreshing(true);
         await updateUserData();
-        if (!props.individual) {
-            fetchAllClinics();
-        }
         setRefreshing(false);
     };
-
 
     const renderItem = ({ item }) => item;
 
@@ -280,7 +267,8 @@ const HomeScreen = (props) => {
                                 [
                                     HomeStyles.buttonContainer,
                                     {
-                                        justifyContent: !props.individual ?
+                                        justifyContent: props.userData?.clinicResponseList?.length > 0
+                                        ?
                                             'space-between'
                                             :
                                             'flex-end'
@@ -291,7 +279,7 @@ const HomeScreen = (props) => {
                                 <View style={HomeStyles.buttonSubContainer}>
                                     <View style={HomeStyles.dropdownWrapper}>
                                         {
-                                            !props.individual &&
+                                           props.userData?.clinicResponseList?.length > 0 &&
                                             <TouchableOpacity onPress={() => openMenu()}
                                                 style={HomeStyles.dropdownContainer}>
                                                 <View style={HomeStyles.dropdownIMGText}>
@@ -367,7 +355,7 @@ const HomeScreen = (props) => {
 
                 <View style={HomeStyles.bottomView}>
                     <FloatingBackgroundCard customStyles={HomeStyles.customStyles}>
-                        {(!props.individual &&  selectedClinicId != 0) || props.isVerified === 1 ?
+                        {(!props.individual && selectedClinicId != 0) || props.isVerified === 1 ?
                             <View>
                                 <View style={HomeStyles.dashboardtextContainer}>
                                     <Text style={HomeStyles.dashboardtext}>{t('Dashboard')}</Text>
@@ -399,6 +387,7 @@ const HomeScreen = (props) => {
                                             height={'15%'}
                                             textStyle={HomeStyles.buttonTextStyle}
                                             type={'home'}
+                                            onPress={() => { props.navigation.navigate('AppointmentScreen') }}
                                         />
                                     </View>
                                     <View style={HomeStyles.dashboardBox}>
@@ -427,12 +416,13 @@ const HomeScreen = (props) => {
                                             height={'15%'}
                                             textStyle={HomeStyles.buttonTextStyle}
                                             type={'home'}
+                                            onPress={() => { props.navigation.navigate('ChatCallHistoryScreen') }}
                                         />
                                     </View>
                                 </View>
                             </View>
                             :
-                            props.isVerified === 2 && props.userData?.isContractSend == 0 && selectedClinicId == 0?
+                            props.individual && props.isVerified === 2 && props.userData?.isContractSend == 0 && selectedClinicId == 0 ?
                                 <View style={HomeStyles.card}>
                                     <Image
                                         source={Images.documents}
@@ -443,7 +433,7 @@ const HomeScreen = (props) => {
                                     >{t('YourAccountHasYetToBeVerified')}</Text>
                                 </View>
                                 :
-                                props.isVerified === 3  && selectedClinicId == 0 ?
+                                props.isVerified === 3 && selectedClinicId == 0 ?
                                     <View style={{ flex: 1 }}>
                                         <FlatList
                                             data={rejectionData(t, props.userData)}
@@ -454,7 +444,10 @@ const HomeScreen = (props) => {
                                         />
                                     </View>
                                     :
-                                    props.isVerified === 4 && props.userData?.isContractSend == 1  && selectedClinicId == 0?
+                                    (props.isVerified === 4
+                                        && props.userData?.isContractSend == 1
+                                        && selectedClinicId == 0)
+                                        ?
                                         <View style={HomeStyles.card} >
                                             <Image
                                                 source={Images.handshake}
@@ -473,27 +466,60 @@ const HomeScreen = (props) => {
                                             />
                                         </View>
                                         :
-                                        <View style={HomeStyles.card}>
-                                            <Image
-                                                source={Images.documents}
-                                                style={HomeStyles.cardImage}
-                                            />
-                                            <Text
-                                                style={HomeStyles.text}
-                                            >{t('ContractNotVerified')}</Text>
-                                        </View>
+                                        props.isVerified == 5 && !props.individual ?
+                                            <View style={HomeStyles.card}>
+                                                <Image
+                                                    source={Images.documents}
+                                                    style={HomeStyles.cardImage}
+                                                />
+                                                <Text
+                                                    style={HomeStyles.text}
+                                                >{t('IndividualProfileUnderReview')}</Text>
+                                            </View>
+                                            :
+                                            props.isVerified != 1 && selectedClinicId == 0 && !props.individual ?
+                                                <View style={HomeStyles.card} >
+                                                    <Image
+                                                        source={Images.handshake}
+                                                        style={HomeStyles.cardImage}
+                                                    />
+                                                    <Text
+                                                        style={HomeStyles.text3}
+                                                    >{t('YouDontHaveIndividualAccount')}</Text>
+                                                    <CustomButton
+                                                        title={props.individualRequestStatus == 200
+                                                            ?
+                                                            "Request Sent"
+                                                            : t('SendRequestForIndividualAccount')}
+                                                        height={'16%'}
+                                                        width={'95%'}
+                                                        backgroundColor={Colors.lightblue3}
+                                                        textColor={Colors.blue}
+                                                        onPress={handleRequstSend}
+                                                    />
+                                                </View>
+                                                :
+                                                <View style={HomeStyles.card}>
+                                                    <Image
+                                                        source={Images.documents}
+                                                        style={HomeStyles.cardImage}
+                                                    />
+                                                    <Text
+                                                        style={HomeStyles.text}
+                                                    >{t('ContractNotVerified')}</Text>
+                                                </View>
                         }
                     </FloatingBackgroundCard>
-                    {/* <Loader
-                    visible={props.updateLoading}
-                /> */}
+                    <Loader
+                        visible={props.individualRequestLoading}
+                    />
                     <BankModal
                         isModalOpen={isBankModalOpen}
                         onClose={handleCloseBankModal}
                         buttonOnpress={handleBankDetails}
                     />
                 </View>
-                {!props.individual && menuVisible &&
+                {props.userData?.clinicResponseList?.length > 0 && menuVisible &&
                     <View style={{
                         position: "absolute",
                         maxHeight: "40%",
@@ -504,11 +530,8 @@ const HomeScreen = (props) => {
                         borderRadius: 10
                     }}>
                         <FlatList
-                            // data={props?.allClinics}
-                            // data={localclinic}
-                            // data={[{ id: 0, clinicName: 'Self' }, ...(localclinic || [])]}
                             data={
-                                [{ id: 0, clinicName: 'Self' }, ...(props?.allClinics?.filter(item => item.id !== selectedClinicId) || [])]
+          [{ id: 0, clinicName: 'Self' }, ...(props.userData?.clinicResponseList?.filter(item => item.id !== selectedClinicId) || [])]
                             }
                             keyExtractor={(item) => item.id.toString()}
                             renderItem={renderclinicname}
@@ -537,13 +560,18 @@ const mapStateToProps = state => {
         // individual: false,
         allClinics: state.getAllClinicReducer.data,
         profileImageUrl: state.authReducer.profileImageUrl,
+
+        individualRequestLoading: state.authReducer.individualRequestLoading,
+        individualRequestStatus: state.authReducer.individualRequestStatus,
+
+
     };
 };
 
 const mapDispatchToProps = {
     UpdateUserInfo,
     GetAllClinicAction,
-    UpdateClinicIdAction
-
+    UpdateClinicIdAction,
+    SendIndividualRequest
 };
 export default connect(mapStateToProps, mapDispatchToProps)(HomeScreen);
