@@ -214,6 +214,7 @@ const authReducer = (state = initialState, action) => {
         selectedClinicId: 0,
         selectedClinicName: 'self',
         profileImageUrl: null,
+        individualRequestStatus: null,
 
       });
 
@@ -222,6 +223,13 @@ const authReducer = (state = initialState, action) => {
         updateUseResponseCode: null,
         errMsg: null,
         loading: true,
+      });
+
+    case AUTH.CLEAR_REQUEST_STATUS:
+      return Object.assign({}, state, {
+        individualRequestLoading: false,
+        individualRequestData: null,
+        individualRequestStatus: null,
       });
     case AUTH.UPDATE_USER_SUCCESS:
       return Object.assign({}, state, {
@@ -292,7 +300,7 @@ const authReducer = (state = initialState, action) => {
     case AUTH.INDIVIDUAL_REQUEST_FAIL:
       return Object.assign({}, state, {
         individualRequestLoading: false,
-        individualRequestData:action?.payload?.data,
+        individualRequestData: action?.payload?.data,
         individualRequestStatus: action?.payload?.status,
       });
 

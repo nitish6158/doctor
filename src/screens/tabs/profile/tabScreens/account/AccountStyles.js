@@ -25,7 +25,7 @@ export const AccountStyle = StyleSheet.create({
     flex: 1.5,
   },
   header5: {
-    flex: 8,
+    flex: 1,
     flexDirection: 'row',
     width: '100%'
   },

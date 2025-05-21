@@ -12,6 +12,15 @@ export const HomeStyles = StyleSheet.create({
     bottomView: {
         flex: 4,
     },
+    cardView: {
+        position: "absolute",
+        maxHeight: "40%",
+        width: (wp * 55) / 100,
+        backgroundColor: Colors.lightblue4,
+        top: "10%",
+        marginLeft: '3%',
+        borderRadius: 10
+    },
     header: {
         flex: 1,
     },
@@ -269,7 +278,7 @@ export const HomeStyles = StyleSheet.create({
     },
     card2: {
         flex: 1,
-        alignItems:'center',
+        alignItems: 'center',
     },
     cardImage: {
         width: wp * 30 / 100,
@@ -280,7 +289,7 @@ export const HomeStyles = StyleSheet.create({
         width: wp * 27 / 100,
         height: wp * 30 / 100,
         resizeMode: 'contain',
-        alignSelf:'center'
+        alignSelf: 'center'
     },
     text: {
         fontFamily: Fonts.SemiBold,
@@ -304,8 +313,8 @@ export const HomeStyles = StyleSheet.create({
     resiontextContainer: {
         backgroundColor: Colors.shadowBlue,
         borderRadius: 10,
-        padding:wp*2/100,
-        marginVertical:wp*2/100,
+        padding: wp * 2 / 100,
+        marginVertical: wp * 2 / 100,
         // width: wp * 90 / 100,
     },
     resion: {
@@ -329,7 +338,7 @@ export const HomeStyles = StyleSheet.create({
         color: Colors.black,
         textAlign: 'center',
         marginVertical: '3%',
-        width: wp * 85/ 100,
+        width: wp * 85 / 100,
     },
     firstAddBoxIcon: {
         width: (wp * 6) / 100,

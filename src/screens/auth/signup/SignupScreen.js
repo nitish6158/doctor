@@ -311,7 +311,6 @@ const SignupScreen = props => {
   const fetchDoctorProfile = async () => {
     try {
       const data = await getRequest(END_POINT.getDoctorProfile(lang)); // No params needed
-      console.log('Doctor profile Data:', data);
       setProfileArr(data?.data);
     } catch (err) {
       console.warn('Error fetching Profile :', err);

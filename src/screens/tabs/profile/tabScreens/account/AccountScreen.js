@@ -1,4 +1,4 @@
-import React, { useState, useEffect, } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -60,6 +60,7 @@ import {
   validateLastName,
   validateEmail,
 } from '../../../../../utility/Validator';
+import AppWrapper from '../../../../../components/AppWrapper';
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
   lineHeight: ResponsiveFont(49),
@@ -69,6 +70,7 @@ const NexttextStyle = {
 const AccountScreen = (props) => {
   const [successModalVisible, setSuccessModalVisible] = useState(false)
   const t = useTranslation();
+  const scrollRef = useRef(null);
 
   const genderOptions = [
     { label: t('Male'), icon: Images.male },
@@ -564,232 +566,241 @@ const AccountScreen = (props) => {
     }
   }
 
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTo({ y: 0, animated: true });
+    }
+  }, [selectedStep]);
+
   return (
-    <ImageBackground
-      source={Images.backgroundImage}
-      style={AccountStyle.background}
-      resizeMode="cover"
-    >
-      <View style={AccountStyle.header}>
-        <View style={{ flex: 2, }}>
+    <AppWrapper>
+      <ImageBackground
+        source={Images.backgroundImage}
+        style={AccountStyle.background}
+        resizeMode="cover"
+      >
+        <View style={AccountStyle.header}>
+          {/* <View style={{ flex: 2, }}>
+          </View> */}
+          <View style={AccountStyle.header5}>
+            <TouchableOpacity
+              style={AccountStyle.backIconContainer}
+              onPress={() => {
+                props.navigation.navigate("BottomTabNavigator")
+              }}>
+              <Image
+                source={Images.back_Icon}
+                style={AccountStyle.backIcon}
+              />
+            </TouchableOpacity>
+            <Text style={AccountStyle.tabName}>{t('MyProfile')}</Text>
+          </View>
+
         </View>
-        <View style={AccountStyle.header5}>
-          <TouchableOpacity
-            style={AccountStyle.backIconContainer}
-            onPress={() => {
-              props.navigation.navigate("BottomTabNavigator")
-            }}>
-            <Image
-              source={Images.back_Icon}
-              style={AccountStyle.backIcon}
-            />
-          </TouchableOpacity>
-          <Text style={AccountStyle.tabName}>{t('MyProfile')}</Text>
-        </View>
-
-      </View>
 
 
-      <FloatingBackgroundCard customStyles={AccountStyle.floatingCard}>
+        <FloatingBackgroundCard customStyles={AccountStyle.floatingCard}>
 
-        <View style={{ flex: 1, width: "100%", alignItems: 'center' }}>
-          <View style={AccountStyle.blankSpace}></View>
+          <View style={{ flex: 1, width: "100%", alignItems: 'center' }}>
+            <View style={AccountStyle.blankSpace}></View>
 
-          <View style={AccountStyle.workingSpace}>
-            <MultiStepToggle
-              currentStep={selectedStep}
-              onToggle={(index) => setSelectedStep(index)}
-              steps={["Personnal", "Professional", "Contract", "Bank"]}
-              width='91%'
-            />
-            <KeyboardAvoidingView
-              style={AccountStyle.keyboardContainer}
-              behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-            >
-              <ScrollView
-                contentContainerStyle={AccountStyle.scroolContainer}
-                showsVerticalScrollIndicator={false}
+            <View style={AccountStyle.workingSpace}>
+              <MultiStepToggle
+                currentStep={selectedStep}
+                onToggle={(index) => setSelectedStep(index)}
+                steps={["Personnal", "Professional", "Contract", "Bank"]}
+                width='91%'
+              />
+              <KeyboardAvoidingView
+                style={AccountStyle.keyboardContainer}
+                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
               >
+                <ScrollView
+                  ref={scrollRef}
 
-                {
-                  selectedStep == 0 &&
-                  <>
-                    <CustomTextInput
-                      heading={t('firstName')}
-                      placeholder={t('EnterFirstName')}
-                      value={firstName}
-                      onChangeText={setFirstName}
-                      type="text"
-                      width='100%'
-                      editIcon={true}
-                    />
-                    <CustomTextInput
-                      heading={t('lastName')}
-                      placeholder={t('EnterlastName')}
-                      value={lastName}
-                      onChangeText={setLastName}
-                      type="text"
-                      width='100%'
-                      editIcon={true}
-                    />
-                    <CustomTextInput
-                      heading={t('Email')}
-                      placeholder={t('enterEmail')}
-                      value={email}
-                      onChangeText={setEmail}
-                      type="email"
-                      width='100%'
-                      editable={false}
+                  contentContainerStyle={AccountStyle.scroolContainer}
+                  showsVerticalScrollIndicator={false}
+                >
 
-                    />
-                    <View style={{ width: '100%', marginVertical: '1%' }}>
-                      <MobileNumberInput
-                        heading={t('mobileNo')}
-                        value={phone}
-                        onChangePhone={setPhone}
-                        selectedCode={selectedCode}
-                        onChangeCode={setSelectedCode}
-                        countries={countryArr}
-                        // editable={false}
-                        codeDisable={false}
-                        dropdown={true}
+                  {
+                    selectedStep == 0 &&
+                    <>
+                      <CustomTextInput
+                        heading={t('firstName')}
+                        placeholder={t('EnterFirstName')}
+                        value={firstName}
+                        onChangeText={setFirstName}
+                        type="text"
+                        width='100%'
+                        editIcon={true}
                       />
-                    </View>
-                    {/* <View style={{ width: '100%', marginVertical: '1%',backgroundColor:'red'}}> */}
-                    <DateOfBirth
-                      value={dob}
-                      onDateChange={(newDob) => {
-                        setDob(newDob);
-                      }}
-                    />
+                      <CustomTextInput
+                        heading={t('lastName')}
+                        placeholder={t('EnterlastName')}
+                        value={lastName}
+                        onChangeText={setLastName}
+                        type="text"
+                        width='100%'
+                        editIcon={true}
+                      />
+                      <CustomTextInput
+                        heading={t('Email')}
+                        placeholder={t('enterEmail')}
+                        value={email}
+                        onChangeText={setEmail}
+                        type="email"
+                        width='100%'
+                        editable={false}
 
-                    {/* </View> */}
-
-                    <View style={{ marginVertical: '1%' }}>
-                      <View style={{
-                        flexDirection: 'row',
-                        alignItems: 'center',
-                        justifyContent: 'space-between'
-                      }}>
-                        <Text style={SignupStyles.label}>
-                          {t('SelectGender')}
-                        </Text>
-                        <Image
-                          source={Images.editBlack}
-                          style={AccountStyle.editIcon}
-                          resizeMode='contain'
+                      />
+                      <View style={{ width: '100%', marginVertical: '1%' }}>
+                        <MobileNumberInput
+                          heading={t('mobileNo')}
+                          value={phone}
+                          onChangePhone={setPhone}
+                          selectedCode={selectedCode}
+                          onChangeCode={setSelectedCode}
+                          countries={countryArr}
+                          // editable={false}
+                          codeDisable={false}
+                          dropdown={true}
                         />
-                        {/* {editIcon && (
+                      </View>
+                      {/* <View style={{ width: '100%', marginVertical: '1%',backgroundColor:'red'}}> */}
+                      <DateOfBirth
+                        value={dob}
+                        onDateChange={(newDob) => {
+                          setDob(newDob);
+                        }}
+                      />
+
+                      {/* </View> */}
+
+                      <View style={{ marginVertical: '1%' }}>
+                        <View style={{
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                          justifyContent: 'space-between'
+                        }}>
+                          <Text style={SignupStyles.label}>
+                            {t('SelectGender')}
+                          </Text>
+                          <Image
+                            source={Images.editBlack}
+                            style={AccountStyle.editIcon}
+                            resizeMode='contain'
+                          />
+                          {/* {editIcon && (
                         <TouchableOpacity onPress={onPressEditIcon}>
                           <Image source={Images.editBlack} style={styles.editIcon} resizeMode='contain' />
                         </TouchableOpacity>
                       )} */}
-                      </View>
+                        </View>
 
-                      <View style={SignupStyles.genderContainer}>
-                        {genderOptions.map((option, index) => (
-                          <TouchableOpacity
-                            key={index}
-                            style={[
-                              SignupStyles.selectGender,
-                              selectedGender === option.label && SignupStyles.selectedGender,
-                            ]}
-                            onPress={() => setSelectedGender(option.label)}>
-                            <Image source={option.icon} style={SignupStyles.icon} />
-                            <Text style={SignupStyles.genderText}>{option.label}</Text>
-                          </TouchableOpacity>
-                        ))}
+                        <View style={SignupStyles.genderContainer}>
+                          {genderOptions.map((option, index) => (
+                            <TouchableOpacity
+                              key={index}
+                              style={[
+                                SignupStyles.selectGender,
+                                selectedGender === option.label && SignupStyles.selectedGender,
+                              ]}
+                              onPress={() => setSelectedGender(option.label)}>
+                              <Image source={option.icon} style={SignupStyles.icon} />
+                              <Text style={SignupStyles.genderText}>{option.label}</Text>
+                            </TouchableOpacity>
+                          ))}
+                        </View>
                       </View>
-                    </View>
-                  </>
-                }
-                {
-                  selectedStep == 1 &&
-                  <>
-                    <View style={AccountStyle.profilePicEditArea}>
+                    </>
+                  }
+                  {
+                    selectedStep == 1 &&
+                    <>
+                      <View style={AccountStyle.profilePicEditArea}>
 
-                      <View style={AccountStyle.editImageContainer}>
-                        <Image
-                          source={Images.Thumbnail}
-                          style={AccountStyle.thumbnailIMG}
-                          resizeMode='contain'
-                        />
-                        {/* <TouchableOpacity 
+                        <View style={AccountStyle.editImageContainer}>
+                          <Image
+                            source={Images.Thumbnail}
+                            style={AccountStyle.thumbnailIMG}
+                            resizeMode='contain'
+                          />
+                          {/* <TouchableOpacity 
                       onPress={()=>{handleUploadPicture()}}
                       style={AccountStyle.editImageIcon2}>
                         <Image source={Images.editProfile} style={AccountStyle.inputIcon} />
                       </TouchableOpacity> */}
-                      </View>
-
-                      <View style={AccountStyle.editImageDetail}>
-
-                        <Text style={AccountStyle.thumbnail}>{t('ThumbnailImage')}</Text>
-
-                        <View style={AccountStyle.pointsCover}>
-                          <View style={AccountStyle.markCover}>
-                            <Image
-                              source={Images.exclamation}
-                              style={AccountStyle.exclamation}
-                              resizeMode='contain'
-                            />
-                          </View>
-                          <Text style={AccountStyle.shortThumbnail}>{t('ImageShouldBeIn')}</Text>
-                          <Text style={AccountStyle.shortThumbnail2}>{t('ImageDimensions')}</Text>
-                        </View>
-                        <View style={AccountStyle.pointsCover}>
-                          <View style={AccountStyle.markCover}>
-                            <Image
-                              source={Images.exclamation}
-                              style={AccountStyle.exclamation}
-                              resizeMode='contain'
-                            />
-                          </View>
-                          <Text style={AccountStyle.shortThumbnail}>{t('ImageWithTransparentBackground')}</Text>
                         </View>
 
-                      </View>
-                    </View>
+                        <View style={AccountStyle.editImageDetail}>
 
-                    <CustomDropdown
-                      heading={t('SelectProfile')}
-                      placeholder={t('Select')}
-                      selectedValue={profile}
-                      onValueChange={setProfile}
-                      options={profileArr}
-                      width='100%'
-                      type="profile"
-                    />
-                    <CustomDropdown
-                      heading={t('specialization')}
-                      placeholder={t('Select')}
-                      selectedValue={specialization}
-                      onValueChange={setSpecialization}
-                      options={specializationArr}
-                      width='100%'
-                      type="specialization"
-                    />
-                    <CustomTextInput
-                      heading={t('Fees')}
-                      placeholder={t('EnterFees')}
-                      value={fees}
-                      onChangeText={setFees}
-                      type="fees"
-                      width='100%'
-                      editIcon={true}
-                      isEditable={false}
-                    />
-                    <CustomTextInput
-                      heading={t('YearsOfExperience')}
-                      placeholder={t('EnterExperience')}
-                      value={experience}
-                      onChangeText={setExperience}
-                      type="experience"
-                      width='100%'
-                      editIcon={true}
-                      isEditable={false}
-                    />
-                    <View style={{ width: '100%', marginVertical: '1%' }}>
-                      {/* <AddressInput
+                          <Text style={AccountStyle.thumbnail}>{t('ThumbnailImage')}</Text>
+
+                          <View style={AccountStyle.pointsCover}>
+                            <View style={AccountStyle.markCover}>
+                              <Image
+                                source={Images.exclamation}
+                                style={AccountStyle.exclamation}
+                                resizeMode='contain'
+                              />
+                            </View>
+                            <Text style={AccountStyle.shortThumbnail}>{t('ImageShouldBeIn')}</Text>
+                            <Text style={AccountStyle.shortThumbnail2}>{t('ImageDimensions')}</Text>
+                          </View>
+                          <View style={AccountStyle.pointsCover}>
+                            <View style={AccountStyle.markCover}>
+                              <Image
+                                source={Images.exclamation}
+                                style={AccountStyle.exclamation}
+                                resizeMode='contain'
+                              />
+                            </View>
+                            <Text style={AccountStyle.shortThumbnail}>{t('ImageWithTransparentBackground')}</Text>
+                          </View>
+
+                        </View>
+                      </View>
+
+                      <CustomDropdown
+                        heading={t('SelectProfile')}
+                        placeholder={t('Select')}
+                        selectedValue={profile}
+                        onValueChange={setProfile}
+                        options={profileArr}
+                        width='100%'
+                        type="profile"
+                      />
+                      <CustomDropdown
+                        heading={t('specialization')}
+                        placeholder={t('Select')}
+                        selectedValue={specialization}
+                        onValueChange={setSpecialization}
+                        options={specializationArr}
+                        width='100%'
+                        type="specialization"
+                      />
+                      <CustomTextInput
+                        heading={t('Fees')}
+                        placeholder={t('EnterFees')}
+                        value={fees}
+                        onChangeText={setFees}
+                        type="fees"
+                        width='100%'
+                        editIcon={true}
+                        isEditable={false}
+                      />
+                      <CustomTextInput
+                        heading={t('YearsOfExperience')}
+                        placeholder={t('EnterExperience')}
+                        value={experience}
+                        onChangeText={setExperience}
+                        type="experience"
+                        width='100%'
+                        editIcon={true}
+                        isEditable={false}
+                      />
+                      <View style={{ width: '100%', marginVertical: '1%' }}>
+                        {/* <AddressInput
                         heading={t('LanguageKnown')}
                         placeholder={t('EnterLanguages')}
                         value={language}
@@ -799,282 +810,283 @@ const AccountScreen = (props) => {
                         editIcon={true}
                       /> */}
 
-                      <MultiSelectDropdown
-                        heading="Languages"
-                        placeholder="Choose languages"
-                        options={languageArr}
-                        selectedItems={language} // This is a string array: ['English', 'Hindi']
-                        onSelectionChange={(selectedArray) => {
-                          setLanguage(selectedArray); // ✅ Receives updated string array
-                        }}
-                      />
-                    </View>
-                    <View style={{ width: '100%', marginVertical: '1%' }}>
-                      <AddressInput
-                        heading={t('ProfileDescription')}
-                        placeholder={t('EnterDescription')}
-                        value={description}
-                        onChangeText={setDescription}
-                        width='100%'
-                        autocapitalize="sentence"
-                      />
-                    </View>
-                    <View style={SignupStyles.genderContainer}>
-                      {sectorOptions.map((option, index) => (
-                        <TouchableOpacity
-                          key={index}
-                          style={[
-                            SignupStyles.selectGender,
-                            selectedSector === option.label && SignupStyles.selectedGender,
-                          ]}
-                          onPress={() => setSelectedSector(option.label)}>
-                          <Image source={option.icon} style={SignupStyles.icon} />
-                          <Text style={SignupStyles.genderText}>{option.label}</Text>
-                        </TouchableOpacity>
-                      ))}
-                    </View>
-                    {props?.isVerified == 1 &&
+                        <MultiSelectDropdown
+                          heading="Languages"
+                          placeholder="Choose languages"
+                          options={languageArr}
+                          selectedItems={language} // This is a string array: ['English', 'Hindi']
+                          onSelectionChange={(selectedArray) => {
+                            setLanguage(selectedArray); // ✅ Receives updated string array
+                          }}
+                        />
+                      </View>
+                      <View style={{ width: '100%', marginVertical: '1%' }}>
+                        <AddressInput
+                          heading={t('ProfileDescription')}
+                          placeholder={t('EnterDescription')}
+                          value={description}
+                          onChangeText={setDescription}
+                          width='100%'
+                          autocapitalize="sentence"
+                        />
+                      </View>
+                      <View style={SignupStyles.genderContainer}>
+                        {sectorOptions.map((option, index) => (
+                          <TouchableOpacity
+                            key={index}
+                            style={[
+                              SignupStyles.selectGender,
+                              selectedSector === option.label && SignupStyles.selectedGender,
+                            ]}
+                            onPress={() => setSelectedSector(option.label)}>
+                            <Image source={option.icon} style={SignupStyles.icon} />
+                            <Text style={SignupStyles.genderText}>{option.label}</Text>
+                          </TouchableOpacity>
+                        ))}
+                      </View>
+                      {props?.isVerified == 1 &&
+                        <DownloadButton
+                          heading={t('CV')}
+                          title={t('CVPDF')}
+                          onPress={() => downloadFile(FILE_BASE_URL + "" + props?.userData?.cv)}
+                          width='100%'
+                          textStyle={AccountStyle.textStyle}
+                          disabled={downloadLoading}
+                          paddingVertical="0%"
+                        />
+                      }
+
+
+                    </>
+                  }
+
+                  {
+                    selectedStep == 2 &&
+                    <>
                       <DownloadButton
-                        heading={t('CV')}
-                        title={t('CVPDF')}
-                        onPress={() => downloadFile(FILE_BASE_URL + "" + props?.userData?.cv)}
+                        heading={t('SignDownloadContract')}
+                        title={t('DownloadContract')}
+                        onPress={() => downloadFile(FILE_BASE_URL + "" + pdfUrl)}
                         width='100%'
-                        textStyle={AccountStyle.textStyle}
-                        disabled={downloadLoading}
-                        paddingVertical="0%"
+                        textStyle={BankFormStyles.textStyle}
+                        disabled={downloadLoading || pdfUrl == null}
                       />
-                    }
+                      <UploadFileButton
+                        heading={t('UploadSignedContract')}
+                        title={t('UploadContract')}
+                        onPress={() => {
+                          handleFileUpload()
+                        }}
+                        width='100%'
+                        fileurl={uploadedFile}
+                        disabled={pdfUrl == null}
+                      />
+                    </>
+                  }
 
-
-                  </>
-                }
-
-                {
-                  selectedStep == 2 &&
-                  <>
-                    <DownloadButton
-                      heading={t('SignDownloadContract')}
-                      title={t('DownloadContract')}
-                      onPress={() => downloadFile(FILE_BASE_URL + "" + pdfUrl)}
-                      width='100%'
-                      textStyle={BankFormStyles.textStyle}
-                      disabled={downloadLoading || pdfUrl == null}
-                    />
-                    <UploadFileButton
-                      heading={t('UploadSignedContract')}
-                      title={t('UploadContract')}
-                      onPress={() => {
-                        handleFileUpload()
-                      }}
-                      width='100%'
-                      fileurl={uploadedFile}
-                      disabled={pdfUrl == null}
-                    />
-                  </>
-                }
-
-                {selectedStep == 3 &&
-                  <View style={AccountStyle.bankContainer}>
-                    <CustomDropdown
-                      heading={t('SelectCountry')}
-                      placeholder={t('Select')}
-                      selectedValue={country}
-                      onValueChange={setCountry}
-                      options={countryArr}
-                      width='90%'
-                      type="country"
-                      required={true}
-                    />
-                    <CustomTextInput
-                      heading={t('AccountHolderName')}
-                      placeholder={t('EnterAccountHolderName')}
-                      value={fullName}
-                      onChangeText={setFullName}
-                      type="text"
-                      width='90%'
-                      borderColor={Colors.borderColor2}
-                    />
-                    <CustomTextInput
-                      heading={t('AccountNumber')}
-                      placeholder={t('EnterAccountNumber')}
-                      value={bankAccountNumber}
-                      onChangeText={setBankAccountNumber}
-                      type="phone"
-                      width='90%'
-                    />
-                    <CustomTextInput
-                      heading={t('BankName')}
-                      placeholder={t('EnterBankName')}
-                      value={bankName}
-                      onChangeText={setBankName}
-                      type="text"
-                      width='90%'
-                    />
-                    <CustomTextInput
-                      heading={t('AccountType')}
-                      placeholder={t('EnterAccountType')}
-                      value={bankAccountType}
-                      onChangeText={setBankAccountType}
-                      type="text"
-                      width='90%'
-                    />
-
-                    <AddressInput
-                      heading={t('Address')}
-                      placeholder={t('EnterAddress')}
-                      value={address}
-                      onChangeText={setAddress}
-                      width='90%'
-                    />
-
-                    <CustomTextInput
-                      heading={t('BranchName')}
-                      placeholder={t('EnterBranchName')}
-                      value={branchName}
-                      onChangeText={setBranchName}
-                      type="text"
-                      width='90%'
-                    />
-
-                    {showBankCode &&
+                  {selectedStep == 3 &&
+                    <View style={AccountStyle.bankContainer}>
+                      <CustomDropdown
+                        heading={t('SelectCountry')}
+                        placeholder={t('Select')}
+                        selectedValue={country}
+                        onValueChange={setCountry}
+                        options={countryArr}
+                        width='90%'
+                        type="country"
+                        required={true}
+                      />
                       <CustomTextInput
-                        heading={t('BankCode')}
-                        placeholder={t('EnterBankCode')}
-                        value={bankCode}
-                        onChangeText={setBankCode}
+                        heading={t('AccountHolderName')}
+                        placeholder={t('EnterAccountHolderName')}
+                        value={fullName}
+                        onChangeText={setFullName}
                         type="text"
                         width='90%'
-                      />}
-                    {showNationalId &&
+                        borderColor={Colors.borderColor2}
+                      />
                       <CustomTextInput
-                        heading={t('NationalID')}
-                        placeholder={t('EnterNationalIDNumber')}
-                        value={nationalId}
-                        onChangeText={setNationalId}
+                        heading={t('AccountNumber')}
+                        placeholder={t('EnterAccountNumber')}
+                        value={bankAccountNumber}
+                        onChangeText={setBankAccountNumber}
                         type="phone"
                         width='90%'
                       />
-                    }
-                    {showIban && (
                       <CustomTextInput
-                        heading={t('IBAN')}
-                        placeholder={t('EnterIBAN')}
-                        value={iban}
-                        onChangeText={setIban}
+                        heading={t('BankName')}
+                        placeholder={t('EnterBankName')}
+                        value={bankName}
+                        onChangeText={setBankName}
                         type="text"
                         width='90%'
                       />
-                    )}
-                    {showSirenNo && (
                       <CustomTextInput
-                        heading={t('SirenNo')}
-                        placeholder={t('EnterSirenNo')}
-                        value={sirenNo}
-                        onChangeText={setSirenNo}
+                        heading={t('AccountType')}
+                        placeholder={t('EnterAccountType')}
+                        value={bankAccountType}
+                        onChangeText={setBankAccountType}
                         type="text"
                         width='90%'
                       />
-                    )}
 
-                  </View>
-                }
+                      <AddressInput
+                        heading={t('Address')}
+                        placeholder={t('EnterAddress')}
+                        value={address}
+                        onChangeText={setAddress}
+                        width='90%'
+                      />
 
-              </ScrollView>
-            </KeyboardAvoidingView>
-            <View style={AccountStyle.buttonContainer}>
-              {
-                (selectedStep <= 2) ?
-                  <CustomButton
-                    title={t('Next')}
-                    // onPress={() => {
-                    //   if (selectedStep < 3) {
-                    //     setSelectedStep(prev => prev + 1);
-                    //   }
-                    // }}
-                    onPress={() =>
-                      handleNextPage()
-                    }
-                    backgroundColor={Colors.blue}
-                    textColor={Colors.white}
-                    textStyle={NexttextStyle}
-                    width='90%'
-                    paddingVertical='0%'
-                  />
-                  :
-                  selectedStep === 3 &&
-                  <CustomButton
-                    title={t('FinishSetup')}
-                    onPress={handleFinishSetup}
-                    backgroundColor={Colors.blue}
-                    textColor={Colors.white}
-                    textStyle={NexttextStyle}
-                    width='90%'
-                  />
-              }
-            </View>
+                      <CustomTextInput
+                        heading={t('BranchName')}
+                        placeholder={t('EnterBranchName')}
+                        value={branchName}
+                        onChangeText={setBranchName}
+                        type="text"
+                        width='90%'
+                      />
 
-          </View>
+                      {showBankCode &&
+                        <CustomTextInput
+                          heading={t('BankCode')}
+                          placeholder={t('EnterBankCode')}
+                          value={bankCode}
+                          onChangeText={setBankCode}
+                          type="text"
+                          width='90%'
+                        />}
+                      {showNationalId &&
+                        <CustomTextInput
+                          heading={t('NationalID')}
+                          placeholder={t('EnterNationalIDNumber')}
+                          value={nationalId}
+                          onChangeText={setNationalId}
+                          type="phone"
+                          width='90%'
+                        />
+                      }
+                      {showIban && (
+                        <CustomTextInput
+                          heading={t('IBAN')}
+                          placeholder={t('EnterIBAN')}
+                          value={iban}
+                          onChangeText={setIban}
+                          type="text"
+                          width='90%'
+                        />
+                      )}
+                      {showSirenNo && (
+                        <CustomTextInput
+                          heading={t('SirenNo')}
+                          placeholder={t('EnterSirenNo')}
+                          value={sirenNo}
+                          onChangeText={setSirenNo}
+                          type="text"
+                          width='90%'
+                        />
+                      )}
 
-          <View style={AccountStyle.header1}>
-            <View style={{ position: 'relative' }}>
-              <Image
-                source={
-                  profileImage && profileImage != "" ?
-                    {
-                      uri: FILE_BASE_URL + profileImage
-                    }
+                    </View>
+                  }
+
+                </ScrollView>
+              </KeyboardAvoidingView>
+              <View style={AccountStyle.buttonContainer}>
+                {
+                  (selectedStep <= 2) ?
+                    <CustomButton
+                      title={t('Next')}
+                      // onPress={() => {
+                      //   if (selectedStep < 3) {
+                      //     setSelectedStep(prev => prev + 1);
+                      //   }
+                      // }}
+                      onPress={() =>
+                        handleNextPage()
+                      }
+                      backgroundColor={Colors.blue}
+                      textColor={Colors.white}
+                      textStyle={NexttextStyle}
+                      width='90%'
+                      paddingVertical='0%'
+                    />
                     :
-                    Images.Thumbnail
+                    selectedStep === 3 &&
+                    <CustomButton
+                      title={t('FinishSetup')}
+                      onPress={handleFinishSetup}
+                      backgroundColor={Colors.blue}
+                      textColor={Colors.white}
+                      textStyle={NexttextStyle}
+                      width='90%'
+                    />
                 }
-                style={AccountStyle.profilePic}
-              />
-              <TouchableOpacity
-                onPress={handleUploadPicture}
-                style={AccountStyle.editImageIcon}
+              </View>
 
-              >
-                <Image source={Images.editProfile} style={AccountStyle.inputIcon} />
-              </TouchableOpacity>
             </View>
-            <Text style={AccountStyle.profileName}>
-              {`${props?.userData?.firstName?.charAt(0).toUpperCase() + props?.userData?.firstName?.slice(1).toLowerCase()} ${props?.userData?.lastName?.charAt(0).toUpperCase() + props?.userData?.lastName?.slice(1).toLowerCase()}`}
-            </Text>
+
+            <View style={AccountStyle.header1}>
+              <View style={{ position: 'relative' }}>
+                <Image
+                  source={
+                    profileImage && profileImage != "" ?
+                      {
+                        uri: FILE_BASE_URL + profileImage
+                      }
+                      :
+                      Images.Thumbnail
+                  }
+                  style={AccountStyle.profilePic}
+                />
+                <TouchableOpacity
+                  onPress={handleUploadPicture}
+                  style={AccountStyle.editImageIcon}
+
+                >
+                  <Image source={Images.editProfile} style={AccountStyle.inputIcon} />
+                </TouchableOpacity>
+              </View>
+              <Text style={AccountStyle.profileName}>
+                {`${props?.userData?.firstName?.charAt(0).toUpperCase() + props?.userData?.firstName?.slice(1).toLowerCase()} ${props?.userData?.lastName?.charAt(0).toUpperCase() + props?.userData?.lastName?.slice(1).toLowerCase()}`}
+              </Text>
+            </View>
+
           </View>
+        </FloatingBackgroundCard>
+        <Cameragallery
+          mediamodal={mediamodal}
+          Camerapopen={() => {
+            handleImageUpload(true)
 
-        </View>
-      </FloatingBackgroundCard>
-      <Cameragallery
-        mediamodal={mediamodal}
-        Camerapopen={() => {
-          handleImageUpload(true)
+          }}
+          Galleryopen={() => {
+            handleImageUpload(false)
 
-        }}
-        Galleryopen={() => {
-          handleImageUpload(false)
-
-        }}
-        Canclemedia={() => {
-          setmediamodal(false);
-        }}
-      />
-      <Loader
-        visible={isUploading
-          || loading
-          || props.loading
-          || props.Bankloading
-          || props.userProfileUpdateLoading
-          || props.contractLoading
-        }
-      />
-      <SuccessModal
-        heading={t('Success')}
-        subHeading={t('ProfileUpdatedSuccessfully')}
-        isModalOpen={successModalVisible}
-        onClose={() => {
-          setSuccessModalVisible(false)
-        }}
-      />
-    </ImageBackground>
+          }}
+          Canclemedia={() => {
+            setmediamodal(false);
+          }}
+        />
+        <Loader
+          visible={isUploading
+            || loading
+            || props.loading
+            || props.Bankloading
+            || props.userProfileUpdateLoading
+            || props.contractLoading
+          }
+        />
+        <SuccessModal
+          heading={t('Success')}
+          subHeading={t('ProfileUpdatedSuccessfully')}
+          isModalOpen={successModalVisible}
+          onClose={() => {
+            setSuccessModalVisible(false)
+          }}
+        />
+      </ImageBackground>
+    </AppWrapper>
   );
 };
 

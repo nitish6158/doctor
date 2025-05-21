@@ -19,7 +19,7 @@ const ProfileScreen = (props) => {
         {
             icon: Images.user_icon_active,
             label: t('MyAccount'),
-            screenName: 'AccountScreen',
+            screenName: 'EditAccountScreen',
             isProtected: true
         },
         {

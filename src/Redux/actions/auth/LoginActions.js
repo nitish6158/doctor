@@ -26,6 +26,8 @@ export const LoginAction = data => {
       "email": data.email,
       "password": data.password,
       "userType": 'DOCTOR',
+      "deviceToken": data.deviceToken,
+      "deviceType": data.deviceType,
     };
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.login;
@@ -62,9 +64,7 @@ export const UpdateUserInfo = id => {
     const method = API_METHODS.GET;
     const endPoint = BASE_URL + END_POINT.getDoctorDetail(id);
     try {
-      console.log("before api call")
       const response = await ApiHandler({ endPoint, method, reqParam });
-      console.log("after api call",response)
       if (response?.data?.status === 200) {
         if (response?.data?.data) {
           dispatch({

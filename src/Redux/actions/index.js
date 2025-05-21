@@ -44,7 +44,7 @@ import {
     RestoreSlotAction
 } from "./AvailabilityAction";
 import { UpdateClinicIdAction } from "./updateClinicIdAction";
-import { SendIndividualRequest } from "./auth/SendIndividualRequest";
+import { SendIndividualRequest,ClearStatusOfRequestIndividual } from "./auth/SendIndividualRequest";
 import {
     addMatchingAction,
     getMyJobData,
@@ -107,6 +107,7 @@ export {
     UpdateIsJobAddedAction,
     AppointmentData,
     SendIndividualRequest,
+    ClearStatusOfRequestIndividual,
     AddQuestionerAction,
     ClearStatusQuestion,
     GetCountsAction,
