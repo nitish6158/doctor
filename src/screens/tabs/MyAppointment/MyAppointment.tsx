@@ -30,11 +30,16 @@ import {format} from 'date-fns';
 import CustomTextInput from '../../../components/CustomTextinput';
 import AppButton from '../../../components/CustomButton';
 
-import {useTranslation} from '../../../components/customhooks';
-import {Loader} from '../../../components/modal';
+import {
+  useMediaSelectorAndUploader,
+  useTranslation,
+} from '../../../components/customhooks';
+import {Cameragallery, Loader} from '../../../components/modal';
 import moment from 'moment';
 import {connect} from 'react-redux';
 import {AppointmentData} from '../../../Redux/actions';
+import {AppointmentStatusChange} from '../../../Redux/actions/AppointmentAction';
+import {AddPrescription} from '../../../Redux/actions/AppointmentAction';
 
 const SESSION_ID =
   '1_MX5hYjMyN2YyZS1hODZlLTRhMDQtYmZjZC0wYWM0MWM0MzFhZDJ-fjE3MjI5NDQ2Mjk4MDB-VDllWVdGOGRtUnZ2emlRcnhZMHhqcENWfn5-';
@@ -43,7 +48,12 @@ const TOKEN =
 
 const MyAppointment: React.FC<MyAppointmentInterface> = props => {
   const t = useTranslation();
-
+  const {handleImageUpload, isUploading} = useMediaSelectorAndUploader(
+    (uploadedUrl: React.SetStateAction<null>) => {
+      setUploadPicMRN(uploadedUrl);
+    },
+    () => setmediamodal(false),
+  );
   //   const styles = FirstScreenStyle();
   const tabs = [
     {
@@ -55,7 +65,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
       status: 2,
     },
     {
-      label: t('Cancelled'),
+      label: t('Expired'),
       status: 3,
     },
     {
@@ -72,6 +82,14 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
 
   const [selectedTab, setSelectedTab] = useState<string>(tabs[0].label);
   const [selectedStatus, setSelectedStatus] = useState<number>(tabs[0].status);
+  const [mediamodal, setmediamodal] = useState(false);
+  const [data, setData] = useState({
+    clinicId: 0,
+    doctorId: 0,
+    patientId: 0,
+    appointmentId: '',
+  });
+  const [uploadPicMRN, setUploadPicMRN] = useState(null);
   const translateX = useRef(new Animated.Value(0)).current;
   const tabWidths = useRef([]);
   const tabPositions = useRef([]);
@@ -132,6 +150,8 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
       bookingDateTime,
       slotStartFrom,
     );
+    const timeRange = item?.appointmentTime; // assuming "01:00-01:15"
+    const [startTime, endTime] = timeRange.split('-');
     return (
       <View style={styles.card}>
         <View style={styles.topView}>
@@ -141,27 +161,14 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
           <View style={styles.infoContainer}>
             <View style={[styles.flexdrctnRow, styles.nameView]}>
               <Text style={styles.doctor}>
-                {item.doctorResponse?.firstName}
+                {item.patientResponse?.fullName}
               </Text>
-              {/* {item.appointmentType == 'offline' && (
-              <View style={styles.otpContainer}>
-                {item.otp.split('').map((otp: any, index: any) => (
-                  <React.Fragment key={index}>
-                    <Text style={styles.digit}>{otp}</Text>
-
-                    {index < item.otp.length - 1 && (
-                      <View style={styles.separator} />
-                    )}
-                  </React.Fragment>
-                ))}
-              </View>
-            )} */}
             </View>
 
             <Text style={styles.msgTxt}>ID{item.id}</Text>
             {item.appointmentType == 'Online' && (
               <View style={styles.upcoming}>
-                <Text style={styles.upcomingTxt}>{item.appointmentType}</Text>
+                <Text style={styles.upcomingTxt}>{item.appointmentMode}</Text>
               </View>
             )}
             <View style={styles.flexdrctnRow}>
@@ -173,7 +180,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
               </Text>
               <Text style={styles.time}> {item.appointmentTime}</Text>
             </View>
-            {item.appointmentType == 'offline' && (
+            {item.appointmentType == 'Ofline' && (
               <View style={styles.flexdrctnRow}>
                 <Image
                   source={Images.Address}
@@ -192,28 +199,61 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
           <>
             {item.status == '1' ? (
               <View style={styles.bottomView}>
+                {item.appointmentType == 'Online' ? (
+                  <>
+                    <TouchableOpacity
+                      onPress={() => setIsFilterModalVisible(true)}
+                      style={styles.cancelButton}>
+                      <Text style={styles.cancelText}>{t('Cancel')}</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() => {
+                        AppointmentStatus(item.id);
+                      }}
+                      style={styles.rescheduleButton}>
+                      <Text style={styles.rescheduleText}>{t('Join')}</Text>
+                    </TouchableOpacity>
+                  </>
+                ) : (
+                  <>
+                    <TouchableOpacity
+                      onPress={() => setIsFilterModalVisible(true)}
+                      style={styles.cancelButton}>
+                      <Text style={styles.cancelText}>{t('Cancel')}</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() => {
+                        props.navigation.navigate('AppointmentDetail', {
+                          item: item,
+                        });
+                      }}
+                      style={styles.rescheduleButton}>
+                      <Text style={styles.rescheduleText}>
+                        {t('StartConsultation')}
+                      </Text>
+                    </TouchableOpacity>
+                  </>
+                )}
+              </View>
+            ) : (
+              <View style={styles.bottomView}>
                 <TouchableOpacity
                   onPress={() => setIsFilterModalVisible(true)}
                   style={styles.cancelButton}>
                   <Text style={styles.cancelText}>{t('Cancel')}</Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={styles.rescheduleButton}>
-                  <Text style={styles.rescheduleText}>{t('Reschedule')}</Text>
+                <TouchableOpacity
+                  onPress={() => {
+                    props.navigation.navigate('AppointmentDetail', {
+                      item: item,
+                    });
+                  }}
+                  style={styles.rescheduleButton}>
+                  <Text style={styles.rescheduleText}>
+                    {t('StartConsultation')}
+                  </Text>
                 </TouchableOpacity>
               </View>
-            ) : (
-              <TouchableOpacity
-                onPress={() => {
-                  const session = {
-                    sessionIdTokBox: SESSION_ID,
-                    tokBoxTokenPublisher: TOKEN,
-                    sessionRemainingTime: null,
-                  };
-                  props.navigation.navigate('VideoCall', session);
-                }}
-                style={styles.join}>
-                <Text style={styles.rescheduleText}>{t('Join')}</Text>
-              </TouchableOpacity>
             )}
           </>
         )}
@@ -252,7 +292,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                       fontSize: fontScale(12),
                       color: Colors.black,
                     }}>
-                    12:30 PM
+                    {startTime}
                   </Text>
                 </View>
                 <Image
@@ -279,11 +319,17 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                       fontSize: fontScale(12),
                       color: Colors.black,
                     }}>
-                    12:30 PM
+                    {endTime}
                   </Text>
                 </View>
               </View>
               <TouchableOpacity
+                onPress={() => {setmediamodal(true),setData({
+                  clinicId: item.clinicResponse?.id,
+                  doctorId: item?.doctorResponse?.id,
+                  patientId: item?.patientResponse?.id,
+                  appointmentId: item.id,
+                })}}
                 style={{
                   backgroundColor: Colors.font_blue,
                   paddingHorizontal: 10,
@@ -291,7 +337,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                   borderRadius: radiusScale(10),
                   alignItems: 'center',
                   justifyContent: 'center',
-                  width: '50%',
+                  width: '45%',
                 }}>
                 <Text
                   style={{
@@ -299,30 +345,10 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                     fontFamily: Fonts.Medium,
                     fontSize: fontScale(12),
                   }}>
-                  {t('Join')}
+                  {t('AddPrescription')}
                 </Text>
               </TouchableOpacity>
             </View>
-            <TouchableOpacity
-              onPress={() => setIsAboutDoctorModalVisible(true)}
-              style={{
-                backgroundColor: Colors.upload_background,
-                width: '100%',
-                height: verticalScale(40),
-                marginVertical: verticalScale(10),
-                justifyContent: 'center',
-                alignItems: 'center',
-                borderRadius: radiusScale(10),
-              }}>
-              <Text
-                style={{
-                  fontFamily: Fonts.Medium,
-                  color: Colors.font_blue,
-                  fontSize: fontScale(10),
-                }}>
-                {t('ViewPrescription')}
-              </Text>
-            </TouchableOpacity>
           </>
         )}
       </View>
@@ -333,29 +359,65 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
       getAllAppointment();
     }, [selectedStatus]),
   );
-  useEffect(()=>{
+  useEffect(() => {
     getAllAppointment();
-  },[selectedStatus])
+  }, [selectedStatus]);
   const getAllAppointment = () => {
     const data = {
       pageIndex: 0,
       pageSize: 100,
-      searchText: "",
-      direction: "",
-      filterByFieldName: "",
+      searchText: '',
+      direction: '',
+      filterByFieldName: '',
       status: selectedStatus,
       doctorId: props.userId,
-      patientId:0,
+      patientId: 0,
       clinicId: 0,
       type: '',
     };
-  
+
     props.AppointmentData(data);
+  };
+  const AppointmentStatus = (id: string) => {
+    const data = {
+      id: id,
+      status: 2,
+    };
+
+    props.AppointmentStatusChange(data);
+  };
+  const AddPrescriptionFile = () => {};
+  useEffect(() => {
+    getAllAppointment();
+  }, [props.appointmentStatusData]);
+  const handleUploadPicture = async (value: boolean | undefined) => {
+    setmediamodal(true);
+    handleImageUpload(value);
+  };
+  useEffect(() => {
+    if (uploadPicMRN) {
+    Prescription();
+    }
+  }, [uploadPicMRN]);
+  const Prescription = () => {
+    if (uploadPicMRN) {
+      const requiredata = {
+        id: 0,
+        clinicId: data.clinicId,
+        doctorId: data.doctorId,
+        patientId: data.patientId,
+        appointmentId: data.appointmentId,
+        patientPrescription: '',
+        doctorPrescription:uploadPicMRN ,
+      };
+      props.AddPrescription(requiredata);
+    }
   };
   return (
     <ImageBackground source={Images.backgroundImage} style={styles.bg}>
       <View style={styles.mainContainer}>
-        <View style={styles.header}>
+        <View
+          style={[styles.header, {justifyContent: 'center', width: '100%'}]}>
           <Text style={styles.headerTxt}>{t('MyAppointments')}</Text>
         </View>
         <ScrollView
@@ -385,8 +447,8 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
             ))}
           </View>
 
-          <FlatList
-            data={props.appointmentListData}
+          <FlatList<any>
+            data={props.appointmentListData || []}
             keyExtractor={item => item.id}
             renderItem={renderAppointment}
             nestedScrollEnabled={true}
@@ -421,7 +483,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                 color: Colors.black,
                 fontFamily: Fonts.Bold,
               }}>
-              {t('cancelAppointments')}
+              {t('CancelAppointments')}
             </Text>
             <Text
               style={{
@@ -523,7 +585,20 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
           </View>
         </View>
       </Modal>
-      {props.loading && <Loader />}
+      <Cameragallery
+        mediamodal={mediamodal}
+        Camerapopen={() => {
+          handleUploadPicture(true);
+        }}
+        Galleryopen={() => {
+          handleUploadPicture(false);
+        }}
+        Canclemedia={() => {
+          setmediamodal(false);
+        }}
+      />
+      <Loader visible={props.loading} />
+      <Loader visible={isUploading} />
     </ImageBackground>
   );
 };
@@ -535,11 +610,14 @@ const mapStateToProps = (state: {
   return {
     userId: state.authReducer?.userId,
     appointmentListData: state.appointmentReducer?.appointmentListData,
+    appointmentStatusData: state.appointmentReducer?.appointmentStatusData,
     loading: state.appointmentReducer?.loading,
   };
 };
 
 const mapDispatchToProps = {
   AppointmentData,
+  AppointmentStatusChange,
+  AddPrescription,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(MyAppointment);

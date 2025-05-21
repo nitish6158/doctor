@@ -37,8 +37,10 @@ export const END_POINT = {
   myMatchings: '/clinic/getAllClinicJobPost',
   //location api's
   addLocation:'/doctor/location/add',
+  addPrescription:'/doctor/addPrescription',
   getLocation: id => `/doctor/location/list?id=${id}`,
   allCounts: data => `/doctor/getDoctorConsultationCount?doctorId=${data.userId}&clinicId=${data.clinicId}`,  
+  statusAppointment: data => `/doctor/statusChangeAppointment?id=${data.id}&status=${data.status}`,  
   deleteLocation: id => `/doctor/location/delete/{id}?id=${id}`,
 
   //rating

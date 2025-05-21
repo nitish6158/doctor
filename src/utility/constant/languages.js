@@ -1851,5 +1851,20 @@ Cancelled: {
   AR: 'ملغاة',
   FN: 'Annulé',
 },
+Expired: {
+  EN: 'Expired',
+  AR: 'منتهي الصلاحية',
+  FN: 'Expiré',
+},
+StartConsultation: {
+  EN: 'Start Consultation',
+  AR: 'بدء الاستشارة',
+  FN: 'Commencer la consultation',
+},
+AddPrescription: {
+  EN: 'Add Prescription',
+  AR: 'إضافة وصفة طبية',
+  FN: 'Ajouter une ordonnance',
+},
 };
 

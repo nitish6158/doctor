@@ -15,8 +15,11 @@ const styles = StyleSheet.create({
   },
   header: {
     height: verticalScale(100),
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     alignItems: 'center',
+    flexDirection:"row",
+    width:"80%",
+    marginTop:verticalMarginScale(10)
     // backgroundColor:"red"
   },
   headerTxt: {
@@ -41,7 +44,7 @@ const styles = StyleSheet.create({
     marginBottom:verticalMarginScale(15)
   },
   tabs: {
-    color: Colors.black,
+    color: Colors.gray,
     fontSize: fontScale(16),
     fontFamily: Fonts.Bold,
     lineHeight: 22,
@@ -161,10 +164,10 @@ const styles = StyleSheet.create({
     fontSize: fontScale(14),
     fontFamily: Fonts.SemiBold,
     lineHeight: 17.5,
-    color: '#535353',
+    color: '#E74424',
   },
   rescheduleButton: {
-    width: horizontalScale(145),
+    width: horizontalScale(155),
     height: verticalScale(33),
     borderRadius: radiusScale(9),
     backgroundColor: '#0099FF',
@@ -181,7 +184,7 @@ const styles = StyleSheet.create({
   },
   rescheduleText: {
     fontSize: fontScale(14),
-    fontFamily: Fonts.SemiBold,
+    fontFamily: Fonts.Medium,
     lineHeight: 17.5,
     color: '#FFFFFF',
   },

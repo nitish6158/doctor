@@ -4,7 +4,8 @@ const initialState = {
 
   errMsg: null,
   loading: false,
- appointmentListData:null
+ appointmentListData:null,
+ appointmentStatusData:null
 }
 
 const appointmentReducer = (state = initialState, action) => {
@@ -21,14 +22,53 @@ const appointmentReducer = (state = initialState, action) => {
         appointmentListData: action?.payload?.data?.myAppointmentResponseList,
         errMsg: action?.payload?.message,
         loading: false,
-        data: action?.payload?.data,
+       
       });
     case APPOINTMENT.GET_APPOINTMENT_FAIL:
       return Object.assign({}, state, {
-        appointmentListData: action?.payload?.status,
+        appointmentListData: null,
         errMsg: action?.payload?.message,
         loading: false,
-        data: null,
+      
+      });
+    case APPOINTMENT.STATUS_APPOINTMENT_REQUEST:
+      return Object.assign({}, state, {
+        appointmentStatusData:null,
+        errMsg: null,
+        loading: true,
+       
+      });
+    case APPOINTMENT.STATUS_APPOINTMENT_SUCCESS:
+      return Object.assign({}, state, {
+        appointmentStatusData: action?.payload,
+        errMsg: action?.payload?.message,
+        loading: false,
+       
+      });
+    case APPOINTMENT.STATUS_APPOINTMENT_FAIL:
+      return Object.assign({}, state, {
+        appointmentStatusData:null,
+        errMsg: action?.payload?.message,
+        loading: false,
+      
+      });
+    case APPOINTMENT.ADD_PRESCRIPTION_REQUEST:
+      return Object.assign({}, state, {
+       
+        loading: true,
+       
+      });
+    case APPOINTMENT.ADD_PRESCRIPTION_SUCCESS:
+      return Object.assign({}, state, {
+      
+        loading: false,
+       
+      });
+    case APPOINTMENT.ADD_PRESCRIPTION_FAIL:
+      return Object.assign({}, state, {
+        
+        loading: false,
+      
       });
 
     default:

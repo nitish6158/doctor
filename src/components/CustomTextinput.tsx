@@ -50,10 +50,10 @@ const CustomTextInput: React.FC<CustomTextInputProps> = ({
       style={[
         styles.container,
         containerStyle,
-        {borderBottomColor: isFocused ? Colors.font_blue : Colors.borderColor},
-        {borderRightColor: isFocused ? Colors.font_blue : Colors.borderColor},
-        {borderLeftColor: isFocused ? Colors.font_blue : Colors.borderColor},
-        {borderTopColor: isFocused ? Colors.font_blue : Colors.borderColor},
+        {borderBottomColor: isFocused ? Colors.font_blue : Colors.borderColor2},
+        {borderRightColor: isFocused ? Colors.font_blue : Colors.borderColor2},
+        {borderLeftColor: isFocused ? Colors.font_blue : Colors.borderColor2},
+        {borderTopColor: isFocused ? Colors.font_blue : Colors.borderColor2},
         {borderBottomWidth: isFocused ? 1 : 1.5},
         {borderTopWidth: isFocused ? 1 : 0.1},
       ]}>
