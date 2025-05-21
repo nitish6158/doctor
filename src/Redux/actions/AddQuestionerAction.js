@@ -9,36 +9,36 @@ import {
 export const AddQuestionerAction = data => {
   console.log('action tk to aa ge');
   return async (dispatch, getState) => {
-    dispatch({type: QUESTIONS.ADD_QUESTIONS_REQUEST});
+    dispatch({ type: QUESTIONS.ADD_QUESTIONS_REQUEST });
     const reqParam = {
-      id: 0,
+      id: data.id,
       doctorId: data.doctorId,
       clinicId: 0,
       appointmentQuestionList: data.appointmentQuestionList,
     };
-//     {
-//   "id": 0,
-//   "doctorId": 1,
-//   "clinicId": 0,
-//   "appointmentQuestionList": [
-//     {
-//       "id": 0,
-//       "questionName": "string",
-//       "questionDescription": "string",
-//       "optionRequestList": [
-//         {
-//           "id": 0,
-//           "description": "string"
-//         }
-//       ]
-//     }
-//   ]
-// }
+    //     {
+    //   "id": 0,
+    //   "doctorId": 1,
+    //   "clinicId": 0,
+    //   "appointmentQuestionList": [
+    //     {
+    //       "id": 0,
+    //       "questionName": "string",
+    //       "questionDescription": "string",
+    //       "optionRequestList": [
+    //         {
+    //           "id": 0,
+    //           "description": "string"
+    //         }
+    //       ]
+    //     }
+    //   ]
+    // }
 
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.addQuestions;
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       console.log('check ', response);
       if (response?.data?.status === 200) {
         if (response.data?.data) {
@@ -53,7 +53,7 @@ export const AddQuestionerAction = data => {
           });
         }
       } else {
-        dispatch({type: QUESTIONS.ADD_QUESTIONS_FAIL, payload: response.data});
+        dispatch({ type: QUESTIONS.ADD_QUESTIONS_FAIL, payload: response.data });
       }
     } catch (err) {
       if (err.response?.status === 401) {
@@ -62,8 +62,14 @@ export const AddQuestionerAction = data => {
           payload: err.response.data,
         });
       } else {
-        dispatch({type: QUESTIONS.ADD_QUESTIONS_FAIL, payload: err});
+        dispatch({ type: QUESTIONS.ADD_QUESTIONS_FAIL, payload: err });
       }
     }
+  };
+};
+
+export const ClearStatusQuestion = data => {
+  return async (dispatch, getState) => {
+    dispatch({ type: QUESTIONS.CLEAR_RESPONSE_STATUS });
   };
 };

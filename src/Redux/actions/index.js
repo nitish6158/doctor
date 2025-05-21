@@ -57,7 +57,7 @@ import {
     AddLocationAction,
     GetLocationAction
 } from "./LocationAction";
-import { AddQuestionerAction } from "./AddQuestionerAction";
+import { AddQuestionerAction ,ClearStatusQuestion} from "./AddQuestionerAction";
  
 import { GetAllRatingAction } from "./getAllRatingAction";
 import { ImageAction } from "./auth/ImageAction";
@@ -106,6 +106,7 @@ export {
     UpdateIsJobAddedAction,
     SendIndividualRequest,
     AddQuestionerAction,
+    ClearStatusQuestion,
     GetCountsAction,
 }
 

@@ -77,7 +77,7 @@ const HomeScreen = (props) => {
     const [allClinics, setAllClinics] = useState(
         [
             ...(props.userData?.clinicResponseList?.filter(item => item.id !== selectedClinicId) || []),
-            { id: 0, clinicName: 'Self' }
+            { id: 0, clinicName: t('Self') }
         ]
     )
     const openMenu = () => { setMenuVisible(true); }
@@ -390,7 +390,7 @@ const HomeScreen = (props) => {
 
                 <View style={HomeStyles.bottomView}>
                     <FloatingBackgroundCard customStyles={HomeStyles.customStyles}>
-                        {(!props.individual && selectedClinicId != 0) || props.isVerified === 1 ?
+                        {(!props.individual && selectedClinicId != 0) || props.isVerified === 1 || (props.individual && props.userData?.clinicResponseList?.length > 0) ?
                             <View>
                                 <View style={HomeStyles.dashboardtextContainer}>
                                     <Text style={HomeStyles.dashboardtext}>{t('Dashboard')}</Text>

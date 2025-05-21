@@ -4,6 +4,7 @@ import { AgendaStyles } from './AgendaStyles';
 import { Colors, Images } from '../../../assets';
 import { ListingCard } from '../../../components/card';
 import { useTranslation } from '../../../components/customhooks';
+import { FILE_BASE_URL } from '../../../Redux/config';
 const DoctorCard = ({ item }) => {
     const t=useTranslation();
     return (
@@ -13,7 +14,7 @@ const DoctorCard = ({ item }) => {
                     <Image
                         source={
                             item?.profilePicture ?
-                                { uri: item.image }
+                                { uri: FILE_BASE_URL+ item.profilePicture }
                                 :
                                 Images.icon_user_doctor_active
                         }

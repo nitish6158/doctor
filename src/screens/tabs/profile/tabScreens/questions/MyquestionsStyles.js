@@ -16,6 +16,11 @@ export const MyquestionsStyles = StyleSheet.create({
     bottomView: {
         flex: 8.5,
     },
+    matchingIcon: {
+        width: wp * 45 / 100,
+        height: wp * 45 / 100,
+        resizeMode: 'contain',
+    },
     tabName: {
         fontFamily: Fonts.Medium,
         fontSize: ResponsiveFont(22),
@@ -58,8 +63,8 @@ export const MyquestionsStyles = StyleSheet.create({
     },
 
     questionIcon: {
-        width: wp * 6 / 100,
-        height: wp * 6 / 100,
+        width: wp * 10 / 100,
+        height: wp * 10 / 100,
         marginRight: 10,
         marginTop: 5,
     },
@@ -70,10 +75,12 @@ export const MyquestionsStyles = StyleSheet.create({
         fontFamily: Fonts.SemiBold,
         color: Colors.black,
         // flexWrap: 'wrap',
+        textAlign:'left',
+        marginTop: 5.5,
     },
 
     actionIcons: {
-        flexDirection: 'row',
+        flexDirection: 'row-reverse',
         width: wp * 18 / 100,
         justifyContent: 'space-between'
     },
@@ -115,7 +122,7 @@ export const MyquestionsStyles = StyleSheet.create({
         alignSelf: 'center',
         width: '95%',
         position: 'absolute',
-        bottom: 0
+        bottom: 25
     },
 
     addButtonText: {
@@ -133,8 +140,8 @@ export const MyquestionsStyles = StyleSheet.create({
         backgroundColor: Colors.light_blue2,
         justifyContent: 'center',
         alignItems: 'center',
-        padding: (wp * 2.5) / 100,
-        borderRadius: (wp * 2.5) / 100,
+        padding: (wp * 2) / 100,
+        borderRadius: (wp * 2) / 100,
         // width:'5%'
     },
     DeleteButtonContainer: {
@@ -142,8 +149,8 @@ export const MyquestionsStyles = StyleSheet.create({
         backgroundColor: Colors.red,
         justifyContent: 'center',
         alignItems: 'center',
-        padding: (wp * 2.5) / 100,
-        borderRadius: (wp * 2.5) / 100,
+        padding: (wp * 2) / 100,
+        borderRadius: (wp * 2) / 100,
         // width:'5%'
     },
     successModalOverlay: {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, TouchableOpacity, Pressable, StyleSheet, Modal, Image, View } from 'react-native';
+import { Text, TouchableOpacity, Pressable, StyleSheet, Modal, Image, View, Alert } from 'react-native';
 import { Colors, Fonts, Images, WindowWidth as wp, ResponsiveFont, WindowHeight as hp, opacityOfButton } from '../../assets';
 
 export const AvailabilityModal = ({
@@ -45,22 +45,28 @@ export const AvailabilityModal = ({
                 type == "matching" ?
                   Images.MatchingAdd
                   :
-                type == "questionerAdded" ?
-                  Images.sucessQuestion
-                  :
-                type == "accessAdded" ?
-                  Images.access_Icon
-                  :
-                  type == "blockImage" ?
-                    Images.AvailabilityBlocked
+                  type == "questionerAdded" ?
+                    Images.sucessQuestion
                     :
-                  type == "locationAdd" ?
-                    Images.location_Added
-                    :
-                  type == "locationUpdate" ?
-                    Images.location_Updated
-                    :
-                    Images.icon_availability
+                    type == "questionerUpdated"
+                      ? Images.sucessQuestion
+                      :
+                      type == "questionerDelete" ?
+                        Images.icon_delete
+                        :
+                        type == "accessAdded" ?
+                          Images.access_Icon
+                          :
+                          type == "blockImage" ?
+                            Images.AvailabilityBlocked
+                            :
+                            type == "locationAdd" ?
+                              Images.location_Added
+                              :
+                              type == "locationUpdate" ?
+                                Images.location_Updated
+                                :
+                                Images.icon_availability
 
               } style={{
                 width: (wp * 25) / 100,
