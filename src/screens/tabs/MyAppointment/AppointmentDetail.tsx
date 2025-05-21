@@ -47,31 +47,27 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
   //   const styles = FirstScreenStyle();
   const tabs = [
     {
-      label: t('Upcoming'),
-      status: 1,
+      question: 'what is your status',
+      answer: 'high',
     },
     {
-      label: t('Completed'),
-      status: 2,
+      question: 'what is your goal',
+      answer: 'project completion',
     },
     {
-      label: t('Expired'),
-      status: 3,
+      question: 'what is your language',
+      answer: 'java',
     },
     {
-      label: t('CancelledByMe'),
-      status: 4,
+      question: 'what is your age',
+      answer: 18,
     },
     {
-      label: t('CancelledByPatient'),
-      status: 5,
+      question: 'what is your goal',
+      answer: 'react',
     },
   ];
 
-  type AppointmentTabs = 'Upcoming' | 'Completed' | 'Cancelled';
-
-  const [selectedTab, setSelectedTab] = useState<string>(tabs[0].label);
-  const [selectedStatus, setSelectedStatus] = useState<number>(tabs[0].status);
   const translateX = useRef(new Animated.Value(0)).current;
   const tabWidths = useRef([]);
   const tabPositions = useRef([]);
@@ -142,7 +138,7 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
                   </Text>
                   <Text style={styles.time}> {item.appointmentTime}</Text>
                 </View>
-                {item.appointmentType == 'offline' && (
+                {item.appointmentType == 'Ofline' && (
                   <View style={styles.flexdrctnRow}>
                     <Image
                       source={Images.Address}
@@ -157,6 +153,28 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
               </View>
             </View>
           </View>
+          {tabs.map((item, index) => (
+            <View
+              style={styles.questioncard}
+              key={index}>
+                <View style={{flexDirection:"row",alignItems:"center"}}>
+                <View
+                  style={styles.indexview}>
+                  <Text
+                    style={styles.indextext}>
+                    {index + 1}
+                  </Text>
+                </View>
+              <Text
+                style={styles.questiontext}>
+             
+                {item.question}
+              </Text>
+              
+              </View>
+              <Text style={styles.answertext}> {item.answer}</Text>
+            </View>
+          ))}
         </ScrollView>
       </View>
       <Modal

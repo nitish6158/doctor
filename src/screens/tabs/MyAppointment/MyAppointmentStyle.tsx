@@ -1,11 +1,13 @@
 import {StyleSheet} from 'react-native';
 
-import {  verticalScale,
+import {
+  verticalScale,
   horizontalScale,
   verticalMarginScale,
   fontScale,
-  radiusScale, } from '../../../utility/DimensionConstant';
-import { Colors,Fonts } from '../../../assets';
+  radiusScale,
+} from '../../../utility/DimensionConstant';
+import {Colors, Fonts} from '../../../assets';
 const styles = StyleSheet.create({
   bg: {
     flex: 1,
@@ -17,16 +19,15 @@ const styles = StyleSheet.create({
     height: verticalScale(100),
     justifyContent: 'space-between',
     alignItems: 'center',
-    flexDirection:"row",
-    width:"80%",
-    marginTop:verticalMarginScale(10)
+    flexDirection: 'row',
+    width: '80%',
+    marginTop: verticalMarginScale(10),
     // backgroundColor:"red"
   },
   headerTxt: {
     color: '#FFFFFF',
     fontSize: fontScale(22),
     fontFamily: Fonts.Bold,
-   
   },
   subContainer: {
     backgroundColor: Colors.white,
@@ -41,7 +42,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: horizontalScale(5), // or use margin on items
     justifyContent: 'flex-start', // align from left
-    marginBottom:verticalMarginScale(15)
+    marginBottom: verticalMarginScale(15),
   },
   tabs: {
     color: Colors.gray,
@@ -69,7 +70,7 @@ const styles = StyleSheet.create({
     // width: horizontalScale(340),
     backgroundColor: '#FFFFFF',
     // padding: 16,
-    paddingVertical:verticalScale(15),
+    paddingVertical: verticalScale(15),
     paddingHorizontal: horizontalScale(16),
     borderRadius: radiusScale(20),
     marginVertical: verticalMarginScale(10),
@@ -118,7 +119,7 @@ const styles = StyleSheet.create({
     fontSize: fontScale(12),
     fontFamily: Fonts.Regular,
     lineHeight: 13.2,
-    color:Colors.gray
+    color: Colors.gray,
   },
   upcoming: {
     width: horizontalScale(68),
@@ -220,7 +221,7 @@ const styles = StyleSheet.create({
     fontSize: fontScale(18),
     color: Colors.font_blue, // Blue
     paddingHorizontal: horizontalScale(5),
-    fontFamily:Fonts.Medium
+    fontFamily: Fonts.Medium,
   },
   separator: {
     width: 1,
@@ -229,7 +230,7 @@ const styles = StyleSheet.create({
     marginHorizontal: horizontalScale(2),
   },
   flexdrctnRow: {flexDirection: 'row'},
-  nameView:{alignItems:"center",justifyContent:"space-between"},
+  nameView: {alignItems: 'center', justifyContent: 'space-between'},
   modalContainer: {
     flex: 1,
     backgroundColor: 'rgba(0, 153, 255, 0.5)',
@@ -249,12 +250,44 @@ const styles = StyleSheet.create({
     // height: '85%',
     paddingVertical: verticalScale(30),
     paddingHorizontal: horizontalScale(20),
-    alignItems:"center",
+    alignItems: 'center',
   },
-  cancelImage:{
+  cancelImage: {
     width: horizontalScale(111),
     height: verticalScale(118),
     marginBottom: verticalMarginScale(16),
-  }
+  },
+  questioncard: {
+    borderRadius: radiusScale(20),
+    padding: 10,
+    borderColor: Colors.borderColor2,
+    borderWidth: 1,
+    marginTop: verticalScale(10),
+  },
+  indexview: {
+    width: 35,
+    height: 35,
+    backgroundColor: '#C0E6FF',
+    borderRadius: radiusScale(10),
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  indextext: {
+    fontFamily: Fonts.Medium,
+    fontSize: fontScale(20),
+    color: Colors.font_blue,
+  },
+  questiontext: {
+    fontFamily: Fonts.Medium,
+    fontSize: fontScale(16),
+    color: Colors.black,
+    marginLeft: horizontalScale(10),
+  },
+  answertext: {
+    fontFamily: Fonts.Bold,
+    fontSize: fontScale(14),
+    color: Colors.font_blue,
+    marginTop: verticalScale(10),
+  },
 });
 export default styles;
