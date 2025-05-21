@@ -1,6 +1,6 @@
 import React, {useState, useRef, useEffect, useCallback} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
-
+import {AnimatedCircularProgress} from 'react-native-circular-progress';
 import {
   Image,
   ImageBackground,
@@ -11,6 +11,10 @@ import {
   FlatList,
   Animated,
   Modal,
+  Linking,
+  TextInput,
+  NativeSyntheticEvent,
+  TextInputKeyPressEventData,
 } from 'react-native';
 import {
   MyAppointmentInterface,
@@ -35,6 +39,7 @@ import {Loader} from '../../../components/modal';
 import moment from 'moment';
 import {connect} from 'react-redux';
 import {AppointmentData} from '../../../Redux/actions';
+import {FILE_BASE_URL} from '../../../Redux/config';
 
 const SESSION_ID =
   '1_MX5hYjMyN2YyZS1hODZlLTRhMDQtYmZjZC0wYWM0MWM0MzFhZDJ-fjE3MjI5NDQ2Mjk4MDB-VDllWVdGOGRtUnZ2emlRcnhZMHhqcENWfn5-';
@@ -71,11 +76,101 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
   const translateX = useRef(new Animated.Value(0)).current;
   const tabWidths = useRef([]);
   const tabPositions = useRef([]);
+  // const duration = 10; // total duration in seconds
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const [secondsPassed, setSecondsPassed] = useState(0);
+  const [isRunning, setIsRunning] = useState(false);
+  const [timerShow, setTimerShow] = useState(false);
   const [isFilterModalVisible, setIsFilterModalVisible] = useState(false);
+  const [questionModalVisible, setQuestionModalVisible] = useState(false);
+  const [resumeModalVisible, setResumeModalVisible] = useState(false);
+  const [otp, setOtp] = useState(['', '', '', '']);
+  const [prescriptionModalVisible, setPrescriptionModalVisible] =
+    useState(false);
   const [isAboutDoctorModalVisible, setIsAboutDoctorModalVisible] =
     useState(false);
   const [reasion, setReasion] = useState('');
+  const openInBrowser = async (fileUrl: string) => {
+    const supported = await Linking.canOpenURL(FILE_BASE_URL + fileUrl);
 
+    // if (supported) {
+    await Linking.openURL(FILE_BASE_URL + fileUrl);
+    // } else {
+    //   Alert.alert("Error", "Can't open this file in browser");
+    // }
+  };
+  const inputs = useRef<(TextInput | null)[]>([]);
+  const handleChange = (text: string, index: number) => {
+    const newOtp = [...otp];
+    newOtp[index] = text;
+    setOtp(newOtp);
+
+    // Move to next input if text is entered
+    if (text && index < 5) {
+      inputs.current[index + 1]?.focus();
+    }
+  };
+  const handleKeyPress = (
+    e: NativeSyntheticEvent<TextInputKeyPressEventData>,
+    index: number,
+  ) => {
+    if (e.nativeEvent.key === 'Backspace' && otp[index] === '') {
+      if (index > 0) {
+        inputs.current[index - 1]?.focus();
+      }
+    }
+  };
+  const appointmentStartingTime = item.appointmentStartingTime;
+  const appointmentEndingTime = item.appointmentEndingTime;
+
+  const start = moment(appointmentStartingTime, 'HH:mm:ss');
+  const end = moment(appointmentEndingTime, 'HH:mm:ss');
+
+  const diffInSeconds = end.diff(start, 'seconds');
+  console.log('Difference in seconds:', diffInSeconds);
+  const startTimer = () => {
+    if (intervalRef.current) return; // already running
+
+    intervalRef.current = setInterval(() => {
+      setSecondsPassed(prev => {
+        if (prev < diffInSeconds) {
+          return prev + 1;
+        } else {
+          if (intervalRef.current) {
+            clearInterval(intervalRef.current);
+          }
+          intervalRef.current = null;
+          setIsRunning(false);
+          return diffInSeconds;
+        }
+      });
+    }, 1000);
+    setIsRunning(true);
+  };
+
+  const pauseTimer = () => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+      // setIsRunning(false);
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      // Cleanup on unmount
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, []);
+
+  const fill = (secondsPassed / 900) * 100;
+  const AppointmentDone = () => {
+
+    setPrescriptionModalVisible(false);
+    setTimeout(() => {
+      props.navigation.goBack()
+    }, 10);
+   }
   return (
     <ImageBackground source={Images.backgroundImage} style={styles.bg}>
       <View style={styles.mainContainer}>
@@ -153,28 +248,151 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
               </View>
             </View>
           </View>
-          {tabs.map((item, index) => (
-            <View
-              style={styles.questioncard}
-              key={index}>
-                <View style={{flexDirection:"row",alignItems:"center"}}>
-                <View
-                  style={styles.indexview}>
-                  <Text
-                    style={styles.indextext}>
-                    {index + 1}
-                  </Text>
+          <View style={styles.qustionopenclose}>
+            <Text style={styles.questiontext}>{t('Questions')}</Text>
+            <TouchableOpacity
+              onPress={() => setQuestionModalVisible(!questionModalVisible)}>
+              <Image
+                source={Images.icon_dropdown}
+                resizeMode="contain"
+                style={[
+                  styles.dropDownIcon,
+                  {transform: questionModalVisible ? [{rotate: '180deg'}] : ''},
+                ]}
+              />
+            </TouchableOpacity>
+          </View>
+          {questionModalVisible && (
+            <>
+              {tabs.map((item, index) => (
+                <View style={styles.questioncard} key={index}>
+                  <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                    <View style={styles.indexview}>
+                      <Text style={styles.indextext}>{index + 1}</Text>
+                    </View>
+                    <Text style={styles.questiontext}>{item.question}</Text>
+                  </View>
+                  <Text style={styles.answertext}> {item.answer}</Text>
                 </View>
-              <Text
-                style={styles.questiontext}>
-             
-                {item.question}
-              </Text>
-              
+              ))}
+            </>
+          )}
+          <View style={styles.qustionopenclose}>
+            <Text style={styles.questiontext}>{t('Prescription')}</Text>
+            <TouchableOpacity
+              onPress={() =>
+                setPrescriptionModalVisible(!prescriptionModalVisible)
+              }>
+              <Image
+                source={Images.icon_dropdown}
+                resizeMode="contain"
+                style={[
+                  styles.dropDownIcon,
+                  {
+                    transform: prescriptionModalVisible
+                      ? [{rotate: '180deg'}]
+                      : '',
+                  },
+                ]}
+              />
+            </TouchableOpacity>
+          </View>
+          {prescriptionModalVisible && (
+            <>
+              <View style={styles.prescriptioncard}>
+                <View>
+                  <Image source={Images.pdfIcon} style={styles.pdfIcon} />
+                </View>
+                <View style={styles.rightContainer}>
+                  <View>
+                    <Text style={styles.pdfName}>{t('Prescription')}</Text>
+                  </View>
+                  <TouchableOpacity
+                    onPress={() => openInBrowser(item.patientPrescription)}>
+                    <View style={styles.downloadContainer}>
+                      <Image
+                        source={Images.icon_download}
+                        style={styles.downloadIcon}
+                      />
+                    </View>
+                  </TouchableOpacity>
+                </View>
               </View>
-              <Text style={styles.answertext}> {item.answer}</Text>
-            </View>
-          ))}
+            </>
+          )}
+          <View
+            style={[
+              styles.bottomView,
+              {marginBottom: verticalScale(100), marginTop: verticalScale(30)},
+            ]}>
+            {timerShow === false ? (
+              <>
+                <TouchableOpacity
+                  onPress={() => setIsFilterModalVisible(true)}
+                  style={[styles.cancelButton, styles.cancelButton1]}>
+                  <Text style={styles.cancelText}>{t('Cancel')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => {
+                    setIsAboutDoctorModalVisible(true);
+                  }}
+                  style={[styles.rescheduleButton, styles.rescheduleButton1]}>
+                  <Text style={styles.rescheduleText}>
+                    {t('StartConsultation')}
+                  </Text>
+                </TouchableOpacity>
+              </>
+            ) : (
+              <View style={styles.timerContainer}>
+                <AnimatedCircularProgress
+                  size={200}
+                  width={15}
+                  fill={fill}
+                  tintColor={Colors.font_blue}
+                  backgroundColor={Colors.light_gray}>
+                  {() => (
+                    <Text style={{fontSize: 24}}>
+                      {diffInSeconds - secondsPassed}s
+                    </Text>
+                  )}
+                </AnimatedCircularProgress>
+
+                <View style={{marginTop: 30}}>
+                  {isRunning ? (
+                    <View
+                      style={{justifyContent: 'center', alignItems: 'center'}}>
+                      <TouchableOpacity onPress={() =>{ setResumeModalVisible(true),pauseTimer()}}>
+                        <Image
+                          source={Images.endTimer}
+                          style={{
+                            width: horizontalScale(50),
+                            height: verticalScale(50),
+                          }}
+                          resizeMode="contain"
+                        />
+                      </TouchableOpacity>
+                      <Text style={styles.timerText}>{t('Stop')}</Text>
+                    </View>
+                  ) : (
+                    <View
+                      style={{justifyContent: 'center', alignItems: 'center'}}>
+                      <TouchableOpacity onPress={() => startTimer()}>
+                        <Image
+                          source={Images.startTimer}
+                          style={{
+                            width: horizontalScale(50),
+                            height: verticalScale(50),
+                          }}
+                          resizeMode="contain"
+                        />
+                      </TouchableOpacity>
+                      <Text style={styles.timerText}>{t('Start')}</Text>
+                    </View>
+                  )}
+                </View>
+              </View>
+            )}
+          </View>
         </ScrollView>
       </View>
       <Modal
@@ -244,6 +462,58 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
         </View>
       </Modal>
       <Modal
+        visible={resumeModalVisible}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={() => setResumeModalVisible(false)}>
+        <View style={styles.modalContainer}>
+          <TouchableOpacity onPress={() => setResumeModalVisible(false)}>
+            <Image
+              resizeMode="contain"
+              source={Images.crossIcon}
+              style={styles.cross}
+            />
+          </TouchableOpacity>
+          <View style={styles.modalContent}>
+            <Image
+              resizeMode="contain"
+              source={Images.ResumeTimer}
+              style={styles.cancelImage}
+            />
+
+            <Text
+              style={{
+                fontSize: fontScale(29),
+                color: Colors.black,
+                fontFamily: Fonts.Bold,
+                textAlign:"center"
+              }}>
+              {t('EndConsultationPrompt')}
+            </Text>
+            
+          
+           <View style={styles.resumeModalContainer}>
+           
+                <TouchableOpacity
+                  onPress={() => AppointmentDone()}
+                  style={[styles.cancelButton, styles.cancelButton1]}>
+                  <Text style={styles.cancelText}>{t('EndConsultation')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => {
+                    setResumeModalVisible(false),startTimer()
+                  }}
+                  style={[styles.rescheduleButton, styles.rescheduleButton1]}>
+                  <Text style={styles.rescheduleText}>
+                    {t('ResumeConsultation')}
+                  </Text>
+                </TouchableOpacity>
+            
+            </View>
+          </View>
+        </View>
+      </Modal>
+      <Modal
         visible={isAboutDoctorModalVisible}
         transparent={true}
         animationType="slide"
@@ -259,7 +529,7 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
           <View style={styles.modalContent}>
             <Image
               resizeMode="contain"
-              source={Images.doctorrating}
+              source={Images.otpVerification}
               style={styles.cancelImage}
             />
 
@@ -269,7 +539,7 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
                 color: Colors.black,
                 fontFamily: Fonts.Bold,
               }}>
-              {t('CancelAppointments')}
+              {t('OTPVerification')}
             </Text>
             <Text
               style={{
@@ -277,30 +547,35 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
                 color: Colors.black,
                 fontFamily: Fonts.Medium,
                 marginTop: verticalScale(10),
+                alignSelf: 'center',
+                textAlign: 'center',
               }}>
-              {t('CancelAppointments')}
+              {t('Enter4DigitCode')}
             </Text>
-            {/* <Text
-              style={{
-                fontSize: fontScale(14),
-                color: Colors.fontColor,
-                fontFamily: Fonts.Medium,
-                alignSelf: 'flex-start',
-                marginTop: verticalScale(30),
-                marginBottom: verticalScale(10),
-              }}>
-              {LanguageSelected.reasonForCancellation[languageKey]}
-            </Text>
-            <CustomTextInput
-              placeholder={LanguageSelected.enterReason[languageKey]}
-              keyboardType="email-address"
-              onChangeText={text => setReasion(text)}
-              eyeicon={false}
-            /> */}
+            <View style={styles.otpContainer}>
+              {otp.map((digit: any, index: string | number) => (
+                <TextInput
+                  key={index}
+                  ref={(ref: TextInput | null) =>
+                    (inputs.current[index as number] = ref)
+                  }
+                  style={styles.otpInput}
+                  keyboardType="number-pad"
+                  maxLength={1}
+                  value={digit}
+                  onChangeText={(text: any) =>
+                    handleChange(text, index as number)
+                  }
+                  onKeyPress={(e: any) => handleKeyPress(e, index as number)}
+                />
+              ))}
+            </View>
             <AppButton
-              style={{marginTop: verticalScale(70)}}
-              title={t('CancelAppointments')}
-              onPress={() => ''}
+              style={{marginTop: verticalScale(30)}}
+              title={t('StartConsultation')}
+              onPress={() => {
+                setTimerShow(true), setIsAboutDoctorModalVisible(false);
+              }}
             />
           </View>
         </View>

@@ -6,6 +6,7 @@ import {
   verticalMarginScale,
   fontScale,
   radiusScale,
+  horizontalMarginScale,
 } from '../../../utility/DimensionConstant';
 import {Colors, Fonts} from '../../../assets';
 const styles = StyleSheet.create({
@@ -24,6 +25,8 @@ const styles = StyleSheet.create({
     marginTop: verticalMarginScale(10),
     // backgroundColor:"red"
   },
+  timerText: {fontFamily:Fonts.Medium,fontSize:fontScale(14),color:Colors.black},
+  resumeModalContainer:{flexDirection: 'row', marginTop: verticalScale(30),width:"100%",justifyContent:"space-between"},
   headerTxt: {
     color: '#FFFFFF',
     fontSize: fontScale(22),
@@ -36,6 +39,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 40,
     borderTopLeftRadius: 40,
     padding: 20,
+    
   },
   tabsContainer: {
     flexDirection: 'row',
@@ -161,6 +165,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  cancelButton1: {
+    width: horizontalScale(150),
+    height: verticalScale(60),
+    borderRadius: radiusScale(20),
+   
+  },
+  rescheduleButton1: {
+    width: horizontalScale(185),
+    height: verticalScale(60),
+    borderRadius: radiusScale(20),
+   
+  },
   cancelText: {
     fontSize: fontScale(14),
     fontFamily: Fonts.SemiBold,
@@ -210,12 +226,10 @@ const styles = StyleSheet.create({
   },
   otpContainer: {
     flexDirection: 'row',
-    backgroundColor: Colors.upload_background, // Light blue
-    borderRadius: radiusScale(10),
-    paddingHorizontal: horizontalScale(10),
-    paddingVertical: verticalScale(5),
-    alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'space-between',
+    marginTop: verticalMarginScale(20),
+    width:"80%"
+    
   },
   digit: {
     fontSize: fontScale(18),
@@ -289,5 +303,96 @@ const styles = StyleSheet.create({
     color: Colors.font_blue,
     marginTop: verticalScale(10),
   },
+  dropDownIcon:{
+    width: horizontalScale(20),
+    height: verticalScale(20),
+    marginLeft: horizontalScale(10),
+  },
+  qustionopenclose:{
+    flexDirection:"row",
+    justifyContent:"space-between",
+    alignItems:"center",
+    marginVertical: verticalMarginScale(10),
+    paddingRight:horizontalScale(10),
+    marginTop:verticalMarginScale(20),
+  },
+  prescriptioncard: {
+    // width: horizontalScale(393),
+    height: verticalScale(85),
+    borderColor: '#C8E9FF',
+    borderRadius: radiusScale(20),
+    borderWidth: 1,
+    marginVertical: verticalMarginScale(5),
+    flexDirection: 'row',
+    // justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: verticalScale(21),
+    paddingHorizontal: horizontalScale(16),
+  },
+  rightContainer: {
+    width: horizontalScale(250),
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    // backgroundColor:'red',
+  },
+  pdfIcon: {
+    width: horizontalScale(60),
+    height: verticalScale(60),
+    marginRight: horizontalMarginScale(10),
+  },
+  pdfName: {
+    fontFamily: Fonts.Bold,
+    fontSize: fontScale(16),
+    color: '#323232',
+  },
+  dateContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  pdfTime: {
+    fontFamily: Fonts.SemiBold,
+    fontSize: fontScale(12),
+    color: '#323232',
+  },
+  calendarIcon: {
+    width: horizontalScale(12),
+    height: verticalScale(12),
+    marginRight:horizontalMarginScale(5),
+  },
+  downloadContainer: {
+    width: horizontalScale(40),
+    height: verticalScale(40),
+    borderRadius: radiusScale(10),
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  downloadIcon: {
+    width: horizontalScale(50),
+    height: verticalScale(50),
+    borderRadius: radiusScale(10),
+  },
+  otpInput: {
+    width: verticalScale(50),
+    height: verticalScale(55),
+    borderBottomWidth: 1,
+    borderRightWidth:0.5,
+    borderLeftWidth:0.5,
+    borderTopWidth:0.1,
+    borderColor: Colors.gray,
+    textAlign: 'center',
+    fontSize: fontScale(20),
+    borderRadius: radiusScale(10),
+    fontFamily: Fonts.Medium,
+    backgroundColor: Colors.white,
+  },
+  timerContainer:{
+    alignItems:"center",
+    width:"100%",
+    justifyContent:"center",
+    marginTop:verticalMarginScale(20),
+  
+
+  }
 });
 export default styles;

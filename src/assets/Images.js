@@ -22,9 +22,13 @@ export const Images = {
   location_Added: require('./images/location_Added.png'),
   location_Updated: require('./images/location_Updated.png'),
   makepayment: require('./images/makepayment.png'),
+  otpVerification: require('./images/otpVerification.png'),
   back_Icon: require('./icons/Back_Icon.png'),
   // icons
   NoAvailability: require('./icons/NoAvailability.png'),
+  startTimer: require('./icons/startTimer.png'),
+  ResumeTimer: require('./icons/ResumeTimer.png'),
+  endTimer: require('./icons/endTimer.png'),
   icon_copy: require('./icons/icon_copy.png'),
   icon_arrow_back: require('./icons/arrow_back.png'),
   icon_checkbox: require('./icons/checkbox.png'),
@@ -158,4 +162,5 @@ export const Images = {
   checked: require('./icons/checked.png'),
   unchecked: require('./icons/unchecked.png'),
   Address: require('./icons/Frame.png'),
+  pdfIcon: require('./icons/pdfIcon.png'),
 };

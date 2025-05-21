@@ -151,7 +151,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
       slotStartFrom,
     );
     const timeRange = item?.appointmentTime; // assuming "01:00-01:15"
-    const [startTime, endTime] = timeRange.split('-');
+    // const [startTime, endTime] = timeRange.split('-');
     return (
       <View style={styles.card}>
         <View style={styles.topView}>
@@ -176,7 +176,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                 {format(Date.now(), 'yyyy-MM-dd') == item.appointmentDate
                   ? 'Today'
                   : item.appointmentDate}{' '}
-                |
+                
               </Text>
               <Text style={styles.time}> {item.appointmentTime}</Text>
             </View>
@@ -292,7 +292,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                       fontSize: fontScale(12),
                       color: Colors.black,
                     }}>
-                    {startTime}
+                    {item.joiningTime}
                   </Text>
                 </View>
                 <Image
@@ -319,7 +319,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                       fontSize: fontScale(12),
                       color: Colors.black,
                     }}>
-                    {endTime}
+                    {item.endingTime}
                   </Text>
                 </View>
               </View>

@@ -11,6 +11,8 @@ export interface MyAppointmentInterface {
 }
 export interface renderItemInterface {
   item: {
+    endingTime: any;
+    joiningTime: any;
     clinicResponse: any;
     appointmentMode: any;
     patientResponse: any;
