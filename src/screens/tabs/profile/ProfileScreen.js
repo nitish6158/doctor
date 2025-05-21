@@ -73,7 +73,7 @@ const ProfileScreen = (props) => {
         },
         {
             icon: Images.icon_question,
-            label: 'My Questions',
+            label: t('myQuestions'),
             screenName: 'MyquestionsScreen',
             isProtected: true
 
@@ -81,7 +81,7 @@ const ProfileScreen = (props) => {
         },
         {
             icon: Images.icon_rolemanagement,
-            label: 'Set Access',
+            label: t('setAccess'),
             screenName: 'AccessScreen',
             isProtected: true
 
@@ -246,13 +246,13 @@ const ProfileScreen = (props) => {
                             }
                             style={ProfileStyles.profilePic}
                         />
-                        <TouchableOpacity
+                        {/*<TouchableOpacity
                             onPress={handleUploadPicture}
                             style={ProfileStyles.editImageIcon}
 
                         >
                             <Image source={Images.editProfile} style={ProfileStyles.inputIcon} />
-                        </TouchableOpacity>
+                        </TouchableOpacity>*/}
                     </View>
 
                 </ImageBackground>

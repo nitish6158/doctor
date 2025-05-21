@@ -1770,12 +1770,22 @@ EnterConfirmNewPassword: {
   AR: "أدخل تأكيد كلمة المرور الجديدة",
   FN: "Entrez la confirmation du nouveau mot de passe",
 },
-
 Self: {
   EN: 'Self',
   AR: 'ذاتي',
   FN: 'Soi',
 },
+myQuestions: {
+  EN: 'My Questions',
+  AR: 'أسئلتي',
+  FN: 'Mes questions',
+},
+setAccess: {
+  EN: 'Set Access',
+  AR: 'تعيين الوصول',
+  FN: 'Définir l’accès',
+},
+
 
 };
 
