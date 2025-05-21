@@ -51,7 +51,8 @@ import {
     Colors,
     ResponsiveFont,
     Images,
-    opacityOfButton
+    opacityOfButton,
+    WindowWidth as wp,
 } from '../../../assets';
 import { CustomDropdown } from '../../../components/dropdown';
 import DoctorCard from './DoctorCard';
@@ -117,6 +118,14 @@ const MyAgenda = (props) => {
         id: props.GlobalSelectedClinicId || 0,
         clinicName: props.GlobalSelectedClinicName || "",
     })
+
+    const [allClinics, setAllClinics] = useState(
+        [
+            ...(props.userData?.clinicResponseList?.filter(item => item.id !== clinic?.id) || []),
+            { id: 0, clinicName: t('Self') }
+        ]
+    )
+
     const renderPeople = ({ item }) => <DoctorCard item={item} />;
     const updateMarkedDates = (datesArray) => {
         const marked = {};
@@ -192,13 +201,14 @@ const MyAgenda = (props) => {
         props.responseCodeOfBlockAvailabilityByDate,
         props.responseCodeOfBlockAvailabilityByTime,
         props.responseCodeOfEditSlot,
+        props.GlobalSelectedClinicId
     ]);
 
     useEffect(() => {
-        if (!props.individual) {
+        if (props.userData?.clinicResponseList?.length > 0) {
             fetchMyTeam()
         }
-    }, [selectedDateForTeamAvailability, clinicForTeam]);
+    }, [selectedDateForTeamAvailability, clinicForTeam, props.GlobalSelectedClinicId]);
 
     // const handleMonthChange = (month) => {
     //     setCurrentDate(new Date(month.year, month.month - 1));
@@ -355,7 +365,7 @@ const MyAgenda = (props) => {
 
         const formatCreatedByClinic = clinic.id != 0 ? 2 : 0
         const reqParam = {
-            clinicId: clinic.id,
+            clinicId: props.GlobalSelectedClinicId,
             doctorId: props.userId,
             repeatForWeek: isRepeat === 3 ? 1 : 0,
             dateArray: dateArray,
@@ -465,6 +475,7 @@ const MyAgenda = (props) => {
         props.responseCodeOfEditSlot,
         props.responseCodeOfDeleteSlot,
         props.responseCodeOfRestoreDate,
+        props.GlobalSelectedClinicId
 
     ])
 
@@ -596,12 +607,12 @@ const MyAgenda = (props) => {
         React.useCallback(() => {
             // reset all your state here
             resetAgendaScreen();
-            const matchedClinic = props.allClinics?.find(
+            const matchedClinic = props.userData?.clinicResponseList?.find(
                 c => c.id === props.GlobalSelectedClinicId
-              );
-              setClinic(matchedClinic || { id: 0, clinicName: "Self" });
-              setClinicForTeam(matchedClinic || { id: 0, clinicName: "Self" });
-              
+            );
+            setClinic(matchedClinic || { id: 0, clinicName: t('Self') });
+            setClinicForTeam(matchedClinic || { id: 0, clinicName: t('Self') });
+
             // setClinicForTeam(
             //     {
             //         id: props.GlobalSelectedClinicId || 0,
@@ -615,7 +626,7 @@ const MyAgenda = (props) => {
             //     }
             // )
             return () => {
-                
+
             };
         }, [])
     );
@@ -700,7 +711,10 @@ const MyAgenda = (props) => {
                             showsVerticalScrollIndicator={false}
                         >
                             {
-                                !props.individual && !addAvailabilityInProgress &&
+                                props?.userData?.clinicResponseList?.length > 0
+                                && !addAvailabilityInProgress
+                                && props.GlobalSelectedClinicId != 0
+                                &&
                                 <ToggleButton
                                     isActive={isMyAvailabilityTabActive}
                                     onToggle={setIsMyAvailabilityTabActive}
@@ -864,21 +878,27 @@ const MyAgenda = (props) => {
 
                                     {addAvailabilityInProgress &&
                                         <>
-                                            {!props.individual &&
+                                            {props?.userData?.clinicResponseList?.length > 0 &&
 
                                                 <View style={{ width: '100%', alignItems: 'center', marginVertical: '2%' }}>
-                                                    <CustomDropdown
-                                                        heading={t('SelectClinic')}
-                                                        placeholder={clinic?.clinicName || 'Select Clinic'}
+                                                    {/* <CustomDropdown
+                                                        heading={""}
+                                                        placeholder={""}
                                                         selectedValue={clinic}
                                                         onValueChange={setClinic}
-                                                        options={[{ id: 0, clinicName: 'Self' }, ...(props?.allClinics || [])]}
-                                                        width='90%'
+                                                        options={allClinics || []}
+                                                        width={wp * 90 / 100}
                                                         type="clinic"
                                                         key={clinic?.id || 'self'}
-
-                                                    />
-
+                                                        editable={false}
+                                                        iconInable={false}
+                                                    /> */}
+                                                    <View style={AgendaStyles.dropdownButton}>
+                                                        <View style={AgendaStyles.dropsownTextContainer}>
+                                                            <Image source={Images.icon_select_contry_deactive} style={AgendaStyles.icon} />
+                                                            <Text style={AgendaStyles.dropdownText}>{props.GlobalSelectedClinicName}</Text>
+                                                        </View>
+                                                    </View>
                                                 </View>
                                             }
                                             <View style={{ width: '90%', }}>
@@ -1084,10 +1104,10 @@ const MyAgenda = (props) => {
                                             placeholder={clinicForTeam?.clinicName || 'Select Clinic'}
                                             selectedValue={clinicForTeam}
                                             onValueChange={setClinicForTeam}
-                                            options={props?.allClinics || []}
+                                            options={props.userData?.clinicResponseList || []}
                                             width='90%'
                                             type="clinic"
-                                            key={clinicForTeam?.id || 'self'}
+                                            key={clinicForTeam?.id || 0}
                                         />
 
                                     </View>
@@ -1237,9 +1257,6 @@ const mapStateToProps = state => {
     return {
         userId: state.authReducer.userId,
         individual: state.authReducer.individual,
-        // individual: false,
-        // allClinics: localclinic,
-        allClinics: state.getAllClinicReducer.data,
         availabilityAddedData: state.availabilityReducer.data,
         loading: state.availabilityReducer.loading,
         errMsg: state.availabilityReducer.errMsg,
@@ -1257,6 +1274,8 @@ const mapStateToProps = state => {
         teamAvailabilityListData: state.availabilityReducer.teamAvailabilityListData,
         GlobalSelectedClinicId: state.authReducer.selectedClinicId,
         GlobalSelectedClinicName: state.authReducer.selectedClinicName,
+        userData: state.authReducer.userData,
+
     };
 };
 

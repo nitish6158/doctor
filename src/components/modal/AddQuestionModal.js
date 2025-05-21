@@ -27,6 +27,7 @@ const AddQuestionModal = ({
   options,
   setOptions,
   onAddQuestion,
+  isEditMode,
 }) => {
   const handleAddOption = () => {
     if (options.length < 4) {
@@ -46,15 +47,22 @@ const AddQuestionModal = ({
   };
 
   return (
-    <Modal visible={visible} transparent animationType="slide">
+    <Modal
+      visible={visible}
+      transparent
+      animationType="slide"
+      presentationStyle="overFullScreen"
+      statusBarTranslucent={true}
+    >
       <View style={styles.modalOverlay}>
         <Pressable style={styles.closeButton} onPress={onClose}>
           <Image source={Images.icon_cross} style={styles.iconClose} />
         </Pressable>
         <View style={styles.bottomSheet}>
           <ScrollView showsVerticalScrollIndicator={false}>
-            <Text style={styles.modalTitle}>Add New Question</Text>
-
+            <Text style={styles.modalTitle}>
+              {isEditMode ? 'Edit Question' : 'Add New Question'}
+            </Text>
             <Text style={styles.label}>Question</Text>
             <TextInput
               style={styles.inputField}
@@ -102,7 +110,7 @@ const AddQuestionModal = ({
             ))}
 
             <TouchableOpacity onPress={onAddQuestion} style={styles.submitButton}>
-              <Text style={styles.submitButtonText}>Add Question</Text>
+              <Text style={styles.submitButtonText}>{isEditMode ? "Update Question" : "Add Question"}</Text>
             </TouchableOpacity>
           </ScrollView>
         </View>
@@ -173,7 +181,7 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.Regular,
     fontSize: ResponsiveFont(14),
     color: Colors.black,
-    width:'100%',
+    width: '100%',
   },
 
   optionRow: {
@@ -200,7 +208,7 @@ const styles = StyleSheet.create({
     padding: wp * 4 / 100,
     fontFamily: Fonts.Regular,
     fontSize: ResponsiveFont(14),
-    width:'100%',
+    width: '100%',
   },
 
   optionDeleteIcon: {
@@ -225,7 +233,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     alignItems: 'center',
     marginTop: wp * 5 / 100,
-    width:'100%'
+    width: '100%'
   },
 
   submitButtonText: {

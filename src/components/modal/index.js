@@ -12,6 +12,7 @@ import { BlockAvailabilityModal } from "./BlockAvailabilityModal";
 import { Cameragallery } from "./Cameragallery";
 import { MakePaymentModal } from "./MakePaymentModal";
 import { SuccessFailModal } from "./SuccessFailModal";
+import AddQuestionModal from "./AddQuestionModal";
 export {
     SuccessModal,
     LogoutModal,
@@ -27,4 +28,5 @@ export {
     Cameragallery,
     MakePaymentModal,
     SuccessFailModal,
+    AddQuestionModal,
 }

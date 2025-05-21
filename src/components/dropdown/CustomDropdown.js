@@ -25,6 +25,7 @@ export const CustomDropdown = ({
   headingLine = true,
   borderWidth = 1,
   extraStyle,
+  iconInable = true
 }) => {
   const [modalVisible, setModalVisible] = useState(false);
   const getIcons = () => {
@@ -139,7 +140,11 @@ export const CustomDropdown = ({
             </Text>
           }
         </View>
-        {!(type == "phone") && <Image source={Images.icon_dropdown} style={styles.icon2} />}
+        {iconInable && 
+        <>
+          {!(type == "phone") && <Image source={Images.icon_dropdown} style={styles.icon2} />}
+        </>
+        }
       </TouchableOpacity>
       <Modal
         visible={modalVisible}

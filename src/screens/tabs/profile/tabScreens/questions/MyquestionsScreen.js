@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   View,
   Text,
@@ -6,6 +6,7 @@ import {
   FlatList,
   TouchableOpacity,
   ImageBackground,
+  Alert
 } from 'react-native';
 import {
   Images,
@@ -14,16 +15,15 @@ import {
   ResponsiveFont,
   WindowWidth as wp,
 } from '../../../../../assets';
-import {MyquestionsStyles} from './MyquestionsStyles';
+import { MyquestionsStyles } from './MyquestionsStyles';
 import {
   FloatingBackgroundCard,
   ListingCard,
 } from '../../../../../components/card';
-import {useTranslation} from '../../../../../components/customhooks';
-import AddQuestionModal from '../../../../../components/modal/AddQuestionModal';
-import {AvailabilityModal} from '../../../../../components/modal';
-import {AddQuestionerAction} from '../../../../../Redux/actions';
-import {connect} from 'react-redux';
+import { useTranslation } from '../../../../../components/customhooks';
+import { AvailabilityModal, AddQuestionModal, Loader } from '../../../../../components/modal';
+import { AddQuestionerAction, UpdateUserInfo, ClearStatusQuestion } from '../../../../../Redux/actions';
+import { connect } from 'react-redux';
 
 const sampleQuestions = [
   {
@@ -45,40 +45,82 @@ const sampleQuestions = [
 
 const MyquestionsScreen = props => {
   const t = useTranslation();
+  const [isEditMode, setIsEditMode] = useState(false);
+  const [modalType, setModalType] = useState('');
+  const [editingQuestionId, setEditingQuestionId] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [question, setQuestion] = useState('');
   const [options, setOptions] = useState(['', '']);
   const [isSuccessModalVisible, setIsSuccessModalVisible] = useState(false);
-
   const handleAddNewQuestion = () => {
     if (question.trim() && options.filter(o => o.trim()).length >= 2) {
-      const reqParam = {
-        doctorId: props.userId, // From Redux
-        appointmentQuestionList: [
-          {
-            id: 0,
-            questionName: question.trim(),
-            questionDescription: '', // Optional, or add description field in modal
-            optionRequestList: options
-              .filter(o => o.trim())
-              .map(opt => ({
-                id: 0,
-                description: opt.trim(),
-              })),
-          },
-        ],
+      const existingQuestions = props?.userData?.doctorPreAppointment?.questionList || [];
+
+      const updatedQuestion = {
+        id: isEditMode ? editingQuestionId : 0,
+        questionName: question.trim(),
+        questionDescription: '',
+        optionRequestList: options
+          .filter(o => o.trim())
+          .map((opt, index) => ({
+            id: 0, // Let backend assign if new, or track if editing
+            description: opt.trim(),
+          })),
       };
 
-      props.AddQuestionerAction(reqParam);
+      const newQuestionList = isEditMode
+        ? existingQuestions.map(q =>
+          q.id === editingQuestionId ? updatedQuestion : q
+        )
+        : [...existingQuestions, updatedQuestion];
 
-      setIsModalOpen(false);
-      setQuestion('');
-      setOptions(['', '']);
-      setIsSuccessModalVisible(true);
-      setTimeout(() => setIsSuccessModalVisible(false), 1200);
+      const reqParam = {
+        id: props?.userData?.doctorPreAppointment?.id || 0,
+        doctorId: props.userId,
+        appointmentQuestionList: newQuestionList,
+      };
+      if (isEditMode) {
+        setModalType('questionerUpdated');
+      } else {
+        setModalType('questionerAdded');
+      }
+      props.AddQuestionerAction(reqParam);
     } else {
-      alert('Please enter a question and at least 2 options.');
+      Alert.alert('Please enter a question and at least 2 options.');
     }
+  };
+
+
+  const confirmDeleteQuestion = (idToDelete) => {
+    Alert.alert(
+      'Confirm Delete',
+      'Are you sure you want to delete this question?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete',
+          onPress: () => handleDeleteQuestion(idToDelete),
+          style: 'destructive',
+        },
+      ]
+    );
+  };
+
+  const handleDeleteQuestion = (idToDelete) => {
+    const existingQuestions = props?.userData?.doctorPreAppointment?.questionList || [];
+
+    const filteredQuestions = existingQuestions.filter(q => q.id !== idToDelete);
+
+    const reqParam = {
+      id: props?.userData?.doctorPreAppointment?.id || 0,
+      doctorId: props.userId,
+      appointmentQuestionList: filteredQuestions,
+    };
+
+    props.AddQuestionerAction(reqParam);
+    setModalType('questionerDelete'); // New state to track type of action
+    setIsSuccessModalVisible(true);
+    setTimeout(() => setIsSuccessModalVisible(false), 1200);
   };
 
   // const handleAddNewQuestion = () => {
@@ -101,7 +143,7 @@ const MyquestionsScreen = props => {
   //   }
   // };
 
-  const renderQuestionItem = ({item}) => (
+  const renderQuestionItem = ({ item }) => (
     <ListingCard customStyles={MyquestionsStyles.card1}>
       <View style={MyquestionsStyles.questionHeader}>
         <View style={MyquestionsStyles.iconWithText}>
@@ -109,36 +151,70 @@ const MyquestionsScreen = props => {
             source={Images.questionMarkIcon}
             style={MyquestionsStyles.questionIcon}
           />
-          <Text style={MyquestionsStyles.questionText}>{item.question}</Text>
+          <Text style={MyquestionsStyles.questionText}>{item.questionName}</Text>
         </View>
         <View style={MyquestionsStyles.actionIcons}>
-          <TouchableOpacity
-            style={MyquestionsStyles.DeleteButtonContainer}
-            onPress={() => {}}>
-            <Image
-              source={Images.icon_delete}
-              style={MyquestionsStyles.actionIcon}
-              resizeMode="contain"
-            />
-          </TouchableOpacity>
+
           <TouchableOpacity
             style={MyquestionsStyles.ButtonContainer}
-            onPress={() => {}}>
+            onPress={() => {
+              setIsEditMode(true);
+              setIsModalOpen(true);
+              setEditingQuestionId(item.id);
+              setQuestion(item.questionName);
+              setOptions(item.optionRequestList.map(opt => opt.description));
+            }}
+          >
             <Image
               source={Images.edit}
               style={MyquestionsStyles.actionIcon}
               resizeMode="contain"
             />
           </TouchableOpacity>
+
+          {props?.userData?.doctorPreAppointment?.questionList?.length > 1 && (
+            <TouchableOpacity
+              style={MyquestionsStyles.DeleteButtonContainer}
+              onPress={() => confirmDeleteQuestion(item.id)}
+            >
+              <Image
+                source={Images.icon_delete}
+                style={MyquestionsStyles.actionIcon}
+                resizeMode="contain"
+              />
+            </TouchableOpacity>
+          )}
         </View>
       </View>
-      {item.options.map((option, idx) => (
+      {item?.optionRequestList.map((option, idx) => (
         <View key={idx} style={MyquestionsStyles.optionBox}>
-          <Text style={MyquestionsStyles.optionText}>{option}</Text>
+          <Text style={MyquestionsStyles.optionText}>{option?.description}</Text>
         </View>
       ))}
     </ListingCard>
   );
+
+  const updateUserData = useCallback(async () => {
+    await props.UpdateUserInfo(props.userId);
+  }, [props.userId, props.UpdateUserInfo]);
+
+  const clearResponseAtReducer = useCallback(async () => {
+    await props.ClearStatusQuestion();
+  }, [props?.addQuestionerResponseCode]);
+
+  useEffect(() => {
+    if (props?.addQuestionerResponseCode === 200) {
+      updateUserData();
+      clearResponseAtReducer();
+      setIsModalOpen(false);
+      setIsEditMode(false);
+      setEditingQuestionId(null);
+      setQuestion('');
+      setOptions(['', '']);
+      setIsSuccessModalVisible(true);
+      setTimeout(() => setIsSuccessModalVisible(false), 1200);
+    }
+  }, [props?.addQuestionerResponseCode]);
 
   return (
     <ImageBackground
@@ -158,33 +234,45 @@ const MyquestionsScreen = props => {
 
       <View style={MyquestionsStyles.bottomView}>
         <FloatingBackgroundCard>
-          <View style={MyquestionsStyles.cardWrapper}>
-            <Text style={MyquestionsStyles.sectionTitle}>
-              My Questions ({sampleQuestions.length}/4)
-            </Text>
-            <FlatList
-              data={sampleQuestions}
-              keyExtractor={item => item.id}
-              renderItem={renderQuestionItem}
-              showsVerticalScrollIndicator={false}
-              contentContainerStyle={{paddingBottom: (wp * 40) / 100}}
-            />
-          </View>
-          <TouchableOpacity
-            style={MyquestionsStyles.addButton}
-            onPress={() => {
-              setIsModalOpen(true);
-              setQuestion('');
-              setOptions(['', '']);
-            }}>
-            <Text style={MyquestionsStyles.addButtonText}>
-              Add New Question
-            </Text>
-          </TouchableOpacity>
+          {
+            props.userData?.isQuestionAdded == 0
+              || props?.userData?.doctorPreAppointment?.questionList?.length == 0
+              ?
+              <Image
+                source={Images.nodatafound}
+                style={MyquestionsStyles.matchingIcon}
+              />
+              :
+              <View style={MyquestionsStyles.cardWrapper}>
+                <Text style={MyquestionsStyles.sectionTitle}>
+                  My Questions ({props?.userData?.doctorPreAppointment?.questionList?.length}/4)
+                </Text>
+                <FlatList
+                  data={props?.userData?.doctorPreAppointment?.questionList}
+                  keyExtractor={item => item.id}
+                  renderItem={renderQuestionItem}
+                  showsVerticalScrollIndicator={false}
+                  contentContainerStyle={{ paddingBottom: (wp * 40) / 100, }}
+                />
+              </View>
+          }
+          {(props?.userData?.doctorPreAppointment?.questionList?.length < 4 || props?.userData?.isQuestionAdded == 0)
+            &&
+            <TouchableOpacity
+              style={MyquestionsStyles.addButton}
+              onPress={() => {
+                setIsModalOpen(true);
+                setQuestion('');
+                setOptions(['', '']);
+              }}>
+              <Text style={MyquestionsStyles.addButtonText}>
+                Add New Question
+              </Text>
+            </TouchableOpacity>
+          }
         </FloatingBackgroundCard>
       </View>
 
-      {/* Add Question Modal */}
       <AddQuestionModal
         visible={isModalOpen}
         onClose={() => setIsModalOpen(false)}
@@ -194,15 +282,25 @@ const MyquestionsScreen = props => {
         setOptions={setOptions}
         onAddQuestion={handleAddNewQuestion}
         loading={props.loading}
+        isEditMode={isEditMode}
       />
       <AvailabilityModal
-        heading={'Question Added'}
+        heading={
+          modalType === "questionerUpdated"
+            ? "Question Updated"
+            : modalType === "questionerDelete"
+              ? "Question Deleted"
+              : "Question Added"
+        }
         isModalOpen={isSuccessModalVisible}
-        onClose={() => {
-          setIsSuccessModalVisible(false);
-        }}
-        type={'questionerAdded'}
+        onClose={() => setIsSuccessModalVisible(false)}
+        type={modalType}
       />
+
+      <Loader
+        visible={props.loading}
+      />
+
     </ImageBackground>
   );
 };
@@ -210,8 +308,9 @@ const MyquestionsScreen = props => {
 const mapStateToProps = state => {
   return {
     userId: state.authReducer.userId,
+    userData: state.authReducer.userData,
     loading: state.questionerReducer.loading,
-    addQuestionerResponseCode:state.questionerReducer.addQuestionerResponseCode,
+    addQuestionerResponseCode: state.questionerReducer.addQuestionerResponseCode,
     addQuestionerData: state.questionerReducer.addQuestionerData,
     errMsg: state.questionerReducer.errMsg,
   };
@@ -219,5 +318,10 @@ const mapStateToProps = state => {
 
 const mapDispatchToProps = {
   AddQuestionerAction,
+  UpdateUserInfo,
+  ClearStatusQuestion,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(MyquestionsScreen);
+
+
+

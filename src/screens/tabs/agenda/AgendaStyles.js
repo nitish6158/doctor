@@ -116,8 +116,11 @@ export const AgendaStyles = StyleSheet.create({
         justifyContent: 'center'
     },
     doctorImage: {
-        width: wp * 15 / 100,
-        height: wp * 15 / 100,
+        width: wp * 12 / 100,
+        height: wp * 12 / 100,
+        borderRadius:wp*15/100,
+        borderWidth:wp*0.5/100,
+        borderColor:Colors.blue,
         resizeMode: 'contain'
     },
     textContainer: {
@@ -137,14 +140,14 @@ export const AgendaStyles = StyleSheet.create({
     addressContainer5: {
         flexDirection: 'row',
         width: '100%',
-        alignItems:'center'
+        alignItems: 'center'
     },
     dotContainer: {
         flexDirection: 'row',
         width: '25%',
-        alignItems:'center',
-        marginLeft:'10%',
-        justifyContent:'space-between'
+        alignItems: 'center',
+        marginLeft: '10%',
+        justifyContent: 'space-between'
     },
     addressContainer2: {
         flexDirection: 'row',
@@ -166,7 +169,7 @@ export const AgendaStyles = StyleSheet.create({
     },
     dotName: {
         fontSize: ResponsiveFont(14),
-        fontFamily: Fonts.SemiBold  ,
+        fontFamily: Fonts.SemiBold,
         color: Colors.light_gray2,
         // width: '90%',
         // margin: '1%'
@@ -181,7 +184,7 @@ export const AgendaStyles = StyleSheet.create({
     mapStyle3: {
         width: (wp * 3.5) / 100,
         height: (wp * 3.5) / 100,
-       
+
         // marginHorizontal: '1%',
         // marginTop: '1.8%'
     },
@@ -256,7 +259,7 @@ export const AgendaStyles = StyleSheet.create({
         borderRadius: (wp * 2) / 100,
         backgroundColor: Colors.shadowBlue,
         margin: '1%',
-        borderWidth : 1,
+        borderWidth: 1,
     },
     tabText: {
         fontFamily: Fonts.SemiBold,
@@ -341,7 +344,7 @@ export const AgendaStyles = StyleSheet.create({
 
     },
     iconStyle: {
-        width: wp * 4/ 100,
+        width: wp * 4 / 100,
         height: wp * 4 / 100,
         resizeMode: 'contain'
     },
@@ -446,7 +449,7 @@ export const AgendaStyles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'flex-start',
         // padding: '3%'
-        backgroundColor:'red'
+        backgroundColor: 'red'
     },
     slotContainer: {
         width: '100%',
@@ -546,6 +549,41 @@ export const AgendaStyles = StyleSheet.create({
         // paddingVertical: '2%',
 
     },
+    dropdownButton: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        paddingHorizontal: wp * 2.5 / 100,
+        marginVertical: hp * 0.5 / 100,
+        backgroundColor: 'red',
+        width: wp * 90 / 100,
+        height: hp * 0.07,
+        borderRadius: 16,
+        backgroundColor: Colors.white,
+        borderColor: Colors.borderColor2,
+        borderWidth: 1,
+
+    },
+    dropdownText: {
+        fontFamily: Fonts.Regular,
+        fontSize: ResponsiveFont(14),
+        marginLeft: '7%'
+    },
+    icon: {
+        width: (wp * 5) / 100,
+        height: (wp * 5) / 100,
+        resizeMode: 'contain',
+    },
+    icon2: {
+        width: (wp * 4) / 100,
+        height: (wp * 4) / 100,
+        resizeMode: 'contain',
+    },
+    dropsownTextContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        width: '60%',
+    },
     startEndDateContainer: {
         flexDirection: "row",
         justifyContent: 'space-between',
@@ -584,14 +622,14 @@ export const AgendaStyles = StyleSheet.create({
         color: Colors.black,
         textAlign: 'center'
     },
-    restoreDate:{
-        width:'40%',
-        backgroundColor:Colors.lightblue3,
-        borderRadius:wp*15/100,
-        paddingVertical:wp*2/100,
-        marginVertical:'1%'
+    restoreDate: {
+        width: '40%',
+        backgroundColor: Colors.lightblue3,
+        borderRadius: wp * 15 / 100,
+        paddingVertical: wp * 2 / 100,
+        marginVertical: '1%'
     },
-    restoreTextdate:{
+    restoreTextdate: {
         fontFamily: Fonts.SemiBold,
         fontSize: ResponsiveFont(16),
         color: Colors.blue,

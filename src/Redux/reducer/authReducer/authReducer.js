@@ -96,7 +96,8 @@ const authReducer = (state = initialState, action) => {
         specialization: action?.payload?.data?.specialization,
         cv: action?.payload?.data?.cv,
         userType: action?.payload?.data?.userType,
-        isJobAdded: action?.payload?.data?.isJobAdded
+        isJobAdded: action?.payload?.data?.isJobAdded,
+        profileImageUrl: action?.payload?.data?.image,
       });
     case AUTH.UPDATE_ACCOUNT_FAIL:
       return Object.assign({}, state, {
@@ -132,8 +133,9 @@ const authReducer = (state = initialState, action) => {
         specialization: action?.payload?.data?.specialization,
         cv: action?.payload?.data?.cv,
         userType: action?.payload?.data?.userType,
-        isJobAdded: action?.payload?.data?.isJobAdded
+        isJobAdded: action?.payload?.data?.isJobAdded,
 
+        profileImageUrl: action?.payload?.data?.image,
 
       });
     case AUTH.LOGIN_FAIL:
@@ -173,7 +175,7 @@ const authReducer = (state = initialState, action) => {
         specialization: action?.payload?.data?.specialization,
         cv: action?.payload?.data?.cv,
         userType: action?.payload?.data?.userType,
-
+        profileImageUrl: action?.payload?.data?.image,
       });
     case AUTH.SIGNUP_FAIL:
       return Object.assign({}, state, {
@@ -211,6 +213,8 @@ const authReducer = (state = initialState, action) => {
         isJobAdded: null,
         selectedClinicId: 0,
         selectedClinicName: 'self',
+        profileImageUrl: null,
+
       });
 
     case AUTH.UPDATE_USER_REQUEST:
@@ -238,6 +242,7 @@ const authReducer = (state = initialState, action) => {
         specialization: action?.payload?.data?.specialization,
         cv: action?.payload?.data?.cv,
         userType: action?.payload?.data?.userType,
+        profileImageUrl: action?.payload?.data?.image,
       });
     case AUTH.UPDATE_USER_FAIL:
       return Object.assign({}, state, {
@@ -263,7 +268,6 @@ const authReducer = (state = initialState, action) => {
         userId: action?.payload?.data?.id,
         email: action?.payload?.data?.email,
         userType: action?.payload?.data?.userType,
-
       });
     case AUTH.CHANGE_PASSWORD_FAIL:
       return Object.assign({}, state, {
