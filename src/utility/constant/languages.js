@@ -1770,7 +1770,6 @@ EnterConfirmNewPassword: {
   AR: "أدخل تأكيد كلمة المرور الجديدة",
   FN: "Entrez la confirmation du nouveau mot de passe",
 },
-
 Self: {
   EN: 'Self',
   AR: 'ذاتي',
@@ -1866,5 +1865,17 @@ AddPrescription: {
   AR: 'إضافة وصفة طبية',
   FN: 'Ajouter une ordonnance',
 },
+myQuestions: {
+  EN: 'My Questions',
+  AR: 'أسئلتي',
+  FN: 'Mes questions',
+},
+setAccess: {
+  EN: 'Set Access',
+  AR: 'تعيين الوصول',
+  FN: 'Définir l’accès',
+},
+
+
 };
 
