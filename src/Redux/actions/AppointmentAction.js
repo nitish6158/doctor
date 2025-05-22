@@ -88,6 +88,51 @@ export const AddPrescription = reqParam => {
     }
   };
 };
+export const VerifyingOtpDoctor = reqParam => {
+  console.log('reqParam ', reqParam);
+  return async (dispatch, getState) => {
+    dispatch({type: APPOINTMENT.OTP_VERIFY_REQUEST});
+
+    const method = API_METHODS.POST;
+    const endPoint = BASE_URL + END_POINT.doctorVerifyingOtp;
+    try {
+      const response = await ApiHandler({endPoint, method, reqParam});
+      console.log('check ', response);
+      if (response?.data?.status === 200) {
+        if (response.data?.data) {
+          dispatch({
+            type: APPOINTMENT.OTP_VERIFY_SUCCESS,
+            payload: response.data,
+          });
+          Alert.alert('Success', response.data?.message);
+        } else {
+          dispatch({
+            type: APPOINTMENT.OTP_VERIFY_FAIL,
+            payload: response.data,
+          });
+          Alert.alert('Error', response.data?.message);
+        }
+      } else {
+        dispatch({
+          type: APPOINTMENT.OTP_VERIFY_FAIL,
+          payload: response.data,
+        });
+        Alert.alert('Error', response.data?.message);
+      }
+    } catch (err) {
+      if (err.response?.status === 401) {
+        dispatch({
+          type: APPOINTMENT.OTP_VERIFY_FAIL,
+          payload: err.response.data,
+        });
+        Alert.alert('Error', err?.message);
+      } else {
+        dispatch({type: APPOINTMENT.OTP_VERIFY_FAIL, payload: err});
+        Alert.alert('Error', err?.message);
+      }
+    }
+  };
+};
 export const AppointmentStatusChange = reqParam => {
   console.log('check ', reqParam);
   return async (dispatch, getState) => {
@@ -104,6 +149,8 @@ export const AppointmentStatusChange = reqParam => {
           type: APPOINTMENT.STATUS_APPOINTMENT_SUCCESS,
           payload: response.data?.message,
         });
+      
+
       } else {
         dispatch({
           type: APPOINTMENT.STATUS_APPOINTMENT_FAIL,

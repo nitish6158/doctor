@@ -5,7 +5,8 @@ const initialState = {
   errMsg: null,
   loading: false,
  appointmentListData:null,
- appointmentStatusData:null
+ appointmentStatusData:null,
+ OtpVerify:null
 }
 
 const appointmentReducer = (state = initialState, action) => {
@@ -47,27 +48,54 @@ const appointmentReducer = (state = initialState, action) => {
       });
     case APPOINTMENT.STATUS_APPOINTMENT_FAIL:
       return Object.assign({}, state, {
-        appointmentStatusData:null,
+        // appointmentStatusData:null,
         errMsg: action?.payload?.message,
         loading: false,
       
       });
-    case APPOINTMENT.ADD_PRESCRIPTION_REQUEST:
+      case APPOINTMENT.ADD_PRESCRIPTION_REQUEST:
+        return Object.assign({}, state, {
+         
+          loading: true,
+         
+        });
+      case APPOINTMENT.ADD_PRESCRIPTION_SUCCESS:
+        return Object.assign({}, state, {
+        
+          loading: false,
+         
+        });
+      case APPOINTMENT.ADD_PRESCRIPTION_FAIL:
+        return Object.assign({}, state, {
+          
+          loading: false,
+        
+        });
+    case APPOINTMENT.OTP_VERIFY_REQUEST:
       return Object.assign({}, state, {
        
         loading: true,
        
       });
-    case APPOINTMENT.ADD_PRESCRIPTION_SUCCESS:
+    case APPOINTMENT.OTP_VERIFY_SUCCESS:
       return Object.assign({}, state, {
       
         loading: false,
+        OtpVerify: action?.payload,
        
       });
-    case APPOINTMENT.ADD_PRESCRIPTION_FAIL:
+    case APPOINTMENT.OTP_VERIFY_FAIL:
       return Object.assign({}, state, {
         
         loading: false,
+      
+      });
+    case APPOINTMENT.STATUS_CLEAR:
+      return Object.assign({}, state, {
+        
+         appointmentStatusData:null,
+         errMsg: null,
+         loading: false,
       
       });
 

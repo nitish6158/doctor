@@ -11,6 +11,7 @@ import {
   FlatList,
   Animated,
   Modal,
+  Alert,
 } from 'react-native';
 import {
   MyAppointmentInterface,
@@ -70,11 +71,11 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
     },
     {
       label: t('CancelledByMe'),
-      status: 4,
+      status: 5,
     },
     {
       label: t('CancelledByPatient'),
-      status: 5,
+      status: 4,
     },
   ];
 
@@ -83,6 +84,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
   const [selectedTab, setSelectedTab] = useState<string>(tabs[0].label);
   const [selectedStatus, setSelectedStatus] = useState<number>(tabs[0].status);
   const [mediamodal, setmediamodal] = useState(false);
+  const [itemid, setItemid] = useState('');
   const [data, setData] = useState({
     clinicId: 0,
     doctorId: 0,
@@ -176,7 +178,6 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                 {format(Date.now(), 'yyyy-MM-dd') == item.appointmentDate
                   ? 'Today'
                   : item.appointmentDate}{' '}
-                
               </Text>
               <Text style={styles.time}> {item.appointmentTime}</Text>
             </View>
@@ -208,7 +209,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                     </TouchableOpacity>
                     <TouchableOpacity
                       onPress={() => {
-                        AppointmentStatus(item.id);
+                        AppointmentStatus(item.id,2);
                       }}
                       style={styles.rescheduleButton}>
                       <Text style={styles.rescheduleText}>{t('Join')}</Text>
@@ -217,7 +218,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                 ) : (
                   <>
                     <TouchableOpacity
-                      onPress={() => setIsFilterModalVisible(true)}
+                      onPress={() =>{ setIsFilterModalVisible(true),setItemid(item.id)}}
                       style={styles.cancelButton}>
                       <Text style={styles.cancelText}>{t('Cancel')}</Text>
                     </TouchableOpacity>
@@ -324,12 +325,112 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                 </View>
               </View>
               <TouchableOpacity
-                onPress={() => {setmediamodal(true),setData({
-                  clinicId: item.clinicResponse?.id,
-                  doctorId: item?.doctorResponse?.id,
-                  patientId: item?.patientResponse?.id,
-                  appointmentId: item.id,
-                })}}
+                onPress={() => {
+                  setmediamodal(true),
+                    setData({
+                      clinicId: item.clinicResponse?.id,
+                      doctorId: item?.doctorResponse?.id,
+                      patientId: item?.patientResponse?.id,
+                      appointmentId: item.id,
+                    });
+                }}
+                style={{
+                  backgroundColor: Colors.font_blue,
+                  paddingHorizontal: 10,
+                  height: verticalScale(50),
+                  borderRadius: radiusScale(10),
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '45%',
+                }}>
+                <Text
+                  style={{
+                    color: Colors.white,
+                    fontFamily: Fonts.Medium,
+                    fontSize: fontScale(12),
+                  }}>
+                  {t('AddPrescription')}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </>
+        )}
+        {selectedStatus == 5 && (
+          <>
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                width: '100%',
+              }}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  paddingHorizontal: 10,
+                  borderWidth: 0.5,
+                  borderColor: Colors.borderColor,
+                  height: verticalScale(50),
+                  borderRadius: radiusScale(10),
+                }}>
+                <View style={{alignItems: 'center'}}>
+                  <Text
+                    style={{
+                      fontFamily: Fonts.Regular,
+                      fontSize: fontScale(8),
+                      color: Colors.black,
+                    }}>
+                    {t('StartTime')}
+                  </Text>
+                  <Text
+                    style={{
+                      fontFamily: Fonts.Regular,
+                      fontSize: fontScale(12),
+                      color: Colors.black,
+                    }}>
+                    {item.joiningTime}
+                  </Text>
+                </View>
+                <Image
+                  source={Images.blueArrowhorizontol}
+                  resizeMode="contain"
+                  style={{
+                    width: horizontalScale(25),
+                    height: verticalScale(25),
+                    marginHorizontal: horizontalScale(10),
+                  }}
+                />
+                <View style={{alignItems: 'center'}}>
+                  <Text
+                    style={{
+                      fontFamily: Fonts.Regular,
+                      fontSize: fontScale(8),
+                      color: Colors.black,
+                    }}>
+                    {t('EndTime')}
+                  </Text>
+                  <Text
+                    style={{
+                      fontFamily: Fonts.Regular,
+                      fontSize: fontScale(12),
+                      color: Colors.black,
+                    }}>
+                    {item.endingTime}
+                  </Text>
+                </View>
+              </View>
+              <TouchableOpacity
+                onPress={() => {
+                  setmediamodal(true),
+                    setData({
+                      clinicId: item.clinicResponse?.id,
+                      doctorId: item?.doctorResponse?.id,
+                      patientId: item?.patientResponse?.id,
+                      appointmentId: item.id,
+                    });
+                }}
                 style={{
                   backgroundColor: Colors.font_blue,
                   paddingHorizontal: 10,
@@ -378,15 +479,22 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
 
     props.AppointmentData(data);
   };
-  const AppointmentStatus = (id: string) => {
+  const AppointmentStatus = (id: string,status:any) => {
+      if (status == 5 && reasion == '') {
+          Alert.alert('Please enter reason for cancellation');
+          return false
+        }
+        setIsFilterModalVisible(false)
     const data = {
       id: id,
-      status: 2,
+      status: status,
+      reason: reasion? reasion : '',
     };
 
     props.AppointmentStatusChange(data);
+    setReasion('');
   };
-  const AddPrescriptionFile = () => {};
+  
   useEffect(() => {
     getAllAppointment();
   }, [props.appointmentStatusData]);
@@ -396,7 +504,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
   };
   useEffect(() => {
     if (uploadPicMRN) {
-    Prescription();
+      Prescription();
     }
   }, [uploadPicMRN]);
   const Prescription = () => {
@@ -408,7 +516,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
         patientId: data.patientId,
         appointmentId: data.appointmentId,
         patientPrescription: '',
-        doctorPrescription:uploadPicMRN ,
+        doctorPrescription: uploadPicMRN,
       };
       props.AddPrescription(requiredata);
     }
@@ -461,9 +569,9 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
         visible={isFilterModalVisible}
         transparent={true}
         animationType="slide"
-        onRequestClose={() => setIsFilterModalVisible(false)}>
+        onRequestClose={() =>{ setIsFilterModalVisible(false),setReasion('');}}>
         <View style={styles.modalContainer}>
-          <TouchableOpacity onPress={() => setIsFilterModalVisible(false)}>
+          <TouchableOpacity onPress={() =>{ setIsFilterModalVisible(false),setReasion('');}}>
             <Image
               resizeMode="contain"
               source={Images.crossIcon}
@@ -518,7 +626,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
             <AppButton
               style={{marginTop: verticalScale(70)}}
               title={t('CancelAppointments')}
-              onPress={() => ''}
+              onPress={() => AppointmentStatus(itemid,5)}
             />
           </View>
         </View>

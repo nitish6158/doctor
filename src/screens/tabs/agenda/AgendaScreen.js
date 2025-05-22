@@ -115,13 +115,13 @@ const MyAgenda = (props) => {
         clinicName: props.GlobalSelectedClinicName || "",
     })
     const [clinicForTeam, setClinicForTeam] = useState({
-        id: props.GlobalSelectedClinicId || 0,
-        clinicName: props.GlobalSelectedClinicName || "",
+        id: props?.GlobalSelectedClinicId || 0,
+        clinicName: props?.GlobalSelectedClinicName || "",
     })
 
     const [allClinics, setAllClinics] = useState(
         [
-            ...(props.userData?.clinicResponseList?.filter(item => item.id !== clinic?.id) || []),
+            ...(props.userData?.clinicResponseList?.filter(item => item?.id !== clinic?.id) || []),
             { id: 0, clinicName: t('Self') }
         ]
     )
@@ -608,7 +608,7 @@ const MyAgenda = (props) => {
             // reset all your state here
             resetAgendaScreen();
             const matchedClinic = props.userData?.clinicResponseList?.find(
-                c => c.id === props.GlobalSelectedClinicId
+                c => c?.id === props?.GlobalSelectedClinicId
             );
             setClinic(matchedClinic || { id: 0, clinicName: t('Self') });
             setClinicForTeam(matchedClinic || { id: 0, clinicName: t('Self') });

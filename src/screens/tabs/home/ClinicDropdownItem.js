@@ -13,17 +13,17 @@ const ClinicDropdownItem = ({
   setMenuVisible,
   setGlobalClinicId,
 }) => {
-  if (item.id === selectedClinicId) {
+  if (item?.id === selectedClinicId) {
     return null;
   }
 
   const handlePress = () => {
-    setSelectedClinicId(item.id);
-    setSelectedClinicName(item.clinicName);
+    setSelectedClinicId(item?.id);
+    setSelectedClinicName(item?.clinicName);
     setMenuVisible(false);
     setGlobalClinicId({
-      ClinicId: item.id,
-      ClinicName: item.clinicName,
+      ClinicId: item?.id,
+      ClinicName: item?.clinicName,
     });
   };
 
@@ -47,7 +47,7 @@ const ClinicDropdownItem = ({
           style={HomeStyles.iconStyle2}
         />
         <Text style={HomeStyles.speciality5}>
-          {item.clinicName}
+          {item?.clinicName}
         </Text>
       </View>
     </TouchableOpacity>

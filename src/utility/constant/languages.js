@@ -1915,4 +1915,9 @@ export const Languages = {
     AR: 'استئناف الاستشارة',
     FN: 'Reprendre la consultation',
   },
+  CancellationReason: {
+    EN: 'Cancellation Reason',
+    AR: 'سبب الإلغاء',
+    FN: 'Raison de l\'annulation',
+  },
 };

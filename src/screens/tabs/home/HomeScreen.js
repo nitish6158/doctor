@@ -81,7 +81,7 @@ const HomeScreen = (props) => {
 
     const [allClinics, setAllClinics] = useState(
         [
-            ...(props.userData?.clinicResponseList?.filter(item => item.id !== selectedClinicId) || []),
+            ...(props.userData?.clinicResponseList?.filter(item => item?.id !== selectedClinicId) || []),
             { id: 0, clinicName: t('Self') }
         ]
     )
@@ -210,8 +210,8 @@ const HomeScreen = (props) => {
     useEffect(() => {
         if (props?.userData?.clinicResponseList?.length > 0) {
             setGlobalClinicId({
-                ClinicId: props?.userData?.clinicResponseList?.[0].id,
-                ClinicName: props?.userData?.clinicResponseList?.[0].clinicName,
+                ClinicId: props?.userData?.clinicResponseList?.[0]?.id,
+                ClinicName: props?.userData?.clinicResponseList?.[0]?.clinicName,
             })
             getConsultationCounts()
         }
@@ -544,9 +544,9 @@ const HomeScreen = (props) => {
                     <View style={HomeStyles.cardView}>
                         <FlatList
                             data={
-                                [{ id: 0, clinicName: 'Self' }, ...(props.userData?.clinicResponseList?.filter(item => item.id !== selectedClinicId) || [])]
+                                [{ id: 0, clinicName: 'Self' }, ...(props.userData?.clinicResponseList?.filter(item => item?.id !== selectedClinicId) || [])]
                             }
-                            keyExtractor={(item) => item.id.toString()}
+                            keyExtractor={(item) => item?.id.toString()}
                             renderItem={renderClinicName}
                             showsVerticalScrollIndicator={false}
                             scrollEnabled={false}

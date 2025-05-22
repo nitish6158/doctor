@@ -1,6 +1,8 @@
 export interface MyAppointmentInterface {
+  OtpVerify: any;
+  VerifyingOtpDoctor(data: { appointmentId: any; otp: string[]; }): unknown;
   AddPrescription: any;
-  appointmentStatusData: unknown;
+  appointmentStatusData: any;
   AppointmentStatusChange(data: { id: any; status: number; }): unknown;
   route: any;
   AppointmentData(data: { pageIndex: number; pageSize: number; status: number; doctorId: number; patientId: any; clinicId: number; type: string; }): unknown;

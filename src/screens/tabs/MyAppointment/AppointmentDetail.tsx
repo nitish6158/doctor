@@ -15,6 +15,7 @@ import {
   TextInput,
   NativeSyntheticEvent,
   TextInputKeyPressEventData,
+  Alert,
 } from 'react-native';
 import {
   MyAppointmentInterface,
@@ -37,16 +38,21 @@ import AppButton from '../../../components/CustomButton';
 import {useTranslation} from '../../../components/customhooks';
 import {Loader} from '../../../components/modal';
 import moment from 'moment';
-import {connect} from 'react-redux';
+import {connect, useDispatch} from 'react-redux';
 import {AppointmentData} from '../../../Redux/actions';
-import {FILE_BASE_URL} from '../../../Redux/config';
-
+import {APPOINTMENT, FILE_BASE_URL} from '../../../Redux/config';
+import {
+  AppointmentStatusChange,
+  VerifyingOtpDoctor,
+} from '../../../Redux/actions/AppointmentAction';
+import {Dispatch} from 'react';
 const SESSION_ID =
   '1_MX5hYjMyN2YyZS1hODZlLTRhMDQtYmZjZC0wYWM0MWM0MzFhZDJ-fjE3MjI5NDQ2Mjk4MDB-VDllWVdGOGRtUnZ2emlRcnhZMHhqcENWfn5-';
 const TOKEN =
   'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBsaWNhdGlvbl9pZCI6ImFiMzI3ZjJlLWE4NmUtNGEwNC1iZmNkLTBhYzQxYzQzMWFkMiIsImV4cCI6MTcyMzAzMTAzMiwicm9sZSI6InB1Ymxpc2hlciIsInNlc3Npb25faWQiOiIxX01YNWhZak15TjJZeVpTMWhPRFpsTFRSaE1EUXRZbVpqWkMwd1lXTTBNV00wTXpGaFpESi1makUzTWpJNU5EUTJNams0TURCLVZEbGxXVmRHT0dSdFVuWjJlbWxSY25oWk1IaHFjRU5XZm41LSIsInNjb3BlIjoic2Vzc2lvbi5jb25uZWN0IiwiaWF0IjoxNzIyOTQ0NjMyLCJqdGkiOiJmZDFmM2Y3ZC00NDZhLTQ4ZDItOGI0YS1hODI5NmU5ZjMwNjcifQ.sOmLd6htQW5s2EvBB59XQ55OB4gI2lAB4_StBu4t7SxIK2_YQ5v4dv6WQYrC0nTkxeQeS51QnCsKcoVjBF6n1gXgS9uFg3Im2vQf-MoNyAGHouf-XWC5cgwsw-M1z_S1Nnxt-PsbaYkbV2rj1DnqkSlZvWheUYJYldkvu0zJkP8j_9p7P3WQ1JwfLfmRrjyGJiTHaO3wCVWOxOIpj6WFEdIvdyN16aH6UMqozHfzjvUCsfeW-TwbmbCmsddVO6kVkaZ82R6Fb7jx7U6e-P3JBPULsnoZj17qRq-9piUnYHBpRB5gd68eKqJPk1TB-OV5psi3YWW1ra3pW8pa7vtb9g';
 
 const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
+  const dispatch = useDispatch();
   const t = useTranslation();
   const item = props?.route?.params?.item;
   //   const styles = FirstScreenStyle();
@@ -165,12 +171,58 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
 
   const fill = (secondsPassed / 900) * 100;
   const AppointmentDone = () => {
+    if (props.appointmentStatusData == 'Completed') {
+      setPrescriptionModalVisible(false);
+      setTimeout(() => {
+        Alert.alert('Success', props.appointmentStatusData);
+        props.navigation.goBack();
+        dispatch({
+          type: APPOINTMENT.STATUS_CLEAR,
+        });
+      }, 10);
+    }
+    if (props.appointmentStatusData == 'Cancelled by Doctor') {
+      setIsAboutDoctorModalVisible(false);
+      setTimeout(() => {
+        Alert.alert('Success', props.appointmentStatusData);
+        props.navigation.goBack();
+        dispatch({
+          type: APPOINTMENT.STATUS_CLEAR,
+        });
+      }, 10);
+    }
+  };
+  const AppointmentStatus = (id: string,status:any) => {
+    if (status == 5 && reasion == '') {
+      Alert.alert('Please enter reason for cancellation');
+      return false
+    }
+    const data = {
+      id: id,
+      status: status,
+      reason:status==5?reasion:'', 
+    };
 
-    setPrescriptionModalVisible(false);
+    props.AppointmentStatusChange(data);
+  };
+  useEffect(() => {
+    AppointmentDone();
+  }, [props.appointmentStatusData]);
+  const VerifyingOtp = () => {
+    setIsAboutDoctorModalVisible(false);
+    const data = {
+      appointmentId: item.id,
+      otp: otp,
+    };
     setTimeout(() => {
-      props.navigation.goBack()
+      props.VerifyingOtpDoctor(data);
     }, 10);
-   }
+  };
+  useEffect(() => {
+    if (props.OtpVerify?.status == 200) {
+      setTimerShow(true);
+    }
+  }, [props.OtpVerify]);
   return (
     <ImageBackground source={Images.backgroundImage} style={styles.bg}>
       <View style={styles.mainContainer}>
@@ -264,7 +316,7 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
           </View>
           {questionModalVisible && (
             <>
-              {tabs.map((item, index) => (
+              {item.questionOptionResponseList.map((item: any, index: any) => (
                 <View style={styles.questioncard} key={index}>
                   <View style={{flexDirection: 'row', alignItems: 'center'}}>
                     <View style={styles.indexview}>
@@ -272,7 +324,7 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
                     </View>
                     <Text style={styles.questiontext}>{item.question}</Text>
                   </View>
-                  <Text style={styles.answertext}> {item.answer}</Text>
+                  <Text style={styles.answertext}> {item.option}</Text>
                 </View>
               ))}
             </>
@@ -361,7 +413,10 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
                   {isRunning ? (
                     <View
                       style={{justifyContent: 'center', alignItems: 'center'}}>
-                      <TouchableOpacity onPress={() =>{ setResumeModalVisible(true),pauseTimer()}}>
+                      <TouchableOpacity
+                        onPress={() => {
+                          setResumeModalVisible(true), pauseTimer();
+                        }}>
                         <Image
                           source={Images.endTimer}
                           style={{
@@ -456,7 +511,7 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
             <AppButton
               style={{marginTop: verticalScale(70)}}
               title={t('CancelAppointments')}
-              onPress={() => ''}
+              onPress={() => AppointmentStatus(item.id,5)}
             />
           </View>
         </View>
@@ -486,29 +541,26 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
                 fontSize: fontScale(29),
                 color: Colors.black,
                 fontFamily: Fonts.Bold,
-                textAlign:"center"
+                textAlign: 'center',
               }}>
               {t('EndConsultationPrompt')}
             </Text>
-            
-          
-           <View style={styles.resumeModalContainer}>
-           
-                <TouchableOpacity
-                  onPress={() => AppointmentDone()}
-                  style={[styles.cancelButton, styles.cancelButton1]}>
-                  <Text style={styles.cancelText}>{t('EndConsultation')}</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => {
-                    setResumeModalVisible(false),startTimer()
-                  }}
-                  style={[styles.rescheduleButton, styles.rescheduleButton1]}>
-                  <Text style={styles.rescheduleText}>
-                    {t('ResumeConsultation')}
-                  </Text>
-                </TouchableOpacity>
-            
+
+            <View style={styles.resumeModalContainer}>
+              <TouchableOpacity
+                onPress={() => AppointmentStatus(item.id,2)}
+                style={[styles.cancelButton, styles.cancelButton1]}>
+                <Text style={styles.cancelText}>{t('EndConsultation')}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => {
+                  setResumeModalVisible(false), startTimer();
+                }}
+                style={[styles.rescheduleButton, styles.rescheduleButton1]}>
+                <Text style={styles.rescheduleText}>
+                  {t('ResumeConsultation')}
+                </Text>
+              </TouchableOpacity>
             </View>
           </View>
         </View>
@@ -574,8 +626,11 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
               style={{marginTop: verticalScale(30)}}
               title={t('StartConsultation')}
               onPress={() => {
-                setTimerShow(true), setIsAboutDoctorModalVisible(false);
+                VerifyingOtp();
               }}
+              // onPress={() => {
+              //   setTimerShow(true), setIsAboutDoctorModalVisible(false);
+              // }}
             />
           </View>
         </View>
@@ -592,11 +647,15 @@ const mapStateToProps = (state: {
   return {
     userId: state.authReducer?.userId,
     appointmentListData: state.appointmentReducer?.appointmentListData,
+    appointmentStatusData: state.appointmentReducer?.appointmentStatusData,
+    OtpVerify: state.appointmentReducer?.OtpVerify,
     loading: state.appointmentReducer?.loading,
   };
 };
 
 const mapDispatchToProps = {
   AppointmentData,
+  AppointmentStatusChange,
+  VerifyingOtpDoctor,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(AppointmentDetail);
