@@ -27,6 +27,7 @@ import PaymentScreen from '../screens/tabs/profile/tabScreens/payment/PaymentScr
 import MyquestionsScreen from '../screens/tabs/profile/tabScreens/questions/MyquestionsScreen';
 import AccessScreen from '../screens/tabs/profile/tabScreens/access/AccessScreen';
 import AppointmentDetail from '../screens/tabs/MyAppointment/AppointmentDetail';
+import EditAccountScreen from '../screens/tabs/profile/tabScreens/account/EditAccountScreen';
 const Stack = createStackNavigator();
 const AppNavigator = () => {
   const loginStatus = useSelector(state => state.authReducer.loginStatus);
@@ -106,6 +107,10 @@ const AppNavigator = () => {
         <Stack.Screen
           name="AccountScreen"
           component={AccountScreen}
+        />
+        <Stack.Screen
+          name="EditAccountScreen"
+          component={EditAccountScreen}
         />
         <Stack.Screen
           name="LocationScreen"

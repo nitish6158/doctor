@@ -24,13 +24,15 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 		<key>NSExceptionDomains</key>
 		<dict>
-			<key>72.167.33.207:4000</key>
+			<key>151.106.39.5:7103</key>
 			<dict>
 				<key>NSExceptionAllowsInsecureHTTPLoads</key>
 				<true/>
@@ -41,7 +43,7 @@
 				<key>NSRequiresCertificateTransparency</key>
 				<false/>
 			</dict>
-			<key>151.106.39.5:7103</key>
+			<key>72.167.33.207:4000</key>
 			<dict>
 				<key>NSExceptionAllowsInsecureHTTPLoads</key>
 				<true/>
@@ -61,33 +63,22 @@
 			</dict>
 		</dict>
 	</dict>
-
-	<!-- ✅ Add these keys for file selection and access -->
-	<key>LSSupportsOpeningDocumentsInPlace</key>
-	<true/>
-	<key>UIFileSharingEnabled</key>
-	<true/>
-	<key>NSDocumentsDirectoryUsageDescription</key>
-<string>We need access to download and save files</string>
 	<key>NSDocumentDirectoryUsageDescription</key>
 	<string>App needs access to documents for file selection and uploading.</string>
-	<key>UTExportedTypeDeclarations</key>
-	<array>
-	    <dict>
-	        <key>UTTypeIdentifier</key>
-	        <string>com.adobe.pdf</string>
-	        <key>UTTypeConformsTo</key>
-	        <array>
-	            <string>public.data</string>
-	            <string>public.content</string>
-	        </array>
-	        <key>UTTypeDescription</key>
-	        <string>PDF Document</string>
-	    </dict>
-	</array>
-
+	<key>NSDocumentsDirectoryUsageDescription</key>
+	<string>We need access to download and save files</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string/>
+	<string></string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Quicksand-Bold.ttf</string>
+		<string>Quicksand-Light.ttf</string>
+		<string>Quicksand-Medium.ttf</string>
+		<string>Quicksand-Regular.ttf</string>
+		<string>Quicksand-SemiBold.ttf</string>
+	</array>
+	<key>UIFileSharingEnabled</key>
+	<true/>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIRequiredDeviceCapabilities</key>
@@ -102,13 +93,19 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-	<key>UIAppFonts</key>
+	<key>UTExportedTypeDeclarations</key>
 	<array>
-		<string>Quicksand-Bold.ttf</string>
-		<string>Quicksand-Light.ttf</string>
-		<string>Quicksand-Medium.ttf</string>
-		<string>Quicksand-Regular.ttf</string>
-		<string>Quicksand-SemiBold.ttf</string>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+				<string>public.content</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>PDF Document</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.adobe.pdf</string>
+		</dict>
 	</array>
 </dict>
 </plist>

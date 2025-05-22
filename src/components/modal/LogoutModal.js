@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     borderRadius: (wp * 14) / 100
   },
   headingcontainer: {
-    fontSize: ResponsiveFont(28),
+    fontSize: ResponsiveFont(20),
     lineHeight: ResponsiveFont(34),
     color: Colors.black,
     fontFamily: Fonts.Bold,

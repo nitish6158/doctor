@@ -38,3 +38,12 @@ export const SendIndividualRequest = id => {
     }
   };
 };
+
+
+
+
+export const ClearStatusOfRequestIndividual = data => {
+  return async (dispatch, getState) => {
+    dispatch({ type: AUTH.CLEAR_REQUEST_STATUS });
+  };
+};
