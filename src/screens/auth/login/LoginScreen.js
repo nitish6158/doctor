@@ -17,6 +17,7 @@ import { firebapushnotification } from '../../../components/firebase/FirebasePus
 import {
     LoginAction,
     ClearErrorStatus,
+    UpdateClinicIdAction,
 } from '../../../Redux/actions';
 
 const LogintextStyle = {
@@ -74,37 +75,37 @@ const LoginScreen = (props) => {
         }
     };
 
-        const handleLogin = async () => {
-            if (!email) {
-                ToastMsg(t('PleaseEmailId'), 'bottom');
-                return false;
-            }
-            if (!validateEmail(email)) {
-                ToastMsg(t('ValidEmailId'), 'bottom');
-                return false;
-            }
-            if (!password) {
-                ToastMsg(t('PleasePassword'), 'bottom');
-                return false;
-            }
+    const handleLogin = async () => {
+        if (!email) {
+            ToastMsg(t('PleaseEmailId'), 'bottom');
+            return false;
+        }
+        if (!validateEmail(email)) {
+            ToastMsg(t('ValidEmailId'), 'bottom');
+            return false;
+        }
+        if (!password) {
+            ToastMsg(t('PleasePassword'), 'bottom');
+            return false;
+        }
 
-            if (rememberMe) {
-                await Keychain.setGenericPassword(email, password);
-                console.log('Credentials saved');
-            } else {
-                await Keychain.resetGenericPassword();
-                console.log('Credentials cleared');
-            }
+        if (rememberMe) {
+            await Keychain.setGenericPassword(email, password);
+            console.log('Credentials saved');
+        } else {
+            await Keychain.resetGenericPassword();
+            console.log('Credentials cleared');
+        }
 
-            const reqParams = {
-                email,
-                password,
-                deviceToken,
-                deviceType: Platform.OS,
-            };
-            console.log(reqParams)
-            await props.LoginAction(reqParams);
+        const reqParams = {
+            email,
+            password,
+            deviceToken,
+            deviceType: Platform.OS,
         };
+        console.log(reqParams)
+        await props.LoginAction(reqParams);
+    };
 
 
 
@@ -135,10 +136,18 @@ const LoginScreen = (props) => {
     const ClearReducer = async () => {
         await props.ClearErrorStatus()
     }
-
+    const setGlobalClinicId = async (obj) => {
+        await props.UpdateClinicIdAction(obj);
+    }
     useEffect(() => {
         if (props.responseCode === 200) {
             setIsmodal(true)
+            if (props?.userData?.clinicResponseList?.length > 0) {
+                setGlobalClinicId({
+                    ClinicId: props?.userData?.clinicResponseList?.[0].id,
+                    ClinicName: props?.userData?.clinicResponseList?.[0].clinicName,
+                })
+            }
             setTimeout(() => {
                 setIsmodal(false)
             }, 2500)
@@ -284,11 +293,13 @@ const mapStateToProps = state => {
         loading: state.authReducer.loading,
         errMsg: state.authReducer.errMsg,
         responseCode: state.authReducer.responseCodeLogin,
+        userData: state.authReducer.userData,
     };
 };
 
 const mapDispatchToProps = {
     LoginAction,
-    ClearErrorStatus
+    ClearErrorStatus,
+    UpdateClinicIdAction
 };
 export default connect(mapStateToProps, mapDispatchToProps)(LoginScreen);

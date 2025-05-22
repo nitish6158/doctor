@@ -136,6 +136,8 @@ const HomeScreen = (props) => {
 
     const setGlobalClinicId = async (obj) => {
         await props.UpdateClinicIdAction(obj);
+        await updateUserData();
+        await getConsultationCounts();
     }
 
     const handleCloseBankModal = () => {
@@ -526,7 +528,13 @@ const HomeScreen = (props) => {
                         }
                     </FloatingBackgroundCard>
                     <Loader
-                        visible={props.individualRequestLoading}
+                        visible={
+                            props.individualRequestLoading  
+                            || 
+                            props.updateLoading 
+                            ||
+                            props.countLoading
+                        }
                     />
                     <BankModal
                         isModalOpen={isBankModalOpen}
@@ -576,6 +584,7 @@ const mapStateToProps = state => {
         individualRequestLoading: state.authReducer.individualRequestLoading,
         individualRequestStatus: state.authReducer.individualRequestStatus,
         countObject: state.HomeReducer.data,
+        countLoading: state.HomeReducer.loading,
     };
 };
 
