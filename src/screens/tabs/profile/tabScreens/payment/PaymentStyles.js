@@ -1,0 +1,222 @@
+import {
+  WindowWidth as wp,
+  Colors,
+  ResponsiveFont,
+  Fonts,
+} from '../../../../../assets';
+import {StyleSheet} from 'react-native';
+
+export const PaymentStyles = StyleSheet.create({
+  background: {
+    flex: 1,
+    width: '100%',
+    height: '100%',
+  },
+
+  // Top header section
+  topView: {
+    flex: 1.5,
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    flexDirection: 'row',
+  },
+  tabName: {
+    fontFamily: Fonts.Medium,
+    fontSize: ResponsiveFont(22),
+    lineHeight: ResponsiveFont(50),
+    color: Colors.white,
+  },
+  tabNameContainer: {
+    width: '65%',
+    alignItems: 'flex-start',
+  },
+  tabNameContainer1: {
+    width: '35%',
+    alignItems: 'flex-start',
+  },
+  backIcon: {
+    resizeMode: 'contain',
+    width: (wp * 5) / 100,
+    height: (wp * 5) / 100,
+    marginLeft: '10%',
+  },
+  bottomView: {
+    flex: 8.5,
+  },
+  tabSwitchContainer: {
+    width: '90%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    backgroundColor: Colors.white,
+    borderRadius: (wp * 4) / 100,
+    marginTop: (wp * 4) / 100,
+    alignSelf: 'center',
+    padding: (wp * 1) / 100,
+    borderWidth: 1,
+    borderColor: Colors.blue,
+  },
+  tabBtn: {
+    width: '48%',
+    paddingVertical: (wp * 2.5) / 100,
+    alignItems: 'center',
+    borderRadius: (wp * 3) / 100,
+  },
+  activeTab: {
+    backgroundColor: Colors.blue,
+  },
+  tabText: {
+    fontSize: ResponsiveFont(14),
+    color: Colors.black,
+    fontFamily: Fonts.SemiBold,
+  },
+  activeTabText: {
+    color: Colors.white,
+    fontFamily: Fonts.Bold,
+  },
+
+  // Dropdown
+  dropdownContainer: {
+    width: '90%',
+    alignSelf: 'center',
+    marginTop: (wp * 4) / 100,
+  },
+  dropdownLabel: {
+    fontFamily: Fonts.SemiBold,
+    fontSize: ResponsiveFont(13),
+    marginBottom: (wp * 1) / 100,
+    color: Colors.black,
+  },
+  dropdown: {
+    borderWidth: 0.5,
+    borderColor: Colors.blue,
+    borderRadius: (wp * 2) / 100,
+    paddingVertical: (wp * 2) / 100,
+    paddingHorizontal: (wp * 3) / 100,
+    flexDirection:'row',
+    justifyContent:'space-between'
+  },
+  dropdownText: {
+    fontSize: ResponsiveFont(14),
+    color: Colors.black,
+  },
+
+  // Balance Card
+  balanceCard: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: Colors.white,
+    marginTop: (wp * 4) / 100,
+    width: '90%',
+    alignSelf: 'center',
+    borderRadius: (wp * 2.5) / 100,
+    paddingVertical: (wp * 3) / 100,
+    paddingHorizontal: (wp * 4) / 100,
+    borderWidth: 1,
+    borderColor: Colors.light_gray4,
+  },
+  balanceLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  walletIcon: {
+    width: (wp * 11) / 100,
+    height: (wp * 11) / 100,
+    resizeMode: 'contain',
+    marginRight: (wp * 2) / 100,
+  },
+  balanceText: {
+    fontSize: ResponsiveFont(18),
+    fontFamily: Fonts.Bold,
+    color: Colors.green,
+  },
+  balanceLabel: {
+    fontSize: ResponsiveFont(12),
+    fontFamily: Fonts.Regular,
+    color: Colors.light_black,
+  },
+  addBalanceBtn: {
+    backgroundColor: Colors.blue,
+    paddingHorizontal: (wp * 4) / 100,
+    paddingVertical: (wp * 1.5) / 100,
+    borderRadius: (wp * 2) / 100,
+  },
+  addBalanceText: {
+    fontSize: ResponsiveFont(12),
+    fontFamily: Fonts.Medium,
+    color: Colors.white,
+  },
+
+  // Transaction List
+  transactionList: {
+    width: '90%',
+    alignSelf: 'center',
+    marginTop: (wp * 5) / 100,
+    flex: 1,
+  },
+  transactionContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  filterIcon: {
+    width: (wp * 8) / 100,
+    height: (wp * 8) / 100,
+  },
+  transactionHeader: {
+    fontSize: ResponsiveFont(16),
+    fontFamily: Fonts.Bold,
+    color: Colors.black,
+    marginBottom: (wp * 2) / 100,
+  },
+  transactionIcon: {
+    width: (wp * 8) / 100,
+    height: (wp * 8) / 100,
+    resizeMode: 'contain',
+    marginRight: (wp * 4) / 100,
+  },
+  arrowRight: {
+    width: (wp * 4) / 100,
+    height: (wp * 4) / 100,
+    resizeMode:'contain'
+  },
+  transactionTextContainer: {
+    justifyContent: 'center',
+  },
+  transactionAmount: {
+    fontSize: ResponsiveFont(14),
+    fontFamily: Fonts.SemiBold,
+  },
+  transactionDate: {
+    fontSize: ResponsiveFont(12),
+    color: Colors.grey,
+    fontFamily: Fonts.Regular,
+    marginTop: 2,
+
+  },
+  ListingCard: {
+    width: '100%',
+    borderWidth:0.5,
+    borderColor:Colors.gray
+  },
+  transactionItem: {
+  width: '100%',
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  paddingHorizontal: '2%',
+},
+transactionLeft: {
+  flexDirection: 'row',
+  alignItems: 'center',
+},
+icon_dropdown:{
+  width:wp*4/100,
+  height:wp*4/100,
+  resizeMode:'contain'
+}
+
+
+
+
+
+});

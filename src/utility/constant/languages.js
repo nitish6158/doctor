@@ -1669,7 +1669,47 @@ export const Languages = {
     AR: 'رقم سيرين',
     FN: 'Numéro Siren',
   },
+  EnterQuestionAndOptions: {
+  EN: "Please enter a question and at least 2 options.",
+  AR: "يرجى إدخال سؤال وخيارين على الأقل.",
+  FN: "Veuillez saisir une question et au moins deux options.",
+},
+ConfirmDelete: {
+  EN: "Confirm Delete",
+  AR: "تأكيد الحذف",
+  FN: "Confirmer la suppression",
+},
+DeleteQuestionConfirmation: {
+  EN: "Are you sure you want to delete this question?",
+  AR: "هل أنت متأكد أنك تريد حذف هذا السؤال؟",
+  FN: "Êtes-vous sûr de vouloir supprimer cette question ?",
+},
+MyQuestions: {
+  EN: "My Questions",
+  AR: "أسئلتي",
+  FN: "Mes questions",
+},
+AddNewQuestion: {
+  EN: "Add New Question",
+  AR: "أضف سؤالًا جديدًا",
+  FN: "Ajouter une nouvelle question",
+},
 
+QuestionUpdated: {
+  EN: "Question Updated",
+  AR: "تم تحديث السؤال",
+  FN: "Question mise à jour",
+},
+QuestionDeleted: {
+  EN: "Question Deleted",
+  AR: "تم حذف السؤال",
+  FN: "Question supprimée",
+},
+QuestionAdded: {
+  EN: "Question Added",
+  AR: "تمت إضافة السؤال",
+  FN: "Question ajoutée",
+},
   EnterSirenNo: {
     EN: 'Enter Siren No',
     AR: 'أدخل رقم سيرين',
