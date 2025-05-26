@@ -331,7 +331,10 @@ export const RestoreDateAction = data => {
             "date": data.date,
         }
         const method = API_METHODS.POST;
-        const endPoint = BASE_URL + END_POINT.restoreDate(reqParam);
+        const endPoint = data?.isBlockedByIndividual ?
+            BASE_URL + END_POINT.restoreDate(reqParam)
+            :
+            BASE_URL + END_POINT.restoreDateById(data?.id);
         try {
             const response = await ApiHandler({ endPoint, method, reqParam });
             console.log("check ", response)

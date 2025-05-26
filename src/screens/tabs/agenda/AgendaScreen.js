@@ -531,6 +531,8 @@ const MyAgenda = (props) => {
         const reqParam = {
             "doctorId": props.userId,
             "date": formatDate,
+            "isBlockedByIndividual": props.myAvailabilityData?.isBlockedByIndividual,
+            "id": props.myAvailabilityData?.onlineSlots?.[0]?.id,
         }
         await props.RestoreDateAction(reqParam)
     };

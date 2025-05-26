@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
     View,
     Text,
@@ -41,7 +41,7 @@ const ChangePasswordScreen = (props) => {
             return;
         }
         if (!validatePassword(newPassword)) {
-            ToastMsg(t('InvalidPassword'),'bottom');
+            ToastMsg(t('InvalidPassword'), 'bottom');
             return false;
         }
         if (!confirmPassword) {
@@ -56,9 +56,9 @@ const ChangePasswordScreen = (props) => {
 
         const reqParams = {
             email: props.userData?.email,
-            password: currentPassword,
-            newPassword: newPassword,
-            token: props?.authToken,
+            oldPassword: currentPassword,
+            password: newPassword,
+            newPassword: confirmPassword,
         };
         console.log(reqParams, 'reqparam')
         await props.ChangePassowordAction(reqParams);
@@ -79,7 +79,7 @@ const ChangePasswordScreen = (props) => {
             handlePasswordChanged()
         }
         else {
-            if ( props.errMsg && props.errMsg !== null) {
+            if (props.errMsg && props.errMsg !== null) {
                 ToastMsg(props.errMsg, 'bottom');
             }
         }
@@ -151,7 +151,7 @@ const ChangePasswordScreen = (props) => {
 
                             <CustomButton
                                 title={t('ChangePassword')}
-                                onPress={()=>{handleChangePassword()}}
+                                onPress={() => { handleChangePassword() }}
                                 backgroundColor={Colors.blue}
                                 textColor={Colors.white}
                                 width="100%"
