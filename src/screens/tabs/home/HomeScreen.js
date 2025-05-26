@@ -215,6 +215,7 @@ const HomeScreen = (props) => {
                 ClinicId: props?.userData?.clinicResponseList?.[0]?.id,
                 ClinicName: props?.userData?.clinicResponseList?.[0]?.clinicName,
             })
+            updateUserData();
             getConsultationCounts()
         }
     }, [])
