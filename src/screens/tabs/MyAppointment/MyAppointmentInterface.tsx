@@ -13,6 +13,7 @@ export interface MyAppointmentInterface {
 }
 export interface renderItemInterface {
   item: {
+    reason: any;
     endingTime: any;
     joiningTime: any;
     clinicResponse: any;

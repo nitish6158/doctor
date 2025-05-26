@@ -393,6 +393,23 @@ const styles = StyleSheet.create({
     marginTop:verticalMarginScale(20),
   
 
-  }
+  },
+  cancellationText: {
+    fontFamily: Fonts.Regular,
+    fontSize: fontScale(12),
+    color: "#292D32",
+  },
+  cancellationContainer: {
+    borderBottomWidth: 1,
+    borderRightWidth: 0.5,
+    borderLeftWidth: 0.5,
+    borderTopWidth: 0.2,
+    borderColor: '#C6D3E7',
+    width: '100%',
+    marginTop: verticalScale(10),
+    paddingVertical: verticalScale(10),
+    paddingHorizontal: horizontalScale(10),
+    borderRadius: radiusScale(10),
+  },
 });
 export default styles;

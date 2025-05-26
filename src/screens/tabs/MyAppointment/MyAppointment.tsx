@@ -181,7 +181,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
               </Text>
               <Text style={styles.time}> {item.appointmentTime}</Text>
             </View>
-            {item.appointmentType == 'Ofline' && (
+            {item.appointmentType == 'Offline' && (
               <View style={styles.flexdrctnRow}>
                 <Image
                   source={Images.Address}
@@ -355,100 +355,89 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
             </View>
           </>
         )}
-        {selectedStatus == 5 && (
+         {(selectedStatus === 4 || selectedStatus === 5) && (
           <>
             <View
               style={{
                 flexDirection: 'row',
-                justifyContent: 'space-between',
                 alignItems: 'center',
-                width: '100%',
+                justifyContent: 'space-between',
+                paddingHorizontal: 10,
+                borderWidth: 0.5,
+                borderColor: Colors.borderColor,
+                height: verticalScale(50),
+                borderRadius: radiusScale(10),
               }}>
-              <View
-                style={{
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  paddingHorizontal: 10,
-                  borderWidth: 0.5,
-                  borderColor: Colors.borderColor,
-                  height: verticalScale(50),
-                  borderRadius: radiusScale(10),
-                }}>
-                <View style={{alignItems: 'center'}}>
-                  <Text
-                    style={{
-                      fontFamily: Fonts.Regular,
-                      fontSize: fontScale(8),
-                      color: Colors.black,
-                    }}>
-                    {t('StartTime')}
-                  </Text>
-                  <Text
-                    style={{
-                      fontFamily: Fonts.Regular,
-                      fontSize: fontScale(12),
-                      color: Colors.black,
-                    }}>
-                    {item.joiningTime}
-                  </Text>
-                </View>
-                <Image
-                  source={Images.blueArrowhorizontol}
+              <View style={{alignItems: 'center'}}>
+                <Text
+                  style={{
+                    fontFamily: Fonts.Regular,
+                    fontSize: fontScale(8),
+                    color: "#292D32",
+                  }}>
+                    {t("startTime")}
+                </Text>
+                <Text
+                  style={{
+                    fontFamily: Fonts.Regular,
+                    fontSize: fontScale(12),
+                    color: "#292D32",
+                  }}>
+                  {item.joiningTime}
+                </Text>
+              </View>
+              {/* <Image
+                  source={IMAGES.blueArrowhorizontol}
                   resizeMode="contain"
                   style={{
                     width: horizontalScale(25),
                     height: verticalScale(25),
                     marginHorizontal: horizontalScale(10),
                   }}
-                />
-                <View style={{alignItems: 'center'}}>
-                  <Text
-                    style={{
-                      fontFamily: Fonts.Regular,
-                      fontSize: fontScale(8),
-                      color: Colors.black,
-                    }}>
-                    {t('EndTime')}
-                  </Text>
-                  <Text
-                    style={{
-                      fontFamily: Fonts.Regular,
-                      fontSize: fontScale(12),
-                      color: Colors.black,
-                    }}>
-                    {item.endingTime}
-                  </Text>
-                </View>
-              </View>
-              <TouchableOpacity
-                onPress={() => {
-                  setmediamodal(true),
-                    setData({
-                      clinicId: item.clinicResponse?.id,
-                      doctorId: item?.doctorResponse?.id,
-                      patientId: item?.patientResponse?.id,
-                      appointmentId: item.id,
-                    });
-                }}
+                /> */}
+              <View
                 style={{
-                  backgroundColor: Colors.font_blue,
-                  paddingHorizontal: 10,
-                  height: verticalScale(50),
-                  borderRadius: radiusScale(10),
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: '45%',
-                }}>
+                  height: verticalScale(3),
+                  backgroundColor: '#E74424',
+                  width: '65%',
+                }}
+              />
+              <View style={{alignItems: 'center'}}>
                 <Text
                   style={{
-                    color: Colors.white,
-                    fontFamily: Fonts.Medium,
-                    fontSize: fontScale(12),
+                    fontFamily: Fonts.Regular,
+                    fontSize: fontScale(8),
+                    color: '#E74424',
                   }}>
-                  {t('AddPrescription')}
+                      {t("cancelledDate")}
                 </Text>
-              </TouchableOpacity>
+                <Text
+                  style={{
+                    fontFamily: Fonts.Regular,
+                    fontSize: fontScale(12),
+                    color: '#E74424',
+                  }}>
+                  {item.endingTime}
+                </Text>
+              </View>
+            </View>
+
+            <View>
+              <Text
+                style={{
+                  fontFamily: Fonts.Medium,
+                  fontSize: fontScale(12),
+                  color: '#555B6C',
+                  marginTop: verticalScale(10),
+                }}>
+                  {t("cancellationReason")}
+               
+              </Text>
+              <View style={styles.cancellationContainer}>
+                <Text style={styles.cancellationText} numberOfLines={3}>
+                  {item?.reason}
+                </Text>
+              </View>
             </View>
           </>
         )}
