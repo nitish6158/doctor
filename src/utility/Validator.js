@@ -75,5 +75,7 @@ export const arrayValidator = productItems => {
     return isArray;
 };
 
+export const htmlparse = /(<[^>]+>)|(&amp;|&lt;|&gt;|&quot;|&apos;)/gi;
+
 
 
