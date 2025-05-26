@@ -25,6 +25,11 @@ export const Languages = {
     AR: 'تسجيل',
     FN: "S'inscrire",
   },
+  other: {
+    EN: 'Other',
+    AR: 'أخرى',
+    FN: 'Autre',
+  },  
   empty: {
     EN: '',
     AR: '',
