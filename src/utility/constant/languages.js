@@ -1960,4 +1960,37 @@ QuestionAdded: {
     AR: 'سبب الإلغاء',
     FN: 'Raison de l\'annulation',
   },
+  MyPayment: {
+  EN: "My Payment",
+  AR: "مدفوعاتي",
+  FN: "Mon paiement",
+},
+My: {
+  EN: "My",
+  AR: "خاصتي",
+  FN: "Mon",
+},
+
+Clinic: {
+  EN: "Clinic",
+  AR: "عيادة",
+  FN: "Clinique",
+},
+AvailableBalance: {
+  EN: "Available Balance",
+  AR: "الرصيد المتاح",
+  FN: "Solde disponible",
+},
+AddBalance: {
+  EN: "Add Balance",
+  AR: "إضافة رصيد",
+  FN: "Ajouter du solde",
+},
+MyTransaction: {
+  EN: "My Transaction",
+  AR: "معاملتي",
+  FN: "Ma transaction",
+},
+
+
 };

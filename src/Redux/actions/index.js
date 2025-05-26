@@ -63,6 +63,7 @@ import { GetAllRatingAction } from "./getAllRatingAction";
 import { ImageAction } from "./auth/ImageAction";
 import { AppointmentData } from "./AppointmentAction";
 import { GetCountsAction } from "./HomeActions";
+import { AboutUsAction } from "./AboutUsAction";
 export {
     LanguageAction,
     UpdateIsVerifiedAction,
@@ -111,5 +112,6 @@ export {
     AddQuestionerAction,
     ClearStatusQuestion,
     GetCountsAction,
+    AboutUsAction
 }
 

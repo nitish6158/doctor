@@ -49,5 +49,6 @@ export const END_POINT = {
   getAppointment: '/doctor/getMyAppointmentList',
 
   addQuestions:'/doctor/add_pre_appointment_questionNew',
+  aboutUs:type=>`/doctor/getTermAndCondAndPrivacyAndPolicy?type=${type}`,
 }
 

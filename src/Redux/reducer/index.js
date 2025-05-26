@@ -12,6 +12,7 @@ import getAllRatingReducer from './getAllRatingReducer';
 import questionerReducer from './questionerReducer';
 import HomeReducer from './HomeReducer';
 import appointmentReducer from './appointmentReducer';
+import aboutUsReducer from './aboutUsReducer';
 const rootReducer = combineReducers({
   authReducer, 
   bankReducer,
@@ -24,7 +25,8 @@ const rootReducer = combineReducers({
   getAllRatingReducer,
   questionerReducer,
   HomeReducer,
-  appointmentReducer
+  appointmentReducer,
+  aboutUsReducer
 });
 
 export default rootReducer;
