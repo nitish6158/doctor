@@ -76,16 +76,12 @@ const ProfileScreen = (props) => {
             label: t('myQuestions'),
             screenName: 'MyquestionsScreen',
             isProtected: true
-
-
         },
         {
             icon: Images.icon_rolemanagement,
             label: t('setAccess'),
             screenName: 'AccessScreen',
             isProtected: true
-
-
         },
         {
             icon: Images.icon_lock,
@@ -153,7 +149,7 @@ const ProfileScreen = (props) => {
     const allowAccess = () => {
         // if (!individual) return true;
         // return isVerified === 1;
-        if (props.GlobalSelectedClinicId && props.GlobalSelectedClinicId  !== 0 ) return true;
+        if (props.GlobalSelectedClinicId && props.GlobalSelectedClinicId !== 0) return true;
         if (props.GlobalSelectedClinicId == 0 && props.isVerified !== 1) return false;
         if (props.GlobalSelectedClinicId == 0 && props.isVerified == 1) return true;
         // if (props.GlobalSelectedClinicId !== 0 && !props.individual) return true;
@@ -176,37 +172,43 @@ const ProfileScreen = (props) => {
                 </TouchableOpacity>
             </View>
             :
-            <View style={ProfileStyles.menuItemcontainer}>
-                <TouchableOpacity
-                    onPress={() => {
-                        console.log(
-                            "global selected id", props.GlobalSelectedClinicId,
-                            "isVerified  id", props.isVerified,
-                            "individual  ", props.individual
-                        )
-                        if (
-                            // item?.isProtected &&
-                            !allowAccess()
-                        ) {
-                            // ToastMsg(t('AccessDeniedFeature'), 'bottom')
-                            // showToastModal(t('AccessDeniedFeature'));
-                            Alert.alert(t('AccessDeniedFeature'))
+            (!props?.userData?.bankDetails && item?.screenName == 'BankFormScreen')
+                ||
+                (!props?.userData?.contractDoctor && item?.screenName == 'ContractScreen')
+                ?
+                null
+                :
+                <View style={ProfileStyles.menuItemcontainer}>
+                    <TouchableOpacity
+                        onPress={() => {
+                            console.log(
+                                "global selected id", props.GlobalSelectedClinicId,
+                                "isVerified  id", props.isVerified,
+                                "individual  ", props.individual
+                            )
+                            if (
+                                // item?.isProtected &&
+                                !allowAccess()
+                            ) {
+                                // ToastMsg(t('AccessDeniedFeature'), 'bottom')
+                                // showToastModal(t('AccessDeniedFeature'));
+                                Alert.alert(t('AccessDeniedFeature'))
 
-                        } else if (item.screenName != '') {
-                            props.navigation.navigate(item.screenName)
-                        }
-                    }}
-                    style={ProfileStyles.menuItem}>
-                    <View style={ProfileStyles.iconContainer}>
-                        <Image
-                            source={item.icon}
-                            style={ProfileStyles.iconstyle}
-                            resizeMode='contain'
-                        />
-                    </View>
-                    <Text style={ProfileStyles.menuText}>{item.label}</Text>
-                </TouchableOpacity>
-            </View>
+                            } else if (item.screenName != '') {
+                                props.navigation.navigate(item.screenName)
+                            }
+                        }}
+                        style={ProfileStyles.menuItem}>
+                        <View style={ProfileStyles.iconContainer}>
+                            <Image
+                                source={item.icon}
+                                style={ProfileStyles.iconstyle}
+                                resizeMode='contain'
+                            />
+                        </View>
+                        <Text style={ProfileStyles.menuText}>{item.label}</Text>
+                    </TouchableOpacity>
+                </View>
     )
     return (
         <View style={ProfileStyles.container}>
