@@ -86,15 +86,15 @@ const MyquestionsScreen = props => {
       }
       props.AddQuestionerAction(reqParam);
     } else {
-      Alert.alert('Please enter a question and at least 2 options.');
+      Alert.alert(t('EnterQuestionAndOptions'));
     }
   };
 
 
   const confirmDeleteQuestion = (idToDelete) => {
     Alert.alert(
-      'Confirm Delete',
-      'Are you sure you want to delete this question?',
+      t('ConfirmDelete'),
+      t('DeleteQuestionConfirmation'),
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -228,7 +228,7 @@ const MyquestionsScreen = props => {
           <Image source={Images.back_Icon} style={MyquestionsStyles.backIcon} />
         </TouchableOpacity>
         <View style={MyquestionsStyles.tabNameContainer}>
-          <Text style={MyquestionsStyles.tabName}>My Questions</Text>
+          <Text style={MyquestionsStyles.tabName}>{t('MyQuestions')}</Text>
         </View>
       </View>
 
@@ -245,7 +245,7 @@ const MyquestionsScreen = props => {
               :
               <View style={MyquestionsStyles.cardWrapper}>
                 <Text style={MyquestionsStyles.sectionTitle}>
-                  My Questions ({props?.userData?.doctorPreAppointment?.questionList?.length}/4)
+                  t{'MyQuestions'} ({props?.userData?.doctorPreAppointment?.questionList?.length}/4)
                 </Text>
                 <FlatList
                   data={props?.userData?.doctorPreAppointment?.questionList}
@@ -266,7 +266,7 @@ const MyquestionsScreen = props => {
                 setOptions(['', '']);
               }}>
               <Text style={MyquestionsStyles.addButtonText}>
-                Add New Question
+                {t('AddNewQuestion')}
               </Text>
             </TouchableOpacity>
           }
@@ -287,10 +287,10 @@ const MyquestionsScreen = props => {
       <AvailabilityModal
         heading={
           modalType === "questionerUpdated"
-            ? "Question Updated"
+            ? t('QuestionUpdated')
             : modalType === "questionerDelete"
-              ? "Question Deleted"
-              : "Question Added"
+              ? t('QuestionDeleted')
+              : t('QuestionAdded')
         }
         isModalOpen={isSuccessModalVisible}
         onClose={() => setIsSuccessModalVisible(false)}

@@ -81,6 +81,11 @@ export const Images = {
   crossIcon: require('./icons/Frame758531022.png'),
   cancelImage: require('./icons/cancelImage.png'),
   doctorrating: require('./icons/doctorrating.png'),
+  arrow_red: require('./icons/arrow_red.png'),
+  arrow_green: require('./icons/arrow_green.png'),
+  walletIcon: require('./icons/wallet_Icon.png'),
+  filterIcon: require('./icons/filterIcon.png'),
+  arrowRightGray: require('./icons/arrowRightGray.png'),
 
 
 

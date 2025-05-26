@@ -22,6 +22,7 @@ export const Colors = {
   lightblue4: '#19A3FF',
   lightblue5: '#CEEBFF',
   lightblue6: '#C8E9FF',
+  green: '#2BBB4B',
 
   upload_background: '#F8FBFB',
 
