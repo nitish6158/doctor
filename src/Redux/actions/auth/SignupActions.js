@@ -15,7 +15,7 @@ export const SignupAction = data => {
       "password": data.password,
       "email": data.email,
       "mobileNo": data.mobileNo,
-      "profile": "DOCTOR",
+      "profile": data.profile,
       "cv": data.cv,
       "specialization": data.specialization,
       "country": data.country,
@@ -36,7 +36,6 @@ export const SignupAction = data => {
       "clinicFees": "",
       "dateOfBirth": "",
       "knowLanguages": [],
-
     };
 
     {

@@ -10,6 +10,7 @@ import {
     ScrollView,
     KeyboardAvoidingView,
     Platform,
+    RefreshControl
 } from 'react-native';
 import { AgendaStyles } from './AgendaStyles';
 import { FloatingBackgroundCard, ListingCard } from '../../../components/card';
@@ -91,6 +92,7 @@ const MyAgenda = (props) => {
     const [markedDates, setMarkedDates] = useState({
         [today]: { selected: true, selectedColor: Colors.blue }
     });
+    const [refreshing, setRefreshing] = useState(false);
 
     const [selectedSlot, setSelectedSlot] = useState(null);
     const [editModalOpen, setEditModalOpen] = useState(false)
@@ -529,6 +531,8 @@ const MyAgenda = (props) => {
         const reqParam = {
             "doctorId": props.userId,
             "date": formatDate,
+            "isBlockedByIndividual": props.myAvailabilityData?.isBlockedByIndividual,
+            "id": props.myAvailabilityData?.onlineSlots?.[0]?.id,
         }
         await props.RestoreDateAction(reqParam)
     };
@@ -661,6 +665,15 @@ const MyAgenda = (props) => {
         setModalVisible(true);
     };
 
+    const onRefresh = async () => {
+        setRefreshing(true);
+        await fetchMyAvailability();
+        if (props.userData?.clinicResponseList?.length > 0) {
+            await fetchMyTeam();
+        }
+        setRefreshing(false);
+    };
+
     return (
         <ImageBackground
             source={Images.backgroundImage}
@@ -709,6 +722,10 @@ const MyAgenda = (props) => {
                             contentContainerStyle={{ flexGrow: 1, alignItems: 'center' }}
                             nestedScrollEnabled={true}
                             showsVerticalScrollIndicator={false}
+
+                            refreshControl={
+                                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                            }
                         >
                             {
                                 props?.userData?.clinicResponseList?.length > 0

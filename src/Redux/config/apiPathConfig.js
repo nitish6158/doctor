@@ -8,7 +8,7 @@ export const PRIVACY_POLICY='/dp-website/privacyandpolicy';
 export const END_POINT = {
   login: '/authController/login',
   signup: '/doctor/doctorProfileRegister',
-  changePassword:'/authController/changePassword',
+  changePassword:'/authController/changeUserPassword',
   forgotpassword: '/authController/forgotPassword',
   fileUpload: '/authController/uploadPost',
   sendIndividualRequest: id =>`/doctor/individualRequest?doctorId=${id}`,
@@ -31,6 +31,7 @@ export const END_POINT = {
   editSlot:'/doctor/updateAvailability',
   deleteSlot:'/doctor/deleteAvailability',
   restoreDate: data => `/doctor/restoreIndividualBlockDoctorByDate?doctorId=${data.doctorId}&date=${data.date}`,
+  restoreDateById: id => `/doctor/restoreClinicDoctorAvailabilityByDateAndTimeSlot?id=${id}`,
   restoreSlot: data => `/doctor/restoreIndividualBlockDoctorByTimeSlot?timeSlot=${data}`,
   addMatching:'/clinic/addMatching',
   myJobData: id => `/clinic/getMatchingByDoctorId?doctorId=${id}`,
@@ -49,5 +50,6 @@ export const END_POINT = {
   getAppointment: '/doctor/getMyAppointmentList',
 
   addQuestions:'/doctor/add_pre_appointment_questionNew',
+  aboutUs:type=>`/doctor/getTermAndCondAndPrivacyAndPolicy?type=${type}`,
 }
 

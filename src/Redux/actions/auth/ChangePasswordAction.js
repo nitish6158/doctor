@@ -9,13 +9,14 @@ import {
 export const ChangePassowordAction = data => {
   return async (dispatch, getState) => {
     dispatch({ type: AUTH.CHANGE_PASSWORD_REQUEST });
-    const reqParam = {
+    const reqParam = 
+    {
       "email": data.email,
+      "oldPassword": data.oldPassword,
       "password": data.password,
       "newPassword": data.newPassword,
-      "token": data.token,
       "userType": "DOCTOR"
-    }
+    };
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.changePassword;
     try {

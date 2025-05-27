@@ -1,5 +1,10 @@
-import { WindowWidth as wp, Colors, ResponsiveFont, Fonts } from '../../../../../assets';
-import { StyleSheet } from 'react-native';
+import {
+  WindowWidth as wp,
+  Colors,
+  ResponsiveFont,
+  Fonts,
+} from '../../../../../assets';
+import {StyleSheet} from 'react-native';
 
 export const AboutStyles = StyleSheet.create({
   background: {
@@ -36,8 +41,8 @@ export const AboutStyles = StyleSheet.create({
   },
   backIcon: {
     resizeMode: 'contain',
-    width: wp * 5 / 100,
-    height: wp * 5 / 100,
+    width: (wp * 5) / 100,
+    height: (wp * 5) / 100,
     marginLeft: '10%',
   },
 
@@ -45,8 +50,8 @@ export const AboutStyles = StyleSheet.create({
     marginTop: '5%',
   },
   aboutIcon: {
-    width: wp * 15 / 100,
-    height: wp * 15 / 100,
+    width: (wp * 15) / 100,
+    height: (wp * 15) / 100,
   },
   infoIconText: {
     color: Colors.white,
@@ -64,20 +69,25 @@ export const AboutStyles = StyleSheet.create({
   },
   appSubTitle: {
     // fontStyle: 'italic',
-    fontFamily: "cursive",
+    fontFamily: 'cursive',
     color: Colors.blue,
     fontSize: ResponsiveFont(26),
     marginBottom: '5%',
     textAlign: 'right',
-    width: wp * 30 / 100
+    width: (wp * 30) / 100,
   },
   descriptionText: {
     fontSize: ResponsiveFont(13),
     color: Colors.gray,
     marginBottom: '5%',
   },
-  aboutContainer: {
+  part2: {
     width: '90%',
+    flex: 7.5,
+  },
+  part1: {
+    alignItems: 'center',
+    flex: 2.5,
   },
   faqTitle: {
     width: '90%',
@@ -99,25 +109,24 @@ export const AboutStyles = StyleSheet.create({
     marginTop: '1%',
   },
   questionMarkIcon: {
-    width: wp * 6 / 100,
-    height: wp * 6 / 100,
-    marginRight: wp * 3 / 100,
+    width: (wp * 6) / 100,
+    height: (wp * 6) / 100,
+    marginRight: (wp * 3) / 100,
     resizeMode: 'contain',
   },
   plusminusIconStyle: {
-    width: wp * 4.5 / 100,
-    height: wp * 4.5 / 100,
+    width: (wp * 4.5) / 100,
+    height: (wp * 4.5) / 100,
     resizeMode: 'contain',
   },
   NoDataFoundContainer: {
     paddingVertical: '45%',
     alignItems: 'center',
-    justifyContent: 'center'
-},
-NoDataFound: {
-    width: wp * 40 / 100,
-    height: wp * 40 / 100,
-    resizeMode: 'contain'
-}
-
+    justifyContent: 'center',
+  },
+  NoDataFound: {
+    width: (wp * 40) / 100,
+    height: (wp * 40) / 100,
+    resizeMode: 'contain',
+  },
 });

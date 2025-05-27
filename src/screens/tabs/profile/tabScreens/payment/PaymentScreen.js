@@ -16,7 +16,7 @@ import {TransactionItem} from './TransactionItem';
 
 const PaymentScreen = props => {
   const t = useTranslation();
-  const [activeTab, setActiveTab] = useState('My');
+  const [activeTab, setActiveTab] = useState(t('My'));
 
   // Dummy data
   const transactionData = [
@@ -44,7 +44,7 @@ const PaymentScreen = props => {
           <Image source={Images.back_Icon} style={PaymentStyles.backIcon} />
         </TouchableOpacity>
         <View style={PaymentStyles.tabNameContainer}>
-          <Text style={PaymentStyles.tabName}>My Payment</Text>
+          <Text style={PaymentStyles.tabName}>{t('MyPayment')}</Text>
         </View>
       </View>
 
@@ -55,40 +55,40 @@ const PaymentScreen = props => {
             <TouchableOpacity
               style={[
                 PaymentStyles.tabBtn,
-                activeTab === 'My' && PaymentStyles.activeTab,
+                activeTab === t('My') && PaymentStyles.activeTab,
               ]}
-              onPress={() => setActiveTab('My')}>
+              onPress={() => setActiveTab(t('My'))}>
               <Text
                 style={[
                   PaymentStyles.tabText,
-                  activeTab === 'My' && PaymentStyles.activeTabText,
+                  activeTab === t('My') && PaymentStyles.activeTabText,
                 ]}>
-                My
+                {t('My')}
               </Text>
             </TouchableOpacity>
 
             <TouchableOpacity
               style={[
                 PaymentStyles.tabBtn,
-                activeTab === 'Clinic' && PaymentStyles.activeTab,
+                activeTab === t('Clinic') && PaymentStyles.activeTab,
               ]}
-              onPress={() => setActiveTab('Clinic')}>
+              onPress={() => setActiveTab(t('Clinic'))}>
               <Text
                 style={[
                   PaymentStyles.tabText,
-                  activeTab === 'Clinic' && PaymentStyles.activeTabText,
+                  activeTab === t('Clinic') && PaymentStyles.activeTabText,
                 ]}>
-                Clinic
+                {t('Clinic')}
               </Text>
             </TouchableOpacity>
           </View>
 
           {/* Clinic Dropdown */}
-          {activeTab === 'Clinic' && (
+          {activeTab === t('Clinic') && (
             <View style={PaymentStyles.dropdownContainer}>
-              <Text style={PaymentStyles.dropdownLabel}>Select Clinic</Text>
+              <Text style={PaymentStyles.dropdownLabel}>{t('SelectClinic')}</Text>
               <View style={PaymentStyles.dropdown}>
-                <Text style={PaymentStyles.dropdownText}>Select</Text>
+                <Text style={PaymentStyles.dropdownText}>{t('Select')}</Text>
                 <Image
                   source={Images.icon_dropdown}
                   style={PaymentStyles.icon_dropdown}
@@ -107,12 +107,12 @@ const PaymentScreen = props => {
               <View>
                 <Text style={PaymentStyles.balanceText}>$ 100.4</Text>
                 <Text style={PaymentStyles.balanceLabel}>
-                  Available Balance
+                  {t('AvailableBalance')}
                 </Text>
               </View>
             </View>
             <TouchableOpacity style={PaymentStyles.addBalanceBtn}>
-              <Text style={PaymentStyles.addBalanceText}>Add Balance</Text>
+              <Text style={PaymentStyles.addBalanceText}>{t('AddBalance')}</Text>
             </TouchableOpacity>
           </View>
 
@@ -120,7 +120,7 @@ const PaymentScreen = props => {
           <View style={PaymentStyles.transactionList}>
             <View style={PaymentStyles.transactionContainer}>
               <Text style={PaymentStyles.transactionHeader}>
-                My Transaction
+                {t('MyTransaction')}
               </Text>
               <Image
                 source={Images.filterIcon}

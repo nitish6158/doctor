@@ -98,6 +98,7 @@ const EditAccountScreen = (props) => {
   } || {});
   const { uploadFile, loading, fileUrl, error } = useFileUpload(END_POINT.fileUpload);
   const [profile, setProfile] = useState(props?.userData?.profile);
+  const [otherProfile, setOtherProfile] = useState('');
   const [specialization, setSpecialization] = useState(props?.userData?.specialization);
   const [country, setCountry] = useState(props?.userData?.country);
   const [fees, setFees] = useState(props?.userData?.fees);
@@ -223,6 +224,18 @@ const EditAccountScreen = (props) => {
       ToastMsg(t('UploadYourPicture'), 'bottom');
       return false;
     }
+
+    if ((
+      profile === 'Other'
+      ||
+      profile === 'أخرى'
+      ||
+      profile === 'Autre'
+    ) && otherProfile == '') {
+      ToastMsg(t('EnterProfileName'), 'bottom');
+      return false;
+    }
+
     if (fees == '' || !fees) {
       ToastMsg(t('EnterYourFees'), 'bottom');
       return false;
@@ -252,11 +265,18 @@ const EditAccountScreen = (props) => {
   }
 
   const handleUserDetail = async () => {
+    const selectedProfile = (
+      profile === 'Other'
+      ||
+      profile === 'أخرى'
+      ||
+      profile === 'Autre'
+    ) && otherProfile ? otherProfile : profile;
     const reqParams = {
       "firstName": firstName,
       "lastName": lastName,
       "dateOfBirth": dob,
-      "profile": profile,
+      "profile": selectedProfile,
       "specialization": specialization,
       "country": country,
       "address": address,
@@ -583,10 +603,28 @@ const EditAccountScreen = (props) => {
                         placeholder={t('Select')}
                         selectedValue={profile}
                         onValueChange={setProfile}
-                        options={profileArr}
+                        // options={profileArr}
+                        options={[...(profileArr || []), t('other')]}
                         width='100%'
                         type="profile"
                       />
+                      {(
+                        profile === 'Other'
+                        ||
+                        profile === 'أخرى'
+                        ||
+                        profile === 'Autre'
+                      ) && (
+                          <CustomTextInput
+                            heading={t('ProfileName')}
+                            placeholder={t('EnterProfileName')}
+                            value={otherProfile}
+                            onChangeText={setOtherProfile}
+                            type="text"
+                            width="100%"
+                            required={true}
+                          />
+                        )}
                       <CustomDropdown
                         heading={t('specialization')}
                         placeholder={t('Select')}

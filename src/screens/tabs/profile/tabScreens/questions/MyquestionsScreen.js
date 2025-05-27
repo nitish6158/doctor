@@ -245,7 +245,7 @@ const MyquestionsScreen = props => {
               :
               <View style={MyquestionsStyles.cardWrapper}>
                 <Text style={MyquestionsStyles.sectionTitle}>
-                  t{'MyQuestions'} ({props?.userData?.doctorPreAppointment?.questionList?.length}/4)
+                  {t('MyQuestions')}({props?.userData?.doctorPreAppointment?.questionList?.length}/4)
                 </Text>
                 <FlatList
                   data={props?.userData?.doctorPreAppointment?.questionList}
