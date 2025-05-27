@@ -231,7 +231,7 @@ const LoginScreen = (props) => {
                                     source={rememberMe ? Images.checked : Images.unchecked}
                                     style={{ width: 20, height: 20, marginRight: 8 }}
                                 />
-                                <Text style={{ color: Colors.blue, fontWeight: 'bold' }}>Remember me</Text>
+                                <Text style={{ color: Colors.blue, fontWeight: 'bold' }}>{t('rememberMe')}</Text>
                             </TouchableOpacity>
                             <TouchableOpacity onPress={() => handleNavigation('ForgotPasswordScreen')}>
                                 <Text style={{ color: Colors.blue, fontWeight: 'bold' }}>{t('forgetPassword')}</Text>

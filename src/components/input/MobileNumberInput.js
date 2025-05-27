@@ -21,6 +21,8 @@ export const MobileNumberInput = ({
     editable = true,
     codeDisable = false,
     dropdown = false,
+    dropdownHeading='Select',
+    inboxPlaceHolder='Enter Number',
 }) => {
     const [isFocused, setIsFocused] = useState(false);
     const getMaxLength = () => {
@@ -61,7 +63,7 @@ export const MobileNumberInput = ({
                             <CustomDropdown
                                 headingLine={false}
                                 heading={''}
-                                placeholder={"Select"}
+                                placeholder={dropdownHeading}
                                 options={countries}
                                 selectedValue={selectedCode}
                                 onValueChange={(newVal) => {
@@ -126,7 +128,7 @@ export const MobileNumberInput = ({
                                 />
                             }
                             <Text style={styles.dropdownText}>
-                                {selectedCode?.code || "Select"}
+                                {selectedCode?.code || dropdownHeading}
                             </Text>
                         </View>
                 }
@@ -142,7 +144,7 @@ export const MobileNumberInput = ({
                     />
                     <TextInput
                         style={styles.input}
-                        placeholder="Enter Number"
+                        placeholder={inboxPlaceHolder}
                         placeholderTextColor={Colors.placeholder_color}
                         value={value}
                         onChangeText={onChangePhone}

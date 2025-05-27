@@ -640,7 +640,24 @@ export const Languages = {
     AR: 'أدخل الرقم',
     FN: 'Entrez le numéro',
   },
-
+  private: {
+    EN: 'Private',
+    AR: 'خاص',
+    FN: 'Privé',
+  },
+  
+  public: {
+    EN: 'Public',
+    AR: 'عام',
+    FN: 'Public',
+  },
+  
+  both: {
+    EN: 'Both',
+    AR: 'كلاهما',
+    FN: 'Les deux',
+  },
+  
   confirmPassword: {
     EN: 'Confirm Password ',
     AR: 'تأكيد كلمة المرور ',
@@ -1464,6 +1481,17 @@ export const Languages = {
     AR: 'يرجى اختيار مستند MRN',
     FN: 'Veuillez sélectionner le document MRN',
   },
+  uploadPictureForMRN: {
+    EN: 'Upload picture for MRN document',
+    AR: 'تحميل صورة لوثيقة رقم السجل الطبي',
+    FN: 'Télécharger une photo pour le document MRN',
+  },
+  
+  uploadPicture: {
+    EN: 'Upload Picture',
+    AR: 'تحميل صورة',
+    FN: 'Télécharger une photo',
+  },  
   EnterProfileName: {
     EN: 'Please enter profile name',
     AR: 'يرجى إدخال اسم الملف الشخصي',
@@ -2006,6 +2034,12 @@ MyTransaction: {
   AR: "معاملتي",
   FN: "Ma transaction",
 },
+rememberMe: {
+  EN: 'Remember Me',
+  AR: 'تذكرني',
+  FN: 'Se souvenir de moi',
+}
+
 
 
 };
