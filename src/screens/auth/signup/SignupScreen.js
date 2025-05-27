@@ -117,14 +117,14 @@ const SignupScreen = props => {
   const [selectedSector, setSelectedSector] = useState('');
 
   const genderOptions = [
-    { label: 'Male', icon: Images.male },
-    { label: 'Female', icon: Images.female },
-    { label: 'Other', icon: Images.other },
+    { label: t('Male'), icon: Images.male },
+    { label: t('Female'), icon: Images.female },
+    { label: t('Other'), icon: Images.other },
   ];
   const sectorOptions = [
-    { label: 'Private', icon: Images.Online_Icon },
-    { label: 'Public', icon: Images.Online_Icon },
-    { label: 'Both', icon: Images.Online_Icon },
+    { label: t('private'), icon: Images.Online_Icon },
+    { label: t('public'), icon: Images.Online_Icon },
+    { label: t('both'), icon: Images.Online_Icon },
   ];
   const handleGoBack = () => {
     props.navigation.goBack();
@@ -203,60 +203,56 @@ const SignupScreen = props => {
   };
 
   const handleNext = () => {
-    if (!firstName) {
-      ToastMsg(t('PleaseFirstName'), 'bottom');
-      return false;
-    }
-    if (!validateFirstName(firstName)) {
-      ToastMsg(t('ValidFirstName'), 'bottom');
-      return false;
-    }
-
-    if (!lastName) {
-      ToastMsg(t('PleaseLastName'), 'bottom');
-      return false;
-    }
-    if (!validateLastName(lastName)) {
-      ToastMsg(t('ValidLastName'), 'bottom');
-      return false;
-    }
-
-    if (!email) {
-      ToastMsg(t('PleaseEmailId'), 'bottom');
-      return false;
-    }
-    if (!validateEmail(email)) {
-      ToastMsg(t('ValidEmailId'), 'bottom');
-      return false;
-    }
-
-    if (country == '') {
-      ToastMsg(t('PleaseSelectCountry'), 'bottom');
-      return false;
-    }
-
-    if (!phone) {
-      ToastMsg(t('PleaseMobileNumber'), 'bottom');
-      return false;
-    }
-    const cleanedPhone = phone.replace(/^0+/, ''); // remove leading zeros
-    // if (!validatePhoneNumber(selectedCode?.code, cleanedPhone)) {
-    //     ToastMsg(t('ValidMobileNumber'), 'bottom');
-    //     return false;
+    // if (!firstName) {
+    //   ToastMsg(t('PleaseFirstName'), 'bottom');
+    //   return false;
+    // }
+    // if (!validateFirstName(firstName)) {
+    //   ToastMsg(t('ValidFirstName'), 'bottom');
+    //   return false;
     // }
 
-    if (!password) {
-      ToastMsg(t('PleasePassword'), 'bottom');
-      return false;
-    }
-    if (!validatePassword(password)) {
-      ToastMsg(t('PasswordCriteria'), 'bottom');
-      return false;
-    }
-    if (!selectedGender) {
-      ToastMsg(t('PleaseSelectGender'), 'bottom');
-      return false;
-    }
+    // if (!lastName) {
+    //   ToastMsg(t('PleaseLastName'), 'bottom');
+    //   return false;
+    // }
+    // if (!validateLastName(lastName)) {
+    //   ToastMsg(t('ValidLastName'), 'bottom');
+    //   return false;
+    // }
+
+    // if (!email) {
+    //   ToastMsg(t('PleaseEmailId'), 'bottom');
+    //   return false;
+    // }
+    // if (!validateEmail(email)) {
+    //   ToastMsg(t('ValidEmailId'), 'bottom');
+    //   return false;
+    // }
+
+    // if (country == '') {
+    //   ToastMsg(t('PleaseSelectCountry'), 'bottom');
+    //   return false;
+    // }
+
+    // if (!phone) {
+    //   ToastMsg(t('PleaseMobileNumber'), 'bottom');
+    //   return false;
+    // }
+    // const cleanedPhone = phone.replace(/^0+/, ''); 
+    
+    // if (!password) {
+    //   ToastMsg(t('PleasePassword'), 'bottom');
+    //   return false;
+    // }
+    // if (!validatePassword(password)) {
+    //   ToastMsg(t('PasswordCriteria'), 'bottom');
+    //   return false;
+    // }
+    // if (!selectedGender) {
+    //   ToastMsg(t('PleaseSelectGender'), 'bottom');
+    //   return false;
+    // }
 
     if (step < 2) setStep(step + 1);
   };
@@ -488,6 +484,8 @@ const SignupScreen = props => {
                   countries={countryArr}
                   required={true}
                   codeDisable={true}
+                  dropdownHeading={t('Select')}
+                  inboxPlaceHolder={t('enterNumber')}
                 />
                 <CustomTextInput
                   heading={t('password')}
@@ -544,8 +542,8 @@ const SignupScreen = props => {
                   required={true}
                 />
                 <UploadFileButton
-                  heading={'Upload Picture '}
-                  title={'Upload Picture For MRN Document'}
+                  heading={t('uploadPicture')}
+                  title={t('uploadPictureForMRN')}
                   onPress={() => setmediamodal(true)}
                   width="100%"
                   fileurl={uploadPicMRN}
