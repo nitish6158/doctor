@@ -12,6 +12,7 @@ import {
   Animated,
   Modal,
   Alert,
+  RefreshControl,
 } from 'react-native';
 import {
   MyAppointmentInterface,
@@ -82,6 +83,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
   type AppointmentTabs = 'Upcoming' | 'Completed' | 'Cancelled';
 
   const [selectedTab, setSelectedTab] = useState<string>(tabs[0].label);
+  const [refreshing, setRefreshing] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState<number>(tabs[0].status);
   const [mediamodal, setmediamodal] = useState(false);
   const [itemid, setItemid] = useState('');
@@ -99,59 +101,92 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
   const [isAboutDoctorModalVisible, setIsAboutDoctorModalVisible] =
     useState(false);
   const [reasion, setReasion] = useState('');
-  const isButtonVisible = (bookingDate: any, slotStartFrom: any) => {
+  const isButtonVisible = (bookingDate: string, slotStartFrom: string) => {
     const sessionDateTime = moment(
       `${bookingDate} ${slotStartFrom}`,
       'YYYY-MM-DD HH:mm:ss',
     );
+    const sixHoursBeforeSession = moment(sessionDateTime).subtract(6, 'hours');
     const currentTime = moment();
-    const sixHoursBeforeSession = sessionDateTime.subtract(6, 'hours');
+
     return currentTime.isBefore(sixHoursBeforeSession);
   };
-  const shouldShowButton = (bookingDate: any, bookingTime: any) => {
-    // Combine booking date and time into a single string
-    const bookingDateTimeString = `${bookingDate}T${bookingTime}`;
+  const shouldShowButton = (bookingDate: string, bookingTime: string) => {
+    // Combine booking date and time into a single moment object
+    const bookingDateTime = moment(
+      `${bookingDate} ${bookingTime}`,
+      'YYYY-MM-DD HH:mm:ss',
+    );
 
-    // Create a Date object for the booking date and time
-    const bookingDateTime = new Date(bookingDateTimeString);
+    // Subtract 15 minutes from the booking datetime
+    const timeBeforeBooking = moment(bookingDateTime).subtract(15, 'minutes');
 
-    // Subtract 15 minutes from the booking date and time
-    const timeBeforeBooking = new Date(bookingDateTime.getTime() - 15 * 60000);
+    // Get the current moment
+    const now = moment();
 
-    // Get the current date and time
-    const now = new Date();
-
-    // Compare the current date and time with the time 15 minutes before the booking time
-    return now >= timeBeforeBooking;
+    // Return true if current time is after or equal to 15 minutes before booking time
+    return now.isSameOrAfter(timeBeforeBooking);
   };
-  const shouldDisableButton = (bookingDate: any, bookingTime: any) => {
-    // Combine booking date and time into a single string
-    const bookingDateTimeString = `${bookingDate}T${bookingTime}`;
+  const shouldDisableButton = (bookingDate: string, bookingTime: string) => {
+    // Combine booking date and time into a single Date object
+    const bookingDateTime = new Date(`${bookingDate}T${bookingTime}`);
 
-    // Create a Date object for the booking date and time
-    const bookingDateTime = new Date(bookingDateTimeString);
+    // Add 15 minutes to the appointment time
+    const fifteenMinutesAfterBooking = new Date(
+      bookingDateTime.getTime() + 15 * 60000,
+    );
 
-    // Subtract 15 minutes from the booking date and time
-    const timeBeforeBooking = new Date(bookingDateTime.getTime() + 15 * 60000);
-
-    // Get the current date and time
+    // Get the current time
     const now = new Date();
 
-    // Compare the current date and time with the time 15 minutes before the booking time
-    return now >= timeBeforeBooking;
+    // Disable button if current time is AFTER 15 minutes past booking time
+    return now > fifteenMinutesAfterBooking;
+  };
+  const handleJoinPress = (
+    appointmentDate: string,
+    appointmentTime: string,
+  ) => {
+    // Combine date and time into one moment object
+    const bookingDateTime = moment(
+      `${appointmentDate} ${appointmentTime}`,
+      'YYYY-MM-DD HH:mm:ss',
+    );
+    const now = moment();
+
+    // Check if current time is after or equal to appointment start time
+    if (now.isSameOrAfter(bookingDateTime)) {
+      // Time is valid → call your function or navigate
+      const session = {
+        sessionIdTokBox: SESSION_ID,
+        tokBoxTokenPublisher: TOKEN,
+        sessionRemainingTime: null,
+      };
+      props.navigation.navigate('VideoCall', session);
+    } else {
+      // Too early → show alert
+      Alert.alert(
+        'Too Early',
+        `Session will start at ${bookingDateTime.format('hh:mm A')}`,
+      );
+    }
   };
   const renderAppointment = ({item}: renderItemInterface) => {
     const {bookingDate, slotStartFrom} = item;
     const bookingDateTime = bookingDate?.split('T')[0];
-    const rescheduledButtonVisible = isButtonVisible(
-      bookingDateTime,
-      slotStartFrom,
-    );
-    const joinButtonVisible = shouldShowButton(bookingDateTime, slotStartFrom);
-    const joinButtonDisable = shouldDisableButton(
-      bookingDateTime,
-      slotStartFrom,
-    );
+    const hasAppointmentData =
+      item?.appointmentDate && item?.appointmentStartingTime;
+
+    const rescheduledButtonVisible = hasAppointmentData
+      ? isButtonVisible(item.appointmentDate, item.appointmentStartingTime)
+      : false;
+
+    const joinButtonVisible = hasAppointmentData
+      ? shouldShowButton(item.appointmentDate, item.appointmentStartingTime)
+      : false;
+
+    const joinButtonDisable = hasAppointmentData
+      ? shouldDisableButton(item.appointmentDate, item.appointmentStartingTime)
+      : false;
     const timeRange = item?.appointmentTime; // assuming "01:00-01:15"
     // const [startTime, endTime] = timeRange.split('-');
     return (
@@ -198,63 +233,67 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
         <View style={styles.midLine} />
         {selectedStatus == 1 && (
           <>
-            {item.status == '1' ? (
-              <View style={styles.bottomView}>
-                {item.appointmentType == 'Online' ? (
+            {joinButtonVisible  ? (
+              <>
+                {item.join === false ? (
                   <>
-                    <TouchableOpacity
-                      onPress={() => setIsFilterModalVisible(true)}
-                      style={styles.cancelButton}>
-                      <Text style={styles.cancelText}>{t('Cancel')}</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      onPress={() => {
-                        AppointmentStatus(item.id,2);
-                      }}
-                      style={styles.rescheduleButton}>
-                      <Text style={styles.rescheduleText}>{t('Join')}</Text>
-                    </TouchableOpacity>
+                    {joinButtonDisable ? (
+                      <View style={styles.join}>
+                        <Text style={styles.rescheduleText}>
+                          {t('timeOut')}
+                        </Text>
+                      </View>
+                    ) : (
+                      <TouchableOpacity
+                        onPress={() => {
+                          //  handleJoinPress(item.appointmentDate, item.appointmentStartingTime)
+                          AppointmentStatus(item.id, 2);
+                        }}
+                        style={styles.join}>
+                        <Text style={styles.rescheduleText}>{t('join')}</Text>
+                      </TouchableOpacity>
+                    )}
                   </>
                 ) : (
-                  <>
-                    <TouchableOpacity
-                      onPress={() =>{ setIsFilterModalVisible(true),setItemid(item.id)}}
-                      style={styles.cancelButton}>
-                      <Text style={styles.cancelText}>{t('Cancel')}</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      onPress={() => {
-                        props.navigation.navigate('AppointmentDetail', {
-                          item: item,
-                        });
-                      }}
-                      style={styles.rescheduleButton}>
+                  <TouchableOpacity
+                    onPress={() => {
+                      const session = {
+                        sessionIdTokBox: SESSION_ID,
+                        tokBoxTokenPublisher: TOKEN,
+                        sessionRemainingTime: null,
+                      };
+                      props.navigation.navigate('VideoCall', session);
+                    }}
+                    style={styles.join}>
+                    <Text style={styles.rescheduleText}>{t('rejoin')}</Text>
+                  </TouchableOpacity>
+                )}
+              </>
+            ) : (
+              <>
+                <View style={styles.bottomView}>
+                  <TouchableOpacity
+                    onPress={() => {
+                      setIsFilterModalVisible(true), setItemid(item.id);
+                    }}
+                    style={[
+                      styles.cancelButton,
+                      {
+                        width:'100%'
+                        
+                      },
+                    ]}>
+                    <Text style={styles.cancelText}>{t('cancel')}</Text>
+                  </TouchableOpacity>
+                  {/* {rescheduledButtonVisible && (
+                    <TouchableOpacity style={styles.rescheduleButton}>
                       <Text style={styles.rescheduleText}>
-                        {t('StartConsultation')}
+                        {t('reschedule')}
                       </Text>
                     </TouchableOpacity>
-                  </>
-                )}
-              </View>
-            ) : (
-              <View style={styles.bottomView}>
-                <TouchableOpacity
-                  onPress={() => setIsFilterModalVisible(true)}
-                  style={styles.cancelButton}>
-                  <Text style={styles.cancelText}>{t('Cancel')}</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => {
-                    props.navigation.navigate('AppointmentDetail', {
-                      item: item,
-                    });
-                  }}
-                  style={styles.rescheduleButton}>
-                  <Text style={styles.rescheduleText}>
-                    {t('StartConsultation')}
-                  </Text>
-                </TouchableOpacity>
-              </View>
+                  )} */}
+                </View>
+              </>
             )}
           </>
         )}
@@ -355,7 +394,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
             </View>
           </>
         )}
-         {(selectedStatus === 4 || selectedStatus === 5) && (
+        {(selectedStatus === 4 || selectedStatus === 5) && (
           <>
             <View
               style={{
@@ -373,15 +412,15 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                   style={{
                     fontFamily: Fonts.Regular,
                     fontSize: fontScale(8),
-                    color: "#292D32",
+                    color: '#292D32',
                   }}>
-                    {t("startTime")}
+                  {t('startTime')}
                 </Text>
                 <Text
                   style={{
                     fontFamily: Fonts.Regular,
                     fontSize: fontScale(12),
-                    color: "#292D32",
+                    color: '#292D32',
                   }}>
                   {item.joiningTime}
                 </Text>
@@ -409,7 +448,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                     fontSize: fontScale(8),
                     color: '#E74424',
                   }}>
-                      {t("cancelledDate")}
+                  {t('cancelledDate')}
                 </Text>
                 <Text
                   style={{
@@ -430,8 +469,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                   color: '#555B6C',
                   marginTop: verticalScale(10),
                 }}>
-                  {t("cancellationReason")}
-               
+                {t('cancellationReason')}
               </Text>
               <View style={styles.cancellationContainer}>
                 <Text style={styles.cancellationText} numberOfLines={3}>
@@ -467,23 +505,24 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
     };
 
     props.AppointmentData(data);
+    setRefreshing(false);
   };
-  const AppointmentStatus = (id: string,status:any) => {
-      if (status == 5 && reasion == '') {
-          Alert.alert('Please enter reason for cancellation');
-          return false
-        }
-        setIsFilterModalVisible(false)
+  const AppointmentStatus = (id: string, status: any) => {
+    if (status == 5 && reasion == '') {
+      Alert.alert('Please enter reason for cancellation');
+      return false;
+    }
+    setIsFilterModalVisible(false);
     const data = {
       id: id,
       status: status,
-      reason: reasion? reasion : '',
+      reason: reasion ? reasion : '',
     };
 
     props.AppointmentStatusChange(data);
     setReasion('');
   };
-  
+
   useEffect(() => {
     getAllAppointment();
   }, [props.appointmentStatusData]);
@@ -510,6 +549,10 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
       props.AddPrescription(requiredata);
     }
   };
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    getAllAppointment();
+  }, []);
   return (
     <ImageBackground source={Images.backgroundImage} style={styles.bg}>
       <View style={styles.mainContainer}>
@@ -517,8 +560,8 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
           style={[styles.header, {justifyContent: 'center', width: '100%'}]}>
           <Text style={styles.headerTxt}>{t('MyAppointments')}</Text>
         </View>
-        <ScrollView
-          showsVerticalScrollIndicator={false}
+        <View
+          // showsVerticalScrollIndicator={false}
           style={styles.subContainer}>
           <View style={styles.tabsContainer}>
             {tabs.map((tab, index) => (
@@ -550,17 +593,25 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
             renderItem={renderAppointment}
             nestedScrollEnabled={true}
             showsVerticalScrollIndicator={false}
-            style={{marginBottom: verticalScale(80)}}
+            style={{marginBottom: verticalScale(50)}}
+             refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+      }
           />
-        </ScrollView>
+        </View>
       </View>
       <Modal
         visible={isFilterModalVisible}
         transparent={true}
         animationType="slide"
-        onRequestClose={() =>{ setIsFilterModalVisible(false),setReasion('');}}>
+        onRequestClose={() => {
+          setIsFilterModalVisible(false), setReasion('');
+        }}>
         <View style={styles.modalContainer}>
-          <TouchableOpacity onPress={() =>{ setIsFilterModalVisible(false),setReasion('');}}>
+          <TouchableOpacity
+            onPress={() => {
+              setIsFilterModalVisible(false), setReasion('');
+            }}>
             <Image
               resizeMode="contain"
               source={Images.crossIcon}
@@ -615,7 +666,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
             <AppButton
               style={{marginTop: verticalScale(70)}}
               title={t('CancelAppointments')}
-              onPress={() => AppointmentStatus(itemid,5)}
+              onPress={() => AppointmentStatus(itemid, 5)}
             />
           </View>
         </View>

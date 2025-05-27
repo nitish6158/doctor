@@ -1960,4 +1960,14 @@ QuestionAdded: {
     AR: 'سبب الإلغاء',
     FN: 'Raison de l\'annulation',
   },
+  timeOut: {
+    en: 'Time Out!',
+    ar: 'انتهى الوقت!',
+    fr: 'Temps écoulé!',
+  },
+  rejoin: {
+    en: 'Rejoin',
+    ar: 'إعادة الانضمام',
+    fr: 'Rejoindre à nouveau',
+  },
 };
