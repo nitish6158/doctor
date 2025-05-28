@@ -212,7 +212,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
               <Text style={styles.time}>
                 {format(Date.now(), 'yyyy-MM-dd') == item.appointmentDate
                   ? 'Today'
-                  : item.appointmentDate}{' '}
+                  : item.appointmentDate}| {item.appointmentStartingTime}
               </Text>
               <Text style={styles.time}> {item.appointmentTime}</Text>
             </View>
@@ -244,14 +244,25 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                         </Text>
                       </View>
                     ) : (
+                      <>
+                      {item.appointmentType == 'Offline' ?
                       <TouchableOpacity
+                        onPress={() => {
+                          //  handleJoinPress(item.appointmentDate, item.appointmentStartingTime)
+                         props.navigation.navigate('AppointmentDetail', {item:item})
+                        }}
+                        style={styles.join}>
+                        <Text style={styles.rescheduleText}>{t('StartConsultation')}</Text>
+                      </TouchableOpacity>:
+                        <TouchableOpacity
                         onPress={() => {
                           //  handleJoinPress(item.appointmentDate, item.appointmentStartingTime)
                           AppointmentStatus(item.id, 2);
                         }}
                         style={styles.join}>
                         <Text style={styles.rescheduleText}>{t('join')}</Text>
-                      </TouchableOpacity>
+                      </TouchableOpacity>}
+                      </>
                     )}
                   </>
                 ) : (
