@@ -40,7 +40,7 @@ import {Cameragallery, Loader} from '../../../components/modal';
 import moment from 'moment';
 import {connect} from 'react-redux';
 import {AppointmentData} from '../../../Redux/actions';
-import {AppointmentStatusChange} from '../../../Redux/actions/AppointmentAction';
+import {AppointmentStatusChange, JoinSubmit} from '../../../Redux/actions/AppointmentAction';
 import {AddPrescription} from '../../../Redux/actions/AppointmentAction';
 
 const SESSION_ID =
@@ -257,7 +257,8 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                         <TouchableOpacity
                         onPress={() => {
                           //  handleJoinPress(item.appointmentDate, item.appointmentStartingTime)
-                          AppointmentStatus(item.id, 2);
+                          // AppointmentStatus(item.id, 2);
+                          JoinPatient(item)
                         }}
                         style={styles.join}>
                         <Text style={styles.rescheduleText}>{t('join')}</Text>
@@ -564,6 +565,26 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
     setRefreshing(true);
     getAllAppointment();
   }, []);
+  const JoinPatient = (userdata: any) => {
+    const data = {
+      appointmentId: userdata.id,
+      fromTime: userdata.appointmentStartingTime,
+      toTime: userdata.appointmentEndingTime,
+      type: 'Join',
+    };
+
+    props.JoinSubmit(data);
+  };
+  useEffect(() => {
+    if (props.joinSubmitData?.status == 200) {
+      const session = {
+        sessionIdTokBox: props.joinSubmitData?.data?.sessionId,
+        tokBoxTokenPublisher: props.joinSubmitData?.data?.token,
+        sessionRemainingTime: null,
+      };
+      props.navigation.navigate('VideoCall', session);
+    }
+  }, [props.joinSubmitData]);
   return (
     <ImageBackground source={Images.backgroundImage} style={styles.bg}>
       <View style={styles.mainContainer}>
@@ -770,6 +791,7 @@ const mapStateToProps = (state: {
     userId: state.authReducer?.userId,
     appointmentListData: state.appointmentReducer?.appointmentListData,
     appointmentStatusData: state.appointmentReducer?.appointmentStatusData,
+    joinSubmitData: state.appointmentReducer?.joinSubmitData,
     loading: state.appointmentReducer?.loading,
   };
 };
@@ -778,5 +800,6 @@ const mapDispatchToProps = {
   AppointmentData,
   AppointmentStatusChange,
   AddPrescription,
+  JoinSubmit
 };
 export default connect(mapStateToProps, mapDispatchToProps)(MyAppointment);

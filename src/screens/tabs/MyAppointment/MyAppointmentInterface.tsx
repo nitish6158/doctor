@@ -1,4 +1,6 @@
 export interface MyAppointmentInterface {
+  JoinSubmit(data: { appointmentId: any; fromTime: any; toTime: any; type: string; }): unknown;
+  joinSubmitData: any;
   OtpVerify: any;
   VerifyingOtpDoctor(data: { appointmentId: any; otp: string[]; }): unknown;
   AddPrescription: any;
@@ -13,6 +15,8 @@ export interface MyAppointmentInterface {
 }
 export interface renderItemInterface {
   item: {
+    appointmentStartingTime: string;
+    join: boolean;
     reason: any;
     endingTime: any;
     joiningTime: any;

@@ -32,6 +32,27 @@ const appointmentReducer = (state = initialState, action) => {
         loading: false,
       
       });
+    case APPOINTMENT.JOIN_APPOINTMENT_REQUEST:
+      return Object.assign({}, state, {
+        joinSubmitData: null,
+        errMsg: null,
+        loading: true,
+        data: null,
+      });
+    case APPOINTMENT.JOIN_APPOINTMENT_SUCCESS:
+      return Object.assign({}, state, {
+        joinSubmitData: action?.payload,
+        errMsg: action?.payload?.message,
+        loading: false,
+       
+      });
+    case APPOINTMENT.JOIN_APPOINTMENT_FAIL:
+      return Object.assign({}, state, {
+        joinSubmitData: null,
+        errMsg: action?.payload?.message,
+        loading: false,
+      
+      });
     case APPOINTMENT.STATUS_APPOINTMENT_REQUEST:
       return Object.assign({}, state, {
         appointmentStatusData:null,

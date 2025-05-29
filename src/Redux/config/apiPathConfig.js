@@ -40,6 +40,7 @@ export const END_POINT = {
   addLocation:'/doctor/location/add',
   addPrescription:'/doctor/addPrescription',
   doctorVerifyingOtp:'/doctor/doctorVerifyingOtp',
+  joinAndSubmit:'/doctor/joinAndSubmit',
   getLocation: id => `/doctor/location/list?id=${id}`,
   allCounts: data => `/doctor/getDoctorConsultationCount?doctorId=${data.userId}&clinicId=${data.clinicId}`,  
   statusAppointment: data => `/doctor/statusChangeAppointment?id=${data.id}&status=${data.status}&reason=${data.reason}`,  
