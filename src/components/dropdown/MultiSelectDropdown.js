@@ -44,7 +44,7 @@ export const MultiSelectDropdown = ({
   };
 
   const renderOptions = ({ item }) => {
-    const itemName = item?.name || item;
+    const itemName = item?.fullName || item;
     const isSelected = localSelection.includes(itemName);
 
     return (
@@ -196,7 +196,7 @@ const styles = StyleSheet.create({
   },
   confirmButton: {
     marginTop: 10,
-    backgroundColor: Colors.primary,
+    backgroundColor: Colors.blue,
     padding: 10,
     borderRadius: 10,
     alignItems: 'center',

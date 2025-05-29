@@ -34,6 +34,7 @@ import {
   BlockAvailabilityModal,
   SuccessFailModal,
   BlockSlotModal,
+  LocationWarningModal,
 } from '../../../components/modal';
 
 import { useTranslation } from '../../../components/customhooks';
@@ -63,6 +64,7 @@ const MyAgenda = (props) => {
   const today = new Date().toISOString().split('T')[0];
 
   // State Management
+  const [isLocationModalVisible, setIsLocationModalVisible] = useState(false)
   const [isMyAvailabilityTabActive, setIsMyAvailabilityTabActive] = useState(true);
   const [addAvailabilityInProgress, setAddAvailabilityInProgress] = useState(false);
   const [blockAvailabilityInProgress, setBlockAvailabilityInProgress] = useState(false);
@@ -93,7 +95,15 @@ const MyAgenda = (props) => {
   const [selectedBlockStartDate, setSelectedBlockStartDate] = useState(formattedToday);
   const [selectedBlockEndDate, setSelectedBlockEndDate] = useState(formattedToday);
 
-  const [slots, setSlots] = useState([{ fromTime: '', toTime: '', type: 'online', location: '' }]);
+  const [slots, setSlots] = useState([
+    {
+      fromTime: '',
+      toTime: '',
+      type: 'online',
+      location: '',
+      locationId: 0,
+    }
+  ]);
 
   const [clinic, setClinic] = useState({
     id: props.GlobalSelectedClinicId || 0,
@@ -122,10 +132,11 @@ const MyAgenda = (props) => {
       toTime: slot.toTime,
       type: slot.type.toUpperCase(),
       location: slot.type === 'offline' ? slot.location : '',
+      locationId: slot.type === 'offline' ? slot.locationId : 0,
     }));
 
     const invalidSlot = timeSlots.find(
-      slot => !slot.fromTime || !slot.toTime || (slot.type === 'OFFLINE' && !slot.location)
+      slot => !slot.fromTime || !slot.toTime || (slot.type === 'OFFLINE' && !slot.location && !slot.locationId)
     );
 
     if (invalidSlot) return showToastModal(t('CompleteTimeSlotsFirst'));
@@ -139,14 +150,14 @@ const MyAgenda = (props) => {
       timeSlots,
       createdByClinic: clinic.id !== 0 ? 2 : 0,
     };
-
-    await props.AddAvailabilityAction(req);
+    console.log(req)
+    // await props.AddAvailabilityAction(req);
   };
 
   const handleDiscard = () => {
     setAddAvailabilityInProgress(false);
     setIsRepeat(1);
-    setSlots([{ fromTime: '', toTime: '', type: 'online', location: '' }]);
+    setSlots([{ fromTime: '', toTime: '', type: 'online', location: '', locationId: 0 }]);
     setReason('')
   };
 
@@ -185,7 +196,6 @@ const MyAgenda = (props) => {
   // Effects
   useFocusEffect(
     useCallback(() => {
-      // 🟢 Reset all necessary states here
       setIsMyAvailabilityTabActive(true)
       setAddAvailabilityInProgress(false);
       setBlockAvailabilityInProgress(false);
@@ -211,7 +221,7 @@ const MyAgenda = (props) => {
 
       setSelectedBlockStartDate(formatDateDDMMYYYY(today));
       setSelectedBlockEndDate(formatDateDDMMYYYY(today));
-      setSlots([{ fromTime: '', toTime: '', type: 'online', location: '' }]);
+      setSlots([{ fromTime: '', toTime: '', type: 'online', location: '', locationId: 0 }]);
 
       setModalVisible(false);
       setModalMessage('');
@@ -231,6 +241,8 @@ const MyAgenda = (props) => {
   );
 
   useAgendaEffects({
+    locationArr: props.userData?.locationResponseList || [],
+    setIsLocationModalVisible,
     isRepeat,
     addAvailabilitySelectedDate,
     setSelectedDates,
@@ -265,8 +277,6 @@ const MyAgenda = (props) => {
     setBlockSlotModalVisible,
     selectedDateForTeamAvailability,
   });
-
-
 
   return (
     <ImageBackground
@@ -315,6 +325,9 @@ const MyAgenda = (props) => {
             {isMyAvailabilityTabActive ? (
               addAvailabilityInProgress ? (
                 <AddAvailabilitySection
+                  locationArr={props.userData?.locationResponseList || []}
+                  setIsLocationModalVisible={setIsLocationModalVisible}
+                  GlobalSelectedClinicId={props.GlobalSelectedClinicId}
                   addAvailabilitySelectedDate={addAvailabilitySelectedDate}
                   markedDates={markedDates}
                   isRepeat={isRepeat}
@@ -359,7 +372,12 @@ const MyAgenda = (props) => {
                   setSlots={setSlots}
                   updateSlot={(index, key, value) => {
                     const updated = [...slots];
-                    updated[index][key] = value;
+                    if (key === 'location') {
+                      updated[index]['location'] = value?.locationName;
+                      updated[index]['locationId'] = value?.id;
+                    } else {
+                      updated[index][key] = value;
+                    }
                     setSlots(updated);
                   }}
                   add15Minutes={add15Minutes}
@@ -495,6 +513,16 @@ const MyAgenda = (props) => {
         selectedSlot={selectedSlot}
       />
 
+      <LocationWarningModal
+        isModalOpen={isLocationModalVisible}
+        onClose={() => {
+          setIsLocationModalVisible(false);
+        }}
+        onConfirm={() => {
+          props?.navigation?.navigate('LocationScreen')
+          setIsLocationModalVisible(false);
+        }}
+      />
       <BlockSlotModal
         isModalOpen={blockSlotModalVisible}
         onClose={() => {

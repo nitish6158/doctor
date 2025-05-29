@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, TextInput, StyleSheet, Text, TouchableOpacity, Image } from 'react-native';
 import { Colors, Fonts, ResponsiveFont, WindowHeight as hp, WindowWidth as wp, Images } from '../../assets';
-
+import { I18nManager } from 'react-native';
 export const AddressInput = ({
   placeholder,
   value,
@@ -47,7 +47,15 @@ export const AddressInput = ({
           }]}>
 
         <TextInput
-          style={[styles.input, { height }]}
+          // style={[styles.input, { height }]}
+          style={[
+            styles.input,
+            {
+              textAlign: I18nManager.isRTL ? 'right' : 'left',
+              writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr', // 👈 This is the key!
+            },
+            { height }
+          ]}
           placeholder={placeholder}
           value={value}
           onChangeText={onChangeText}

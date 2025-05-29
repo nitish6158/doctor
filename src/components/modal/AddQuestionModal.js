@@ -18,6 +18,8 @@ import {
   WindowWidth as wp,
   WindowHeight as hp,
 } from '../../assets';
+import { CustomTextInput } from '../input';
+import { useTranslation } from '../customhooks';
 
 const AddQuestionModal = ({
   visible,
@@ -29,6 +31,7 @@ const AddQuestionModal = ({
   onAddQuestion,
   isEditMode,
 }) => {
+  const t = useTranslation()
   const handleAddOption = () => {
     if (options.length < 4) {
       setOptions([...options, '']);
@@ -64,11 +67,19 @@ const AddQuestionModal = ({
               {isEditMode ? 'Edit Question' : 'Add New Question'}
             </Text>
             <Text style={styles.label}>Question</Text>
-            <TextInput
+            {/* <TextInput
               style={styles.inputField}
               placeholder="Enter Your Question"
               value={question}
               onChangeText={setQuestion}
+            /> */}
+            <CustomTextInput
+              style={styles.inputField}
+              placeholder="Enter Your Question"
+              value={question}
+              onChangeText={setQuestion}
+              width='100%'
+              icon={false}
             />
             <View style={{ flexDirection: "row", justifyContent: 'space-between' }}>
               <Text style={styles.label}>Options ({options.length}/4)</Text>
@@ -81,31 +92,28 @@ const AddQuestionModal = ({
                   />
                 </TouchableOpacity>
               )}
-
             </View>
-
             {options.map((opt, index) => (
               <View key={index} style={styles.optionRow}>
-                <View style={{ flexDirection: "row", justifyContent: 'space-between' }}>
+                <View style={{ flexDirection: "row", justifyContent: 'space-between', }}>
                   <Text style={styles.optionLabel}>Question {index + 1}</Text>
                   <TouchableOpacity onPress={() => handleDeleteOption(index)}>
                     <Image
-                      source={Images.icon_delete}
+                      source={Images.deleteCover}
                       style={styles.optionDeleteIcon}
                       resizeMode="contain"
                     />
                   </TouchableOpacity>
-
                 </View>
-
-                <View style={styles.optionInputWrapper}>
-                  <TextInput
-                    style={styles.optionInput}
-                    placeholder="Enter Option"
-                    value={opt}
-                    onChangeText={(text) => handleOptionChange(text, index)}
-                  />
-                </View>
+                <CustomTextInput
+                  // style={styles.optionInput}
+                  placeholder="Enter Option"
+                  value={opt}
+                  width='100%'
+                  onChangeText={(text) => handleOptionChange(text, index)}
+                  icon={false}
+                  marginVertical= '0%' 
+                />
               </View>
             ))}
 
@@ -185,7 +193,7 @@ const styles = StyleSheet.create({
   },
 
   optionRow: {
-    marginBottom: wp * 3 / 100,
+    marginVertical: wp * 2 / 100,
   },
 
   optionLabel: {
@@ -196,8 +204,11 @@ const styles = StyleSheet.create({
   },
 
   optionInputWrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    // flexDirection: 'row',
+    // alignItems: 'center',
+    // flex:1,
+    // width:'100%',
+    backgroundColor: 'red'
   },
 
   optionInput: {
@@ -212,8 +223,8 @@ const styles = StyleSheet.create({
   },
 
   optionDeleteIcon: {
-    width: wp * 4.5 / 100,
-    height: wp * 4.5 / 100,
+    width: wp * 6.5 / 100,
+    height: wp * 6.5 / 100,
     marginLeft: wp * 2 / 100,
   },
 
@@ -223,8 +234,8 @@ const styles = StyleSheet.create({
   },
 
   addOptionIcon: {
-    width: wp * 5 / 100,
-    height: wp * 5 / 100,
+    width: wp * 6 / 100,
+    height: wp * 6 / 100,
   },
 
   submitButton: {

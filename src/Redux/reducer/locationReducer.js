@@ -53,7 +53,7 @@ const locationReducer = (state = initialState, action) => {
     case LOCATION.GET_LOCATION_FAIL:
       return Object.assign({}, state, {
         getLocationResponseCode: action?.payload?.status,
-        errMsg: action?.payload?.message,
+        // errMsg: action?.payload?.message,
         loading: false,
         getLocationData: null,
       });

@@ -8,6 +8,7 @@ import {
   ImageBackground,
   Alert
 } from 'react-native';
+import { I18nManager } from 'react-native';
 import {
   Images,
   Colors,
@@ -20,9 +21,19 @@ import {
   FloatingBackgroundCard,
   ListingCard,
 } from '../../../../../components/card';
-import { useTranslation } from '../../../../../components/customhooks';
-import { AvailabilityModal, AddQuestionModal, Loader } from '../../../../../components/modal';
-import { AddQuestionerAction, UpdateUserInfo, ClearStatusQuestion } from '../../../../../Redux/actions';
+import {
+  useTranslation
+} from '../../../../../components/customhooks';
+import {
+  AvailabilityModal,
+  AddQuestionModal,
+  Loader
+} from '../../../../../components/modal';
+import {
+  AddQuestionerAction,
+  UpdateUserInfo,
+  ClearStatusQuestion
+} from '../../../../../Redux/actions';
 import { connect } from 'react-redux';
 
 const sampleQuestions = [
@@ -225,7 +236,12 @@ const MyquestionsScreen = props => {
         <TouchableOpacity
           style={MyquestionsStyles.tabNameContainer1}
           onPress={() => props.navigation.goBack()}>
-          <Image source={Images.back_Icon} style={MyquestionsStyles.backIcon} />
+          <Image source={Images.back_Icon} style={[MyquestionsStyles.backIcon, {
+            transform: [
+              {
+                scaleX: I18nManager.isRTL ? -1 : 1
+              }]
+          }]} />
         </TouchableOpacity>
         <View style={MyquestionsStyles.tabNameContainer}>
           <Text style={MyquestionsStyles.tabName}>{t('MyQuestions')}</Text>

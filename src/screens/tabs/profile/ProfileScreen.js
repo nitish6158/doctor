@@ -127,7 +127,7 @@ const ProfileScreen = (props) => {
         await props.LogoutAction();
         await props.ClearMatchingReducer();
         setLogoutModalVisible(false);
-        props.navigation.navigate('OnboardingScreen')
+        props.navigation.navigate('OnboardingScreen', { fromLanguageScreen: false });
     };
     const [profileImage, setProfileImage] = useState(props?.profileImageUrl);
 

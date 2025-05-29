@@ -23,10 +23,15 @@ export const OnboardingStyles = StyleSheet.create({
     bottomSection: {
         flex: 6, // 60% of the screen
     },
+    LangArea:{
+        flex: 0.8, // 50% of the screen
+        width:'100%',
+        // 
+    },
     textArea:{
         flex: 1, // 50% of the screen
         width:'100%',
-        // backgroundColor:'green'
+        
     },
     buttonArea:{
         flex: 1, // 50% of the screen

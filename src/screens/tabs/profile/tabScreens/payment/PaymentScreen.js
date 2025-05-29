@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -7,12 +7,13 @@ import {
   TouchableOpacity,
   FlatList,
 } from 'react-native';
-import {PaymentStyles} from './PaymentStyles';
-import {useTranslation} from '../../../../../components/customhooks';
-import {Images} from '../../../../../assets';
-import {FloatingBackgroundCard} from '../../../../../components/card';
-import {ListingCard} from '../../../../../components/card';
-import {TransactionItem} from './TransactionItem';
+import { I18nManager } from 'react-native';
+import { PaymentStyles } from './PaymentStyles';
+import { useTranslation } from '../../../../../components/customhooks';
+import { Images } from '../../../../../assets';
+import { FloatingBackgroundCard } from '../../../../../components/card';
+import { ListingCard } from '../../../../../components/card';
+import { TransactionItem } from './TransactionItem';
 
 const PaymentScreen = props => {
   const t = useTranslation();
@@ -20,12 +21,12 @@ const PaymentScreen = props => {
 
   // Dummy data
   const transactionData = [
-    {id: '1', amount: '100.4', date: 'July 22, 2025', type: 'debit'},
-    {id: '2', amount: '100.4', date: 'July 22, 2025', type: 'credit'},
-    {id: '3', amount: '100.4', date: 'July 22, 2025', type: 'credit'},
+    { id: '1', amount: '100.4', date: 'July 22, 2025', type: 'debit' },
+    { id: '2', amount: '100.4', date: 'July 22, 2025', type: 'credit' },
+    { id: '3', amount: '100.4', date: 'July 22, 2025', type: 'credit' },
   ];
 
-  const renderTransaction = ({item}) => (
+  const renderTransaction = ({ item }) => (
     <ListingCard customStyles={PaymentStyles.ListingCard}>
       <TransactionItem amount={item.amount} date={item.date} type={item.type} />
     </ListingCard>
@@ -41,7 +42,12 @@ const PaymentScreen = props => {
         <TouchableOpacity
           style={PaymentStyles.tabNameContainer1}
           onPress={() => props.navigation.goBack()}>
-          <Image source={Images.back_Icon} style={PaymentStyles.backIcon} />
+          <Image source={Images.back_Icon} style={[PaymentStyles.backIcon, {
+            transform: [
+              {
+                scaleX: I18nManager.isRTL ? -1 : 1
+              }]
+          }]} />
         </TouchableOpacity>
         <View style={PaymentStyles.tabNameContainer}>
           <Text style={PaymentStyles.tabName}>{t('MyPayment')}</Text>

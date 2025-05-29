@@ -1,5 +1,6 @@
-import React, { useEffect, useState ,useCallback} from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { View, Text, ImageBackground, FlatList, Image, TouchableOpacity, ScrollView } from 'react-native';
+import { I18nManager } from 'react-native';
 import { MatchingStyles } from './MatchingStyles';
 import { FloatingBackgroundCard, ListingCard } from '../../../components/card';
 import { Images, opacityOfButton, WindowWidth as wp, Colors } from '../../../assets';
@@ -210,7 +211,7 @@ const MatchingScreen = (props) => {
         }
     }, [props.responseCode2]);
 
-    const updatejobStatus = async (data) =>{
+    const updatejobStatus = async (data) => {
         await props.UpdateIsJobAddedAction(data)
     }
 
@@ -301,7 +302,7 @@ const MatchingScreen = (props) => {
             "country": (props?.getJobData?.country && props?.getJobData?.country != '') ? props?.getJobData?.country : country,
             "address": (props?.getJobData?.address && props?.getJobData?.address != '') ? props?.getJobData?.address : address,
             "profile": (props?.getJobData?.profile && props?.getJobData?.profile != '') ? props?.getJobData?.profile : profile,
-            "specialization": (props?.getJobData?.specialization && props?.getJobData?.specialization!='' ) ? props?.getJobData?.specialization : specialization,
+            "specialization": (props?.getJobData?.specialization && props?.getJobData?.specialization != '') ? props?.getJobData?.specialization : specialization,
             "experience": (props?.getJobData?.experience && props?.getJobData?.experience != '') ? props?.getJobData?.experience : experience,
             "type": props?.getJobData?.type ? props?.getJobData?.type : consultationType,
         }
@@ -323,10 +324,10 @@ const MatchingScreen = (props) => {
         try {
             // Simulate backend delay
             await new Promise(resolve => setTimeout(resolve, 1000));
-    
+
             // Mock approval URL with fake success and cancel redirection
             const mockApprovalUrl = 'https://www.mockpaypal.com/checkout?token=MOCK12345';
-    
+
             props.navigation.navigate("PayPalWebView", {
                 url: mockApprovalUrl,
             });
@@ -334,38 +335,38 @@ const MatchingScreen = (props) => {
             console.error('Mock payment flow error:', error);
         }
     };
-    
+
     useFocusEffect(
         useCallback(() => {
-          // This will run whenever you navigate back to MatchingScreen
-      
-          // 1. Reset your local states
-          setSpecialization("");
-          setAddress("");
-          setCountry("");
-          setExperience("");
-          setConsultationType("online");
-          setProfile("");
-          setIsAddMatchingprogress(false);
-          setMobileNumber("");
-          setEmail("");
-          setIsMatchingModalVisible(false);
-          setIsMakePaymentModalVisible(false);
-          setIsModalVisible(false);
-      
-          // 2. Re-fetch job data and matching list
-          fetchJobData();
-      
-          if (props?.isJobAdded == 1) {
-            fetchMatchingList();
-          }
-      
-          return () => {
-            // Optional cleanup if needed
-          };
+            // This will run whenever you navigate back to MatchingScreen
+
+            // 1. Reset your local states
+            setSpecialization("");
+            setAddress("");
+            setCountry("");
+            setExperience("");
+            setConsultationType("online");
+            setProfile("");
+            setIsAddMatchingprogress(false);
+            setMobileNumber("");
+            setEmail("");
+            setIsMatchingModalVisible(false);
+            setIsMakePaymentModalVisible(false);
+            setIsModalVisible(false);
+
+            // 2. Re-fetch job data and matching list
+            fetchJobData();
+
+            if (props?.isJobAdded == 1) {
+                fetchMatchingList();
+            }
+
+            return () => {
+                // Optional cleanup if needed
+            };
         }, [props?.isJobAdded])
-      );
-      
+    );
+
 
 
     return (
@@ -389,7 +390,12 @@ const MatchingScreen = (props) => {
                     }}>
                     <Image
                         source={Images.back_Icon}
-                        style={MatchingStyles.backIcon}
+                        style={[MatchingStyles.backIcon, {
+                            transform: [
+                                {
+                                    scaleX: I18nManager.isRTL ? -1 : 1
+                                }]
+                        }]}
                     />
                 </TouchableOpacity>
                 <View style={MatchingStyles.tabNameContainer}>
@@ -620,7 +626,7 @@ const MatchingScreen = (props) => {
             </FloatingBackgroundCard>
 
             <AvailabilityModal
-                heading={ modalText}
+                heading={modalText}
                 isModalOpen={isModalVisible}
                 onClose={() => {
                     setIsModalVisible(false)

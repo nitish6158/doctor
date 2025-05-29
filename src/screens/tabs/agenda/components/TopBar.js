@@ -3,7 +3,7 @@ import { View, TouchableOpacity, Image, Text } from 'react-native';
 import { useTranslation } from '../../../../components/customhooks';
 import { AgendaStyles } from '../AgendaStyles';
 import { Images } from '../../../../assets';
-
+import { I18nManager } from 'react-native';
 const TopBar = ({ onBack, onDiscard, showBack = true }) => {
   const t = useTranslation();
 
@@ -17,7 +17,13 @@ const TopBar = ({ onBack, onDiscard, showBack = true }) => {
           >
             <Image
               source={Images.back_Icon}
-              style={AgendaStyles.backIcon}
+              style={[AgendaStyles.backIcon, {
+                transform: [
+                  {
+                    scaleX: I18nManager.isRTL ? -1 : 1
+                  }]
+              }
+              ]}
             />
           </TouchableOpacity>
           <View style={AgendaStyles.tabNameContainer}>

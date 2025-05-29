@@ -955,6 +955,12 @@ export const Languages = {
     AR: 'تم إضافة الموقع',
     FN: 'Emplacement ajouté',
   },
+  AddLocation: {
+    EN: 'Add Location',
+    AR: 'إضافة موقع',
+    FN: 'Ajouter un emplacement',
+  },
+  
   AdminWillGiveReason: {
     EN: 'Admin will give a reason',
     AR: 'سيقدم المسؤول سببًا',
@@ -1367,6 +1373,18 @@ export const Languages = {
     AR: 'هل تريد إزالة الفترة الزمنية؟',
     FN: 'Voulez-vous supprimer ce créneau ?',
   },
+  NoLocationsAdded: {
+    EN: 'You have not added your locations yet for offline availabilities.',
+    AR: 'لم تقم بإضافة مواقعك بعد للتوافر دون اتصال.',
+    FN: 'Vous n’avez pas encore ajouté vos emplacements pour les disponibilités hors ligne.',
+  },
+  
+  PleaseAddLocation: {
+    EN: 'Please add your location.',
+    AR: 'يرجى إضافة موقعك.',
+    FN: 'Veuillez ajouter votre emplacement.',
+  },
+  
   BlockSlotConfirmation: {
     EN: 'Do You Want to Block this Slot?',
     AR: 'هل تريد حظر هذه الفترة الزمنية؟',

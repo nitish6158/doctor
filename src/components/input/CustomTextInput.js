@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, TextInput, StyleSheet, Image, Text, TouchableOpacity } from 'react-native';
 import { Colors, Fonts, ResponsiveFont, WindowHeight as hp, WindowWidth as wp } from '../../assets';
 import { Images } from '../../assets/Images';
-
+import { I18nManager } from 'react-native';
 export const CustomTextInput = ({
   placeholder,
   value,
@@ -20,9 +20,10 @@ export const CustomTextInput = ({
   ForgotText = 'Forgot Password',
   isInvalidCredentails = false,
   editIcon = false,
-  editable=true,
+  editable = true,
   onPressEditIcon,
-  icon=true,
+  icon = true,
+  marginVertical = '2%',
 }) => {
   const [isFocused, setIsFocused] = useState(false);
   const [secureText, setSecureText] = useState(type === 'password' ? true : false); // Default: true for password
@@ -47,23 +48,23 @@ export const CustomTextInput = ({
         return isFocused ? Images.user_icon_active : Images.user_icon_deactive;
     }
   };
-  
+
   return (
-    <View style={{ marginVertical: '2%' }}>
+    <View style={{ marginVertical }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
         <View style={{ flexDirection: "row", alignItems: 'center' }}>
-          <Text style={[styles.heading, { textStyles }]}>{heading}</Text>
+          {heading && <Text style={[styles.heading, { textStyles }]}>{heading}</Text>}
           {required &&
             <Text style={styles.heading2}>*</Text>
           }
         </View>
         {editIcon &&
           // <TouchableOpacity onPress={onPressEditIcon}>
-            <Image
-              source={Images.editBlack}
-              style={styles.editIcon}
-              resizeMode='contain'
-            />
+          <Image
+            source={Images.editBlack}
+            style={styles.editIcon}
+            resizeMode='contain'
+          />
           // </TouchableOpacity>
         }
       </View>
@@ -76,9 +77,16 @@ export const CustomTextInput = ({
         height,
         borderRadius
       }]}>
-       { icon && <Image source={getIcons()} style={styles.icon} />}
+        {icon && <Image source={getIcons()} style={styles.icon} />}
         <TextInput
-          style={styles.input}
+          // style={styles.input}
+          style={[
+            styles.input,
+            {
+              textAlign: I18nManager.isRTL ? 'right' : 'left',
+              writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr', // 👈 This is the key!
+            }
+          ]}
           placeholder={placeholder}
           value={value}
           secureTextEntry={secureText} // Toggling based on state

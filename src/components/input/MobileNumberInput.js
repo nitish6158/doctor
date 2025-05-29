@@ -6,8 +6,9 @@ import {
     ResponsiveFont,
     WindowHeight as hp,
     WindowWidth as wp,
-    Images
+    Images,
 } from '../../assets';
+import { I18nManager } from 'react-native';
 import { CustomDropdown } from '../dropdown';
 import { FILE_BASE_URL } from '../../Redux/config';
 export const MobileNumberInput = ({
@@ -21,8 +22,8 @@ export const MobileNumberInput = ({
     editable = true,
     codeDisable = false,
     dropdown = false,
-    dropdownHeading='Select',
-    inboxPlaceHolder='Enter Number',
+    dropdownHeading = 'Select',
+    inboxPlaceHolder = 'Enter Number',
 }) => {
     const [isFocused, setIsFocused] = useState(false);
     const getMaxLength = () => {
@@ -143,7 +144,13 @@ export const MobileNumberInput = ({
                         style={styles.icon}
                     />
                     <TextInput
-                        style={styles.input}
+                        style={[
+                            styles.input,
+                            {
+                                textAlign: I18nManager.isRTL ? 'right' : 'left',
+                                writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr', // 👈 This is the key!
+                            }
+                        ]} 
                         placeholder={inboxPlaceHolder}
                         placeholderTextColor={Colors.placeholder_color}
                         value={value}

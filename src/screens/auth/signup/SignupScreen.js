@@ -207,19 +207,19 @@ const SignupScreen = props => {
       ToastMsg(t('PleaseFirstName'), 'bottom');
       return false;
     }
-    if (!validateFirstName(firstName)) {
-      ToastMsg(t('ValidFirstName'), 'bottom');
-      return false;
-    }
+    // if (!validateFirstName(firstName)) {
+    //   ToastMsg(t('ValidFirstName'), 'bottom');
+    //   return false;
+    // }
 
     if (!lastName) {
       ToastMsg(t('PleaseLastName'), 'bottom');
       return false;
     }
-    if (!validateLastName(lastName)) {
-      ToastMsg(t('ValidLastName'), 'bottom');
-      return false;
-    }
+    // if (!validateLastName(lastName)) {
+    //   ToastMsg(t('ValidLastName'), 'bottom');
+    //   return false;
+    // }
 
     if (!email) {
       ToastMsg(t('PleaseEmailId'), 'bottom');

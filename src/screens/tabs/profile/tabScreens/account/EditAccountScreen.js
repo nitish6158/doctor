@@ -10,6 +10,7 @@ import {
   ScrollView,
   Alert,
 } from 'react-native';
+import { I18nManager } from 'react-native';
 import { Images } from '../../../../../assets';
 import { Loader, SuccessModal } from '../../../../../components/modal';
 import { AccountStyle } from './AccountStyles';
@@ -184,18 +185,18 @@ const EditAccountScreen = (props) => {
       ToastMsg(t('PleaseFirstName'), 'bottom');
       return false;
     }
-    if (!validateFirstName(firstName)) {
-      ToastMsg(t('ValidFirstName'), 'bottom');
-      return false;
-    }
+    // if (!validateFirstName(firstName)) {
+    //   ToastMsg(t('ValidFirstName'), 'bottom');
+    //   return false;
+    // }
     if (!lastName) {
       ToastMsg(t('PleaseLastName'), 'bottom');
       return false;
     }
-    if (!validateLastName(lastName)) {
-      ToastMsg(t('ValidLastName'), 'bottom');
-      return false;
-    }
+    // if (!validateLastName(lastName)) {
+    //   ToastMsg(t('ValidLastName'), 'bottom');
+    //   return false;
+    // }
     if (!email) {
       ToastMsg(t('PleaseEmailId'), 'bottom');
       return false;
@@ -362,18 +363,18 @@ const EditAccountScreen = (props) => {
         ToastMsg(t('PleaseFirstName'), 'bottom');
         return false;
       }
-      if (!validateFirstName(firstName)) {
-        ToastMsg(t('ValidFirstName'), 'bottom');
-        return false;
-      }
+      // if (!validateFirstName(firstName)) {
+      //   ToastMsg(t('ValidFirstName'), 'bottom');
+      //   return false;
+      // }
       if (!lastName) {
         ToastMsg(t('PleaseLastName'), 'bottom');
         return false;
       }
-      if (!validateLastName(lastName)) {
-        ToastMsg(t('ValidLastName'), 'bottom');
-        return false;
-      }
+      // if (!validateLastName(lastName)) {
+      //   ToastMsg(t('ValidLastName'), 'bottom');
+      //   return false;
+      // }
       if (!email) {
         ToastMsg(t('PleaseEmailId'), 'bottom');
         return false;
@@ -425,7 +426,12 @@ const EditAccountScreen = (props) => {
               }}>
               <Image
                 source={Images.back_Icon}
-                style={AccountStyle.backIcon}
+                style={[AccountStyle.backIcon, {
+                  transform: [
+                    {
+                      scaleX: I18nManager.isRTL ? -1 : 1
+                    }]
+                }]}
               />
             </TouchableOpacity>
             <Text style={AccountStyle.tabName}>{t('MyProfile')}</Text>

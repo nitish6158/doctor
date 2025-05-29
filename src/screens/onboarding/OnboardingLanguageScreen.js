@@ -35,7 +35,9 @@ const OnboardingLanguageScreen = (props) => {
             await props.LanguageAction(target);
         }
         await AsyncStorage.setItem('onboardingCompleted', 'true');
-        props.navigation.navigate("OnboardingScreen")
+        // props.navigation.navigate("OnboardingScreen")
+        props.navigation.navigate('OnboardingScreen', { fromLanguageScreen: true });
+
 
     }
 

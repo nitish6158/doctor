@@ -102,7 +102,7 @@ const MyAvailability = ({
                 myAvailabilityData?.offlineSlots?.length === 0 ? (
                 showNoAvailabilityView()
               ) : (
-                <View>
+                <View style={{flex:1}}>
                   {myAvailabilityData?.onlineSlots?.length > 0 && (
                     <AvailabilityList
                       type="online"

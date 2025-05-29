@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState ,useCallback} from 'react';
 import {
     View,
     Text,
@@ -7,6 +7,7 @@ import {
     TouchableOpacity,
     Image,
 } from "react-native";
+import { I18nManager } from 'react-native';
 import {
     Images,
     Colors,
@@ -19,7 +20,7 @@ import { FloatingBackgroundCard, ListingCard } from '../../../../../components/c
 import { CustomButton } from '../../../../../components/button';
 import { useTransition } from 'react';
 import { AddLocationModal, AvailabilityModal, DeleteLocationModal, Loader } from '../../../../../components/modal';
-import { AddLocationAction, ClearErrorStatus, GetLocationAction } from '../../../../../Redux/actions';
+import { AddLocationAction, ClearErrorStatus, GetLocationAction, UpdateUserInfo } from '../../../../../Redux/actions';
 import { connect } from 'react-redux';
 import { ToastMsg } from '../../../../../components/Toast';
 import { ClearLocationStatus, DeleteLocationAction } from '../../../../../Redux/actions/LocationAction';
@@ -134,7 +135,7 @@ const LocationScreen = (props) => {
             return false;
         }
 
-        
+
         if (!fees) {
             ToastMsg(t('EnterFeesForLocation'), 'bottom');
             return false;
@@ -146,7 +147,7 @@ const LocationScreen = (props) => {
             "locationName": locationName,
             "buildingName": buildingDetail,
             "address": address,
-            "fees":fees
+            "fees": fees
         }
         onAddNewLocation(reqParam);
     }
@@ -159,6 +160,7 @@ const LocationScreen = (props) => {
         setLocationName(item.locationName)
         setBuildingDetail(item.buildingName)
         setAddress(item.address)
+        setFees(item?.fees)
         setUpdateLocationId(item.id)
     }
 
@@ -174,10 +176,15 @@ const LocationScreen = (props) => {
     const onAddNewLocation = async (data) => {
         await props.AddLocationAction(data);
     }
+    const updateUserData = useCallback(async () => {
+        await props.UpdateUserInfo(props.userId);
+    }, [props.userId,]);
 
     useEffect(() => {
-        getAllLocations()
-    }, [])
+        if (!props?.getLocationData) {
+            getAllLocations()
+        }
+    }, [props?.getLocationData])
 
     useEffect(() => {
         if (props?.deleteLocationResponseCode === 200) {
@@ -186,7 +193,6 @@ const LocationScreen = (props) => {
             getAllLocations()
             setIdForDelete(null)
         }
-
         if (props?.addLocationResponseCode === 200) {
             setIsModalOpen(false)
             setIsLocationAddModalOpen(true)
@@ -195,9 +201,11 @@ const LocationScreen = (props) => {
                 setIsUpdate(false) // move this inside timeout, after modal closes
             }, 1100)
             getAllLocations()
+            updateUserData()
             setLocationName("")
             setBuildingDetail("")
             setAddress("")
+            setFees('')
             setUpdateLocationId(0)
         }
         // if (props?.addLocationResponseCode === 200) {
@@ -238,7 +246,12 @@ const LocationScreen = (props) => {
                     onPress={() => props.navigation.goBack()}>
                     <Image
                         source={Images.back_Icon}
-                        style={LocationStyles.backIcon}
+                        style={[LocationStyles.backIcon, {
+                            transform: [
+                                {
+                                    scaleX: I18nManager.isRTL ? -1 : 1
+                                }]
+                        }]}
                     />
                 </TouchableOpacity>
                 <View style={LocationStyles.tabNameContainer}>
@@ -273,6 +286,7 @@ const LocationScreen = (props) => {
                             setLocationName("")
                             setBuildingDetail("")
                             setAddress("")
+                            setFees('')
                             setUpdateLocationId(0)
                         }}
                         style={LocationStyles.ButtonStyle}
@@ -290,6 +304,7 @@ const LocationScreen = (props) => {
                     setBuildingDetail("")
                     setAddress("")
                     setUpdateLocationId(0)
+                    setFees('')
                 }}
                 onAddNewLocation={AddLocation}
                 locationName={locationName}
@@ -299,7 +314,6 @@ const LocationScreen = (props) => {
                 address={address}
                 setAddress={setAddress}
                 isUpdate={isUpdate}
-
                 fees={fees}
                 setFees={setFees}
             />
@@ -348,7 +362,8 @@ const mapDispatchToProps = {
     AddLocationAction,
     GetLocationAction,
     DeleteLocationAction,
-    ClearLocationStatus
+    ClearLocationStatus,
+    UpdateUserInfo,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(LocationScreen);
 

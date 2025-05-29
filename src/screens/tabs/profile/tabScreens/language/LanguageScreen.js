@@ -1,6 +1,6 @@
 LanguageScreen;
 
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,19 +8,20 @@ import {
   TouchableOpacity,
   Image,
 } from 'react-native';
-import {LanguageStyles} from './LanguageStyles';
+import { I18nManager } from 'react-native';
+import { LanguageStyles } from './LanguageStyles';
 import {
   Images,
   Colors,
 } from '../../../../../assets';
-import {FloatingBackgroundCard} from '../../../../../components/card';
-import {useTranslation} from '../../../../../components/customhooks';
+import { FloatingBackgroundCard } from '../../../../../components/card';
+import { useTranslation } from '../../../../../components/customhooks';
 import {
   LanguageSelectionButton,
   CustomButton,
 } from '../../../../../components/button';
-import {LanguageAction} from '../../../../../Redux/actions';
-import {connect} from 'react-redux';
+import { LanguageAction } from '../../../../../Redux/actions';
+import { connect } from 'react-redux';
 
 const LanguageScreen = props => {
   const t = useTranslation();
@@ -42,7 +43,12 @@ const LanguageScreen = props => {
         <TouchableOpacity
           style={LanguageStyles.tabNameContainer1}
           onPress={() => props.navigation.goBack()}>
-          <Image source={Images.back_Icon} style={LanguageStyles.backIcon} />
+          <Image source={Images.back_Icon} style={[LanguageStyles.backIcon, {
+            transform: [
+              {
+                scaleX: I18nManager.isRTL ? -1 : 1
+              }]
+          }]} />
         </TouchableOpacity>
         <View style={LanguageStyles.tabNameContainer}>
           <Text style={LanguageStyles.tabName}>{t('Language')}</Text>

@@ -13,8 +13,12 @@ import { ListingCard } from '../../../../components/card';
 import { AddressInput } from '../../../../components/input';
 import { TimePicker } from '../../../../components/input';
 import { useTranslation } from '../../../../components/customhooks';
+import { CustomDropdown } from '../../../../components/dropdown';
 
 const AddAvailabilitySection = ({
+  locationArr,
+  setIsLocationModalVisible,
+  GlobalSelectedClinicId,
   addAvailabilitySelectedDate,
   markedDates,
   isRepeat,
@@ -28,7 +32,7 @@ const AddAvailabilitySection = ({
   setSlots,
   updateSlot,
   add15Minutes,
-  handleAddAvailability
+  handleAddAvailability,
 }) => {
   const t = useTranslation();
 
@@ -111,7 +115,8 @@ const AddAvailabilitySection = ({
               fromTime: '',
               toTime: '',
               type: 'online',
-              location: ''
+              location: '',
+              locationId:0,
             }]);
           }}
         >
@@ -119,7 +124,7 @@ const AddAvailabilitySection = ({
         </TouchableOpacity>
       </View>
 
-      <View style={{ width: '100%', alignItems:'center'}}>
+      <View style={{ width: '100%', alignItems: 'center' }}>
         {slots.map((slot, index) => (
           <ListingCard key={index} customStyles={{ width: '95%' }}>
             <View style={AgendaStyles.cardContainer}>
@@ -144,7 +149,19 @@ const AddAvailabilitySection = ({
                         backgroundColor: slot.type === type ? Colors.blue : Colors.white
                       }
                     ]}
-                    onPress={() => updateSlot(index, 'type', type)}
+                    onPress={() => {
+                      if (
+                        type == 'offline'
+                        &&
+                        GlobalSelectedClinicId == 0
+                        &&
+                        (!locationArr || locationArr?.length == 0)
+                      ) {
+                        setIsLocationModalVisible(true)
+                        return;
+                      }
+                      updateSlot(index, 'type', type)
+                    }}
                   >
                     <Text
                       style={[
@@ -181,12 +198,22 @@ const AddAvailabilitySection = ({
 
               {slot.type === 'offline' && (
                 <View style={AgendaStyles.addressContainer4}>
-                  <AddressInput
+                  {/* <AddressInput
                     heading={t('Address')}
                     placeholder={t('EnterAddress')}
                     value={slot.location}
                     onChangeText={(text) => updateSlot(index, 'location', text)}
                     width="100%"
+                  /> */}
+                  <CustomDropdown
+                    heading={t('Address')}
+                    placeholder={t('Select')}
+                    selectedValue={slot.location}
+                    onValueChange={(item) => updateSlot(index, 'location', item)}
+                    options={locationArr}
+                    width='100%'
+                    type="location"
+                    required={true}
                   />
                 </View>
               )}
