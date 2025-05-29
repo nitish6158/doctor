@@ -1172,6 +1172,11 @@ export const Languages = {
     AR: 'يرجى اختيار فترة زمنية من هذه البطاقة للحذف.',
     FN: 'Veuillez sélectionner un créneau de cette carte pour le supprimer.',
   },
+  SelectSlotToBlockFromCard: {
+    EN: 'Please select a slot from this card to block.',
+    AR: 'يرجى اختيار فترة زمنية من هذه البطاقة للحظر.',
+    FN: 'Veuillez sélectionner un créneau de cette carte à bloquer.',
+  },  
   SelectSlotToEditFromCard: {
     EN: 'Please select a slot from this card to edit.',
     AR: 'يرجى اختيار فترة زمنية من هذه البطاقة للتعديل.',
@@ -1187,6 +1192,16 @@ export const Languages = {
     AR: 'الحظر حسب التاريخ',
     FN: 'Bloquer par date',
   },
+  Block: {
+    EN: 'Block',
+    AR: 'الكتلة',
+    FN: 'Bloc',
+  },  
+  EnterBlockReason: {
+    EN: 'Please enter reason for block.',
+    AR: 'يرجى إدخال سبب الحظر.',
+    FN: 'Veuillez saisir la raison du blocage.',
+  },  
   BlockByTime: {
     EN: 'Block By Time',
     AR: 'الحظر حسب الوقت',
@@ -1297,7 +1312,18 @@ export const Languages = {
     AR: 'إلى التاريخ',
     FN: "Jusqu'à la date",
   },
-
+  StartTime: {
+    EN: 'Start Time',
+    AR: 'وقت البدء',
+    FN: 'Heure de début',
+  },
+  
+  EndTime: {
+    EN: 'End Time',
+    AR: 'وقت الانتهاء',
+    FN: 'Heure de fin',
+  },
+  
   Reason: {
     EN: 'Reason',
     AR: 'السبب',
@@ -1341,7 +1367,12 @@ export const Languages = {
     AR: 'هل تريد إزالة الفترة الزمنية؟',
     FN: 'Voulez-vous supprimer ce créneau ?',
   },
-
+  BlockSlotConfirmation: {
+    EN: 'Do You Want to Block this Slot?',
+    AR: 'هل تريد حظر هذه الفترة الزمنية؟',
+    FN: 'Voulez-vous bloquer ce créneau ?',
+  },
+  
   EditTimeSlot: {
     EN: 'Edit Time Slot',
     AR: 'تعديل الفترة الزمنية',

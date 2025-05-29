@@ -29,6 +29,7 @@ export const LanguageSelectionButton = ({
   type = 'english',
   onPress,
   isSelected = false,
+  width='95%'
 }) => {
   const [isPressed, setIsPressed] = useState(false);
 
@@ -56,6 +57,9 @@ export const LanguageSelectionButton = ({
               isSelected || isPressed ? Colors.shadowBlue : Colors.white,
           },
           style,
+          {
+            width: width
+          }
         ]}
         onPress={onPress}
         onPressIn={() => setIsPressed(true)}

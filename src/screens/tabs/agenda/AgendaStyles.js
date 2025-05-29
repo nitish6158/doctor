@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Fonts, ResponsiveFont, Colors, WindowWidth as wp, WindowHeight as hp } from '../../../assets';
+import { Fonts, ResponsiveFont, Colors, WindowWidth as wp, WindowHeight as hp, buttonTextSize } from '../../../assets';
 export const AgendaStyles = StyleSheet.create({
     background: {
         flex: 1,
@@ -39,10 +39,19 @@ export const AgendaStyles = StyleSheet.create({
         justifyContent: 'flex-end',
         alignItems: 'center'
     },
+    scrollveiwContainer: { flex: 1, width: '100%' },
     bottomView: {
         flex: 8.5,
         width: '100%',
-        // paddingVertical: "5%",
+        borderTopRightRadius: 30,
+        borderTopLeftRadius: 30,
+        backgroundColor: "#fff",
+        paddingTop: '2%'
+        // backgroundColor: 'green',
+    },
+    componentContainer: {
+        width: '100%',
+        alignItems: 'center',
     },
     bottomView2: {
         flex: 8,
@@ -90,7 +99,7 @@ export const AgendaStyles = StyleSheet.create({
         fontSize: wp * 4 / 100,
     },
     listItemContainer: {
-        width: '90%',
+        width: '95%',
         alignSelf: 'center'
     },
     doctorItem: {
@@ -118,9 +127,9 @@ export const AgendaStyles = StyleSheet.create({
     doctorImage: {
         width: wp * 12 / 100,
         height: wp * 12 / 100,
-        borderRadius:wp*15/100,
-        borderWidth:wp*0.5/100,
-        borderColor:Colors.blue,
+        borderRadius: wp * 15 / 100,
+        borderWidth: wp * 0.5 / 100,
+        borderColor: Colors.blue,
         resizeMode: 'contain'
     },
     textContainer: {
@@ -192,8 +201,9 @@ export const AgendaStyles = StyleSheet.create({
         borderWidth: 1,
         borderColor: Colors.blue,
         borderRadius: 10,
-        width: '100%',
+        width: '95%',
         marginVertical: '3%',
+        alignSelf: 'center'
     },
     monthName: {
         fontFamily: Fonts.SemiBold,
@@ -280,11 +290,11 @@ export const AgendaStyles = StyleSheet.create({
     availabilityCard: {
         width: '100%',
     },
-    availabilityStyle: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between'
-    },
+    // availabilityStyle: {
+    //     flexDirection: 'row',
+    //     alignItems: 'center',
+    //     justifyContent: 'space-between'
+    // },
     availabilityinfo: {
         flexDirection: 'row',
         alignItems: 'center',
@@ -295,6 +305,12 @@ export const AgendaStyles = StyleSheet.create({
         flexDirection: 'row',
         width: '100%',
         padding: '2%'
+    },
+    AvailalitytbuttonContainer3: {
+        flexDirection: 'row',
+        width: '100%',
+        padding: '2%',
+        justifyContent:'space-between'
     },
     date: {
         fontFamily: Fonts.Bold,
@@ -312,6 +328,25 @@ export const AgendaStyles = StyleSheet.create({
         padding: '2%',
         marginHorizontal: '1.5%'
 
+    },
+    ButtonContainer3: {
+        backgroundColor: Colors.red,
+        width: '20%',
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderRadius: (wp * 3) / 100,
+        padding: '2%',
+        marginHorizontal: '1.5%'
+
+    },
+    ButtonContainer4: {
+        backgroundColor: Colors.blue,
+        width: '35%',
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderRadius: (wp * 3) / 100,
+        padding: '2%',
+        marginHorizontal: '1.5%'
     },
     crossButtonContainer: {
         backgroundColor: Colors.white,
@@ -359,6 +394,18 @@ export const AgendaStyles = StyleSheet.create({
         lineHeight: ResponsiveFont(20),
         color: Colors.blue,
     },
+    text3: {
+        fontFamily: Fonts.SemiBold,
+        fontSize: ResponsiveFont(14),
+        lineHeight: ResponsiveFont(20),
+        color: Colors.white,
+    },
+    text4: {
+        fontFamily: Fonts.SemiBold,
+        fontSize: ResponsiveFont(14),
+        lineHeight: ResponsiveFont(20),
+        color: Colors.blue,
+    },
     availabilityButton: {
         width: "100%",
         alignItems: 'center',
@@ -366,10 +413,27 @@ export const AgendaStyles = StyleSheet.create({
         justifyContent: 'space-between',
         paddingHorizontal: '5%',
     },
+    availabilityButton5: {
+        width: "100%",
+        alignItems: 'center',
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        padding: '3%',
+        position: 'absolute',
+        bottom: 0,
+        // backgroundColor: 'red',
+        // paddingBottom: '3%'
+    },
+    buttonText: {
+        fontFamily: Fonts.Medium,
+        fontSize: 16,
+        color: Colors.white
+    },
     availabilityButton2: {
         width: "100%",
         alignItems: 'center',
         justifyContent: 'space-between',
+        paddingVertical: "4%"
     },
     BlockButtonContainer: {
         width: "100%",
@@ -390,7 +454,7 @@ export const AgendaStyles = StyleSheet.create({
         color: Colors.black,
         marginLeft: '2%',
         width: '90%',
-        paddingHorizontal: '2%',
+        padding: '2%',
         // backgroundColor:'red'
     },
     address3: {
@@ -407,6 +471,7 @@ export const AgendaStyles = StyleSheet.create({
         fontSize: ResponsiveFont(22),
         lineHeight: ResponsiveFont(50),
         color: Colors.black,
+        textAlign: 'center'
     },
     cardContainer: {
         width: '100%',
@@ -426,12 +491,12 @@ export const AgendaStyles = StyleSheet.create({
         color: Colors.black,
     },
     heading2: {
-        width: '90%',
+        width: '95%',
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        paddingVertical: '2%',
-
+        paddingVertical: '2.5%',
+        alignSelf: 'center',
     },
     slotText2: {
         fontFamily: Fonts.Bold,
@@ -449,7 +514,6 @@ export const AgendaStyles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'flex-start',
         // padding: '3%'
-        backgroundColor: 'red'
     },
     slotContainer: {
         width: '100%',
@@ -545,9 +609,8 @@ export const AgendaStyles = StyleSheet.create({
     },
 
     heading3: {
-        width: '90%',
-        // paddingVertical: '2%',
-
+        width: '100%',
+        margin: '2.5%'
     },
     dropdownButton: {
         flexDirection: 'row',
@@ -555,13 +618,14 @@ export const AgendaStyles = StyleSheet.create({
         alignItems: 'center',
         paddingHorizontal: wp * 2.5 / 100,
         marginVertical: hp * 0.5 / 100,
-        backgroundColor: 'red',
-        width: wp * 90 / 100,
-        height: hp * 0.07,
+        width: '95%',
+        padding: '4%',
+        // height: hp * 0.07,
         borderRadius: 16,
         backgroundColor: Colors.white,
         borderColor: Colors.borderColor2,
         borderWidth: 1,
+        alignSelf: 'center'
 
     },
     dropdownText: {
@@ -591,10 +655,10 @@ export const AgendaStyles = StyleSheet.create({
         paddingHorizontal: '3%'
     },
     BlockedContainer: {
-        width: '90%',
+        width: '95%',
         justifyContent: 'center',
         alignItems: 'center',
-        paddingVertical: '5%'
+        paddingVertical: '5%',
     },
     BlockAvailabiltyIcon: {
         width: wp * 16 / 100,

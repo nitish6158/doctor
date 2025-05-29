@@ -68,7 +68,7 @@ const availabilityReducer = (state = initialState, action) => {
         responseCodeOfGetAvailability: action?.payload?.status,
         // errMsg: action?.payload?.message,
         loading: false,
-        myAvailabilityData: null
+        myAvailabilityData: action?.payload?.data,
       });
 
     case AVAILABILITY.BLOCK_AVAILABILITY_BY_DATE_REQUEST:

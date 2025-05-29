@@ -16,12 +16,10 @@ export const getAvailabilityAction = data => {
             "clinicId": data.clinicId,
 
         }
-
         const method = API_METHODS.POST;
         const endPoint = BASE_URL + END_POINT.getAvailability;
         try {
             const response = await ApiHandler({ endPoint, method, reqParam });
-            console.log("check ", response)
             if (response?.data?.status === 200) {
                 if (response.data?.data) {
                     dispatch({
@@ -66,15 +64,10 @@ export const AddAvailabilityAction = data => {
             const response = await ApiHandler({ endPoint, method, reqParam });
             console.log("check ", response)
             if (response?.data?.status === 200) {
-                if (response.data?.data) {
-                    dispatch({
-                        type: AVAILABILITY.ADD_AVAILABILITY_SUCCESS,
-                        payload: response.data,
-                    });
-                }
-                else {
-                    dispatch({ type: AVAILABILITY.ADD_AVAILABILITY_FAIL, payload: response.data });
-                }
+                dispatch({
+                    type: AVAILABILITY.ADD_AVAILABILITY_SUCCESS,
+                    payload: response.data,
+                });
             } else {
                 dispatch({ type: AVAILABILITY.ADD_AVAILABILITY_FAIL, payload: response.data });
             }
@@ -96,9 +89,15 @@ export const BlockAvailabilityByDateAction = data => {
             "fromDate": data.fromDate,
             "toDate": data.toDate,
             "reason": data.reason,
+            "clinicId": data.clinicId,
         }
         const method = API_METHODS.POST;
-        const endPoint = BASE_URL + END_POINT.blockAvailabilityByDate;
+        const endPoint =
+            data.clinicId ?
+                BASE_URL + END_POINT.blockAvailabilityByDateAndClinic
+                :
+                BASE_URL + END_POINT.blockAvailabilityByDate;
+
         try {
             const response = await ApiHandler({ endPoint, method, reqParam });
             console.log("check ", response)
@@ -166,9 +165,20 @@ export const BlockAvailabilityByFutureTimeAction = data => {
 export const BlockAvailabilityByTimeSlotIDAction = data => {
     return async (dispatch, getState) => {
         dispatch({ type: AVAILABILITY.BLOCK_AVAILABILITY_BY_TIME_SLOT_REQUEST });
-        const reqParam = {
+        const reqParam =
+        // {
+        //     "date": data.date,
+        //     "clinicId": data.clinicId,
+        //     "doctorId": data.doctorId,
+        //     "timeSlotId": [
+        //         data.timeSlotId
+        //     ],
+        //     "reason": data.reason
+        // }
+
+        {
             "date": data.date,
-            "doctorID": data.doctorID,
+            "doctorID": data.doctorId,
             "timeSlotId": [
                 data.timeSlotId
             ]
@@ -249,11 +259,14 @@ export const EditSlotAction = data => {
             "doctorId": data.doctorId,
             "timeSlotId": data.timeSlotId,
             "date": data.date,
-            "fromTime": data.fromTime,
-            "toTime": data.toTime,
+            "fromTime": data.startTime,
+            "toTime": data.endTime,
             "location": data.location,
-            "mode": data.mode
+            "mode": data.mode,
+            "type": data.mode,
         }
+
+
         const method = API_METHODS.POST;
         const endPoint = BASE_URL + END_POINT.editSlot;
         try {
@@ -300,15 +313,10 @@ export const DeleteSlotAction = data => {
             const response = await ApiHandler({ endPoint, method, reqParam });
             console.log("check ", response)
             if (response?.data?.status === 200) {
-                if (response.data?.data) {
-                    dispatch({
-                        type: AVAILABILITY.DELETE_SLOT_SUCCESS,
-                        payload: response.data,
-                    });
-                }
-                else {
-                    dispatch({ type: AVAILABILITY.DELETE_SLOT_FAIL, payload: response.data });
-                }
+                dispatch({
+                    type: AVAILABILITY.DELETE_SLOT_SUCCESS,
+                    payload: response.data,
+                });
             } else {
                 dispatch({ type: AVAILABILITY.DELETE_SLOT_FAIL, payload: response.data });
             }
@@ -331,23 +339,17 @@ export const RestoreDateAction = data => {
             "date": data.date,
         }
         const method = API_METHODS.POST;
-        const endPoint = data?.isBlockedByIndividual ?
-            BASE_URL + END_POINT.restoreDate(reqParam)
+        const endPoint = data?.clinicId ?
+            BASE_URL + END_POINT.restoreDateById(data?.id)
             :
-            BASE_URL + END_POINT.restoreDateById(data?.id);
+            BASE_URL + END_POINT.restoreDate(reqParam);
         try {
             const response = await ApiHandler({ endPoint, method, reqParam });
-            console.log("check ", response)
             if (response?.data?.status === 200) {
-                if (response.data?.data) {
-                    dispatch({
-                        type: AVAILABILITY.RESTORE_DATE_SUCCESS,
-                        payload: response.data,
-                    });
-                }
-                else {
-                    dispatch({ type: AVAILABILITY.RESTORE_DATE_FAIL, payload: response.data });
-                }
+                dispatch({
+                    type: AVAILABILITY.RESTORE_DATE_SUCCESS,
+                    payload: response.data,
+                });
             } else {
                 dispatch({ type: AVAILABILITY.RESTORE_DATE_FAIL, payload: response.data });
             }
@@ -373,15 +375,10 @@ export const RestoreSlotAction = data => {
             const response = await ApiHandler({ endPoint, method, reqParam });
             console.log("check ", response)
             if (response?.data?.status === 200) {
-                if (response.data?.data) {
-                    dispatch({
-                        type: AVAILABILITY.RESTORE_SLOT_SUCCESS,
-                        payload: response.data,
-                    });
-                }
-                else {
-                    dispatch({ type: AVAILABILITY.RESTORE_SLOT_FAIL, payload: response.data });
-                }
+                dispatch({
+                    type: AVAILABILITY.RESTORE_SLOT_SUCCESS,
+                    payload: response.data,
+                });
             } else {
                 dispatch({ type: AVAILABILITY.RESTORE_SLOT_FAIL, payload: response.data });
             }

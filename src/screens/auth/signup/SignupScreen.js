@@ -203,56 +203,56 @@ const SignupScreen = props => {
   };
 
   const handleNext = () => {
-    // if (!firstName) {
-    //   ToastMsg(t('PleaseFirstName'), 'bottom');
-    //   return false;
-    // }
-    // if (!validateFirstName(firstName)) {
-    //   ToastMsg(t('ValidFirstName'), 'bottom');
-    //   return false;
-    // }
+    if (!firstName) {
+      ToastMsg(t('PleaseFirstName'), 'bottom');
+      return false;
+    }
+    if (!validateFirstName(firstName)) {
+      ToastMsg(t('ValidFirstName'), 'bottom');
+      return false;
+    }
 
-    // if (!lastName) {
-    //   ToastMsg(t('PleaseLastName'), 'bottom');
-    //   return false;
-    // }
-    // if (!validateLastName(lastName)) {
-    //   ToastMsg(t('ValidLastName'), 'bottom');
-    //   return false;
-    // }
+    if (!lastName) {
+      ToastMsg(t('PleaseLastName'), 'bottom');
+      return false;
+    }
+    if (!validateLastName(lastName)) {
+      ToastMsg(t('ValidLastName'), 'bottom');
+      return false;
+    }
 
-    // if (!email) {
-    //   ToastMsg(t('PleaseEmailId'), 'bottom');
-    //   return false;
-    // }
-    // if (!validateEmail(email)) {
-    //   ToastMsg(t('ValidEmailId'), 'bottom');
-    //   return false;
-    // }
+    if (!email) {
+      ToastMsg(t('PleaseEmailId'), 'bottom');
+      return false;
+    }
+    if (!validateEmail(email)) {
+      ToastMsg(t('ValidEmailId'), 'bottom');
+      return false;
+    }
 
-    // if (country == '') {
-    //   ToastMsg(t('PleaseSelectCountry'), 'bottom');
-    //   return false;
-    // }
+    if (country == '') {
+      ToastMsg(t('PleaseSelectCountry'), 'bottom');
+      return false;
+    }
 
-    // if (!phone) {
-    //   ToastMsg(t('PleaseMobileNumber'), 'bottom');
-    //   return false;
-    // }
-    // const cleanedPhone = phone.replace(/^0+/, ''); 
+    if (!phone) {
+      ToastMsg(t('PleaseMobileNumber'), 'bottom');
+      return false;
+    }
+    const cleanedPhone = phone.replace(/^0+/, ''); 
     
-    // if (!password) {
-    //   ToastMsg(t('PleasePassword'), 'bottom');
-    //   return false;
-    // }
-    // if (!validatePassword(password)) {
-    //   ToastMsg(t('PasswordCriteria'), 'bottom');
-    //   return false;
-    // }
-    // if (!selectedGender) {
-    //   ToastMsg(t('PleaseSelectGender'), 'bottom');
-    //   return false;
-    // }
+    if (!password) {
+      ToastMsg(t('PleasePassword'), 'bottom');
+      return false;
+    }
+    if (!validatePassword(password)) {
+      ToastMsg(t('PasswordCriteria'), 'bottom');
+      return false;
+    }
+    if (!selectedGender) {
+      ToastMsg(t('PleaseSelectGender'), 'bottom');
+      return false;
+    }
 
     if (step < 2) setStep(step + 1);
   };

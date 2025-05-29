@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, Platform } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import moment from 'moment';
@@ -6,17 +6,22 @@ import { Colors } from '../../assets';
 import { useTranslation } from '../customhooks';
 
 export const TimePicker = ({
-   value, 
-   onChange,
-    label = "Select Time", 
-    width = '48%',
-    minTime = null, // NEW: Minimum selectable time
-
-   }) => {
+  value,
+  onChange,
+  label = "Select Time",
+  width = '48%',
+  minTime = null, // NEW: Minimum selectable time
+  editable = true,
+}) => {
   const [show, setShow] = useState(false);
   const [selectedTime, setSelectedTime] = useState(value ? moment(value, 'HH:mm').toDate() : new Date());
-  const t=useTranslation();
-
+  useEffect(() => {
+    if (value) {
+      const parsed = moment(value, 'HH:mm').toDate();
+      setSelectedTime(parsed);
+    }
+  }, [value]);
+  const t = useTranslation();
   const handleChange = (event, date) => {
     setShow(false);
     if (date) {
@@ -24,7 +29,7 @@ export const TimePicker = ({
       if (minTime && moment(date).isBefore(moment(minTime, 'HH:mm'))) {
         Alert.alert(t('InvalidTime'), `t('SelectTimeAfter) ${minTime}`);
         return;
-      } 
+      }
 
       const formattedTime = moment(date).format('HH:mm');
       setSelectedTime(date);
@@ -44,6 +49,7 @@ export const TimePicker = ({
           borderRadius: 10,
           backgroundColor: Colors.white
         }}
+        disabled={!editable}
       >
         <Text style={{ color: Colors.black }}>
           {value || 'HH:MM'}

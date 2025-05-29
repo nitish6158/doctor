@@ -25,6 +25,7 @@ export const END_POINT = {
   addAvailability:'/doctor/add_Availability',
   getAvailability:'/doctor/viewAllDoctorAvailability',
   blockAvailabilityByDate:'/doctor/blockDoctorAvailabilityByDate',
+  blockAvailabilityByDateAndClinic:'/doctor/blockClinicDoctorAvailabilityByDate',
   blockAvailabilityByTime:'/doctor/blockDoctorAvailabilityByDateAndSlot',
   blockAvailabilityByTimeSlot:'/doctor/blockDoctorAvailabilityByDateAndSlot',
   teamAvailabilityList:'/doctor/teamAvailabilityInClinic',
