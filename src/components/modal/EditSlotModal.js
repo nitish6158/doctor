@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Modal, Image, } from 'react-native';
 import { Images, Colors, WindowWidth as wp, WindowHeight as hp, Fonts, ResponsiveFont } from '../../assets';
 import { ToastMsg } from '../Toast';
@@ -11,17 +11,27 @@ export const EditSlotModal = ({
   onClose,
   selectedSlot,
   onPressUpdateSlot,
-  editMode,
-  setEditMode,
-  editStartTime,
-  setEditStartTime,
-  editEndTime,
-  setEditEndTime,
-  editLocation,
-  setEditLocation,
-}) => {
-  const t=useTranslation()
 
+  // visible,
+  // onClose,
+  // selectedSlot,
+  // onPressUpdateSlot,
+  // editMode,
+  // setEditMode,
+  // editStartTime = selectedSlot?.startTime,
+  // setEditStartTime,
+  // editEndTime = selectedSlot?.endTime,
+  // setEditEndTime,
+  // editLocation,
+  // setEditLocation,
+}) => {
+  const t = useTranslation()
+
+  const [editStartTime, setEditStartTime] = useState('');
+  const [editEndTime, setEditEndTime] = useState('');
+  const [editMode, setEditMode] = useState('online');
+  const [editLocation, setEditLocation] = useState('');
+ 
   const add15Minutes = (time) => {
     if (!time || !time.includes(":")) return "";
 
@@ -36,7 +46,16 @@ export const EditSlotModal = ({
     const mm = String(start.getMinutes()).padStart(2, "0");
     return `${hh}:${mm}`;
   };
-
+  
+  useEffect(() => {
+    if (visible && selectedSlot) {
+      setEditStartTime(selectedSlot.startTime || '');
+      setEditEndTime(selectedSlot.endTime || '');
+      setEditMode(selectedSlot.mode || 'online');
+      setEditLocation(selectedSlot.location || '');
+    }
+  }, [visible, selectedSlot]);
+  
   return (
     <Modal
       animationType="slide"
@@ -83,11 +102,11 @@ export const EditSlotModal = ({
               <View
                 style={[styles.modeButton, {
                   marginHorizontal: '0%',
-                  backgroundColor:  Colors.blue 
+                  backgroundColor: Colors.blue
                 }]}
               >
                 <Text style={[styles.modeText,
-                { color:  Colors.white  }]}>{editMode}</Text>
+                { color: Colors.white }]}>{selectedSlot?.mode}</Text>
               </View>
             </View>
             <View style={styles.slotContainer}>
@@ -116,7 +135,7 @@ export const EditSlotModal = ({
                   const calculatedToTime = add15Minutes(time);
                   setEditEndTime(calculatedToTime)
                 }}
-                label={t('FromDate')}
+                label={t('StartTime')}
               />
               <TimePicker
                 value={editEndTime}
@@ -124,7 +143,7 @@ export const EditSlotModal = ({
                   // updateSlot(index, 'toTime', time)
                   setEditEndTime(time)
                 }}
-                label={t('ToDate')}
+                label={t('EndTime')}
                 minTime={editStartTime}
               />
             </View>

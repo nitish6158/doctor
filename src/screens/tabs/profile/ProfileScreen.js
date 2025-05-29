@@ -172,9 +172,7 @@ const ProfileScreen = (props) => {
                 </TouchableOpacity>
             </View>
             :
-            (!props?.userData?.bankDetails && item?.screenName == 'BankFormScreen')
-                ||
-                (!props?.userData?.contractDoctor && item?.screenName == 'ContractScreen')
+            (!props?.userData?.contractDoctor && item?.screenName == 'ContractScreen')
                 ?
                 null
                 :

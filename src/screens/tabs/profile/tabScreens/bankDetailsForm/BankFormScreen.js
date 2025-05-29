@@ -52,6 +52,7 @@ import { FloatingBackgroundCard } from '../../../../../components/card';
 import { connect } from 'react-redux';
 import { END_POINT } from '../../../../../Redux/config';
 import { getRequest } from '../../../../../Redux/config';
+import { CustomDropdown } from '../../../../../components/dropdown';
 const NexttextStyle = {
     fontSize: ResponsiveFont(18),
     lineHeight: ResponsiveFont(49),
@@ -81,13 +82,22 @@ const BankFormScreen = (props) => {
 
     const getVisibleFields = (countryName = '') => {
         const upperCountry = countryName?.trim().toUpperCase();
-
         return {
             showIban: ['FRANCE', 'GERMANY'].includes(upperCountry),
             showSirenNo: upperCountry === 'FRANCE',
             showNationalId: ['SAUDI ARABIA', 'UNITED ARAB EMIRATES'].includes(upperCountry),
             showBankCode: ['FRANCE', 'GERMANY'].includes(upperCountry), // optional for Gulf
         };
+    };
+    const fetchDoctorCountry = async () => {
+        try {
+            const data = await getRequest(END_POINT.getCountry(props?.appLanguage?.toLowerCase()));
+            if (data && data?.data) {
+                setCountryArr(data?.data)
+            }
+        } catch (err) {
+            console.warn("Error fetching specializations:", err);
+        }
     };
 
     const { showIban, showSirenNo, showNationalId, showBankCode } = getVisibleFields(country);
@@ -121,38 +131,43 @@ const BankFormScreen = (props) => {
     //     }
     // }, [countryArr]);
 
-    const fetchDoctorCountry = async () => {
-        try {
-            const data = await getRequest(END_POINT.getCountry(props?.appLanguage?.toLowerCase()));
-            if (data && data?.data) {
-                setCountryArr(data?.data)
-            }
-        } catch (err) {
-            console.warn("Error fetching specializations:", err);
-        }
-    };
     useEffect(() => {
         fetchDoctorCountry();
     }, []);
-    const handleVerifyDetails = async () => {
-        // if (!email) {
-        //     ToastMsg(t('PleaseEmailId'), 'bottom');
-        //     return false;
-        // }
-        // if (!validateEmail(email)) {
-        //     ToastMsg(t('ValidEmailId'), 'bottom');
-        //     return false;
-        // }
 
-        // if (!phone) {
-        //     ToastMsg(t('PleaseMobileNumber'), 'bottom');
-        //     return false;
-        // }
-        const cleanedPhone = phone.replace(/^0+/, ''); // remove leading zeros
-        // if (!validatePhoneNumber(selectedCode?.code, cleanedPhone)) {
-        //     ToastMsg(t('ValidMobileNumber'), 'bottom');
-        //     return false;
-        // }
+    const handleVerifyDetails = async () => {
+        if (fullName == '' || !fullName) {
+            ToastMsg(t('EnterAccountHolderName'), 'bottom');
+            return false;
+        }
+        if (bankAccountNumber == '' || !bankAccountNumber) {
+            ToastMsg(t('EnterBankAccountNumber'), 'bottom');
+            return false;
+        }
+        if (bankName == '' || !bankName) {
+            ToastMsg(t('EnterBankName'), 'bottom');
+            return false;
+        }
+        if (bankAccountType == '' || !bankAccountType) {
+            ToastMsg(t('EnterBankAccountType'), 'bottom');
+            return false;
+        }
+        if (address == '' || !address) {
+            ToastMsg(t('EnterAddress'), 'bottom');
+            return false;
+        }
+        if (branchName == '' || !branchName) {
+            ToastMsg(t('EnterBranchName'), 'bottom');
+            return false;
+        }
+        const cleanedPhone = phone.replace(/^0+/, '');
+        const bankId =
+            props.userData?.bankDetailsResponse?.id !== null &&
+                props.userData?.bankDetailsResponse?.id !== undefined &&
+                props.userData?.bankDetailsResponse?.id !== 0
+                ? props.userData.bankDetailsResponse.id
+                : 0;
+
 
         let reqParam = {
             "doctorName": fullName,
@@ -162,7 +177,7 @@ const BankFormScreen = (props) => {
             "nationalId": nationalId,
             "bankAddress": address,
             "email": email,
-            "mobileNumber": selectedCode?.code + "" + cleanedPhone,
+            "mobileNumber": cleanedPhone,
             "countryName": country,
             "branchName": branchName,
             "bankCode": bankCode,
@@ -171,10 +186,13 @@ const BankFormScreen = (props) => {
             "iban": iban,
             "swiftBicCode": swiftBicCode,
             "sirenNo": sirenNo,
+            "id": bankId
         }
-
+        // console.log(reqParam)
         await props.BankFormAction(reqParam);
+
     }
+
 
     const handleSuccessCase = async () => {
         await props.UpdateUserInfo(props.userId);
@@ -256,7 +274,7 @@ const BankFormScreen = (props) => {
                                 type="text"
                                 width='100%'
                                 borderColor={Colors.borderColor2}
-                                editable={false}
+                                // editable={false}
                             />
                             <CustomTextInput
                                 heading={t('AccountNumber')}
@@ -265,7 +283,7 @@ const BankFormScreen = (props) => {
                                 onChangeText={setBankAccountNumber}
                                 type="phone"
                                 width='100%'
-                                editable={false}
+                                // editable={false}
                             />
                             <CustomTextInput
                                 heading={t('BankName')}
@@ -274,7 +292,7 @@ const BankFormScreen = (props) => {
                                 onChangeText={setBankName}
                                 type="text"
                                 width='100%'
-                                editable={false}
+                                // editable={false}
                             />
 
                             <CustomTextInput
@@ -284,7 +302,7 @@ const BankFormScreen = (props) => {
                                 onChangeText={setBankAccountType}
                                 type="text"
                                 width='100%'
-                                editable={false}
+                                // editable={false}
                             />
 
                             {showNationalId && <CustomTextInput
@@ -294,7 +312,7 @@ const BankFormScreen = (props) => {
                                 onChangeText={setNationalId}
                                 type="phone"
                                 width='100%'
-                                editable={false}
+                                // editable={false}
                             />}
                             <AddressInput
                                 heading={t('Address')}
@@ -302,7 +320,7 @@ const BankFormScreen = (props) => {
                                 value={address}
                                 onChangeText={setAddress}
                                 width='100%'
-                                editable={false}
+                                // editable={false}
                                 editIcon={false}
                             />
 
@@ -313,36 +331,28 @@ const BankFormScreen = (props) => {
                                 onChangeText={setEmail}
                                 type="email"
                                 width='100%'
-                                editable={false}
+                                // editable={false}
                             />
-                            {/* <CustomTextInput
-                                heading={t('mobileNo')}
-                                placeholder={t('EnterMobileNumber')}
-                                value={phone}
-                                onChangeText={setPhone}
-                                type="phone"
+                            <CustomDropdown
+                                heading={t('SelectCountry')}
+                                placeholder={t('Select')}
+                                selectedValue={country}
+                                onValueChange={setCountry}
+                                options={countryArr}
                                 width='100%'
-                            /> */}
-
+                                type="country"
+                                required={true}
+                            />
                             <MobileNumberInput
                                 heading={t('mobileNo')}
                                 value={phone}
                                 onChangePhone={setPhone}
                                 selectedCode={selectedCode}
                                 onChangeCode={setSelectedCode}
-                                countries={countryArr || []}
-                                codeDisable={true}
-                                editable={false}
-                            />
-
-                            <CustomTextInput
-                                heading={t('Country')}
-                                placeholder={t('EnterCountryName')}
-                                value={country}
-                                onChangeText={setCountry}
-                                type="text"
-                                width='100%'
-                                editable={false}
+                                countries={countryArr}
+                                // editable={false}
+                                codeDisable={false}
+                                dropdown={true}
                             />
                             <CustomTextInput
                                 heading={t('BranchName')}
@@ -351,7 +361,7 @@ const BankFormScreen = (props) => {
                                 onChangeText={setBranchName}
                                 type="text"
                                 width='100%'
-                                editable={false}
+                                // editable={false}
                             />
                             {showBankCode && <CustomTextInput
                                 heading={t('BankCode')}
@@ -360,7 +370,7 @@ const BankFormScreen = (props) => {
                                 onChangeText={setBankCode}
                                 type="phone"
                                 width='100%'
-                                editable={false}
+                                // editable={false}
                             />}
                             {showIban && (
                                 <CustomTextInput
@@ -370,7 +380,7 @@ const BankFormScreen = (props) => {
                                     onChangeText={setIban}
                                     type="text"
                                     width='100%'
-                                    editable={false}
+                                    // editable={false}
                                 />
                             )}
 
@@ -382,17 +392,17 @@ const BankFormScreen = (props) => {
                                     onChangeText={setSirenNo}
                                     type="text"
                                     width='100%'
-                                    editable={false}
+                                    // editable={false}
                                 />
                             )}
-                            {/* <CustomButton
+                            <CustomButton
                                 title={t('FinishSetup')}
                                 onPress={handleVerifyDetails}
                                 backgroundColor={Colors.blue}
                                 textColor={Colors.white}
                                 textStyle={NexttextStyle}
                                 width='100%'
-                            /> */}
+                            />
                             {/* <CustomButton
                                 title={t('FinishSetup')}
                                 onPress={handleVerifyDetails}

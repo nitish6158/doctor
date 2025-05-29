@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, FlatList, Image, TouchableOpacity } from 'react-native';
-import { Images, Colors } from '../../../assets';
+import { Images, Colors, WindowWidth } from '../../../assets';
 import { AgendaStyles } from './AgendaStyles';
 import { ListingCard } from '../../../components/card';
 import { ToastMsg } from '../../../components/Toast';
@@ -14,8 +14,9 @@ export const AvailabilityList = ({
     onDeletePress,
     onEditPress,
     onRestorePress,
+    onBlockPress,
 }) => {
-    const t=useTranslation();
+    const t = useTranslation();
     return (
         <FlatList
             data={slots || []}
@@ -30,7 +31,7 @@ export const AvailabilityList = ({
                     slot => slot.startTime === selectedSlot?.startTime
                 );
                 return (
-                    <ListingCard customStyles={[AgendaStyles.card, { alignSelf: 'center', width: '95%', padding: '0%', }]}>
+                    <ListingCard customStyles={[AgendaStyles.card, { width: WindowWidth * 95 / 100, padding: '0%', }]}>
                         <View style={AgendaStyles.availabilityCard}>
                             <View style={{ flexDirection: "row", justifyContent: 'space-between' }}>
                                 <View style={AgendaStyles.availabilityinfo}>
@@ -105,7 +106,7 @@ export const AvailabilityList = ({
                                 </View>
                                 :
                                 <>
-                                    {item.address && item.address != "" &&  type == 'offline' &&
+                                    {item.address && item.address != "" && type == 'offline' &&
                                         <View style={AgendaStyles.addressContainer2}>
                                             <Image
                                                 source={Images.icon_map}
@@ -118,7 +119,7 @@ export const AvailabilityList = ({
 
                             }
 
-                            <View style={AgendaStyles.AvailalitytbuttonContainer}>
+                             <View style={AgendaStyles.AvailalitytbuttonContainer}>
                                 <TouchableOpacity
                                     style={AgendaStyles.deleteButtonContainer}
                                     onPress={() => {
@@ -145,8 +146,8 @@ export const AvailabilityList = ({
                                         if (slotToEdit) {
                                             onEditPress({
                                                 ...slotToEdit,
-                                                location: item.clinicName,
-                                            });
+                                                location: slotToEdit.location || item.location || item.address || '', // fallback safely
+                                              });                                              
                                         } else {
                                             ToastMsg(t('SelectSlotToEditFromCard'), "bottom");
                                         }
@@ -155,13 +156,73 @@ export const AvailabilityList = ({
                                     <Text style={AgendaStyles.text}>{t('Edit')}</Text>
                                 </TouchableOpacity>
 
-                            </View>
+                            </View> 
+                            {/* {isSelectedCard && selectedTimeSlot &&
+                                <View style={AgendaStyles.AvailalitytbuttonContainer3}>
+                                    <TouchableOpacity
+                                        style={AgendaStyles.ButtonContainer3}
+                                        onPress={() => {
+                                            const slotToDelete = selectedSlot?.clinicId === item.clinicId && selectedSlot?.mode === type
+                                                ? selectedSlot
+                                                : null;
+
+                                            if (slotToDelete) {
+                                                onDeletePress(slotToDelete); // Pass full slot info for accuracy
+                                            } else {
+                                                ToastMsg(t('SelectSlotToDeleteFromCard'), "bottom");
+                                            }
+                                        }}
+                                    >
+                                        <Image source={Images.icon_delete} style={AgendaStyles.iconStyle3} />
+                                    </TouchableOpacity>
+                                    <TouchableOpacity
+                                        style={AgendaStyles.ButtonContainer4}
+                                        onPress={() => {
+                                            const slotToEdit = selectedSlot?.clinicId === item.clinicId && selectedSlot?.mode === type
+                                                ? selectedSlot
+                                                : null;
+
+                                            if (slotToEdit) {
+                                                onEditPress({
+                                                    ...slotToEdit,
+                                                    location: slotToEdit.location || item.location || item.address || '', // fallback safely
+                                                });
+                                            } else {
+                                                ToastMsg(t('SelectSlotToEditFromCard'), "bottom");
+                                            }
+                                        }}
+                                    >
+                                        <Text style={AgendaStyles.text3}>{t('Edit')}</Text>
+                                    </TouchableOpacity>
+                                    <TouchableOpacity
+                                        style={[AgendaStyles.ButtonContainer4,{backgroundColor:Colors.lightblue6}]}
+                                        onPress={() => {
+                                            const slotToBlock = 
+                                            selectedSlot?.clinicId === item.clinicId 
+                                            && 
+                                            selectedSlot?.mode === type
+                                                ? selectedSlot
+                                                : null;
+
+                                            if (slotToBlock) {
+                                                onBlockPress(slotToBlock); // Pass full slot info for accuracy
+                                           console.log(slotToBlock)
+                                            } else {
+                                                ToastMsg(t('SelectSlotToBlockFromCard'), "bottom");
+                                            }
+                                        }}
+                                    >
+                                        <Text style={AgendaStyles.text4}>{t('Block')}</Text>
+                                    </TouchableOpacity>
+                                </View>
+                            } */}
                         </View>
                     </ListingCard>
                 )
             }}
             scrollEnabled={false}
             showsVerticalScrollIndicator={false}
+            contentContainerStyle={{ alignItems: 'center', width: '100%', }}
         />
     );
 };
