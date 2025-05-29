@@ -183,6 +183,53 @@ const MyAgenda = (props) => {
   };
 
   // Effects
+  useFocusEffect(
+    useCallback(() => {
+      // 🟢 Reset all necessary states here
+      setIsMyAvailabilityTabActive(true)
+      setAddAvailabilityInProgress(false);
+      setBlockAvailabilityInProgress(false);
+      setSelectedDate(today);
+      setAddAvailabilitySelectedDate(today);
+      setSelectedDateForTeamAvailability(today);
+
+      setIsRepeat(1);
+      setSelectedDates([today]);
+      setMarkedDates({ [today]: { selected: true, selectedColor: Colors.blue } });
+
+      setWeekInitialized(false);
+      setSelectedSlot(null);
+      setEditModalOpen(false);
+      setRemoveSlotModalVisible(false);
+      setBlockSlotModalVisible(false);
+
+      setBlockStartTime('');
+      setBlockEndTime('');
+      setReason('');
+      setBlockTimeSlotId(null);
+      setIsBlockByDate(true);
+
+      setSelectedBlockStartDate(formatDateDDMMYYYY(today));
+      setSelectedBlockEndDate(formatDateDDMMYYYY(today));
+      setSlots([{ fromTime: '', toTime: '', type: 'online', location: '' }]);
+
+      setModalVisible(false);
+      setModalMessage('');
+      setClinic({
+        id: props.GlobalSelectedClinicId || 0,
+        clinicName: props.GlobalSelectedClinicName || '',
+      });
+      setClinicForTeam({
+        id: props.GlobalSelectedClinicId || 0,
+        clinicName: props.GlobalSelectedClinicName || '',
+      });
+
+      return () => {
+        // (optional) Cleanup if needed
+      };
+    }, [props.GlobalSelectedClinicId, props.GlobalSelectedClinicName])
+  );
+
   useAgendaEffects({
     isRepeat,
     addAvailabilitySelectedDate,
@@ -282,7 +329,7 @@ const MyAgenda = (props) => {
                       setMarkedDates(updateMarkedDates([addAvailabilitySelectedDate]));
                     }
                   }}
-                  
+
                   handleAddAvailabilityDaySelect={(day) => {
                     const dateStr = day.dateString;
                     setAddAvailabilitySelectedDate(dateStr);
@@ -303,10 +350,10 @@ const MyAgenda = (props) => {
                       });
                     }
                   }}
-                  
+
                   handleMonthChange={handleMonthChange}
                   isPrevMonthDisabled={isPrevMonthDisabled}
-                  calenderTheme={{ arrowColor: Colors.blue , }}
+                  calenderTheme={{ arrowColor: Colors.blue, }}
                   clinicName={props.GlobalSelectedClinicName}
                   slots={slots}
                   setSlots={setSlots}
