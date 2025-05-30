@@ -59,7 +59,7 @@ export const CustomDropdown = ({
               : type === 'country'
                 ? item?.name
                 : type === 'clinic'
-                  ? item 
+                  ? item
                   : item
         );
         setModalVisible(false);
@@ -104,7 +104,8 @@ export const CustomDropdown = ({
           {required &&
             <Text style={styles.heading3}>*</Text>
           }
-        </View>}
+        </View>
+      }
       <TouchableOpacity
         style={
           [
@@ -142,7 +143,13 @@ export const CustomDropdown = ({
             </Text>
             :
             <Text style={[styles.dropdownText, { color: textColor }, textStyle]}>
-              {type === 'clinic' ? selectedValue?.clinicName || placeholder : selectedValue || placeholder}
+              {
+                type === 'clinic'
+                  ? selectedValue?.clinicName
+                  || placeholder
+                  : selectedValue
+                  || placeholder
+              }
             </Text>
           }
         </View>
@@ -197,8 +204,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-
-
     // borderLeftWidth: 1,
     // borderRightWidth: 1,
     // borderBottomWidth: 1,
@@ -207,18 +212,21 @@ const styles = StyleSheet.create({
     // borderWidth: 1,
     paddingHorizontal: wp * 2.5 / 100,
     marginVertical: hp * 0.5 / 100,
-    backgroundColor: 'red'
-
   },
   dropsownTextContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     width: '60%',
+
   },
   dropdownText: {
     fontFamily: Fonts.Regular,
     fontSize: ResponsiveFont(14),
-    marginLeft: '7%'
+    marginLeft: '7%',
+    // backgroundColor:'red',
+    width: wp * 70 / 100,
+
+
   },
   modalContainer: {
     flex: 1,

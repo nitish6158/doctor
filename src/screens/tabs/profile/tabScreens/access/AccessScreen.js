@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -9,7 +9,7 @@ import {
   FlatList,
 } from 'react-native';
 import { I18nManager } from 'react-native';
-import { Images, Colors, Fonts, ResponsiveFont } from '../../../../../assets';
+import { Images, Colors, Fonts, ResponsiveFont, WindowWidth, WindowHeight } from '../../../../../assets';
 import { AccessStyles } from './AccessStyles';
 import {
   FloatingBackgroundCard,
@@ -25,52 +25,49 @@ import {
   validateUserName,
 } from '../../../../../utility/Validator';
 import { AvailabilityModal } from '../../../../../components/modal';
-
+import { AddStaffAction, GetStaffAction } from '../../../../../Redux/actions';
+import { connect } from 'react-redux';
 const AccessScreen = props => {
   const t = useTranslation();
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [permission1, setPermission1] = useState(true);
-  const [permission2, setPermission2] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [isAccessModalVisible, setIsAccessModalVisible] = useState(false);
+  const permissionKeys = [
+    t('appointments'),
+    t('agenda'),
+    t('matching'),
+    t('account'),
+    t('bank'),
+    t('location'),
+    t('contract'),
+    t('payments'),
+    t('notifications'),
+    t('questions'),
+    t('access'),
+    t('security'),
+    t('chat'),
+    t('call'),
+  ];
+  
+  const [staffData, setStaffData] = useState({
+    appointments: false,
+    agenda: false,
+    matching: false,
+    account: false,
+    bank: false,
+    location: false,
+    contract: false,
+    payments: false,
+    notifications: false,
+    questions: false,
+    access: false,
+    security: false,
+    chat: false,
+    call: false,
+  });
 
-  // Replaced mockUsers with users state
-  const [users, setUsers] = useState([
-    {
-      id: 1,
-      name: 'Shyam P',
-      email: 'Shyam@gmail.com',
-      access: true,
-      allPermission: { permission1: true, permission2: false, permission3: true },
-    },
-    {
-      id: 2,
-      name: 'Shyam P',
-      email: 'Shyam@gmail.com',
-      access: false,
-      allPermission: { permission1: false, permission2: true, permission3: true },
-    },
-    {
-      id: 3,
-      name: 'Shyam P',
-      email: 'Shyam@gmail.com',
-      access: true,
-      allPermission: {
-        permission1: false,
-        permission2: false,
-        permission3: true,
-      },
-    },
-    {
-      id: 4,
-      name: 'Shyam P',
-      email: 'Shyam@gmail.com',
-      access: true,
-      allPermission: { permission1: true, permission2: true, permission3: true },
-    },
-  ]);
 
   const handleRole = async () => {
     if (!fullName) {
@@ -94,34 +91,67 @@ const AccessScreen = props => {
       return false;
     }
 
-    const newUser = {
-      id: users.length + 1,
-      name: fullName,
-      email: email,
-      access: true,
-      allPermission: {
-        permission1: permission1,
-        permission2: permission2,
-        permission3: true,
-      },
+    const finalPayload = {
+      id: '', // Add if needed
+      userName: fullName,
+      email,
+      password,
+      doctorId: props?.userId,
+      mobileNo: '', // Add if applicable
+      ...staffData,
     };
 
-    setUsers([...users, newUser]);
-
-    setIsAccessModalVisible(true);
-
-    setTimeout(() => {
-      setIsAccessModalVisible(false);
-      setFullName('');
-      setEmail('');
-      setPassword('');
-      setPermission1(true);
-      setPermission2(false);
-      setIsEditing(false);
-    }, 3000);
+    try {
+      console.log(finalPayload)
+      await props.AddStaffAction(finalPayload);
+      setIsAccessModalVisible(true);
+      setTimeout(() => {
+        setIsAccessModalVisible(false);
+        setFullName('');
+        setEmail('');
+        setPassword('');
+        setStaffData({
+          appointments: false,
+          agenda: false,
+          matching: false,
+          account: false,
+          bank: false,
+          location: false,
+          contract: false,
+          payments: false,
+          notifications: false,
+          questions: false,
+          access: false,
+          security: false,
+          chat: false,
+          call: false,
+        });
+        setIsEditing(false);
+        getStaffMembers();
+      }, 3000);
+    } catch (err) {
+      console.log('Add staff error:', err);
+    }
   };
 
 
+  const getStaffMembers = async () => {
+    await props.GetStaffAction({
+      "pageIndex": 0,
+      "pageSize": 500,
+      "searchText": "",
+      "status": 0,
+      "direction": "",
+      "filterByFieldName": "",
+      "doctorId": props?.userId
+    })
+  }
+
+  useEffect(() => {
+    if (!props.getStaffData) {
+      getStaffMembers()
+    }
+  }, [])
 
   const renderUsers = ({ item }) => {
     return (
@@ -159,6 +189,19 @@ const AccessScreen = props => {
       </ListingCard>
     );
   };
+  const togglePermission = (key, value) => {
+    setStaffData(prev => ({
+      ...prev,
+      [key]: value,
+    }));
+  };
+  const updateField = (key, value) => {
+    setStaffData(prev => ({
+      ...prev,
+      [key]: value,
+    }));
+  };
+
 
   return (
     <ImageBackground
@@ -168,7 +211,13 @@ const AccessScreen = props => {
       <View style={AccessStyles.topView}>
         <TouchableOpacity
           style={AccessStyles.tabNameContainer1}
-          onPress={() => props.navigation.goBack()}>
+          onPress={() => {
+            if (isEditing) {
+              setIsEditing(false)
+            } else {
+              props.navigation.goBack()
+            }
+          }}>
           <Image source={Images.back_Icon} style={[AccessStyles.backIcon, {
             transform: [
               {
@@ -184,7 +233,7 @@ const AccessScreen = props => {
       <View style={AccessStyles.bottomView}>
         <FloatingBackgroundCard>
           {isEditing ? (
-            <View style={{ width: '95%', paddingVertical: '5%' }}>
+            <View style={{ width: '95%', paddingVertical: '5%', }}>
               <CustomTextInput
                 heading={'Full Name'}
                 placeholder={'Enter Full Name'}
@@ -215,35 +264,36 @@ const AccessScreen = props => {
                   Access Permission
                 </Text>
               </View>
+              <FlatList
+                data={permissionKeys}
+                keyExtractor={(item) => item}
+                contentContainerStyle={{ paddingBottom: WindowHeight * 60 / 100, }}
+                showsVerticalScrollIndicator={false}
+                renderItem={({ item }) => (
+                  <View style={AccessStyles.permissionItem}>
+                    <Text style={AccessStyles.permissionLabel}>
+                      {item.charAt(0).toUpperCase() + item.slice(1)}
+                    </Text>
+                    <Switch
+                      value={staffData[item]}
+                      onValueChange={(newValue) => togglePermission(item, newValue)}
+                      trackColor={{ false: Colors.grey, true: Colors.blue }}
+                      thumbColor={staffData[item] ? Colors.white : Colors.light_gray}
+                    />
+                  </View>
+                )}
+              />
 
-              <View style={AccessStyles.permissionItem}>
-                <Text style={AccessStyles.permissionLabel}>Permission 1</Text>
-                <Switch
-                  value={permission1}
-                  onValueChange={setPermission1}
-                  trackColor={{ false: Colors.grey, true: Colors.blue }}
-                  thumbColor={permission1 ? Colors.white : Colors.light_gray}
-                />
-              </View>
 
-              <View style={AccessStyles.permissionItem}>
-                <Text style={AccessStyles.permissionLabel}>Permission 2</Text>
-                <Switch
-                  value={permission2}
-                  onValueChange={setPermission2}
-                  trackColor={{ false: Colors.grey, true: Colors.blue }}
-                  thumbColor={permission2 ? Colors.white : Colors.light_gray}
-                />
-              </View>
             </View>
           ) : (
             <>
-              {users?.length > 0 ? (
+              {props.getStaffData?.length > 0 ? (
                 <FlatList
-                  data={users}
+                  data={props?.getStaffDatagetStaffData}
                   keyExtractor={item => item.id.toString()}
                   renderItem={renderUsers}
-                  contentContainerStyle={{ paddingBottom: 80, marginTop: '5%' }}
+                  contentContainerStyle={{ paddingBottom: 80, marginTop: '5%', }}
                 />
               ) : (
                 <View style={AccessStyles.NoAccessContainer}>
@@ -258,20 +308,22 @@ const AccessScreen = props => {
               )}
             </>
           )}
+          <View style={AccessStyles.buttonContainer}>
+            <CustomButton
+              title={isEditing ? 'Save Access' : 'Add Access'}
+              onPress={() => {
+                if (isEditing) {
+                  handleRole();
+                } else {
+                  setIsEditing(true);
+                }
+              }}
+              backgroundColor={Colors.blue}
+              textColor={Colors.white}
+              width="95%"
+            />
+          </View>
 
-          <CustomButton
-            title={isEditing ? 'Save Access' : 'Add Access'}
-            onPress={() => {
-              if (isEditing) {
-                handleRole();
-              } else {
-                setIsEditing(true);
-              }
-            }}
-            backgroundColor={Colors.blue}
-            textColor={Colors.white}
-            width="95%"
-          />
         </FloatingBackgroundCard>
       </View>
       <AvailabilityModal
@@ -287,55 +339,18 @@ const AccessScreen = props => {
   );
 };
 
-export default AccessScreen;
 
-// import React from 'react';
-// import {
-//     View,
-//     Text,
-//     ImageBackground,
-//     FlatList,
-//     TouchableOpacity,
-//     Image,
-// } from "react-native";
-// import {
-//     Images,
-//     Colors,
-//     Fonts,
-//     ResponsiveFont
-// } from '../../../../../assets';
-// import { AccessStyles } from './AccessStyles';
-// import { FloatingBackgroundCard, ListingCard } from '../../../../../components/card';
-// import { useTranslation } from '../../../../../components/customhooks';
+const mapStateToProps = state => {
+  return {
+    userId: state.authReducer.userId,
+    loading: state.staffReducer.loading,
+    addStaffResponseCode: state.staffReducer.addStaffResponseCode,
+    getStaffData: state.staffReducer.getStaffData,
+  };
+};
+const mapDispatchToProps = {
+  AddStaffAction,
+  GetStaffAction,
+};
 
-// const RolemanagementScreen = (props) => {
-//     const t = useTranslation();
-
-//     return (
-//         <ImageBackground
-//             source={Images.backgroundImage}
-//             style={AccessStyles.background}
-//             resizeMode="cover"
-//         >
-//             <View style={AccessStyles.topView}>
-//                 <TouchableOpacity
-//                     style={AccessStyles.tabNameContainer1}
-//                     onPress={() => props.navigation.goBack()}
-//                 >
-//                     <Image source={Images.back_Icon} style={AccessStyles.backIcon} />
-//                 </TouchableOpacity>
-//                 <View style={AccessStyles.tabNameContainer}>
-//                     <Text style={AccessStyles.tabName}>Add Role</Text>
-//                 </View>
-//             </View>
-
-//             <View style={AccessStyles.bottomView}>
-//                 <FloatingBackgroundCard>
-
-//                 </FloatingBackgroundCard>
-//             </View>
-//         </ImageBackground>
-//     );
-// };
-
-// export default RolemanagementScreen;
+export default connect(mapStateToProps, mapDispatchToProps)(AccessScreen);

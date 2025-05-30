@@ -29,7 +29,7 @@ export const Languages = {
     EN: 'Other',
     AR: 'أخرى',
     FN: 'Autre',
-  },  
+  },
   empty: {
     EN: '',
     AR: '',
@@ -645,19 +645,19 @@ export const Languages = {
     AR: 'خاص',
     FN: 'Privé',
   },
-  
+
   public: {
     EN: 'Public',
     AR: 'عام',
     FN: 'Public',
   },
-  
+
   both: {
     EN: 'Both',
     AR: 'كلاهما',
     FN: 'Les deux',
   },
-  
+
   confirmPassword: {
     EN: 'Confirm Password ',
     AR: 'تأكيد كلمة المرور ',
@@ -845,6 +845,11 @@ export const Languages = {
     AR: 'لم يتم التحقق من عقدك بعد',
     FN: "Votre contrat n'a pas encore été vérifié",
   },
+  WaitForContractUpload: {
+    EN: 'Please wait while the contract is being uploaded by the admin.',
+    AR: 'يرجى الانتظار بينما يتم تحميل العقد من قبل المسؤول.',
+    FN: "Veuillez patienter pendant que le contrat est téléchargé par l’administrateur.",
+  },
   ApplicationRejected: {
     EN: 'Your Application Has Been Rejected',
     AR: 'تم رفض طلبك',
@@ -960,7 +965,7 @@ export const Languages = {
     AR: 'إضافة موقع',
     FN: 'Ajouter un emplacement',
   },
-  
+
   AdminWillGiveReason: {
     EN: 'Admin will give a reason',
     AR: 'سيقدم المسؤول سببًا',
@@ -1182,7 +1187,7 @@ export const Languages = {
     EN: 'Please select a slot from this card to block.',
     AR: 'يرجى اختيار فترة زمنية من هذه البطاقة للحظر.',
     FN: 'Veuillez sélectionner un créneau de cette carte à bloquer.',
-  },  
+  },
   SelectSlotToEditFromCard: {
     EN: 'Please select a slot from this card to edit.',
     AR: 'يرجى اختيار فترة زمنية من هذه البطاقة للتعديل.',
@@ -1202,12 +1207,12 @@ export const Languages = {
     EN: 'Block',
     AR: 'الكتلة',
     FN: 'Bloc',
-  },  
+  },
   EnterBlockReason: {
     EN: 'Please enter reason for block.',
     AR: 'يرجى إدخال سبب الحظر.',
     FN: 'Veuillez saisir la raison du blocage.',
-  },  
+  },
   BlockByTime: {
     EN: 'Block By Time',
     AR: 'الحظر حسب الوقت',
@@ -1323,13 +1328,13 @@ export const Languages = {
     AR: 'وقت البدء',
     FN: 'Heure de début',
   },
-  
+
   EndTime: {
     EN: 'End Time',
     AR: 'وقت الانتهاء',
     FN: 'Heure de fin',
   },
-  
+
   Reason: {
     EN: 'Reason',
     AR: 'السبب',
@@ -1378,19 +1383,19 @@ export const Languages = {
     AR: 'لم تقم بإضافة مواقعك بعد للتوافر دون اتصال.',
     FN: 'Vous n’avez pas encore ajouté vos emplacements pour les disponibilités hors ligne.',
   },
-  
+
   PleaseAddLocation: {
     EN: 'Please add your location.',
     AR: 'يرجى إضافة موقعك.',
     FN: 'Veuillez ajouter votre emplacement.',
   },
-  
+
   BlockSlotConfirmation: {
     EN: 'Do You Want to Block this Slot?',
     AR: 'هل تريد حظر هذه الفترة الزمنية؟',
     FN: 'Voulez-vous bloquer ce créneau ?',
   },
-  
+
   EditTimeSlot: {
     EN: 'Edit Time Slot',
     AR: 'تعديل الفترة الزمنية',
@@ -1535,12 +1540,12 @@ export const Languages = {
     AR: 'تحميل صورة لوثيقة رقم السجل الطبي',
     FN: 'Télécharger une photo pour le document MRN',
   },
-  
+
   uploadPicture: {
     EN: 'Upload Picture',
     AR: 'تحميل صورة',
     FN: 'Télécharger une photo',
-  },  
+  },
   EnterProfileName: {
     EN: 'Please enter profile name',
     AR: 'يرجى إدخال اسم الملف الشخصي',
@@ -1752,46 +1757,46 @@ export const Languages = {
     FN: 'Numéro Siren',
   },
   EnterQuestionAndOptions: {
-  EN: "Please enter a question and at least 2 options.",
-  AR: "يرجى إدخال سؤال وخيارين على الأقل.",
-  FN: "Veuillez saisir une question et au moins deux options.",
-},
-ConfirmDelete: {
-  EN: "Confirm Delete",
-  AR: "تأكيد الحذف",
-  FN: "Confirmer la suppression",
-},
-DeleteQuestionConfirmation: {
-  EN: "Are you sure you want to delete this question?",
-  AR: "هل أنت متأكد أنك تريد حذف هذا السؤال؟",
-  FN: "Êtes-vous sûr de vouloir supprimer cette question ?",
-},
-MyQuestions: {
-  EN: "My Questions",
-  AR: "أسئلتي",
-  FN: "Mes questions",
-},
-AddNewQuestion: {
-  EN: "Add New Question",
-  AR: "أضف سؤالًا جديدًا",
-  FN: "Ajouter une nouvelle question",
-},
+    EN: "Please enter a question and at least 2 options.",
+    AR: "يرجى إدخال سؤال وخيارين على الأقل.",
+    FN: "Veuillez saisir une question et au moins deux options.",
+  },
+  ConfirmDelete: {
+    EN: "Confirm Delete",
+    AR: "تأكيد الحذف",
+    FN: "Confirmer la suppression",
+  },
+  DeleteQuestionConfirmation: {
+    EN: "Are you sure you want to delete this question?",
+    AR: "هل أنت متأكد أنك تريد حذف هذا السؤال؟",
+    FN: "Êtes-vous sûr de vouloir supprimer cette question ?",
+  },
+  MyQuestions: {
+    EN: "My Questions",
+    AR: "أسئلتي",
+    FN: "Mes questions",
+  },
+  AddNewQuestion: {
+    EN: "Add New Question",
+    AR: "أضف سؤالًا جديدًا",
+    FN: "Ajouter une nouvelle question",
+  },
 
-QuestionUpdated: {
-  EN: "Question Updated",
-  AR: "تم تحديث السؤال",
-  FN: "Question mise à jour",
-},
-QuestionDeleted: {
-  EN: "Question Deleted",
-  AR: "تم حذف السؤال",
-  FN: "Question supprimée",
-},
-QuestionAdded: {
-  EN: "Question Added",
-  AR: "تمت إضافة السؤال",
-  FN: "Question ajoutée",
-},
+  QuestionUpdated: {
+    EN: "Question Updated",
+    AR: "تم تحديث السؤال",
+    FN: "Question mise à jour",
+  },
+  QuestionDeleted: {
+    EN: "Question Deleted",
+    AR: "تم حذف السؤال",
+    FN: "Question supprimée",
+  },
+  QuestionAdded: {
+    EN: "Question Added",
+    AR: "تمت إضافة السؤال",
+    FN: "Question ajoutée",
+  },
   EnterSirenNo: {
     EN: 'Enter Siren No',
     AR: 'أدخل رقم سيرين',
@@ -2053,42 +2058,125 @@ QuestionAdded: {
     fr: 'Rejoindre à nouveau',
   },
   MyPayment: {
-  EN: "My Payment",
-  AR: "مدفوعاتي",
-  FN: "Mon paiement",
-},
-My: {
-  EN: "My",
-  AR: "خاصتي",
-  FN: "Mon",
-},
+    EN: "My Payment",
+    AR: "مدفوعاتي",
+    FN: "Mon paiement",
+  },
+  My: {
+    EN: "My",
+    AR: "خاصتي",
+    FN: "Mon",
+  },
 
-Clinic: {
-  EN: "Clinic",
-  AR: "عيادة",
-  FN: "Clinique",
-},
-AvailableBalance: {
-  EN: "Available Balance",
-  AR: "الرصيد المتاح",
-  FN: "Solde disponible",
-},
-AddBalance: {
-  EN: "Add Balance",
-  AR: "إضافة رصيد",
-  FN: "Ajouter du solde",
-},
-MyTransaction: {
-  EN: "My Transaction",
-  AR: "معاملتي",
-  FN: "Ma transaction",
-},
-rememberMe: {
-  EN: 'Remember Me',
-  AR: 'تذكرني',
-  FN: 'Se souvenir de moi',
-}
+  Clinic: {
+    EN: "Clinic",
+    AR: "عيادة",
+    FN: "Clinique",
+  },
+  AvailableBalance: {
+    EN: "Available Balance",
+    AR: "الرصيد المتاح",
+    FN: "Solde disponible",
+  },
+  AddBalance: {
+    EN: "Add Balance",
+    AR: "إضافة رصيد",
+    FN: "Ajouter du solde",
+  },
+  MyTransaction: {
+    EN: "My Transaction",
+    AR: "معاملتي",
+    FN: "Ma transaction",
+  },
+  rememberMe: {
+    EN: 'Remember Me',
+    AR: 'تذكرني',
+    FN: 'Se souvenir de moi',
+  },
 
+  appointments: {
+    EN: 'Appointments',
+    AR: 'المواعيد',
+    FN: 'Rendez-vous',
+  },
+
+  agenda: {
+    EN: 'Agenda',
+    AR: 'الجدول',
+    FN: 'Ordre du jour',
+  },
+
+  matching: {
+    EN: 'Matching',
+    AR: 'التوفيق',
+    FN: 'Appariement',
+  },
+
+  account: {
+    EN: 'Account',
+    AR: 'الحساب',
+    FN: 'Compte',
+  },
+
+  bank: {
+    EN: 'Bank',
+    AR: 'البنك',
+    FN: 'Banque',
+  },
+
+  location: {
+    EN: 'Location',
+    AR: 'الموقع',
+    FN: 'Emplacement',
+  },
+
+  contract: {
+    EN: 'Contract',
+    AR: 'العقد',
+    FN: 'Contrat',
+  },
+
+  payments: {
+    EN: 'Payments',
+    AR: 'المدفوعات',
+    FN: 'Paiements',
+  },
+
+  notifications: {
+    EN: 'Notifications',
+    AR: 'الإشعارات',
+    FN: 'Notifications',
+  },
+
+  questions: {
+    EN: 'Questions',
+    AR: 'الأسئلة',
+    FN: 'Questions',
+  },
+
+  access: {
+    EN: 'Access',
+    AR: 'الوصول',
+    FN: 'Accès',
+  },
+
+  security: {
+    EN: 'Security',
+    AR: 'الأمان',
+    FN: 'Sécurité',
+  },
+
+  chat: {
+    EN: 'Chat',
+    AR: 'الدردشة',
+    FN: 'Discussion',
+  },
+
+  call: {
+    EN: 'Call',
+    AR: 'المكالمة',
+    FN: 'Appel',
+  },
 
 
 };

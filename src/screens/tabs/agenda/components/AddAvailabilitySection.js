@@ -19,6 +19,7 @@ const AddAvailabilitySection = ({
   locationArr,
   setIsLocationModalVisible,
   GlobalSelectedClinicId,
+  GlobalClinic,
   addAvailabilitySelectedDate,
   markedDates,
   isRepeat,
@@ -116,7 +117,7 @@ const AddAvailabilitySection = ({
               toTime: '',
               type: 'online',
               location: '',
-              locationId:0,
+              locationId: 0,
             }]);
           }}
         >
@@ -159,6 +160,19 @@ const AddAvailabilitySection = ({
                       ) {
                         setIsLocationModalVisible(true)
                         return;
+                      } else if (
+                        type == 'offline'
+                        &&
+                        GlobalSelectedClinicId !== 0
+                      ) {
+                        updateSlot(index, 'type', type)
+                        updateSlot(index, 'location', {
+                          id: 0,
+                          locationName: "",
+                          buildingName: "",
+                          address: GlobalClinic?.address,
+                        })
+                        return;
                       }
                       updateSlot(index, 'type', type)
                     }}
@@ -196,15 +210,8 @@ const AddAvailabilitySection = ({
                 />
               </View>
 
-              {slot.type === 'offline' && (
+              {(slot.type === 'offline' && GlobalSelectedClinicId == 0) && (
                 <View style={AgendaStyles.addressContainer4}>
-                  {/* <AddressInput
-                    heading={t('Address')}
-                    placeholder={t('EnterAddress')}
-                    value={slot.location}
-                    onChangeText={(text) => updateSlot(index, 'location', text)}
-                    width="100%"
-                  /> */}
                   <CustomDropdown
                     heading={t('Address')}
                     placeholder={t('Select')}
@@ -220,7 +227,7 @@ const AddAvailabilitySection = ({
             </View>
           </ListingCard>
         ))}
-      </View>
+      </View >
 
       <View style={AgendaStyles.availabilityButton2}>
         <CustomButton

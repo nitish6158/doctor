@@ -179,11 +179,7 @@ const ProfileScreen = (props) => {
                 <View style={ProfileStyles.menuItemcontainer}>
                     <TouchableOpacity
                         onPress={() => {
-                            console.log(
-                                "global selected id", props.GlobalSelectedClinicId,
-                                "isVerified  id", props.isVerified,
-                                "individual  ", props.individual
-                            )
+                            
                             if (
                                 // item?.isProtected &&
                                 !allowAccess()

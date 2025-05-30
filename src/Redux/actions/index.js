@@ -64,6 +64,7 @@ import { ImageAction } from "./auth/ImageAction";
 import { AppointmentData } from "./AppointmentAction";
 import { GetCountsAction } from "./HomeActions";
 import { AboutUsAction } from "./AboutUsAction";
+import { AddStaffAction, GetStaffAction } from "./StaffAction";
 export {
     LanguageAction,
     UpdateIsVerifiedAction,
@@ -112,6 +113,8 @@ export {
     AddQuestionerAction,
     ClearStatusQuestion,
     GetCountsAction,
-    AboutUsAction
+    AboutUsAction,
+    AddStaffAction,
+    GetStaffAction,
 }
 

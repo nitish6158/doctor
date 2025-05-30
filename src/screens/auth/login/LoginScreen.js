@@ -143,10 +143,9 @@ const LoginScreen = (props) => {
         if (props.responseCode === 200) {
             setIsmodal(true)
             if (props?.userData?.clinicResponseList?.length > 0) {
-                setGlobalClinicId({
-                    ClinicId: props?.userData?.clinicResponseList?.[0]?.id,
-                    ClinicName: props?.userData?.clinicResponseList?.[0]?.clinicName,
-                })
+                setGlobalClinicId(
+                    props?.userData?.clinicResponseList?.[0]
+                )
             }
             setTimeout(() => {
                 setIsmodal(false)

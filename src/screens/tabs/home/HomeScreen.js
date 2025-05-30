@@ -211,10 +211,9 @@ const HomeScreen = (props) => {
 
     useEffect(() => {
         if (props?.userData?.clinicResponseList?.length > 0) {
-            setGlobalClinicId({
-                ClinicId: props?.userData?.clinicResponseList?.[0]?.id,
-                ClinicName: props?.userData?.clinicResponseList?.[0]?.clinicName,
-            })
+            setGlobalClinicId(
+                props?.userData?.clinicResponseList?.[0],
+            )
             updateUserData();
             getConsultationCounts()
         }
@@ -430,6 +429,8 @@ const HomeScreen = (props) => {
                                         props.isVerified != 4
                                         &&
                                         !props.individual
+                                        &&
+                                        !props.userData?.clinic
                                     )
                                         ?
                                         <View style={HomeStyles.card} >
@@ -440,27 +441,30 @@ const HomeScreen = (props) => {
                                             <Text
                                                 style={HomeStyles.text3}
                                             >{t('YouDontHaveIndividualAccount')}</Text>
-                                            <CustomButton
-                                                title={
-                                                    props.userData?.clinic
-                                                        ?
-                                                        "Request Sent"
-                                                        : t('SendRequestForIndividualAccount')}
-                                                height={'16%'}
-                                                width={'95%'}
-                                                backgroundColor={Colors.lightblue3}
-                                                textColor={Colors.blue}
-                                                onPress={handleRequstSend}
-                                            />
+
+                                            <TouchableOpacity
+                                                style={HomeStyles.reqButton}
+                                                onPress={() => { handleRequstSend() }}
+                                            >
+                                                <Text
+                                                    style={HomeStyles.text6}
+                                                >{props.userData?.clinic
+                                                    ?
+                                                    "Request Sent"
+                                                    : t('SendRequestForIndividualAccount')}</Text>
+                                            </TouchableOpacity>
                                         </View>
                                         :
                                         (
-                                            props.individual
+                                            selectedClinicId == 0
                                             &&
-                                            props.isVerified === 2
+                                            props.isVerified != 1
                                             &&
-                                            props.userData?.isContractSend == 0
-                                            && selectedClinicId == 0
+                                            props.isVerified != 4
+                                            &&
+                                            !props.individual
+                                            &&
+                                            props.userData?.clinic
                                         )
                                             ?
                                             <View style={HomeStyles.card}>
@@ -469,81 +473,100 @@ const HomeScreen = (props) => {
                                                     style={HomeStyles.cardImage}
                                                 />
                                                 <Text
-                                                    style={HomeStyles.text}
-                                                >{t('YourAccountHasYetToBeVerified')}</Text>
+                                                    style={HomeStyles.text7}
+                                                >{t('WaitForContractUpload')}</Text>
                                             </View>
-
                                             :
                                             (
-                                                props.isVerified === 3
+                                                props.individual
                                                 &&
-                                                selectedClinicId == 0
+                                                props.isVerified === 2
+                                                &&
+                                                props.userData?.isContractSend == 0
+                                                && selectedClinicId == 0
                                             )
                                                 ?
-                                                <View style={{ flex: 1 }}>
-                                                    <FlatList
-                                                        data={rejectionData(t, props.userData)}
-                                                        renderItem={renderItem}
-                                                        keyExtractor={(_, index) => index.toString()}
-                                                        showsVerticalScrollIndicator={false}
-                                                        scrollEnabled={false}
+                                                <View style={HomeStyles.card}>
+                                                    <Image
+                                                        source={Images.documents}
+                                                        style={HomeStyles.cardImage}
                                                     />
+                                                    <Text
+                                                        style={HomeStyles.text}
+                                                    >{t('YourAccountHasYetToBeVerified')}</Text>
                                                 </View>
 
                                                 :
                                                 (
-                                                    props.isVerified === 4
-                                                    &&
-                                                    props.userData?.isContractSend == 1
+                                                    props.isVerified === 3
                                                     &&
                                                     selectedClinicId == 0
                                                 )
                                                     ?
-                                                    <View style={HomeStyles.card} >
-                                                        <Image
-                                                            source={Images.handshake}
-                                                            style={HomeStyles.cardImage}
-                                                        />
-                                                        <Text
-                                                            style={HomeStyles.text}
-                                                        >{t('PleaseCompleteYourProfile')}</Text>
-                                                        <CustomButton
-                                                            title={t('FinishSetup')}
-                                                            height={'16%'}
-                                                            width={'45%'}
-                                                            backgroundColor={Colors.lightblue3}
-                                                            textColor={Colors.blue}
-                                                            onPress={handleContractDetails}
+                                                    <View style={{ flex: 1 }}>
+                                                        <FlatList
+                                                            data={rejectionData(t, props.userData)}
+                                                            renderItem={renderItem}
+                                                            keyExtractor={(_, index) => index.toString()}
+                                                            showsVerticalScrollIndicator={false}
+                                                            scrollEnabled={false}
                                                         />
                                                     </View>
+
                                                     :
                                                     (
-                                                        props.isVerified == 5
+                                                        props.isVerified === 4
                                                         &&
-                                                        !props.individual
+                                                        props.userData?.isContractSend == 1
                                                         &&
                                                         selectedClinicId == 0
                                                     )
                                                         ?
-                                                        <View style={HomeStyles.card}>
+                                                        <View style={HomeStyles.card} >
                                                             <Image
-                                                                source={Images.documents}
+                                                                source={Images.handshake}
                                                                 style={HomeStyles.cardImage}
                                                             />
                                                             <Text
                                                                 style={HomeStyles.text}
-                                                            >{t('IndividualProfileUnderReview')}</Text>
+                                                            >{t('PleaseCompleteYourProfile')}</Text>
+                                                            <CustomButton
+                                                                title={t('FinishSetup')}
+                                                                height={'16%'}
+                                                                width={'45%'}
+                                                                backgroundColor={Colors.lightblue3}
+                                                                textColor={Colors.blue}
+                                                                onPress={handleContractDetails}
+                                                            />
                                                         </View>
                                                         :
-                                                        <View style={HomeStyles.card}>
-                                                            <Image
-                                                                source={Images.documents}
-                                                                style={HomeStyles.cardImage}
-                                                            />
-                                                            <Text
-                                                                style={HomeStyles.text}
-                                                            >{t('ContractNotVerified')}</Text>
-                                                        </View>
+                                                        (
+                                                            props.isVerified == 5
+                                                            &&
+                                                            props.individual
+                                                            &&
+                                                            selectedClinicId == 0
+                                                        )
+                                                            ?
+                                                            <View style={HomeStyles.card}>
+                                                                <Image
+                                                                    source={Images.documents}
+                                                                    style={HomeStyles.cardImage}
+                                                                />
+                                                                <Text
+                                                                    style={HomeStyles.text}
+                                                                >{t('IndividualProfileUnderReview')}</Text>
+                                                            </View>
+                                                            :
+                                                            <View style={HomeStyles.card}>
+                                                                <Image
+                                                                    source={Images.documents}
+                                                                    style={HomeStyles.cardImage}
+                                                                />
+                                                                <Text
+                                                                    style={HomeStyles.text}
+                                                                >{t('WaitForContractUpload')}</Text>
+                                                            </View>
                         }
                     </FloatingBackgroundCard>
                     <Loader

@@ -4,6 +4,10 @@ const initialState = {
   appLanguage: 'EN', // can be "AR" and "FN"
   profileImageUrl: null,
   loginStatus: false,
+  globalClinic: {
+    id: 0,
+    clinicName: 'self',
+  },
   selectedClinicId: 0,
   selectedClinicName: 'self',
   isJobAdded: null,
@@ -66,8 +70,9 @@ const authReducer = (state = initialState, action) => {
 
     case AUTH.UPDATE_CLINIC_ID:
       return Object.assign({}, state, {
-        selectedClinicId: action.payload.ClinicId,
-        selectedClinicName: action.payload.ClinicName,
+        selectedClinicId: action.payload.id,
+        selectedClinicName: action.payload.clinicName,
+        globalClinic:action.payload,
       });
     case AUTH.UPDATE_JOB_DETAIL:
       return Object.assign({}, state, {
@@ -211,6 +216,10 @@ const authReducer = (state = initialState, action) => {
         address: null,
         userType: null,
         isJobAdded: null,
+        globalClinic: {
+          id: 0,
+          clinicName: 'self',
+        },
         selectedClinicId: 0,
         selectedClinicName: 'self',
         profileImageUrl: null,

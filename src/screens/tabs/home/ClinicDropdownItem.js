@@ -21,10 +21,7 @@ const ClinicDropdownItem = ({
     setSelectedClinicId(item?.id);
     setSelectedClinicName(item?.clinicName);
     setMenuVisible(false);
-    setGlobalClinicId({
-      ClinicId: item?.id,
-      ClinicName: item?.clinicName,
-    });
+    setGlobalClinicId(item);
   };
 
   return (

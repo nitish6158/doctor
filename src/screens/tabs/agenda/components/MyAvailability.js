@@ -11,6 +11,7 @@ import { formatDateDDMMYYYY } from './calendarHelpers';
 
 const MyAvailability = ({
   userId,
+  appLanguage,
   selectedDate,
   onDaySelect,
   isPrevMonthDisabled,

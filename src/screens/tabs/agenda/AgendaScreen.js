@@ -151,7 +151,7 @@ const MyAgenda = (props) => {
       createdByClinic: clinic.id !== 0 ? 2 : 0,
     };
     console.log(req)
-    // await props.AddAvailabilityAction(req);
+    await props.AddAvailabilityAction(req);
   };
 
   const handleDiscard = () => {
@@ -328,6 +328,7 @@ const MyAgenda = (props) => {
                   locationArr={props.userData?.locationResponseList || []}
                   setIsLocationModalVisible={setIsLocationModalVisible}
                   GlobalSelectedClinicId={props.GlobalSelectedClinicId}
+                  GlobalClinic={props.GlobalClinic}
                   addAvailabilitySelectedDate={addAvailabilitySelectedDate}
                   markedDates={markedDates}
                   isRepeat={isRepeat}
@@ -373,7 +374,7 @@ const MyAgenda = (props) => {
                   updateSlot={(index, key, value) => {
                     const updated = [...slots];
                     if (key === 'location') {
-                      updated[index]['location'] = value?.locationName;
+                      updated[index]['location'] = value?.buildingName + " " + value?.address;
                       updated[index]['locationId'] = value?.id;
                     } else {
                       updated[index][key] = value;
@@ -386,6 +387,7 @@ const MyAgenda = (props) => {
               ) : (
                 <MyAvailability
                   selectedDate={selectedDate}
+                  appLanguage={props.appLanguage}
                   userId={props.userId}
                   onDaySelect={(day) => {
                     setSelectedDate(day.dateString);
@@ -617,6 +619,8 @@ const mapStateToProps = (state) => ({
   userData: state.authReducer.userData,
   GlobalSelectedClinicId: state.authReducer.selectedClinicId,
   GlobalSelectedClinicName: state.authReducer.selectedClinicName,
+  GlobalClinic : state.authReducer.globalClinic,
+  appLanguage: state.authReducer.appLanguage,
 });
 
 const mapDispatchToProps = {
