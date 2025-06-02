@@ -35,10 +35,9 @@ export const AddStaffAction = data => {
         }
 
         const method = API_METHODS.POST;
-        const endPoint = BASE_URL + END_POINT.addLocation;
+        const endPoint = BASE_URL + END_POINT.addStaff;
         try {
             const response = await ApiHandler({ endPoint, method, reqParam });
-            console.log("check ", response)
             if (response?.data?.status === 200) {
                 if (response.data?.data) {
                     dispatch({

@@ -24,33 +24,46 @@ import {
   validateFirstName,
   validateUserName,
 } from '../../../../../utility/Validator';
-import { AvailabilityModal } from '../../../../../components/modal';
-import { AddStaffAction, GetStaffAction } from '../../../../../Redux/actions';
+import { AvailabilityModal, Loader } from '../../../../../components/modal';
+import { AddStaffAction, GetStaffAction, ClearStaffStatus } from '../../../../../Redux/actions';
 import { connect } from 'react-redux';
+import { MobileNumberInput } from '../../../../../components/input';
+import { END_POINT } from '../../../../../Redux/config';
+import { getRequest } from '../../../../../Redux/config';
 const AccessScreen = props => {
   const t = useTranslation();
+  const [countryArr, setCountryArr] = useState([])
+  const [phone, setPhone] = useState('');
+  const [selectedCode, setSelectedCode] = useState({
+    "code": props?.userData?.code,
+    "name": 'something',
+  } || {});
+  const [editingStaffId, setEditingStaffId] = useState(0);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isEditing, setIsEditing] = useState(false);
   const [isAccessModalVisible, setIsAccessModalVisible] = useState(false);
   const permissionKeys = [
-    t('appointments'),
-    t('agenda'),
-    t('matching'),
-    t('account'),
-    t('bank'),
-    t('location'),
-    t('contract'),
-    t('payments'),
-    t('notifications'),
-    t('questions'),
-    t('access'),
-    t('security'),
-    t('chat'),
-    t('call'),
+    'appointments',
+    'agenda',
+    'matching',
+    'account',
+    'bank',
+    'location',
+    'contract',
+    'payments',
+    'notifications',
+    'questions',
+    'access',
+    'security',
+    'chat',
+    'call',
   ];
   
+  const permissionLabels = key => t(key); // use t() only when displaying, not internally
+  
+
   const [staffData, setStaffData] = useState({
     appointments: false,
     agenda: false,
@@ -86,54 +99,27 @@ const AccessScreen = props => {
       ToastMsg(t('ValidEmailId'), 'bottom');
       return false;
     }
-    if (!password) {
+    if (!password && editingStaffId === 0) {
       ToastMsg(t('PleasePassword'), 'bottom');
       return false;
     }
 
     const finalPayload = {
-      id: '', // Add if needed
+      id: editingStaffId || 0,
       userName: fullName,
       email,
-      password,
+      password : editingStaffId === 0 ? password : "Test@123" ,
       doctorId: props?.userId,
-      mobileNo: '', // Add if applicable
+      mobileNo: phone,
       ...staffData,
     };
 
     try {
-      console.log(finalPayload)
       await props.AddStaffAction(finalPayload);
-      setIsAccessModalVisible(true);
-      setTimeout(() => {
-        setIsAccessModalVisible(false);
-        setFullName('');
-        setEmail('');
-        setPassword('');
-        setStaffData({
-          appointments: false,
-          agenda: false,
-          matching: false,
-          account: false,
-          bank: false,
-          location: false,
-          contract: false,
-          payments: false,
-          notifications: false,
-          questions: false,
-          access: false,
-          security: false,
-          chat: false,
-          call: false,
-        });
-        setIsEditing(false);
-        getStaffMembers();
-      }, 3000);
     } catch (err) {
       console.log('Add staff error:', err);
     }
   };
-
 
   const getStaffMembers = async () => {
     await props.GetStaffAction({
@@ -146,11 +132,66 @@ const AccessScreen = props => {
       "doctorId": props?.userId
     })
   }
+  const fetchDoctorCountry = async () => {
+    try {
+      const data = await getRequest(END_POINT.getCountry(props?.appLanguage?.toLowerCase()));
+      if (data && data?.data) {
+        setCountryArr(data?.data)
+      }
+    } catch (err) {
+      console.warn("Error fetching specializations:", err);
+    }
+  };
+
+  const ClearReducer = async () => {
+    await props.ClearStaffStatus()
+  }
+
+  const setInitialState = () => {
+    setFullName('');
+    setEditingStaffId(0);
+    setEmail('');
+    setPassword('');
+    setPhone('')
+    setStaffData({
+      appointments: false,
+      agenda: false,
+      matching: false,
+      account: false,
+      bank: false,
+      location: false,
+      contract: false,
+      payments: false,
+      notifications: false,
+      questions: false,
+      access: false,
+      security: false,
+      chat: false,
+      call: false,
+    });
+    setIsEditing(false);
+  }
 
   useEffect(() => {
-    if (!props.getStaffData) {
-      getStaffMembers()
+    if (props?.addStaffResponseCode && props?.addStaffResponseCode === 200) {
+      setIsAccessModalVisible(true);
+      setTimeout(() => {
+        setInitialState()
+        setIsAccessModalVisible(false)
+        getStaffMembers();
+      }, 1500);
+      ClearReducer();
+    } else if (props?.addStaffResponseCode && props?.errMsg !== null) {
+      ToastMsg(props?.errMsg)
     }
+  }, [props?.addStaffResponseCode])
+
+
+  useEffect(() => {
+    fetchDoctorCountry()
+    // if (!props.getStaffData) {
+    getStaffMembers()
+    // }
   }, [])
 
   const renderUsers = ({ item }) => {
@@ -163,28 +204,40 @@ const AccessScreen = props => {
             justifyContent: 'space-between',
             width: '100%',
           }}>
-          <Switch
+          {/* <Switch
             value={item.access}
             onValueChange={value => {
               // Optional: handle toggle logic
             }}
             trackColor={{ false: Colors.grey, true: Colors.blue }}
             thumbColor={item.access ? Colors.white : Colors.light_gray}
-          />
+          /> */}
 
           <View style={{ flex: 1, marginLeft: 10 }}>
             <Text style={{ fontWeight: 'bold', color: Colors.black }}>
-              {item.name}
+              {item.userName}
             </Text>
             <Text style={{ color: Colors.gray }}>{item.email}</Text>
           </View>
 
           <TouchableOpacity
             onPress={() => {
-              // Optional: handle permission view/edit
-            }}>
+              setIsEditing(true);
+              setEditingStaffId(item.id);
+              setFullName(item.userName);
+              setEmail(item.email);
+              setPhone(item.mobileNo || '');
+              const newPermissions = {};
+              permissionKeys.forEach(key => {
+                newPermissions[key] = item[key] ?? false;
+              });
+              setStaffData(newPermissions);
+              
+            }}
+          >
             <Image source={Images.rightArrow} style={{ width: 16, height: 16 }} />
           </TouchableOpacity>
+
         </View>
       </ListingCard>
     );
@@ -213,7 +266,7 @@ const AccessScreen = props => {
           style={AccessStyles.tabNameContainer1}
           onPress={() => {
             if (isEditing) {
-              setIsEditing(false)
+              setInitialState()
             } else {
               props.navigation.goBack()
             }
@@ -250,15 +303,27 @@ const AccessScreen = props => {
                 type="email"
                 width="100%"
               />
-              <CustomTextInput
-                heading={t('password')}
-                placeholder={t('enterPassword')}
-                value={password}
-                onChangeText={setPassword}
-                type="password"
-                width="100%"
+              <MobileNumberInput
+                heading={t('mobileNo')}
+                value={phone}
+                onChangePhone={setPhone}
+                selectedCode={selectedCode}
+                onChangeCode={setSelectedCode}
+                countries={countryArr}
+                // editable={false}
+                codeDisable={false}
+                dropdown={true}
               />
-
+              {editingStaffId === 0 && (
+                <CustomTextInput
+                  heading={t('password')}
+                  placeholder={t('enterPassword')}
+                  value={password}
+                  onChangeText={setPassword}
+                  type="password"
+                  width="100%"
+                />
+              )}
               <View style={{ width: '95%' }}>
                 <Text style={AccessStyles.permissionHeading}>
                   Access Permission
@@ -272,7 +337,8 @@ const AccessScreen = props => {
                 renderItem={({ item }) => (
                   <View style={AccessStyles.permissionItem}>
                     <Text style={AccessStyles.permissionLabel}>
-                      {item.charAt(0).toUpperCase() + item.slice(1)}
+                      {/* {item.charAt(0).toUpperCase() + item.slice(1)} */}
+                      {permissionLabels(item).charAt(0).toUpperCase() + permissionLabels(item).slice(1)}
                     </Text>
                     <Switch
                       value={staffData[item]}
@@ -290,10 +356,13 @@ const AccessScreen = props => {
             <>
               {props.getStaffData?.length > 0 ? (
                 <FlatList
-                  data={props?.getStaffDatagetStaffData}
+                  data={props?.getStaffData}
                   keyExtractor={item => item.id.toString()}
                   renderItem={renderUsers}
-                  contentContainerStyle={{ paddingBottom: 80, marginTop: '5%', }}
+                  contentContainerStyle={{
+                    paddingBottom: 80,
+                    marginTop: '5%',
+                  }}
                 />
               ) : (
                 <View style={AccessStyles.NoAccessContainer}>
@@ -310,7 +379,7 @@ const AccessScreen = props => {
           )}
           <View style={AccessStyles.buttonContainer}>
             <CustomButton
-              title={isEditing ? 'Save Access' : 'Add Access'}
+              title={isEditing ? (editingStaffId ? 'Update Access' : 'Save Access') : 'Add Access'}
               onPress={() => {
                 if (isEditing) {
                   handleRole();
@@ -334,7 +403,9 @@ const AccessScreen = props => {
         }}
         type={'accessAdded'}
       />
-
+      <Loader
+        visible={props.loading}
+      />
     </ImageBackground>
   );
 };
@@ -345,12 +416,16 @@ const mapStateToProps = state => {
     userId: state.authReducer.userId,
     loading: state.staffReducer.loading,
     addStaffResponseCode: state.staffReducer.addStaffResponseCode,
-    getStaffData: state.staffReducer.getStaffData,
+    errMsg: state.staffReducer.errMsg,
+    getStaffData: state.staffReducer.getStaffData?.doctorStaffResponseList,
+    userData: state.authReducer.userData,
+    appLanguage: state.authReducer.appLanguage,
   };
 };
 const mapDispatchToProps = {
   AddStaffAction,
   GetStaffAction,
+  ClearStaffStatus,
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(AccessScreen);
