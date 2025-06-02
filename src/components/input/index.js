@@ -5,6 +5,7 @@ import { CustomTimeInput } from "./CustomTimeInput";
 import { MobileNumberInput } from "./MobileNumberInput";
 import { TimePicker } from "./TimePicker";
 import { DateOfBirth } from "./DateOfBirth";
+import { CustomAmountInput } from "./CustomAmountInput";
 export {
     CustomTextInput,
     AddressInput,
@@ -12,5 +13,6 @@ export {
     CustomTimeInput,
     MobileNumberInput,
     TimePicker,
-    DateOfBirth
+    DateOfBirth,
+    CustomAmountInput,
 }

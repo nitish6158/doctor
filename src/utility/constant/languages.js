@@ -950,6 +950,27 @@ export const Languages = {
     AR: 'أضف موقعًا جديدًا',
     FN: 'Ajouter un nouvel emplacement',
   },
+  AddAmount: {
+    EN: 'Add Amount',
+    AR: 'إضافة المبلغ',
+    FN: 'Ajouter un montant',
+  },  
+  Amount: {
+    EN: 'Amount',
+    AR: 'المبلغ',
+    FN: 'Montant',
+  },
+  EnterAmount: {
+    EN: 'Enter Amount',
+    AR: 'أدخل المبلغ',
+    FN: 'Entrez le montant',
+  },
+  PayWithPayPal: {
+    EN: 'Pay with PayPal',
+    AR: 'الدفع عبر باي بال',
+    FN: 'Payer avec PayPal',
+  },
+  
   LocationUpdated: {
     EN: 'Location Updated',
     AR: 'تم تحديث الموقع',
