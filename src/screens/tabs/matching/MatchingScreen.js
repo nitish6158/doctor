@@ -190,7 +190,7 @@ const MatchingScreen = (props) => {
             fetchDoctorCountry();
             fetchDoctorProfile()
         }
-    }, [addMatchingInProgess]);
+    }, [addMatchingInProgess,isEditing]);
     useEffect(() => {
         // if (props?.userData?.isJobAdded == 1) {
         fetchJobData()
