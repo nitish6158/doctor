@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { View, Text, ImageBackground, FlatList, Image, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, ImageBackground, FlatList, Image, TouchableOpacity, ScrollView, RefreshControl } from 'react-native';
 import { I18nManager } from 'react-native';
 import { MatchingStyles } from './MatchingStyles';
 import { FloatingBackgroundCard, ListingCard } from '../../../components/card';
@@ -135,6 +135,7 @@ const MatchingScreen = (props) => {
     const [otherProfile, setOtherProfile] = useState('');
     const [mobileNumber, setMobileNumber] = useState("");
     const [email, setEmail] = useState("");
+    const [refreshing, setRefreshing] = useState(false);
 
     const handleViewDetail = (mobile, email) => {
         setMobileNumber(mobile)
@@ -190,7 +191,7 @@ const MatchingScreen = (props) => {
             fetchDoctorCountry();
             fetchDoctorProfile()
         }
-    }, [addMatchingInProgess,isEditing]);
+    }, [addMatchingInProgess, isEditing]);
     useEffect(() => {
         // if (props?.userData?.isJobAdded == 1) {
         fetchJobData()
@@ -372,7 +373,11 @@ const MatchingScreen = (props) => {
         }, [props?.isJobAdded])
     );
 
-
+    const onRefresh = async () => {
+        setRefreshing(true);
+        await fetchMatchingList();
+        setRefreshing(false);
+    };
 
     return (
         <ImageBackground
@@ -620,6 +625,9 @@ const MatchingScreen = (props) => {
                                                 contentContainerStyle={MatchingStyles.flatlistStyle}
                                                 showsVerticalScrollIndicator={false}
                                                 scrollEnabled={false}
+                                                refreshControl={
+                                                    <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                                                }
                                             />
 
                                         </>
