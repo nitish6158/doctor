@@ -127,7 +127,7 @@ const ProfileScreen = (props) => {
         await props.LogoutAction();
         await props.ClearMatchingReducer();
         setLogoutModalVisible(false);
-        props.navigation.navigate('OnboardingScreen')
+        props.navigation.navigate('OnboardingScreen', { fromLanguageScreen: false });
     };
     const [profileImage, setProfileImage] = useState(props?.profileImageUrl);
 
@@ -179,11 +179,7 @@ const ProfileScreen = (props) => {
                 <View style={ProfileStyles.menuItemcontainer}>
                     <TouchableOpacity
                         onPress={() => {
-                            console.log(
-                                "global selected id", props.GlobalSelectedClinicId,
-                                "isVerified  id", props.isVerified,
-                                "individual  ", props.individual
-                            )
+                            
                             if (
                                 // item?.isProtected &&
                                 !allowAccess()

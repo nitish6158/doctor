@@ -14,6 +14,7 @@ import {
     Image,
     TouchableOpacity
 } from 'react-native';
+import { I18nManager } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import {
     CustomTextInput,
@@ -195,7 +196,13 @@ const BankFormScreen = (props) => {
 
 
     const handleSuccessCase = async () => {
-        await props.UpdateUserInfo(props.userId);
+
+          const req = {
+                    doctorId: props?.userId,
+                    doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+                }
+                await props.UpdateUserInfo(req);
+
         props.navigation.navigate('BottomTabNavigator');
     }
 
@@ -245,7 +252,12 @@ const BankFormScreen = (props) => {
                 >
                     <Image
                         source={Images.back_Icon}
-                        style={BankFormStyles.backIcon}
+                        style={[BankFormStyles.backIcon, {
+                            transform: [
+                                {
+                                    scaleX: I18nManager.isRTL ? -1 : 1
+                                }]
+                        }]}
                     />
                 </TouchableOpacity>
                 <View style={BankFormStyles.tabNameContainer}>
@@ -274,7 +286,7 @@ const BankFormScreen = (props) => {
                                 type="text"
                                 width='100%'
                                 borderColor={Colors.borderColor2}
-                                // editable={false}
+                            // editable={false}
                             />
                             <CustomTextInput
                                 heading={t('AccountNumber')}
@@ -283,7 +295,7 @@ const BankFormScreen = (props) => {
                                 onChangeText={setBankAccountNumber}
                                 type="phone"
                                 width='100%'
-                                // editable={false}
+                            // editable={false}
                             />
                             <CustomTextInput
                                 heading={t('BankName')}
@@ -292,7 +304,7 @@ const BankFormScreen = (props) => {
                                 onChangeText={setBankName}
                                 type="text"
                                 width='100%'
-                                // editable={false}
+                            // editable={false}
                             />
 
                             <CustomTextInput
@@ -302,7 +314,7 @@ const BankFormScreen = (props) => {
                                 onChangeText={setBankAccountType}
                                 type="text"
                                 width='100%'
-                                // editable={false}
+                            // editable={false}
                             />
 
                             {showNationalId && <CustomTextInput
@@ -312,7 +324,7 @@ const BankFormScreen = (props) => {
                                 onChangeText={setNationalId}
                                 type="phone"
                                 width='100%'
-                                // editable={false}
+                            // editable={false}
                             />}
                             <AddressInput
                                 heading={t('Address')}
@@ -331,7 +343,7 @@ const BankFormScreen = (props) => {
                                 onChangeText={setEmail}
                                 type="email"
                                 width='100%'
-                                // editable={false}
+                            // editable={false}
                             />
                             <CustomDropdown
                                 heading={t('SelectCountry')}
@@ -361,7 +373,7 @@ const BankFormScreen = (props) => {
                                 onChangeText={setBranchName}
                                 type="text"
                                 width='100%'
-                                // editable={false}
+                            // editable={false}
                             />
                             {showBankCode && <CustomTextInput
                                 heading={t('BankCode')}
@@ -370,7 +382,7 @@ const BankFormScreen = (props) => {
                                 onChangeText={setBankCode}
                                 type="phone"
                                 width='100%'
-                                // editable={false}
+                            // editable={false}
                             />}
                             {showIban && (
                                 <CustomTextInput
@@ -380,7 +392,7 @@ const BankFormScreen = (props) => {
                                     onChangeText={setIban}
                                     type="text"
                                     width='100%'
-                                    // editable={false}
+                                // editable={false}
                                 />
                             )}
 
@@ -392,7 +404,7 @@ const BankFormScreen = (props) => {
                                     onChangeText={setSirenNo}
                                     type="text"
                                     width='100%'
-                                    // editable={false}
+                                // editable={false}
                                 />
                             )}
                             <CustomButton

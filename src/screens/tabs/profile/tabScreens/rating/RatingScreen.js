@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,7 +7,8 @@ import {
   TouchableOpacity,
   Image,
 } from 'react-native';
-import {RatingStyles} from './RatingStyles';
+import { I18nManager } from 'react-native';
+import { RatingStyles } from './RatingStyles';
 import {
   Images,
   Colors,
@@ -15,48 +16,48 @@ import {
   Fonts,
   ResponsiveFont,
 } from '../../../../../assets';
-import {FloatingBackgroundCard} from '../../../../../components/card';
-import {ListingCard} from '../../../../../components/card';
-import {useTranslation} from '../../../../../components/customhooks';
-import {GetAllRatingAction} from '../../../../../Redux/actions';
-import {connect} from 'react-redux';
-import {Loader} from '../../../../../components/modal';
+import { FloatingBackgroundCard } from '../../../../../components/card';
+import { ListingCard } from '../../../../../components/card';
+import { useTranslation } from '../../../../../components/customhooks';
+import { GetAllRatingAction } from '../../../../../Redux/actions';
+import { connect } from 'react-redux';
+import { Loader } from '../../../../../components/modal';
 
 const RatingScreen = props => {
   const t = useTranslation();
 
   const ratingData = [
-    {id: '1', rating: 4},
-    {id: '2', rating: 5},
-    {id: '3', rating: 5},
-    {id: '4', rating: 5},
-    {id: '5', rating: 4},
-    {id: '6', rating: 5},
-    {id: '7', rating: 5},
-    {id: '8', rating: 5},
-    {id: '9', rating: 4},
-    {id: '10', rating: 5},
-    {id: '11', rating: 5},
-    {id: '12', rating: 5},
-    {id: '13', rating: 4},
-    {id: '14', rating: 5},
-    {id: '15', rating: 5},
-    {id: '16', rating: 5},
-    {id: '17', rating: 4},
-    {id: '18', rating: 5},
-    {id: '19', rating: 5},
-    {id: '20', rating: 5},
-    {id: '21', rating: 4},
-    {id: '22', rating: 5},
-    {id: '23', rating: 5},
-    {id: '24', rating: 5},
-    {id: '25', rating: 4},
-    {id: '26', rating: 5},
-    {id: '27', rating: 5},
-    {id: '28', rating: 5},
+    { id: '1', rating: 4 },
+    { id: '2', rating: 5 },
+    { id: '3', rating: 5 },
+    { id: '4', rating: 5 },
+    { id: '5', rating: 4 },
+    { id: '6', rating: 5 },
+    { id: '7', rating: 5 },
+    { id: '8', rating: 5 },
+    { id: '9', rating: 4 },
+    { id: '10', rating: 5 },
+    { id: '11', rating: 5 },
+    { id: '12', rating: 5 },
+    { id: '13', rating: 4 },
+    { id: '14', rating: 5 },
+    { id: '15', rating: 5 },
+    { id: '16', rating: 5 },
+    { id: '17', rating: 4 },
+    { id: '18', rating: 5 },
+    { id: '19', rating: 5 },
+    { id: '20', rating: 5 },
+    { id: '21', rating: 4 },
+    { id: '22', rating: 5 },
+    { id: '23', rating: 5 },
+    { id: '24', rating: 5 },
+    { id: '25', rating: 4 },
+    { id: '26', rating: 5 },
+    { id: '27', rating: 5 },
+    { id: '28', rating: 5 },
   ];
 
-  const renderRatingItem = ({item}) => {
+  const renderRatingItem = ({ item }) => {
     return (
       <ListingCard customStyles={RatingStyles.card}>
         <View style={RatingStyles.listItem}>
@@ -107,7 +108,12 @@ const RatingScreen = props => {
         <TouchableOpacity
           style={RatingStyles.tabNameContainer1}
           onPress={() => props.navigation.goBack()}>
-          <Image source={Images.back_Icon} style={RatingStyles.backIcon} />
+          <Image source={Images.back_Icon} style={[RatingStyles.backIcon, {
+            transform: [
+              {
+                scaleX: I18nManager.isRTL ? -1 : 1
+              }]
+          }]} />
         </TouchableOpacity>
         <View style={RatingStyles.tabNameContainer}>
           <Text style={RatingStyles.tabName}>{t('MyRating')}</Text>

@@ -10,6 +10,7 @@ import {
   ScrollView,
   Alert,
 } from 'react-native';
+import { I18nManager } from 'react-native';
 import { Images } from '../../../../../assets';
 import { Cameragallery, Loader, SuccessModal } from '../../../../../components/modal';
 import { AccountStyle } from './AccountStyles';
@@ -504,7 +505,12 @@ const AccountScreen = (props) => {
   }, [props.updateUseResponseCode])
 
   const updateUserData = async () => {
-    await props.UpdateUserInfo(props.userId);
+
+      const req = {
+                doctorId: props?.userId,
+                doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+            }
+            await props.UpdateUserInfo(req);
   }
 
   useEffect(() => {
@@ -517,18 +523,18 @@ const AccountScreen = (props) => {
         ToastMsg(t('PleaseFirstName'), 'bottom');
         return false;
       }
-      if (!validateFirstName(firstName)) {
-        ToastMsg(t('ValidFirstName'), 'bottom');
-        return false;
-      }
+      // if (!validateFirstName(firstName)) {
+      //   ToastMsg(t('ValidFirstName'), 'bottom');
+      //   return false;
+      // }
       if (!lastName) {
         ToastMsg(t('PleaseLastName'), 'bottom');
         return false;
       }
-      if (!validateLastName(lastName)) {
-        ToastMsg(t('ValidLastName'), 'bottom');
-        return false;
-      }
+      // if (!validateLastName(lastName)) {
+      //   ToastMsg(t('ValidLastName'), 'bottom');
+      //   return false;
+      // }
       if (!email) {
         ToastMsg(t('PleaseEmailId'), 'bottom');
         return false;
@@ -609,7 +615,12 @@ const AccountScreen = (props) => {
               }}>
               <Image
                 source={Images.back_Icon}
-                style={AccountStyle.backIcon}
+                style={[AccountStyle.backIcon, {
+                  transform: [
+                    {
+                      scaleX: I18nManager.isRTL ? -1 : 1
+                    }]
+                }]}
               />
             </TouchableOpacity>
             <Text style={AccountStyle.tabName}>{t('MyProfile')}</Text>
@@ -850,7 +861,7 @@ const AccountScreen = (props) => {
                           heading="Languages"
                           placeholder="Choose languages"
                           options={languageArr}
-                          selectedItems={language} // This is a string array: ['English', 'Hindi']
+                          selectedItems={language}
                           onSelectionChange={(selectedArray) => {
                             setLanguage(selectedArray); // ✅ Receives updated string array
                           }}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Modal, Image, } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Modal, Image, KeyboardAvoidingView} from 'react-native';
 import { Images, Colors, WindowWidth as wp, WindowHeight as hp, Fonts, ResponsiveFont } from '../../assets';
 import { ToastMsg } from '../Toast';
 import { ListingCard } from '../card';
@@ -31,78 +31,83 @@ export const AddLocationModal = ({
       presentationStyle="overFullScreen"
       statusBarTranslucent={true}
     >
-      <View style={styles.overlay}>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
+        <View style={styles.overlay}>
 
-        <TouchableOpacity style={styles.closeButton} onPress={onClose}>
-          <Image source={Images.icon_cross} style={styles.iconClose} />
-        </TouchableOpacity>
-
-        <View style={styles.modal}>
-          {isUpdate ?
-            <Text style={styles.title}>{t('UpdateLocation')}</Text>
-            :
-            <Text style={styles.title}>{t('AddNewLocation')}</Text>
-          }
-
-          <AddressInput
-            heading={t('LocationName')}
-            placeholder={t('EnterLocationName')}
-            value={locationName}
-            onChangeText={setLocationName}
-            width='100%'
-            containerstyle={styles.containerstyle}
-          />
-          <AddressInput
-            heading={t('BuildingNameFloorNumber')}
-            placeholder={t('EnterDetail')}
-            value={buildingDetail}
-            onChangeText={setBuildingDetail}
-            width='100%'
-            containerstyle={styles.containerstyle}
-
-          />
-          <AddressInput
-            heading={t('Address')}
-            placeholder={t('EnterAddress')}
-            value={address}
-            onChangeText={setAddress}
-            width='100%'
-            containerstyle={styles.containerstyle}
-          />
-          <CustomTextInput
-            placeholder={t('EnterFees')}
-            value={fees}
-            onChangeText={setFees}
-            type='numeric'
-            width='100%'
-            heading={t('Fees')}
-            icon={false}
-            height={  hp * 0.063  }
-          />
-          <TouchableOpacity
-            onPress={onAddNewLocation}
-            style={styles.ButtonStyle}
-          >
-            <Text style={styles.buttonText}>{
-              isUpdate ?
-                t('UpdateLocation')
-                :
-                t('AddNewLocation')
-            }</Text>
+          <TouchableOpacity style={styles.closeButton} onPress={onClose}>
+            <Image source={Images.icon_cross} style={styles.iconClose} />
           </TouchableOpacity>
 
-          {/* </View> */}
+          <View style={styles.modal}>
+            {isUpdate ?
+              <Text style={styles.title}>{t('UpdateLocation')}</Text>
+              :
+              <Text style={styles.title}>{t('AddNewLocation')}</Text>
+            }
+
+            <AddressInput
+              heading={t('LocationName')}
+              placeholder={t('EnterLocationName')}
+              value={locationName}
+              onChangeText={setLocationName}
+              width='100%'
+              containerstyle={styles.containerstyle}
+            />
+            <AddressInput
+              heading={t('BuildingNameFloorNumber')}
+              placeholder={t('EnterDetail')}
+              value={buildingDetail}
+              onChangeText={setBuildingDetail}
+              width='100%'
+              containerstyle={styles.containerstyle}
+
+            />
+            <AddressInput
+              heading={t('Address')}
+              placeholder={t('EnterAddress')}
+              value={address}
+              onChangeText={setAddress}
+              width='100%'
+              containerstyle={styles.containerstyle}
+            />
+            <CustomTextInput
+              placeholder={t('EnterFees')}
+              value={fees}
+              onChangeText={setFees}
+              type='numeric'
+              width='100%'
+              heading={t('Fees')}
+              icon={false}
+              height={hp * 0.063}
+            />
+            <TouchableOpacity
+              onPress={onAddNewLocation}
+              style={styles.ButtonStyle}
+            >
+              <Text style={styles.buttonText}>{
+                isUpdate ?
+                  t('UpdateLocation')
+                  :
+                  t('AddNewLocation')
+              }</Text>
+            </TouchableOpacity>
+
+            {/* </View> */}
 
 
 
-          {/* <CustomButton
+            {/* <CustomButton
             title={"Add New Location"}
             width={wp * 90 / 100}
             onPress={() => { console.log("hellow") }}
             marginVertical='1.5%'
           /> */}
+          </View>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 };

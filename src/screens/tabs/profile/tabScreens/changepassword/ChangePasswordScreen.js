@@ -6,6 +6,7 @@ import {
     ImageBackground,
     TouchableOpacity,
 } from "react-native";
+import { I18nManager } from 'react-native';
 import {
     Images,
     Colors,
@@ -99,7 +100,12 @@ const ChangePasswordScreen = (props) => {
                     style={ChangePasswordStyles.tabNameContainer1}
                     onPress={() => props.navigation.goBack()}
                 >
-                    <Image source={Images.back_Icon} style={ChangePasswordStyles.backIcon} />
+                    <Image source={Images.back_Icon} style={[ChangePasswordStyles.backIcon, {
+                        transform: [
+                            {
+                                scaleX: I18nManager.isRTL ? -1 : 1
+                            }]
+                    }]} />
                 </TouchableOpacity>
                 <View style={ChangePasswordStyles.tabNameContainer}>
                     <Text style={ChangePasswordStyles.tabName}>{t('ChangePassword')}</Text>

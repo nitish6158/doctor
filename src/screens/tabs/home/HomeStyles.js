@@ -300,6 +300,15 @@ export const HomeStyles = StyleSheet.create({
         width: '70%',
         marginVertical: '3%'
     },
+    text7: {
+        fontFamily: Fonts.SemiBold,
+        fontSize: ResponsiveFont(22),
+        lineHeight: ResponsiveFont(28),
+        color: Colors.black,
+        textAlign: 'center',
+        width: '85%',
+        marginVertical: '3%'
+    },
     text3: {
         fontFamily: Fonts.SemiBold,
         fontSize: ResponsiveFont(22),
@@ -309,7 +318,23 @@ export const HomeStyles = StyleSheet.create({
         width: '95%',
         marginVertical: '3%'
     },
-
+    text6: {
+        fontFamily: Fonts.SemiBold,
+        fontSize: ResponsiveFont(16),
+        color: Colors.white,
+        textAlign: 'center',
+        width: '95%',
+        marginVertical: '3%'
+    },
+    reqButton:{
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor:Colors.light_blue,
+        borderWidth:1,
+        borderColor:Colors.blue,
+        width:wp*85/100,
+        borderRadius:20,
+    },
     resiontextContainer: {
         backgroundColor: Colors.shadowBlue,
         borderRadius: 10,

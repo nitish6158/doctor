@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import moment from 'moment';
 
 export const useAgendaEffects = ({
+  locationArr,
+  setIsLocationModalVisible,
   isRepeat,
   addAvailabilitySelectedDate,
   setSelectedDates,
@@ -33,9 +35,15 @@ export const useAgendaEffects = ({
   fetchMyTeam,
   setEditModalOpen,
   setRemoveSlotModalVisible,
-  selectedDateForTeamAvailability
+  selectedDateForTeamAvailability,
 }) => {
   const today = new Date().toISOString().split("T")[0];
+
+  // useEffect(() => {
+  //   if (props.GlobalSelectedClinicId == 0 && (!locationArr || locationArr?.length == 0)) {
+  //     setIsLocationModalVisible(true)
+  //   }
+  // }, [locationArr,props.GlobalSelectedClinicId])
 
   useEffect(() => {
     if (isRepeat === 1) {
@@ -43,7 +51,8 @@ export const useAgendaEffects = ({
       setSelectedDates(singleDate);
       setMarkedDates({ [singleDate[0]]: { selected: true, selectedColor: '#4F8EF7' } });
       setWeekInitialized(false);
-    } else if (isRepeat === 3 && !weekInitialized) {
+    }
+    else if (isRepeat === 3 && !weekInitialized) {
       const startOfWeek = moment(addAvailabilitySelectedDate);
       const weekDates = Array.from({ length: 7 }, (_, i) =>
         startOfWeek.clone().add(i, 'days').format('YYYY-MM-DD')

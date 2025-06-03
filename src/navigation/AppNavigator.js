@@ -74,9 +74,9 @@ const AppNavigator = () => {
         <Stack.Screen
           name="OnboardingScreen"
           component={OnboardingScreen}
-          options={{
-            gestureEnabled: false
-          }}
+          options={({ route }) => ({
+            gestureEnabled: route?.params?.fromLanguageScreen === true
+          })}
         />
         <Stack.Screen
           name="AuthStack"
@@ -158,6 +158,7 @@ const AppNavigator = () => {
           component={VideoCall}
         />
       
+
       </Stack.Navigator>
     </NavigationContainer>
   );

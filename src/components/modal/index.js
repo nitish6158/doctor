@@ -14,6 +14,8 @@ import { MakePaymentModal } from "./MakePaymentModal";
 import { SuccessFailModal } from "./SuccessFailModal";
 import AddQuestionModal from "./AddQuestionModal";
 import { BlockSlotModal } from "./BlockSlotModal";
+import { LocationWarningModal } from "./LocationWarningModal";
+import { AddBalanceModal } from "./AddBalanceModal";
 export {
     SuccessModal,
     LogoutModal,
@@ -30,5 +32,7 @@ export {
     MakePaymentModal,
     SuccessFailModal,
     AddQuestionModal,
-    BlockSlotModal
+    BlockSlotModal,
+    LocationWarningModal,
+    AddBalanceModal,
 }

@@ -137,6 +137,7 @@ export const Images = {
   icon_time: require('./icons/time.png'),
   icon_plus: require('./icons/plus.png'),
   icon_delete: require('./icons/delete.png'),
+  deleteCover: require('./icons/deleteCover.png'),
   icon_cross: require('./icons/cross.png'),
   cross_icon: require('./icons/cross_icon.png'),
   icon_celender: require('./icons/Calendar.png'),

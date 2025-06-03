@@ -56,8 +56,8 @@ export const AccessStyles = StyleSheet.create({
     alignItems: 'center',
     marginVertical: '1.5%',
     width: wp*95/100,
-    borderWidth: 1,
-    borderColor: Colors.light_gray3,
+    borderWidth: 1.5,
+    borderColor:Colors.borderColor,
     paddingVertical: (wp * 3.3) / 100,
     borderRadius: 13,
   },
@@ -76,7 +76,7 @@ export const AccessStyles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     width: '100%',
-    flex:1
+    flex:1,
     
   },
   accessIcon: {
@@ -92,5 +92,12 @@ export const AccessStyles = StyleSheet.create({
   },
   card:{
     width:wp*95/100,
-  }
+  },
+  buttonContainer:{
+    position:'absolute',
+    bottom:0,
+    paddingVertical:'5%',
+    width:'100%',
+    alignItems:'center'
+  },
 });

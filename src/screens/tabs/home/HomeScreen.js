@@ -8,7 +8,8 @@ import {
     Image,
     BackHandler,
     RefreshControl,
-    FlatList
+    FlatList,
+    Pressable,
 } from 'react-native';
 import { Colors, Fonts, ResponsiveFont, WindowWidth as wp, Images } from '../../../assets';
 import { HomeStyles } from './HomeStyles';
@@ -156,7 +157,11 @@ const HomeScreen = (props) => {
     );
 
     const updateUserData = useCallback(async () => {
-        await props.UpdateUserInfo(props.userId);
+        const req = {
+            doctorId: props?.userId,
+            doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+        }
+        await props.UpdateUserInfo(req);
     }, [props.userId, props.UpdateUserInfo]);
 
 
@@ -211,10 +216,9 @@ const HomeScreen = (props) => {
 
     useEffect(() => {
         if (props?.userData?.clinicResponseList?.length > 0) {
-            setGlobalClinicId({
-                ClinicId: props?.userData?.clinicResponseList?.[0]?.id,
-                ClinicName: props?.userData?.clinicResponseList?.[0]?.clinicName,
-            })
+            setGlobalClinicId(
+                props?.userData?.clinicResponseList?.[0],
+            )
             updateUserData();
             getConsultationCounts()
         }
@@ -229,360 +233,392 @@ const HomeScreen = (props) => {
         }
     }, [props.individualRequestStatus])
     return (
-        <ImageBackground
-            source={Images.backgroundImage}
-            style={HomeStyles.background}
-            resizeMode="cover"
+        <Pressable
+            onPress={() => {
+                if (menuVisible) setMenuVisible(false);
+                // Keyboard.dismiss();
+            }}
+            style={{ flex: 1, height: '100%', width: '100%' }}
         >
-            <ScrollView
-                contentContainerStyle={{ flex: 1 }}
-                nestedScrollEnabled={true}
-                refreshControl={
-                    <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                }
+            <ImageBackground
+                source={Images.backgroundImage}
+                style={HomeStyles.background}
+                resizeMode="cover"
             >
-                <View style={HomeStyles.topView}>
-                    <View style={HomeStyles.header}>
-                        <View style={HomeStyles.buttonHeader}>
-                            <View style={
-                                [
-                                    HomeStyles.buttonContainer,
-                                    {
-                                        justifyContent: props.userData?.clinicResponseList?.length > 0
-                                            ?
-                                            'space-between'
-                                            :
-                                            'flex-end'
-                                    }
-                                ]
-                            }>
-                                <View style={HomeStyles.buttonSubContainer}>
-                                    <View style={HomeStyles.dropdownWrapper}>
+                <ScrollView
+                    contentContainerStyle={{ flex: 1 }}
+                    nestedScrollEnabled={true}
+                    refreshControl={
+                        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                    }
+                >
+                    <View style={HomeStyles.topView}>
+                        <View style={HomeStyles.header}>
+                            <View style={HomeStyles.buttonHeader}>
+                                <View style={
+                                    [
+                                        HomeStyles.buttonContainer,
                                         {
-                                            props.userData?.clinicResponseList?.length > 0 &&
-                                            <TouchableOpacity onPress={() => openMenu()}
-                                                style={HomeStyles.dropdownContainer}>
-                                                <View style={HomeStyles.dropdownIMGText}>
+                                            justifyContent: props.userData?.clinicResponseList?.length > 0
+                                                ?
+                                                'space-between'
+                                                :
+                                                'flex-end'
+                                        }
+                                    ]
+                                }>
+                                    <View style={HomeStyles.buttonSubContainer}>
+                                        <View style={HomeStyles.dropdownWrapper}>
+                                            {
+                                                props.userData?.clinicResponseList?.length > 0 &&
+                                                <TouchableOpacity onPress={() => openMenu()}
+                                                    style={HomeStyles.dropdownContainer}>
+                                                    <View style={HomeStyles.dropdownIMGText}>
+                                                        <Image
+                                                            source={Images.icon_hospital}
+                                                            style={HomeStyles.iconStyle2}
+                                                        />
+                                                        <Text style={HomeStyles.speciality5}>
+                                                            {selectedClinicName}
+                                                        </Text>
+                                                    </View>
                                                     <Image
-                                                        source={Images.icon_hospital}
+                                                        source={Images.icon_dropdown3}
                                                         style={HomeStyles.iconStyle2}
                                                     />
-                                                    <Text style={HomeStyles.speciality5}>
-                                                        {selectedClinicName}
-                                                    </Text>
-                                                </View>
+                                                </TouchableOpacity>
+                                            }
+                                        </View>
+                                        <View style={{ flexDirection: "row" }}>
+                                            <TouchableOpacity
+                                                onPress={() => { props.navigation.navigate('ChatCallHistoryScreen') }}
+                                                style={HomeStyles.chatButtonContainer}>
                                                 <Image
-                                                    source={Images.icon_dropdown3}
-                                                    style={HomeStyles.iconStyle2}
+                                                    source={Images.icon_chat}
+                                                    style={HomeStyles.iconStyle}
                                                 />
                                             </TouchableOpacity>
-                                        }
-                                    </View>
-                                    <View style={{ flexDirection: "row" }}>
-                                        <TouchableOpacity
-                                            onPress={() => { props.navigation.navigate('ChatCallHistoryScreen') }}
-                                            style={HomeStyles.chatButtonContainer}>
-                                            <Image
-                                                source={Images.icon_chat}
-                                                style={HomeStyles.iconStyle}
-                                            />
-                                        </TouchableOpacity>
-                                        <TouchableOpacity
-                                            style={HomeStyles.notificationButtonContainer}
-                                            onPress={() => props.navigation.navigate('NotificationScreen')}
-                                        >
-                                            <Image
-                                                source={Images.icon_notification}
-                                                style={HomeStyles.iconStyle}
-                                            />
-                                        </TouchableOpacity>
-                                    </View>
-                                </View>
-                            </View>
-                        </View>
-                        <View style={HomeStyles.textHeader}>
-                            <Text style={HomeStyles.textHeaderContent}>{t('HopeYoureFeelingWellToday')}</Text>
-                        </View>
-                    </View>
-                    <View style={HomeStyles.details}>
-                        <View style={HomeStyles.textContainer}>
-                            <Text style={HomeStyles.doctorName}>
-                                {`${props?.userData?.firstName?.charAt(0).toUpperCase() + props?.userData?.firstName?.slice(1).toLowerCase()} ${props?.userData?.lastName?.charAt(0).toUpperCase() + props?.userData?.lastName?.slice(1).toLowerCase()}`}
-                            </Text>
-                            <View style={HomeStyles.specialityContainer}>
-                                <Text style={HomeStyles.speciality}>{props?.userData?.specialization}</Text>
-                            </View>
-                        </View>
-                        {props?.userData?.image && props?.userData?.image != '' ?
-                            <Image source={
-                                { uri: userProfilePicture }
-                            } style={HomeStyles.doctorImage}
-                            />
-                            :
-                            <Image source={
-                                Images.Thumbnail
-                            } style={HomeStyles.doctorImage}
-                            />
-                        }
-                    </View>
-                </View>
-
-                <View style={HomeStyles.bottomView}>
-                    <FloatingBackgroundCard customStyles={HomeStyles.customStyles}>
-                        {
-                            (
-                                props.userData?.clinicResponseList?.length > 0 && selectedClinicId != 0
-                                ||
-                                props.userData?.clinicResponseList?.length > 0 && selectedClinicId == 0 && props.isVerified == 1
-                                ||
-                                selectedClinicId == 0 && props.isVerified == 1
-                            )
-                                ?
-                                <View>
-                                    <View style={HomeStyles.dashboardtextContainer}>
-                                        <Text style={HomeStyles.dashboardtext}>{t('Dashboard')}</Text>
-                                    </View>
-                                    <View style={HomeStyles.dashboardItemContainer}>
-                                        <View style={HomeStyles.dashboardBox}>
-
-                                            <View style={HomeStyles.dashboardBoxTitleContainer}>
-                                                <View style={HomeStyles.dashboardBoxIconContainer}>
-                                                    <Image source={Images.icon_firstAddBox} style={HomeStyles.firstAddBoxIcon} />
-                                                </View>
-                                                <Text style={HomeStyles.boxHeadingText}>{t('Consultations')}</Text>
-                                            </View>
-
-                                            <View style={HomeStyles.dashboardUnderBox}>
-                                                <View style={[HomeStyles.totalArea, { borderRightWidth: 0.5, width: '40%', }]}>
-                                                    <Text style={HomeStyles.totalText}>{t('Total')}</Text>
-                                                    <Text style={HomeStyles.totalValue}>{props?.countObject?.total || 0}</Text>
-                                                </View>
-                                                <View style={[HomeStyles.totalArea, { borderLeftWidth: 0.5, width: '60%', }]}>
-                                                    <Text style={HomeStyles.totalText}>{t('Completed')}</Text>
-                                                    <Text style={HomeStyles.totalValue}>{props?.countObject?.completed || 0}</Text>
-                                                </View>
-                                            </View>
-
-                                            <CustomButton
-                                                title={t('ViewMore')}
-                                                width='100%'
-                                                height={'15%'}
-                                                textStyle={HomeStyles.buttonTextStyle}
-                                                type={'home'}
-                                                onPress={() => { props.navigation.navigate('MyAppointment') }}
-                                            />
-                                        </View>
-                                        <View style={HomeStyles.dashboardBox}>
-
-                                            <View style={HomeStyles.dashboardBoxTitleContainer}>
-                                                <View style={HomeStyles.dashboardBoxIconContainer}>
-                                                    <Image source={Images.icon_chat2} style={HomeStyles.firstAddBoxIcon} />
-                                                </View>
-                                                <Text style={HomeStyles.boxHeadingText}>{t('Chat')}</Text>
-                                            </View>
-
-                                            <View style={HomeStyles.dashboardUnderBox}>
-                                                <View style={[HomeStyles.totalArea, { borderRightWidth: 0.5, width: '40%', }]}>
-                                                    <Text style={HomeStyles.totalText}>{t('Total')}</Text>
-                                                    <Text style={HomeStyles.totalValue}>0</Text>
-                                                </View>
-                                                <View style={[HomeStyles.totalArea, { borderLeftWidth: 0.5, width: '60%', }]}>
-                                                    <Text style={HomeStyles.totalText}>{t('New')}</Text>
-                                                    <Text style={HomeStyles.totalValue}>0</Text>
-                                                </View>
-                                            </View>
-
-                                            <CustomButton
-                                                title={t('ViewMore')}
-                                                width='100%'
-                                                height={'15%'}
-                                                textStyle={HomeStyles.buttonTextStyle}
-                                                type={'home'}
-                                                onPress={() => { props.navigation.navigate('ChatCallHistoryScreen') }}
-                                            />
+                                            <TouchableOpacity
+                                                style={HomeStyles.notificationButtonContainer}
+                                                onPress={() => props.navigation.navigate('NotificationScreen')}
+                                            >
+                                                <Image
+                                                    source={Images.icon_notification}
+                                                    style={HomeStyles.iconStyle}
+                                                />
+                                            </TouchableOpacity>
                                         </View>
                                     </View>
                                 </View>
+                            </View>
+                            <View style={HomeStyles.textHeader}>
+                                <Text style={HomeStyles.textHeaderContent}>{t('HopeYoureFeelingWellToday')}</Text>
+                            </View>
+                        </View>
+                        <View style={HomeStyles.details}>
+                            <View style={HomeStyles.textContainer}>
+                                <Text style={HomeStyles.doctorName}>
+                                    {`${props?.userData?.firstName?.charAt(0).toUpperCase() + props?.userData?.firstName?.slice(1).toLowerCase()} ${props?.userData?.lastName?.charAt(0).toUpperCase() + props?.userData?.lastName?.slice(1).toLowerCase()}`}
+                                </Text>
+                                <View style={HomeStyles.specialityContainer}>
+                                    <Text style={HomeStyles.speciality}>{props?.userData?.specialization}</Text>
+                                </View>
+                            </View>
+                            {props?.userData?.image && props?.userData?.image != '' ?
+                                <Image source={
+                                    { uri: userProfilePicture }
+                                } style={HomeStyles.doctorImage}
+                                />
                                 :
+                                <Image source={
+                                    Images.Thumbnail
+                                } style={HomeStyles.doctorImage}
+                                />
+                            }
+                        </View>
+                    </View>
+
+                    <View style={HomeStyles.bottomView}>
+                        <FloatingBackgroundCard customStyles={HomeStyles.customStyles}>
+                            {
                                 (
-                                    props.isVerified == 5
-                                    &&
-                                    !props.individual
-                                    &&
-                                    selectedClinicId == 0
+                                    props.userData?.clinicResponseList?.length > 0 && selectedClinicId != 0
+                                    ||
+                                    props.userData?.clinicResponseList?.length > 0 && selectedClinicId == 0 && props.isVerified == 1
+                                    ||
+                                    selectedClinicId == 0 && props.isVerified == 1
                                 )
                                     ?
-                                    <View style={HomeStyles.card}>
-                                        <Image
-                                            source={Images.documents}
-                                            style={HomeStyles.cardImage}
-                                        />
-                                        <Text
-                                            style={HomeStyles.text}
-                                        >{t('IndividualProfileUnderReview')}</Text>
+                                    <View>
+                                        <View style={HomeStyles.dashboardtextContainer}>
+                                            <Text style={HomeStyles.dashboardtext}>{t('Dashboard')}</Text>
+                                        </View>
+                                        <View style={HomeStyles.dashboardItemContainer}>
+                                            <View style={HomeStyles.dashboardBox}>
+
+                                                <View style={HomeStyles.dashboardBoxTitleContainer}>
+                                                    <View style={HomeStyles.dashboardBoxIconContainer}>
+                                                        <Image source={Images.icon_firstAddBox} style={HomeStyles.firstAddBoxIcon} />
+                                                    </View>
+                                                    <Text style={HomeStyles.boxHeadingText}>{t('Consultations')}</Text>
+                                                </View>
+
+                                                <View style={HomeStyles.dashboardUnderBox}>
+                                                    <View style={[HomeStyles.totalArea, { borderRightWidth: 0.5, width: '40%', }]}>
+                                                        <Text style={HomeStyles.totalText}>{t('Total')}</Text>
+                                                        <Text style={HomeStyles.totalValue}>{props?.countObject?.total || 0}</Text>
+                                                    </View>
+                                                    <View style={[HomeStyles.totalArea, { borderLeftWidth: 0.5, width: '60%', }]}>
+                                                        <Text style={HomeStyles.totalText}>{t('Completed')}</Text>
+                                                        <Text style={HomeStyles.totalValue}>{props?.countObject?.completed || 0}</Text>
+                                                    </View>
+                                                </View>
+
+                                                <CustomButton
+                                                    title={t('ViewMore')}
+                                                    width='100%'
+                                                    height={'15%'}
+                                                    textStyle={HomeStyles.buttonTextStyle}
+                                                    type={'home'}
+                                                    onPress={() => { props.navigation.navigate('MyAppointment') }}
+                                                />
+                                            </View>
+                                            <View style={HomeStyles.dashboardBox}>
+
+                                                <View style={HomeStyles.dashboardBoxTitleContainer}>
+                                                    <View style={HomeStyles.dashboardBoxIconContainer}>
+                                                        <Image source={Images.icon_chat2} style={HomeStyles.firstAddBoxIcon} />
+                                                    </View>
+                                                    <Text style={HomeStyles.boxHeadingText}>{t('Chat')}</Text>
+                                                </View>
+
+                                                <View style={HomeStyles.dashboardUnderBox}>
+                                                    <View style={[HomeStyles.totalArea, { borderRightWidth: 0.5, width: '40%', }]}>
+                                                        <Text style={HomeStyles.totalText}>{t('Total')}</Text>
+                                                        <Text style={HomeStyles.totalValue}>0</Text>
+                                                    </View>
+                                                    <View style={[HomeStyles.totalArea, { borderLeftWidth: 0.5, width: '60%', }]}>
+                                                        <Text style={HomeStyles.totalText}>{t('New')}</Text>
+                                                        <Text style={HomeStyles.totalValue}>0</Text>
+                                                    </View>
+                                                </View>
+
+                                                <CustomButton
+                                                    title={t('ViewMore')}
+                                                    width='100%'
+                                                    height={'15%'}
+                                                    textStyle={HomeStyles.buttonTextStyle}
+                                                    type={'home'}
+                                                    onPress={() => { props.navigation.navigate('ChatCallHistoryScreen') }}
+                                                />
+                                            </View>
+                                        </View>
                                     </View>
                                     :
                                     (
-                                        selectedClinicId == 0
-                                        &&
-                                        props.isVerified != 1
-                                        &&
-                                        props.isVerified != 4
+                                        props.isVerified == 5
                                         &&
                                         !props.individual
+                                        &&
+                                        selectedClinicId == 0
                                     )
                                         ?
-                                        <View style={HomeStyles.card} >
+                                        <View style={HomeStyles.card}>
                                             <Image
-                                                source={Images.handshake}
+                                                source={Images.documents}
                                                 style={HomeStyles.cardImage}
                                             />
                                             <Text
-                                                style={HomeStyles.text3}
-                                            >{t('YouDontHaveIndividualAccount')}</Text>
-                                            <CustomButton
-                                                title={
-                                                    props.userData?.clinic
-                                                        ?
-                                                        "Request Sent"
-                                                        : t('SendRequestForIndividualAccount')}
-                                                height={'16%'}
-                                                width={'95%'}
-                                                backgroundColor={Colors.lightblue3}
-                                                textColor={Colors.blue}
-                                                onPress={handleRequstSend}
-                                            />
+                                                style={HomeStyles.text}
+                                            >{t('IndividualProfileUnderReview')}</Text>
                                         </View>
                                         :
                                         (
-                                            props.individual
+                                            selectedClinicId == 0
                                             &&
-                                            props.isVerified === 2
+                                            props.isVerified != 1
                                             &&
-                                            props.userData?.isContractSend == 0
-                                            && selectedClinicId == 0
+                                            props.isVerified != 4
+                                            &&
+                                            !props.individual
+                                            &&
+                                            !props.userData?.clinic
                                         )
                                             ?
-                                            <View style={HomeStyles.card}>
+                                            <View style={HomeStyles.card} >
                                                 <Image
-                                                    source={Images.documents}
+                                                    source={Images.handshake}
                                                     style={HomeStyles.cardImage}
                                                 />
                                                 <Text
-                                                    style={HomeStyles.text}
-                                                >{t('YourAccountHasYetToBeVerified')}</Text>
-                                            </View>
+                                                    style={HomeStyles.text3}
+                                                >{t('YouDontHaveIndividualAccount')}</Text>
 
+                                                <TouchableOpacity
+                                                    style={HomeStyles.reqButton}
+                                                    onPress={() => { handleRequstSend() }}
+                                                >
+                                                    <Text
+                                                        style={HomeStyles.text6}
+                                                    >{props.userData?.clinic
+                                                        ?
+                                                        "Request Sent"
+                                                        : t('SendRequestForIndividualAccount')}</Text>
+                                                </TouchableOpacity>
+                                            </View>
                                             :
                                             (
-                                                props.isVerified === 3
-                                                &&
                                                 selectedClinicId == 0
+                                                &&
+                                                props.isVerified != 1
+                                                &&
+                                                props.isVerified != 4
+                                                &&
+                                                !props.individual
+                                                &&
+                                                props.userData?.clinic
                                             )
                                                 ?
-                                                <View style={{ flex: 1 }}>
-                                                    <FlatList
-                                                        data={rejectionData(t, props.userData)}
-                                                        renderItem={renderItem}
-                                                        keyExtractor={(_, index) => index.toString()}
-                                                        showsVerticalScrollIndicator={false}
-                                                        scrollEnabled={false}
+                                                <View style={HomeStyles.card}>
+                                                    <Image
+                                                        source={Images.documents}
+                                                        style={HomeStyles.cardImage}
                                                     />
+                                                    <Text
+                                                        style={HomeStyles.text7}
+                                                    >{t('WaitForContractUpload')}</Text>
                                                 </View>
-
                                                 :
                                                 (
-                                                    props.isVerified === 4
+                                                    props.individual
                                                     &&
-                                                    props.userData?.isContractSend == 1
+                                                    props.isVerified === 2
                                                     &&
-                                                    selectedClinicId == 0
+                                                    props.userData?.isContractSend == 0
+                                                    && selectedClinicId == 0
                                                 )
                                                     ?
-                                                    <View style={HomeStyles.card} >
+                                                    <View style={HomeStyles.card}>
                                                         <Image
-                                                            source={Images.handshake}
+                                                            source={Images.documents}
                                                             style={HomeStyles.cardImage}
                                                         />
                                                         <Text
                                                             style={HomeStyles.text}
-                                                        >{t('PleaseCompleteYourProfile')}</Text>
-                                                        <CustomButton
-                                                            title={t('FinishSetup')}
-                                                            height={'16%'}
-                                                            width={'45%'}
-                                                            backgroundColor={Colors.lightblue3}
-                                                            textColor={Colors.blue}
-                                                            onPress={handleContractDetails}
-                                                        />
+                                                        >{t('YourAccountHasYetToBeVerified')}</Text>
                                                     </View>
+
                                                     :
                                                     (
-                                                        props.isVerified == 5
-                                                        &&
-                                                        !props.individual
+                                                        props.isVerified === 3
                                                         &&
                                                         selectedClinicId == 0
                                                     )
                                                         ?
-                                                        <View style={HomeStyles.card}>
-                                                            <Image
-                                                                source={Images.documents}
-                                                                style={HomeStyles.cardImage}
+                                                        <View style={{ flex: 1 }}>
+                                                            <FlatList
+                                                                data={rejectionData(t, props.userData)}
+                                                                renderItem={renderItem}
+                                                                keyExtractor={(_, index) => index.toString()}
+                                                                showsVerticalScrollIndicator={false}
+                                                                scrollEnabled={false}
                                                             />
-                                                            <Text
-                                                                style={HomeStyles.text}
-                                                            >{t('IndividualProfileUnderReview')}</Text>
                                                         </View>
+
                                                         :
-                                                        <View style={HomeStyles.card}>
-                                                            <Image
-                                                                source={Images.documents}
-                                                                style={HomeStyles.cardImage}
-                                                            />
-                                                            <Text
-                                                                style={HomeStyles.text}
-                                                            >{t('ContractNotVerified')}</Text>
-                                                        </View>
-                        }
-                    </FloatingBackgroundCard>
-                    <Loader
-                        visible={
-                            props.individualRequestLoading
-                            ||
-                            props.updateLoading
-                            ||
-                            props.countLoading
-                        }
-                    />
-                    <BankModal
-                        isModalOpen={isBankModalOpen}
-                        onClose={handleCloseBankModal}
-                        buttonOnpress={handleBankDetails}
-                    />
-                </View>
-                {
-                    (
-                        props.userData?.clinicResponseList?.length > 0
-                        &&
-                        menuVisible
-                    )
-                    &&
-                    <View style={HomeStyles.cardView}>
-                        <FlatList
-                            data={
-                                [{ id: 0, clinicName: 'Self' }, ...(props.userData?.clinicResponseList?.filter(item => item?.id !== selectedClinicId) || [])]
+                                                        (
+                                                            props.isVerified === 4
+                                                            &&
+                                                            props.userData?.isContractSend == 1
+                                                            &&
+                                                            selectedClinicId == 0
+                                                        )
+                                                            ?
+                                                            <View style={HomeStyles.card} >
+                                                                <Image
+                                                                    source={Images.handshake}
+                                                                    style={HomeStyles.cardImage}
+                                                                />
+                                                                <Text
+                                                                    style={HomeStyles.text}
+                                                                >{t('PleaseCompleteYourProfile')}</Text>
+                                                                <CustomButton
+                                                                    title={t('FinishSetup')}
+                                                                    height={'16%'}
+                                                                    width={'45%'}
+                                                                    backgroundColor={Colors.lightblue3}
+                                                                    textColor={Colors.blue}
+                                                                    onPress={handleContractDetails}
+                                                                />
+                                                            </View>
+                                                            :
+                                                            (
+                                                                props.isVerified == 5
+                                                                &&
+                                                                props.individual
+                                                                &&
+                                                                selectedClinicId == 0
+                                                            )
+                                                                ?
+                                                                <View style={HomeStyles.card}>
+                                                                    <Image
+                                                                        source={Images.documents}
+                                                                        style={HomeStyles.cardImage}
+                                                                    />
+                                                                    <Text
+                                                                        style={HomeStyles.text}
+                                                                    >{t('IndividualProfileUnderReview')}</Text>
+                                                                </View>
+                                                                :
+                                                                <View style={HomeStyles.card}>
+                                                                    <Image
+                                                                        source={Images.documents}
+                                                                        style={HomeStyles.cardImage}
+                                                                    />
+                                                                    <Text
+                                                                        style={HomeStyles.text}
+                                                                    >{t('WaitForContractUpload')}</Text>
+                                                                </View>
                             }
-                            keyExtractor={(item) => item?.id.toString()}
-                            renderItem={renderClinicName}
-                            showsVerticalScrollIndicator={false}
-                            scrollEnabled={false}
-                            nestedScrollEnabled={true}
+                        </FloatingBackgroundCard>
+                        <Loader
+                            visible={
+                                props.individualRequestLoading
+                                ||
+                                props.updateLoading
+                                ||
+                                props.countLoading
+                            }
+                        />
+                        <BankModal
+                            isModalOpen={isBankModalOpen}
+                            onClose={handleCloseBankModal}
+                            buttonOnpress={handleBankDetails}
                         />
                     </View>
-                }
-            </ScrollView>
-        </ImageBackground>
+                    {
+                        (
+                            props.userData?.clinicResponseList?.length > 0
+                            &&
+                            menuVisible
+                        )
+                        &&
+                        <View style={HomeStyles.cardView}>
+                            <FlatList
+                                data={
+                                    [{ id: 0, clinicName: 'Self' }, ...(props.userData?.clinicResponseList?.filter(item => item?.id !== selectedClinicId) || [])]
+                                }
+                                keyExtractor={(item) => item?.id.toString()}
+                                renderItem={renderClinicName}
+                                showsVerticalScrollIndicator={false}
+                                scrollEnabled={false}
+                                nestedScrollEnabled={true}
+                            />
+                        </View>
+                    }
+                </ScrollView>
+            </ImageBackground>
+        </Pressable>
     );
 };
 

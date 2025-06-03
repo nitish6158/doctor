@@ -16,6 +16,16 @@ export const ChatCallStyles = StyleSheet.create({
     bottomView: {
         flex: 8.5,
     },
+    NoDataFoundContainer: {
+        paddingVertical: '45%',
+        alignItems: 'center',
+        justifyContent: 'center'
+    },
+    NoDataFound: {
+        width: wp * 40 / 100,
+        height: wp * 40 / 100,
+        resizeMode: 'contain'
+    },
     tabName: {
         fontFamily: Fonts.Medium,
         fontSize: ResponsiveFont(22),

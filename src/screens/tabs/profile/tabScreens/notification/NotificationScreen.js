@@ -7,12 +7,14 @@ import {
     TouchableOpacity,
     Image,
 } from "react-native";
+import { I18nManager } from 'react-native';
 import {
     Images,
     Colors,
     Fonts,
     ResponsiveFont
 } from '../../../../../assets';
+
 import { NotificationStyles } from './NotificationStyles';
 import { FloatingBackgroundCard, ListingCard } from '../../../../../components/card';
 import { useTranslation } from '../../../../../components/customhooks';
@@ -83,7 +85,7 @@ const NotificationScreen = (props) => {
             icon: Images.icon_notification3,
             section: '04/05/2025'
         },
-   
+
     ];
 
     const groupedData = notificationData.reduce((acc, item) => {
@@ -126,7 +128,12 @@ const NotificationScreen = (props) => {
                     style={NotificationStyles.tabNameContainer1}
                     onPress={() => props.navigation.goBack()}
                 >
-                    <Image source={Images.back_Icon} style={NotificationStyles.backIcon} />
+                    <Image source={Images.back_Icon} style={[NotificationStyles.backIcon, {
+                        transform: [
+                            {
+                                scaleX: I18nManager.isRTL ? -1 : 1
+                            }]
+                    }]} />
                 </TouchableOpacity>
                 <View style={NotificationStyles.tabNameContainer}>
                     <Text style={NotificationStyles.tabName}>{t('Notification')}</Text>
@@ -135,13 +142,21 @@ const NotificationScreen = (props) => {
 
             <View style={NotificationStyles.bottomView}>
                 <FloatingBackgroundCard>
-                    <FlatList
+                    {/* <FlatList
                         data={flatListData}
                         renderItem={renderItem}
                         keyExtractor={(item, index) => item.id ? item.id : `header-${index}`}
                         contentContainerStyle={NotificationStyles.listContainer}
                         showsVerticalScrollIndicator={false}
-                    />
+                    /> */}
+                    <View style={NotificationStyles.NoDataFoundContainer}>
+                        {!props.loading &&
+                            <Image
+                                source={Images.nodatafound}
+                                style={NotificationStyles.NoDataFound}
+                            />
+                        }
+                    </View>
                 </FloatingBackgroundCard>
             </View>
         </ImageBackground>

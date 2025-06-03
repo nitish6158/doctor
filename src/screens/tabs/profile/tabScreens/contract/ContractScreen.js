@@ -9,6 +9,7 @@ import {
     TouchableOpacity,
     Image,
 } from 'react-native';
+import { I18nManager } from 'react-native';
 import {
     ResponsiveFont,
     Images
@@ -39,7 +40,12 @@ const ContractScreen = (props) => {
                 >
                     <Image
                         source={Images.back_Icon}
-                        style={BankFormStyles.backIcon}
+                        style={[BankFormStyles.backIcon, {
+                            transform: [
+                                {
+                                    scaleX: I18nManager.isRTL ? -1 : 1
+                                }]
+                        }]}
                     />
                 </TouchableOpacity>
                 <View style={BankFormStyles.tabNameContainer}>

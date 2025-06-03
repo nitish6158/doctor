@@ -13,6 +13,8 @@ import questionerReducer from './questionerReducer';
 import HomeReducer from './HomeReducer';
 import appointmentReducer from './appointmentReducer';
 import aboutUsReducer from './aboutUsReducer';
+import staffReducer from './staffReducer';
+import paymentReducer from './paymentReducer';
 const rootReducer = combineReducers({
   authReducer, 
   bankReducer,
@@ -26,7 +28,9 @@ const rootReducer = combineReducers({
   questionerReducer,
   HomeReducer,
   appointmentReducer,
-  aboutUsReducer
+  aboutUsReducer,
+  staffReducer,
+  paymentReducer,
 });
 
 export default rootReducer;

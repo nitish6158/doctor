@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Modal, Image, } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Modal, Image,KeyboardAvoidingView } from 'react-native';
 import { Images, Colors, WindowWidth as wp, WindowHeight as hp, Fonts, ResponsiveFont } from '../../assets';
 import { ToastMsg } from '../Toast';
 import { ListingCard } from '../card';
@@ -42,12 +42,16 @@ export const BlockAvailabilityModal = ({
             presentationStyle="overFullScreen"
             statusBarTranslucent={true}
         >
-            <View style={styles.overlay}>
+            <KeyboardAvoidingView
+                style={{ flex: 1 }}
+                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            >
+                <View style={styles.overlay}>
 
-                <TouchableOpacity style={styles.closeButton} onPress={onCloseBlockAvailabilityModal}>
-                    <Image source={Images.icon_cross} style={styles.iconClose} />
-                </TouchableOpacity>
-                {/* 
+                    <TouchableOpacity style={styles.closeButton} onPress={onCloseBlockAvailabilityModal}>
+                        <Image source={Images.icon_cross} style={styles.iconClose} />
+                    </TouchableOpacity>
+                    {/* 
                 <View style={styles.modal}>
                     <Text style={styles.title}>{t('BlockAvailability')}</Text>
 
@@ -159,162 +163,163 @@ export const BlockAvailabilityModal = ({
 
                 </View> */}
 
-                {selectedSlot ?
-                    <View style={styles.modal}>
-                        <Text style={styles.title}>{t('BlockAvailability')}</Text>
+                    {selectedSlot ?
+                        <View style={styles.modal}>
+                            <Text style={styles.title}>{t('BlockAvailability')}</Text>
 
-                        <View style={styles.modeContainer3}>
-                            <View
-                                style={[styles.modeButton3, {
-                                    backgroundColor: Colors.blue
-                                }]}
-                                onPress={() => { setIsBlockByDate(false) }}
-                            >
-                                <Text
-                                    style={[styles.modeText2, {
-                                        color:
-                                            Colors.white
+                            <View style={styles.modeContainer3}>
+                                <View
+                                    style={[styles.modeButton3, {
+                                        backgroundColor: Colors.blue
                                     }]}
-                                >{t('BlockByTime')}</Text>
+                                    onPress={() => { setIsBlockByDate(false) }}
+                                >
+                                    <Text
+                                        style={[styles.modeText2, {
+                                            color:
+                                                Colors.white
+                                        }]}
+                                    >{t('BlockByTime')}</Text>
+                                </View>
                             </View>
-                        </View>
 
-                        <CustomDateInput
-                            placeholder={formatDateDDMMYYYY}
-                            icon="calender"
-                            width="100%"
-                            marginVertical="2%"
-                            value={selectedSlot?.date}
-                            onDateChange={setSelectedBlockStartDate}
-                            paddingVertical='1.5%'
-                            minimumDate={new Date()}
-                            editable={false}
-                        />
-                        <View style={styles.startEndDateContainer}>
-                            <TimePicker
-                                value={selectedSlot?.startTime}
-                                onChange={(time) => {
-                                    setBlockStartTime(time)
-                                }}
-                                label={t('FromDate')}
-                                editable={false}
-                            />
-                            <TimePicker
-                                value={selectedSlot?.endTime}
-                                onChange={(time) => {
-                                    setBlockEndTime(time)
-                                }}
-                                label={t('ToDate')}
-                                minTime={blockStartTime}
-                                editable={false}
-                            />
-                        </View>
-
-
-                        <View style={styles.addressContainer3}>
-                            <AddressInput
-                                heading={t('Reason')}
-                                placeholder={t('EnterReason')}
-                                value={reason}
-                                onChangeText={setReason}
-                                width='100%'
-                                autocapitalize={"sentences"}
-                            />
-                        </View>
-                        <View
-                            style={styles.BlockButtonContainer}
-                        >
-                            <CustomButton
-                                title={t('BlockAvailability')}
-                                width='100%'
-                                onPress={() => {
-                                    onBlockPress({
-                                        "date": selectedSlot.date,
-                                        "clinicId": selectedSlot.clinicId,
-                                        "doctorId": doctorId,
-                                        "timeSlotId": selectedSlot.timeSlotId,
-                                        "reason": reason
-                                    })
-                                }}
-                            />
-                        </View>
-
-                    </View>
-                    :
-                    <View style={styles.modal}>
-                        <Text style={styles.title}>{t('BlockAvailability')}</Text>
-
-                        <View style={styles.modeContainer3}>
-                            <TouchableOpacity
-                                style={[styles.modeButton3, {
-                                    marginHorizontal: '0%',
-                                    backgroundColor: Colors.blue
-                                }]}
-                                onPress={() => { setIsBlockByDate(true) }}
-                            >
-                                <Text
-                                    style={[styles.modeText2,
-                                    { color: Colors.white }]}
-                                >{t('BlockByDate')}</Text>
-                            </TouchableOpacity>
-                        </View>
-                        <View style={styles.startEndDateContainer}>
                             <CustomDateInput
-                                placeholder={t('FromDate')}
-                                value={selectedBlockStartDate}
+                                placeholder={formatDateDDMMYYYY}
+                                icon="calender"
+                                width="100%"
+                                marginVertical="2%"
+                                value={selectedSlot?.date}
                                 onDateChange={setSelectedBlockStartDate}
-                                minimumDate={new Date()} // optional
-                                icon="calender"
+                                paddingVertical='1.5%'
+                                minimumDate={new Date()}
+                                editable={false}
                             />
-                            <CustomDateInput
-                                placeholder={t('ToDate')}
-                                value={selectedBlockEndDate}
-                                onDateChange={setSelectedBlockEndDate}
-                                minimumDate={new Date()} // optional
-                                icon="calender"
-                            />
-                        </View>
-                        <View style={styles.addressContainer3}>
-                            <AddressInput
-                                heading={t('Reason')}
-                                placeholder={t('EnterReason')}
-                                value={reason}
-                                onChangeText={setReason}
-                                width='100%'
-                                autocapitalize={"sentences"}
-                            />
-                        </View>
-                        <View
-                            style={styles.BlockButtonContainer}
-                        >
-                            <CustomButton
-                                title={t('BlockAvailability')}
-                                width='100%'
-                                onPress={() => {
-                                    if(!reason){
-                                        ToastMsg(t('EnterBlockReason'),'bottom')
-                                        return;
-                                    }
-                                    handleBlockDate({
-                                        "doctorId": doctorId,
-                                        "fromDate": selectedBlockStartDate,
-                                        "toDate": selectedBlockEndDate,
-                                        "reason": reason,
-                                        "clinicId":GlobalSelectedClinicId,
-                                    })
-                                    // console.log(
-                                    //     doctorId,
-                                    //     selectedBlockStartDate,
-                                    //     selectedBlockEndDate,
-                                    //     reason,
-                                    // )
-                                }}
-                            />
-                        </View>
+                            <View style={styles.startEndDateContainer}>
+                                <TimePicker
+                                    value={selectedSlot?.startTime}
+                                    onChange={(time) => {
+                                        setBlockStartTime(time)
+                                    }}
+                                    label={t('FromDate')}
+                                    editable={false}
+                                />
+                                <TimePicker
+                                    value={selectedSlot?.endTime}
+                                    onChange={(time) => {
+                                        setBlockEndTime(time)
+                                    }}
+                                    label={t('ToDate')}
+                                    minTime={blockStartTime}
+                                    editable={false}
+                                />
+                            </View>
 
-                    </View>
-                }
-            </View>
+
+                            <View style={styles.addressContainer3}>
+                                <AddressInput
+                                    heading={t('Reason')}
+                                    placeholder={t('EnterReason')}
+                                    value={reason}
+                                    onChangeText={setReason}
+                                    width='100%'
+                                    autocapitalize={"sentences"}
+                                />
+                            </View>
+                            <View
+                                style={styles.BlockButtonContainer}
+                            >
+                                <CustomButton
+                                    title={t('BlockAvailability')}
+                                    width='100%'
+                                    onPress={() => {
+                                        onBlockPress({
+                                            "date": selectedSlot.date,
+                                            "clinicId": selectedSlot.clinicId,
+                                            "doctorId": doctorId,
+                                            "timeSlotId": selectedSlot.timeSlotId,
+                                            "reason": reason
+                                        })
+                                    }}
+                                />
+                            </View>
+
+                        </View>
+                        :
+                        <View style={styles.modal}>
+                            <Text style={styles.title}>{t('BlockAvailability')}</Text>
+
+                            <View style={styles.modeContainer3}>
+                                <TouchableOpacity
+                                    style={[styles.modeButton3, {
+                                        marginHorizontal: '0%',
+                                        backgroundColor: Colors.blue
+                                    }]}
+                                    onPress={() => { setIsBlockByDate(true) }}
+                                >
+                                    <Text
+                                        style={[styles.modeText2,
+                                        { color: Colors.white }]}
+                                    >{t('BlockByDate')}</Text>
+                                </TouchableOpacity>
+                            </View>
+                            <View style={styles.startEndDateContainer}>
+                                <CustomDateInput
+                                    placeholder={t('FromDate')}
+                                    value={selectedBlockStartDate}
+                                    onDateChange={setSelectedBlockStartDate}
+                                    minimumDate={new Date()} // optional
+                                    icon="calender"
+                                />
+                                <CustomDateInput
+                                    placeholder={t('ToDate')}
+                                    value={selectedBlockEndDate}
+                                    onDateChange={setSelectedBlockEndDate}
+                                    minimumDate={new Date()} // optional
+                                    icon="calender"
+                                />
+                            </View>
+                            <View style={styles.addressContainer3}>
+                                <AddressInput
+                                    heading={t('Reason')}
+                                    placeholder={t('EnterReason')}
+                                    value={reason}
+                                    onChangeText={setReason}
+                                    width='100%'
+                                    autocapitalize={"sentences"}
+                                />
+                            </View>
+                            <View
+                                style={styles.BlockButtonContainer}
+                            >
+                                <CustomButton
+                                    title={t('BlockAvailability')}
+                                    width='100%'
+                                    onPress={() => {
+                                        if (!reason) {
+                                            ToastMsg(t('EnterBlockReason'), 'bottom')
+                                            return;
+                                        }
+                                        handleBlockDate({
+                                            "doctorId": doctorId,
+                                            "fromDate": selectedBlockStartDate,
+                                            "toDate": selectedBlockEndDate,
+                                            "reason": reason,
+                                            "clinicId": GlobalSelectedClinicId,
+                                        })
+                                        // console.log(
+                                        //     doctorId,
+                                        //     selectedBlockStartDate,
+                                        //     selectedBlockEndDate,
+                                        //     reason,
+                                        // )
+                                    }}
+                                />
+                            </View>
+
+                        </View>
+                    }
+                </View>
+            </KeyboardAvoidingView>
         </Modal>
     );
 };

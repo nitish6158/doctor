@@ -1,5 +1,6 @@
-import React, { useEffect, useState ,useCallback} from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { View, Text, ImageBackground, FlatList, Image, TouchableOpacity, ScrollView } from 'react-native';
+import { I18nManager } from 'react-native';
 import { MatchingStyles } from './MatchingStyles';
 import { FloatingBackgroundCard, ListingCard } from '../../../components/card';
 import { Images, opacityOfButton, WindowWidth as wp, Colors } from '../../../assets';
@@ -119,17 +120,19 @@ const MatchingScreen = (props) => {
     const [countryArr, setCountryArr] = useState(null)
     const [specializationArr, setSpecializationArr] = useState(null)
     const [addMatchingInProgess, setIsAddMatchingprogress] = useState(false);
+    const [isEditing, setIsEditing] = useState(false);
     const [isModalVisible, setIsModalVisible] = useState(false);
     const [modalText, setModalText] = useState('');
     const [isMakePaymentModalVisible, setIsMakePaymentModalVisible] = useState(false);
     const [isMatchingModalVisible, setIsMatchingModalVisible] = useState(false)
-    const [specialization, setSpecialization] = useState("");
-    const [address, setAddress] = useState("");
-    const [country, setCountry] = useState("");
-    const [experience, setExperience] = useState("")
+    const [specialization, setSpecialization] = useState(props?.userData?.specialization);
+    const [address, setAddress] = useState(props?.userData?.address);
+    const [country, setCountry] = useState(props?.userData?.country);
+    const [experience, setExperience] = useState(props?.userData?.experience)
     const [consultationType, setConsultationType] = useState('online');
-    const [profile, setProfile] = useState('');
-
+    const [profileArr, setProfileArr] = useState(null)
+    const [profile, setProfile] = useState(props?.userData?.profile);
+    const [otherProfile, setOtherProfile] = useState('');
     const [mobileNumber, setMobileNumber] = useState("");
     const [email, setEmail] = useState("");
 
@@ -182,9 +185,10 @@ const MatchingScreen = (props) => {
     )
 
     useEffect(() => {
-        if (addMatchingInProgess) {
+        if (addMatchingInProgess || isEditing) {
             fetchDoctorSpecialization();
             fetchDoctorCountry();
+            fetchDoctorProfile()
         }
     }, [addMatchingInProgess]);
     useEffect(() => {
@@ -205,12 +209,13 @@ const MatchingScreen = (props) => {
             setTimeout(() => {
                 setIsModalVisible(false)
                 setIsAddMatchingprogress(false);
+                setIsEditing(false)
             }, 1500)
             ClearStatus()
         }
     }, [props.responseCode2]);
 
-    const updatejobStatus = async (data) =>{
+    const updatejobStatus = async (data) => {
         await props.UpdateIsJobAddedAction(data)
     }
 
@@ -223,6 +228,14 @@ const MatchingScreen = (props) => {
             }
         } catch (err) {
             console.warn("Error fetching specializations:", err);
+        }
+    };
+    const fetchDoctorProfile = async () => {
+        try {
+            const data = await getRequest(END_POINT.getDoctorProfile(lang));
+            setProfileArr(data?.data);
+        } catch (err) {
+            console.warn("Error fetching Profile :", err);
         }
     };
     const fetchDoctorCountry = async () => {
@@ -274,9 +287,13 @@ const MatchingScreen = (props) => {
             "profile": profile
 
         };
+        const req = {
+            doctorId: props?.userId,
+            doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+        }
         setModalText(editId ? t('MatchingUpdated') : t('MatchingAdded'));
-
         await props.addMatchingAction(reqParams);
+        await props.UpdateUserInfo(req);
     }
 
     // useEffect(() => {
@@ -301,7 +318,7 @@ const MatchingScreen = (props) => {
             "country": (props?.getJobData?.country && props?.getJobData?.country != '') ? props?.getJobData?.country : country,
             "address": (props?.getJobData?.address && props?.getJobData?.address != '') ? props?.getJobData?.address : address,
             "profile": (props?.getJobData?.profile && props?.getJobData?.profile != '') ? props?.getJobData?.profile : profile,
-            "specialization": (props?.getJobData?.specialization && props?.getJobData?.specialization!='' ) ? props?.getJobData?.specialization : specialization,
+            "specialization": (props?.getJobData?.specialization && props?.getJobData?.specialization != '') ? props?.getJobData?.specialization : specialization,
             "experience": (props?.getJobData?.experience && props?.getJobData?.experience != '') ? props?.getJobData?.experience : experience,
             "type": props?.getJobData?.type ? props?.getJobData?.type : consultationType,
         }
@@ -311,22 +328,23 @@ const MatchingScreen = (props) => {
         await props.ClearStatusMatching();
     }
     const handleEdit = () => {
-        setSpecialization(props?.getJobData?.specialization ? props?.getJobData?.specialization : "")
-        setAddress(props?.getJobData?.address ? props?.getJobData?.address : '')
-        setProfile(props?.getJobData?.profile ? props?.getJobData?.profile : '')
-        setCountry(props?.getJobData?.country ? props?.getJobData?.country : '')
-        setExperience(props?.getJobData?.experience ? props?.getJobData?.experience : '')
+        setSpecialization(props?.getJobData?.specialization ? props?.getJobData?.specialization : props?.userData?.specialization)
+        setAddress(props?.getJobData?.address ? props?.getJobData?.address : props?.userData?.address)
+        setProfile(props?.getJobData?.profile ? props?.getJobData?.profile : props?.userData?.profile)
+        setCountry(props?.getJobData?.country ? props?.getJobData?.country : props?.userData?.country)
+        setExperience(props?.getJobData?.experience ? props?.getJobData?.experience : props?.userData?.experience)
         setConsultationType(props?.getJobData?.type ? props?.getJobData?.type : 'online')
-        setIsAddMatchingprogress(true);
+        // setIsAddMatchingprogress(true);
+        setIsEditing(true)
     }
     const handleMakePayment = async () => {
         try {
             // Simulate backend delay
             await new Promise(resolve => setTimeout(resolve, 1000));
-    
+
             // Mock approval URL with fake success and cancel redirection
             const mockApprovalUrl = 'https://www.mockpaypal.com/checkout?token=MOCK12345';
-    
+
             props.navigation.navigate("PayPalWebView", {
                 url: mockApprovalUrl,
             });
@@ -334,38 +352,26 @@ const MatchingScreen = (props) => {
             console.error('Mock payment flow error:', error);
         }
     };
-    
+
     useFocusEffect(
         useCallback(() => {
-          // This will run whenever you navigate back to MatchingScreen
-      
-          // 1. Reset your local states
-          setSpecialization("");
-          setAddress("");
-          setCountry("");
-          setExperience("");
-          setConsultationType("online");
-          setProfile("");
-          setIsAddMatchingprogress(false);
-          setMobileNumber("");
-          setEmail("");
-          setIsMatchingModalVisible(false);
-          setIsMakePaymentModalVisible(false);
-          setIsModalVisible(false);
-      
-          // 2. Re-fetch job data and matching list
-          fetchJobData();
-      
-          if (props?.isJobAdded == 1) {
-            fetchMatchingList();
-          }
-      
-          return () => {
-            // Optional cleanup if needed
-          };
+            setIsAddMatchingprogress(false);
+            setIsEditing(false)
+            setIsMatchingModalVisible(false);
+            setIsMakePaymentModalVisible(false);
+            setIsModalVisible(false);
+            fetchJobData();
+
+            if (props?.isJobAdded == 1) {
+                fetchMatchingList();
+            }
+
+            return () => {
+
+            };
         }, [props?.isJobAdded])
-      );
-      
+    );
+
 
 
     return (
@@ -384,12 +390,19 @@ const MatchingScreen = (props) => {
                         addMatchingInProgess ?
                             setIsAddMatchingprogress(false)
                             :
-                            props.navigation.goBack()
+                            isEditing ? setIsEditing(false)
+                                :
+                                props.navigation.goBack()
 
                     }}>
                     <Image
                         source={Images.back_Icon}
-                        style={MatchingStyles.backIcon}
+                        style={[MatchingStyles.backIcon, {
+                            transform: [
+                                {
+                                    scaleX: I18nManager.isRTL ? -1 : 1
+                                }]
+                        }]}
                     />
                 </TouchableOpacity>
                 <View style={MatchingStyles.tabNameContainer}>
@@ -399,7 +412,229 @@ const MatchingScreen = (props) => {
 
             <FloatingBackgroundCard customStyles={MatchingStyles.bottomView}>
                 <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
-                    {
+                    {props?.isJobAdded == 1 ?
+                        <>
+                            {isEditing ?
+                                <>
+                                    <View style={MatchingStyles.formContainer}>
+                                        <Text style={MatchingStyles.heading}>{t('AddMatching')}</Text>
+                                        <CustomDropdown
+                                            heading={t('SelectCountry')}
+                                            placeholder={t('Select')}
+                                            selectedValue={country}
+                                            onValueChange={setCountry}
+                                            options={countryArr}
+                                            width='100%'
+                                            type="country"
+                                            containerstyle={{
+                                                marginVertical: '1%',
+                                            }}
+                                        />
+                                        <AddressInput
+                                            heading={t('Address')}
+                                            placeholder={t('EnterAddress')}
+                                            value={address}
+                                            onChangeText={setAddress}
+                                            width='100%'
+                                            containerstyle={{
+                                                marginVertical: '1%',
+                                            }}
+                                        />
+                                        {/* <AddressInput
+                                            heading={t('Profile')}
+                                            placeholder={t('EnterYourProfile')}
+                                            value={profile}
+                                            onChangeText={setProfile}
+                                            width='100%'
+                                            containerstyle={{
+                                                marginVertical: '1%',
+                                            }}
+                                        /> */}
+                                        <CustomDropdown
+                                            heading={t('SelectProfile')}
+                                            placeholder={t('Select')}
+                                            selectedValue={profile}
+                                            onValueChange={setProfile}
+                                            // options={profileArr}
+                                            options={[...(profileArr || []), t('other')]}
+                                            width='100%'
+                                            type="profile"
+                                        />
+                                        {(
+                                            profile === 'Other'
+                                            ||
+                                            profile === 'أخرى'
+                                            ||
+                                            profile === 'Autre'
+                                        ) && (
+                                                <CustomTextInput
+                                                    heading={t('ProfileName')}
+                                                    placeholder={t('EnterProfileName')}
+                                                    value={otherProfile}
+                                                    onChangeText={setOtherProfile}
+                                                    type="text"
+                                                    width="100%"
+                                                    required={true}
+                                                />
+                                            )}
+                                        <CustomDropdown
+                                            heading={t('Specialization')}
+                                            placeholder={t('Select')}
+                                            selectedValue={specialization}
+                                            onValueChange={setSpecialization}
+                                            options={specializationArr}
+                                            width='100%'
+                                            type="specialization"
+                                            containerstyle={{
+                                                marginVertical: '1%',
+                                            }}
+                                        />
+                                        <CustomTextInput
+                                            heading={t('Experience')}
+                                            placeholder={t('EnterWorkExperience')}
+                                            value={experience}
+                                            onChangeText={setExperience}
+                                            type="experience"
+                                            width='100%'
+                                        />
+                                        <View style={{
+                                            marginVertical: '1%',
+                                        }}>
+                                            <Text style={MatchingStyles.consulationText}>{t('SelectConsultationType')}</Text>
+                                            <View style={MatchingStyles.modeContainer}>
+                                                <TouchableOpacity
+                                                    style={[MatchingStyles.modeButton, {
+                                                        marginHorizontal: '0%',
+                                                        borderColor: consultationType === 'online' ?
+                                                            Colors.blue : Colors.gray
+                                                    }]}
+                                                    onPress={() => { setConsultationType("online") }}
+                                                >
+                                                    <Image
+                                                        source={Images.online}
+                                                        style={MatchingStyles.buttonImage}
+                                                    />
+                                                    <Text
+                                                        style={MatchingStyles.modeText}
+                                                    >{t('Online')}</Text>
+                                                </TouchableOpacity>
+                                                <TouchableOpacity
+                                                    style={[MatchingStyles.modeButton, {
+                                                        borderColor: consultationType === 'offline' ?
+                                                            Colors.blue :
+                                                            Colors.gray
+                                                    }]}
+                                                    onPress={() => { setConsultationType("offline") }}
+                                                >
+                                                    <Image
+                                                        source={Images.offline}
+                                                        style={MatchingStyles.buttonImage}
+                                                    />
+                                                    <Text
+                                                        style={MatchingStyles.modeText
+                                                        }
+                                                    >{t('Offline')}</Text>
+                                                </TouchableOpacity>
+                                            </View>
+                                        </View>
+
+                                        <CustomButton
+                                            title={
+                                                props?.getJobData?.id ?
+                                                    t('UpdateMatching')
+                                                    :
+                                                    t('AddMatching')
+                                            }
+                                            width='100%'
+                                            marginVertical='7%'
+                                            onPress={
+                                                handleAddmatching
+                                            }
+                                        />
+                                    </View>
+                                </>
+                                :
+                                <>
+                                    <>
+                                        {props?.getJobData &&
+                                            <ListingCard customStyles={MatchingStyles.listingCard}>
+                                                <View style={MatchingStyles.cardTopView}>
+                                                    <View style={MatchingStyles.cardTextcontainer}>
+                                                        <Text style={MatchingStyles.headingText}>{t('Specialty')}</Text>
+                                                        <Text style={MatchingStyles.headingTextValue2}>{
+                                                            props?.getJobData?.specialization
+                                                        }</Text>
+                                                    </View>
+                                                    <View style={MatchingStyles.cardImageContainer}>
+                                                        <TouchableOpacity
+                                                            style={MatchingStyles.editIconContainer}
+                                                            onPress={handleEdit}
+                                                        >
+                                                            <Image
+                                                                source={Images.edit}
+                                                                style={MatchingStyles.editIcon}
+                                                            />
+                                                        </TouchableOpacity>
+                                                    </View>
+
+                                                </View>
+                                                <View style={MatchingStyles.cardBottomView}>
+                                                    <View style={MatchingStyles.cardUpperView}>
+                                                        <View style={MatchingStyles.part1}>
+                                                            <Text style={MatchingStyles.headingText}>
+                                                                {t('ConsultationType')}
+                                                            </Text>
+                                                            <View style={MatchingStyles.modeButton1}>
+                                                                <Text style={MatchingStyles.modeText1}>
+                                                                    {props?.getJobData?.type}
+                                                                </Text>
+                                                            </View>
+                                                        </View>
+                                                        <View style={MatchingStyles.part2}>
+                                                            <Text style={MatchingStyles.headingText}>{t('WorkExperience')}</Text>
+                                                            <Text style={MatchingStyles.headingTextValue}>{props?.getJobData?.experience}</Text>
+                                                        </View>
+                                                    </View>
+                                                    <View style={MatchingStyles.cardLowerView}>
+                                                        <View style={MatchingStyles.part2}>
+                                                            <Text style={MatchingStyles.headingText}>{t('Country')}</Text>
+                                                            <Text style={MatchingStyles.headingTextValue}>{props?.getJobData?.country}</Text>
+                                                        </View>
+                                                        <View style={MatchingStyles.part1}>
+                                                            <Text style={MatchingStyles.headingText}>{t('Profile')}</Text>
+                                                            <Text style={MatchingStyles.headingTextValue}>{props?.getJobData?.profile}</Text>
+                                                        </View>
+                                                    </View>
+                                                </View>
+                                            </ListingCard>
+                                        }
+                                    </>
+                                    <Text style={MatchingStyles.heading2}>{t('MyMatchings')}</Text>
+                                    {props?.getMyMatchingData && props?.getMyMatchingData?.jobPostingResponseList ?
+                                        <>
+                                            <FlatList
+                                                data={props?.getMyMatchingData?.jobPostingResponseList}
+                                                // data={data}
+                                                renderItem={renderItem}
+                                                keyExtractor={(item) => item.id.toString()}
+                                                contentContainerStyle={MatchingStyles.flatlistStyle}
+                                                showsVerticalScrollIndicator={false}
+                                                scrollEnabled={false}
+                                            />
+
+                                        </>
+                                        :
+                                        <View style={MatchingStyles.NoDataFoundContainer}>
+                                            <Image
+                                                source={Images.nodatafound}
+                                                style={MatchingStyles.NoDataFound}
+                                            />
+                                        </View>
+                                    }
+                                </>
+                            }
+                        </>
+                        :
                         addMatchingInProgess ?
                             <View style={MatchingStyles.formContainer}>
                                 <Text style={MatchingStyles.heading}>{t('AddMatching')}</Text>
@@ -425,7 +660,7 @@ const MatchingScreen = (props) => {
                                         marginVertical: '1%',
                                     }}
                                 />
-                                <AddressInput
+                                {/* <AddressInput
                                     heading={t('Profile')}
                                     placeholder={t('EnterYourProfile')}
                                     value={profile}
@@ -434,7 +669,34 @@ const MatchingScreen = (props) => {
                                     containerstyle={{
                                         marginVertical: '1%',
                                     }}
+                                /> */}
+                                <CustomDropdown
+                                    heading={t('SelectProfile')}
+                                    placeholder={t('Select')}
+                                    selectedValue={profile}
+                                    onValueChange={setProfile}
+                                    // options={profileArr}
+                                    options={[...(profileArr || []), t('other')]}
+                                    width='100%'
+                                    type="profile"
                                 />
+                                {(
+                                    profile === 'Other'
+                                    ||
+                                    profile === 'أخرى'
+                                    ||
+                                    profile === 'Autre'
+                                ) && (
+                                        <CustomTextInput
+                                            heading={t('ProfileName')}
+                                            placeholder={t('EnterProfileName')}
+                                            value={otherProfile}
+                                            onChangeText={setOtherProfile}
+                                            type="text"
+                                            width="100%"
+                                            required={true}
+                                        />
+                                    )}
                                 <CustomDropdown
                                     heading={t('Specialization')}
                                     placeholder={t('Select')}
@@ -511,116 +773,27 @@ const MatchingScreen = (props) => {
                                 />
                             </View>
                             :
-                            <>
-
-                                <>
-                                    {props?.isJobAdded == 0 ?
-                                        <View
-                                            style={MatchingStyles.matchingContainer}>
-                                            <Image
-                                                source={Images.MatchingAdd}
-                                                style={MatchingStyles.matchingIcon}
-                                            />
-                                            <Text style={MatchingStyles.jobInfoText}>{t('AddJobInformation')}</Text>
-                                            <TouchableOpacity
-                                                onPress={() => setIsAddMatchingprogress(true)}
-                                                style={MatchingStyles.tabButton}>
-                                                <Text style={MatchingStyles.tabText}>{t('AddMatching')}</Text>
-                                            </TouchableOpacity>
-                                        </View>
-                                        :
-                                        <>
-
-                                            <>
-                                                {props?.getJobData &&
-                                                    <ListingCard customStyles={MatchingStyles.listingCard}>
-                                                        <View style={MatchingStyles.cardTopView}>
-                                                            <View style={MatchingStyles.cardTextcontainer}>
-                                                                <Text style={MatchingStyles.headingText}>{t('Specialty')}</Text>
-                                                                <Text style={MatchingStyles.headingTextValue2}>{
-                                                                    props?.getJobData?.specialization
-                                                                }</Text>
-                                                            </View>
-                                                            <View style={MatchingStyles.cardImageContainer}>
-                                                                <TouchableOpacity
-                                                                    style={MatchingStyles.editIconContainer}
-                                                                    onPress={handleEdit}
-                                                                >
-                                                                    <Image
-                                                                        source={Images.edit}
-                                                                        style={MatchingStyles.editIcon}
-                                                                    />
-                                                                </TouchableOpacity>
-                                                            </View>
-
-                                                        </View>
-                                                        <View style={MatchingStyles.cardBottomView}>
-                                                            <View style={MatchingStyles.cardUpperView}>
-                                                                <View style={MatchingStyles.part1}>
-                                                                    <Text style={MatchingStyles.headingText}>
-                                                                        {t('ConsultationType')}
-                                                                    </Text>
-                                                                    <View style={MatchingStyles.modeButton1}>
-                                                                        <Text style={MatchingStyles.modeText1}>
-                                                                            {props?.getJobData?.type}
-                                                                        </Text>
-                                                                    </View>
-                                                                </View>
-                                                                <View style={MatchingStyles.part2}>
-                                                                    <Text style={MatchingStyles.headingText}>{t('WorkExperience')}</Text>
-                                                                    <Text style={MatchingStyles.headingTextValue}>{props?.getJobData?.experience}</Text>
-                                                                </View>
-                                                            </View>
-                                                            <View style={MatchingStyles.cardLowerView}>
-                                                                <View style={MatchingStyles.part2}>
-                                                                    <Text style={MatchingStyles.headingText}>{t('Country')}</Text>
-                                                                    <Text style={MatchingStyles.headingTextValue}>{props?.getJobData?.country}</Text>
-                                                                </View>
-                                                                <View style={MatchingStyles.part1}>
-                                                                    <Text style={MatchingStyles.headingText}>{t('Profile')}</Text>
-                                                                    <Text style={MatchingStyles.headingTextValue}>{props?.getJobData?.profile}</Text>
-                                                                </View>
-                                                            </View>
-                                                        </View>
-                                                    </ListingCard>
-                                                }
-                                            </>
-
-                                            <Text style={MatchingStyles.heading2}>{t('MyMatchings')}</Text>
-                                            {props?.getMyMatchingData && props?.getMyMatchingData?.jobPostingResponseList ?
-                                                <>
-                                                    <FlatList
-                                                        data={props?.getMyMatchingData?.jobPostingResponseList}
-                                                        // data={data}
-                                                        renderItem={renderItem}
-                                                        keyExtractor={(item) => item.id.toString()}
-                                                        contentContainerStyle={MatchingStyles.flatlistStyle}
-                                                        showsVerticalScrollIndicator={false}
-                                                        scrollEnabled={false}
-                                                    />
-
-                                                </>
-                                                :
-                                                <View style={MatchingStyles.NoDataFoundContainer}>
-                                                    <Image
-                                                        source={Images.nodatafound}
-                                                        style={MatchingStyles.NoDataFound}
-                                                    />
-                                                </View>
-                                            }
-                                        </>
+                            <View
+                                style={MatchingStyles.matchingContainer}>
+                                <Image
+                                    source={Images.MatchingAdd}
+                                    style={MatchingStyles.matchingIcon}
+                                />
+                                <Text style={MatchingStyles.jobInfoText}>{t('AddJobInformation')}</Text>
+                                <TouchableOpacity
+                                    onPress={() =>
+                                        setIsAddMatchingprogress(true)
                                     }
-                                </>
-                            </>
-
+                                    style={MatchingStyles.tabButton}>
+                                    <Text style={MatchingStyles.tabText}>{t('AddMatching')}</Text>
+                                </TouchableOpacity>
+                            </View>
                     }
                 </ScrollView>
-
-
             </FloatingBackgroundCard>
 
             <AvailabilityModal
-                heading={ modalText}
+                heading={modalText}
                 isModalOpen={isModalVisible}
                 onClose={() => {
                     setIsModalVisible(false)

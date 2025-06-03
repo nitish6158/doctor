@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,17 +7,17 @@ import {
   Image,
   ScrollView,
 } from 'react-native';
-
-import {AboutStyles} from './AboutStyles';
+import { I18nManager } from 'react-native';
+import { AboutStyles } from './AboutStyles';
 import {
   Images,
 } from '../../../../../assets';
-import {FloatingBackgroundCard} from '../../../../../components/card';
-import {useTranslation} from '../../../../../components/customhooks';
-import {AboutUsAction} from '../../../../../Redux/actions';
-import {connect} from 'react-redux';
-import {htmlparse} from '../../../../../utility/Validator';
-import {Loader} from '../../../../../components/modal';
+import { FloatingBackgroundCard } from '../../../../../components/card';
+import { useTranslation } from '../../../../../components/customhooks';
+import { AboutUsAction } from '../../../../../Redux/actions';
+import { connect } from 'react-redux';
+import { htmlparse } from '../../../../../utility/Validator';
+import { Loader } from '../../../../../components/modal';
 
 const AboutScreen = props => {
   const t = useTranslation();
@@ -36,8 +36,8 @@ const AboutScreen = props => {
       props.appLanguage == 'EN'
         ? setAboutUsData(props?.data?.englishContent)
         : props.appLanguage == 'FN'
-        ? setAboutUsData(props?.data?.franchContent)
-        : setAboutUsData(props?.data?.arabicContent);
+          ? setAboutUsData(props?.data?.franchContent)
+          : setAboutUsData(props?.data?.arabicContent);
     }
   }, [props.data]);
   return (
@@ -49,7 +49,12 @@ const AboutScreen = props => {
         <TouchableOpacity
           style={AboutStyles.tabNameContainer1}
           onPress={() => props.navigation.goBack()}>
-          <Image source={Images.back_Icon} style={AboutStyles.backIcon} />
+          <Image source={Images.back_Icon} style={[AboutStyles.backIcon, {
+            transform: [
+              {
+                scaleX: I18nManager.isRTL ? -1 : 1
+              }]
+          }]} />
         </TouchableOpacity>
         <View style={AboutStyles.tabNameContainer}>
           <Text style={AboutStyles.tabName}>{t('About')}</Text>
@@ -59,30 +64,30 @@ const AboutScreen = props => {
       <View style={AboutStyles.bottomView}>
         <FloatingBackgroundCard>
           <View style={AboutStyles.part1}>
-          <View style={AboutStyles.infoIconContainer}>
-            <Image
-              source={Images.aboutIcon}
-              style={AboutStyles.aboutIcon}
-              resizeMode="contain"
-            />
-          </View>
-          <View>
-            <Text style={AboutStyles.appTitle}>
-              {t('Medicine')}
-              <Text style={AboutStyles.appTitleDot}>.</Text>
-            </Text>
-            <Text style={[AboutStyles.appSubTitle]}>{t('Doctor')}</Text>
-          </View>
+            <View style={AboutStyles.infoIconContainer}>
+              <Image
+                source={Images.aboutIcon}
+                style={AboutStyles.aboutIcon}
+                resizeMode="contain"
+              />
+            </View>
+            <View>
+              <Text style={AboutStyles.appTitle}>
+                {t('Medicine')}
+                <Text style={AboutStyles.appTitleDot}>.</Text>
+              </Text>
+              <Text style={[AboutStyles.appSubTitle]}>{t('Doctor')}</Text>
+            </View>
           </View>
 
 
           <View style={AboutStyles.part2}>
             <Text style={AboutStyles.faqQuestion}>About Medicine App</Text>
-              <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{paddingBottom:30}}>
-                <Text style={AboutStyles.descriptionText}>
-                  {aboutUsData.replace(htmlparse, '')}
-                </Text>
-              </ScrollView>
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 30 }}>
+              <Text style={AboutStyles.descriptionText}>
+                {aboutUsData.replace(htmlparse, '')}
+              </Text>
+            </ScrollView>
           </View>
         </FloatingBackgroundCard>
       </View>

@@ -38,6 +38,8 @@ export const CustomDropdown = ({
         return Images.icon_select_contry_deactive;
       case 'clinic':
         return Images.icon_select_contry_deactive;
+      case 'location':
+        return Images.icon_select_contry_deactive;
       case 'specialization':
         return Images.icon_user_doctor_deactive;
       case 'accountType':
@@ -57,7 +59,7 @@ export const CustomDropdown = ({
               : type === 'country'
                 ? item?.name
                 : type === 'clinic'
-                  ? item  // ✅ Use item directly to preserve reference equality
+                  ? item
                   : item
         );
         setModalVisible(false);
@@ -65,27 +67,31 @@ export const CustomDropdown = ({
 
     >
       <Text style={styles.optionStyle}>{
-        type === 'profile'
+        type === 'location'
           ?
-          item
+          item?.locationName
           :
-          type === 'specialization'
+          type === 'profile'
             ?
-            item?.specializationName
+            item
             :
-            type === 'country'
+            type === 'specialization'
               ?
-              item?.name
+              item?.specializationName
               :
-              type === 'phone'
+              type === 'country'
                 ?
-                `${item?.code} ${item?.name}`
+                item?.name
                 :
-                type === 'clinic'
+                type === 'phone'
                   ?
-                  item?.clinicName
+                  `${item?.code} ${item?.name}`
                   :
-                  item
+                  type === 'clinic'
+                    ?
+                    item?.clinicName
+                    :
+                    item
       }</Text>
     </TouchableOpacity>
   )
@@ -98,7 +104,8 @@ export const CustomDropdown = ({
           {required &&
             <Text style={styles.heading3}>*</Text>
           }
-        </View>}
+        </View>
+      }
       <TouchableOpacity
         style={
           [
@@ -136,14 +143,20 @@ export const CustomDropdown = ({
             </Text>
             :
             <Text style={[styles.dropdownText, { color: textColor }, textStyle]}>
-              {type === 'clinic' ? selectedValue?.clinicName || placeholder : selectedValue || placeholder}
+              {
+                type === 'clinic'
+                  ? selectedValue?.clinicName
+                  || placeholder
+                  : selectedValue
+                  || placeholder
+              }
             </Text>
           }
         </View>
-        {iconInable && 
-        <>
-          {!(type == "phone") && <Image source={Images.icon_dropdown} style={styles.icon2} />}
-        </>
+        {iconInable &&
+          <>
+            {!(type == "phone") && <Image source={Images.icon_dropdown} style={styles.icon2} />}
+          </>
         }
       </TouchableOpacity>
       <Modal
@@ -191,8 +204,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-
-
     // borderLeftWidth: 1,
     // borderRightWidth: 1,
     // borderBottomWidth: 1,
@@ -201,18 +212,21 @@ const styles = StyleSheet.create({
     // borderWidth: 1,
     paddingHorizontal: wp * 2.5 / 100,
     marginVertical: hp * 0.5 / 100,
-    backgroundColor: 'red'
-
   },
   dropsownTextContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     width: '60%',
+
   },
   dropdownText: {
     fontFamily: Fonts.Regular,
     fontSize: ResponsiveFont(14),
-    marginLeft: '7%'
+    marginLeft: '7%',
+    // backgroundColor:'red',
+    width: wp * 70 / 100,
+
+
   },
   modalContainer: {
     flex: 1,

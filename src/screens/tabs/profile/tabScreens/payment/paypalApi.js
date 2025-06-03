@@ -49,18 +49,19 @@ const generateToken = () => {
         .then(result => result.access_token);
 };
 
-const createOrder = (token) => {
+const createOrder = (token, order) => {
     const requestOptions = {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`,
-        },
-        body: JSON.stringify(orderDetail),
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`,
+      },
+      body: JSON.stringify(order),
     };
-
+  
     return fetch(baseUrl + '/v2/checkout/orders', requestOptions).then(res => res.json());
-};
+  };
+  
 
 const capturePayment = (id, token) => {
     const requestOptions = {
@@ -71,8 +72,9 @@ const capturePayment = (id, token) => {
         },
     };
 
-    return fetch(`${baseUrl}/v2/checkout/orders/${id}/capture`, requestOptions).then(res => res.json());
-};
+    return fetch(`${baseUrl}/v2/checkout/orders/${id}/capture`, requestOptions)
+    .then(response => response.json());
+  };
 
 export default {
     generateToken,
