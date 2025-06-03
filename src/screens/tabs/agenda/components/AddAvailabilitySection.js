@@ -77,10 +77,21 @@ const AddAvailabilitySection = ({
 
   const renderArrow = (direction) => {
     const isRTL = appLanguage === 'AR';
-    const actualDirection = isRTL ? (direction === 'left' ? 'right' : 'left') : direction;
-    return <Text style={AgendaStyles.arrow}>{actualDirection === 'left' ? '>' : '<'}</Text>;
-  };
 
+    const symbol = direction === 'left' ? '<' : '>';
+    const visual = isRTL
+      ? direction === 'left' ? '>' : '<' // flip the actual symbol for RTL
+      : symbol;
+
+    const alignStyle = {
+      textAlign: direction === 'left' ? 'left' : 'right',
+      paddingHorizontal: 10,
+      fontSize: 20,
+      transform: [{ scaleX: isRTL ? -1 : 1 }], // optional: flip direction cleanly
+    };
+
+    return <Text style={[AgendaStyles.arrow, alignStyle]}>{visual}</Text>;
+  };
   return (
     <>
       <View style={{ width: '100%', direction: appLanguage === 'AR' ? 'rtl' : 'ltr' }}>

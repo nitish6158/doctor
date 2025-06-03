@@ -7,6 +7,7 @@ import {
   Image,
   Switch,
   FlatList,
+  Alert,
 } from 'react-native';
 import { I18nManager } from 'react-native';
 import { Images, Colors, Fonts, ResponsiveFont, WindowWidth, WindowHeight } from '../../../../../assets';
@@ -39,6 +40,7 @@ const AccessScreen = props => {
     "name": 'something',
   } || {});
   const [editingStaffId, setEditingStaffId] = useState(0);
+  const [modalMassage, setModalMassage] = useState(t('AccessAdded'))
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -60,9 +62,9 @@ const AccessScreen = props => {
     'chat',
     'call',
   ];
-  
+
   const permissionLabels = key => t(key); // use t() only when displaying, not internally
-  
+
 
   const [staffData, setStaffData] = useState({
     appointments: false,
@@ -108,11 +110,17 @@ const AccessScreen = props => {
       id: editingStaffId || 0,
       userName: fullName,
       email,
-      password : editingStaffId === 0 ? password : "Test@123" ,
+      password: editingStaffId === 0 ? password : "Test@123",
       doctorId: props?.userId,
       mobileNo: phone,
       ...staffData,
     };
+
+    if (editingStaffId == 0) {
+      setModalMassage(t('AccessAdded'))
+    } else {
+      setModalMassage(t('AccessUpdated'))
+    }
 
     try {
       await props.AddStaffAction(finalPayload);
@@ -170,6 +178,8 @@ const AccessScreen = props => {
       call: false,
     });
     setIsEditing(false);
+    setModalMassage(t('AccessAdded'))
+
   }
 
   useEffect(() => {
@@ -178,6 +188,7 @@ const AccessScreen = props => {
       setTimeout(() => {
         setInitialState()
         setIsAccessModalVisible(false)
+        setModalMassage(t('AccessAdded'))
         getStaffMembers();
       }, 1500);
       ClearReducer();
@@ -195,6 +206,60 @@ const AccessScreen = props => {
   }, [])
 
   const renderUsers = ({ item }) => {
+    const allPermissionsGranted = permissionKeys.every(key => item[key]);
+
+    const handleAccessToggle = (newValue) => {
+      const updatedPayload = {
+        id: item.id,
+        userName: item.userName,
+        email: item.email,
+        password: 'Test@123',
+        doctorId: props?.userId,
+        mobileNo: item.mobileNo || '',
+      };
+
+      // Set all permissions to true or false based on the switch value
+      permissionKeys.forEach(key => {
+        updatedPayload[key] = newValue;
+      });
+
+      if (newValue) {
+        // Turning ON all permissions — show confirmation
+        Alert.alert(
+          t('ConfirmAllPermissions'),
+          '',
+          [
+            {
+              text: t('Cancel'),
+              style: 'cancel',
+            },
+            {
+              text: t('OK'),
+              onPress: async () => {
+                try {
+                  setModalMassage(t('AccessUpdated'))
+                  await props.AddStaffAction(updatedPayload);
+                  getStaffMembers(); // Refresh the list
+                } catch (err) {
+                  console.log('Failed to update all permissions:', err);
+                }
+              },
+            },
+          ],
+          { cancelable: true }
+        );
+      } else {
+        // Turning OFF all permissions — directly do it
+        setModalMassage(t('AccessUpdated'))
+        props.AddStaffAction(updatedPayload)
+          .then(() => {
+            getStaffMembers();
+          })
+          .catch(err => {
+            console.log('Failed to remove all permissions:', err);
+          });
+      }
+    };
     return (
       <ListingCard customStyles={AccessStyles.card}>
         <View
@@ -204,15 +269,12 @@ const AccessScreen = props => {
             justifyContent: 'space-between',
             width: '100%',
           }}>
-          {/* <Switch
-            value={item.access}
-            onValueChange={value => {
-              // Optional: handle toggle logic
-            }}
+          <Switch
+            value={allPermissionsGranted}
+            onValueChange={handleAccessToggle}
             trackColor={{ false: Colors.grey, true: Colors.blue }}
-            thumbColor={item.access ? Colors.white : Colors.light_gray}
-          /> */}
-
+            thumbColor={allPermissionsGranted ? Colors.white : Colors.light_gray}
+          />
           <View style={{ flex: 1, marginLeft: 10 }}>
             <Text style={{ fontWeight: 'bold', color: Colors.black }}>
               {item.userName}
@@ -232,7 +294,7 @@ const AccessScreen = props => {
                 newPermissions[key] = item[key] ?? false;
               });
               setStaffData(newPermissions);
-              
+              setModalMassage(t('AccessUpdated'))
             }}
           >
             <Image source={Images.rightArrow} style={{ width: 16, height: 16 }} />
@@ -396,7 +458,7 @@ const AccessScreen = props => {
         </FloatingBackgroundCard>
       </View>
       <AvailabilityModal
-        heading={'Access Added'}
+        heading={modalMassage}
         isModalOpen={isAccessModalVisible}
         onClose={() => {
           setIsAccessModalVisible(false)

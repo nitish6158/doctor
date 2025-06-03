@@ -12,6 +12,7 @@ export const AgendaStyles = StyleSheet.create({
     keyBoardcontainer2: {
         flex: 1,
     },
+
     topView: {
         flex: 1.5,
         justifyContent: 'space-around',
@@ -212,10 +213,10 @@ export const AgendaStyles = StyleSheet.create({
         color: Colors.black,
     },
     arrow: {
-        fontFamily: Fonts.SemiBold,
-        fontSize: ResponsiveFont(14),
+        fontFamily: Fonts.Bold,
+        fontSize: ResponsiveFont(16),
         lineHeight: ResponsiveFont(20),
-        color: Colors.black,
+        color: Colors.black,    
     },
     listContainer: {
         width: '100%',
@@ -708,5 +709,6 @@ export const AgendaStyles = StyleSheet.create({
         width: wp * 40 / 100,
         height: wp * 40 / 100,
         resizeMode: 'contain'
-    }
+    },
+ 
 });

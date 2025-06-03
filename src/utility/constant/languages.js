@@ -970,6 +970,33 @@ export const Languages = {
     AR: 'الدفع عبر باي بال',
     FN: 'Payer avec PayPal',
   },
+  ConfirmAllPermissions: {
+    EN: 'Grant all permissions to this user?',
+    AR: 'منح جميع الصلاحيات لهذا المستخدم؟',
+    FN: 'Accorder toutes les autorisations à cet utilisateur ?',
+  }, 
+  OK: {
+    EN: 'OK',
+    AR: 'حسنًا',
+    FN: 'OK',
+  },
+  
+  Cancel: {
+    EN: 'Cancel',
+    AR: 'إلغاء',
+    FN: 'Annuler',
+  },
+  AccessAdded: {
+    EN: 'Access Added',
+    AR: 'تمت إضافة الصلاحية',
+    FN: 'Accès ajouté',
+  },
+  
+  AccessUpdated: {
+    EN: 'Access Updated',
+    AR: 'تم تحديث الصلاحية',
+    FN: 'Accès mis à jour',
+  },
   
   LocationUpdated: {
     EN: 'Location Updated',

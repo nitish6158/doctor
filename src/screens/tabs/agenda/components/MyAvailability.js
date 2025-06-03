@@ -78,9 +78,23 @@ const MyAvailability = ({
 
 
 
-  const renderArrow = (direction) => (
-    <Text style={AgendaStyles.arrow}>{direction === 'left' ? '<' : '>'}</Text>
-  );
+  const renderArrow = (direction) => {
+    const isRTL = appLanguage === 'AR';
+
+    const symbol = direction === 'left' ? '<' : '>';
+    const visual = isRTL
+      ? direction === 'left' ? '>' : '<' // flip the actual symbol for RTL
+      : symbol;
+
+    const alignStyle = {
+      textAlign: direction === 'left' ? 'left' : 'right',
+      paddingHorizontal: 10,
+      fontSize: 20,
+      transform: [{ scaleX: isRTL ? -1 : 1 }], // optional: flip direction cleanly
+    };
+
+    return <Text style={[AgendaStyles.arrow, alignStyle]}>{visual}</Text>;
+  };
 
   const showNoAvailabilityView = () => (
     <View style={AgendaStyles.NoAvailabilityContainer}>
@@ -94,21 +108,9 @@ const MyAvailability = ({
       <View style={{ width: '100%', direction: appLanguage === 'AR' ? 'rtl' : 'ltr' }}>
 
         <Calendar
-          key={calendarKey} 
+          key={calendarKey}
           renderHeader={renderHeader}
-          renderArrow={(direction) => {
-            const isRTL = appLanguage === 'AR';
-            const actualDirection = isRTL
-              ? direction === 'left' ? 'right' : 'left'
-              : direction;
-          
-            return (
-              <Text style={AgendaStyles.arrow}>
-                {actualDirection === 'left' ? '>' : '<'}
-              </Text>
-            );
-          }}
-          
+          renderArrow={renderArrow}
           style={AgendaStyles.calenderStyle}
           theme={calenderTheme}
           onMonthChange={handleMonthChange}

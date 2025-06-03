@@ -58,9 +58,23 @@ const TeamAvailability = ({
     );
   };
 
-  const renderArrow = (direction) => (
-    <Text style={AgendaStyles.arrow}>{direction === 'left' ? '<' : '>'}</Text>
-  );
+  const renderArrow = (direction) => {
+    const isRTL = appLanguage === 'AR';
+
+    const symbol = direction === 'left' ? '<' : '>';
+    const visual = isRTL
+      ? direction === 'left' ? '>' : '<' // flip the actual symbol for RTL
+      : symbol;
+
+    const alignStyle = {
+      textAlign: direction === 'left' ? 'left' : 'right',
+      paddingHorizontal: 10,
+      fontSize: 20,
+      transform: [{ scaleX: isRTL ? -1 : 1 }], // optional: flip direction cleanly
+    };
+
+    return <Text style={[AgendaStyles.arrow, alignStyle]}>{visual}</Text>;
+  };
 
   const renderDoctor = ({ item }) => <DoctorCard item={item} />;
 
@@ -110,17 +124,7 @@ const TeamAvailability = ({
               </Text>
             );
           }}
-          renderArrow={(direction) => {
-            const isRTL = appLanguage === 'AR';
-            const actualDirection = isRTL
-              ? direction === 'left' ? 'right' : 'left'
-              : direction;
-            return (
-              <Text style={AgendaStyles.arrow}>
-                {actualDirection === 'left' ? '>' : '<'}
-              </Text>
-            );
-          }}
+          renderArrow={renderArrow}
           style={AgendaStyles.calenderStyle}
           theme={calenderTheme}
           onMonthChange={handleMonthChange}
