@@ -25,7 +25,7 @@ import {
   RestoreSlotAction,
   RestoreDateAction,
 } from '../../../Redux/actions';
-
+import { WindowWidth as wp } from '../../../assets';
 import {
   AvailabilityModal,
   DeleteSlotModal,
@@ -72,6 +72,7 @@ const MyAgenda = (props) => {
   const [selectedDate, setSelectedDate] = useState(today);
   const [addAvailabilitySelectedDate, setAddAvailabilitySelectedDate] = useState(today);
   const [selectedDateForTeamAvailability, setSelectedDateForTeamAvailability] = useState(today);
+  const [calendarKey, setCalendarKey] = useState(0);
 
   const [isRepeat, setIsRepeat] = useState(1);
   const [selectedDates, setSelectedDates] = useState([today]);
@@ -122,7 +123,14 @@ const MyAgenda = (props) => {
   // Handlers
   const handleMonthChange = (month) => {
     const today = new Date();
-    setIsPrevMonthDisabled(month.year === today.getFullYear() && month.month - 1 === today.getMonth());
+    const selectedMonth = new Date(month.year, month.month - 1);
+
+    const isBeforeCurrentMonth =
+      selectedMonth.getFullYear() < today.getFullYear() ||
+      (selectedMonth.getFullYear() === today.getFullYear() &&
+        selectedMonth.getMonth() < today.getMonth());
+
+    setIsPrevMonthDisabled(isBeforeCurrentMonth);
   };
 
   const handleAddAvailability = async () => {
@@ -200,6 +208,7 @@ const MyAgenda = (props) => {
       setAddAvailabilityInProgress(false);
       setBlockAvailabilityInProgress(false);
       setSelectedDate(today);
+      setCalendarKey(prev => prev + 1);
       setAddAvailabilitySelectedDate(today);
       setSelectedDateForTeamAvailability(today);
 
@@ -325,6 +334,8 @@ const MyAgenda = (props) => {
             {isMyAvailabilityTabActive ? (
               addAvailabilityInProgress ? (
                 <AddAvailabilitySection
+                  calendarKey={calendarKey}
+                  appLanguage={props.appLanguage}
                   locationArr={props.userData?.locationResponseList || []}
                   setIsLocationModalVisible={setIsLocationModalVisible}
                   GlobalSelectedClinicId={props.GlobalSelectedClinicId}
@@ -386,6 +397,7 @@ const MyAgenda = (props) => {
                 />
               ) : (
                 <MyAvailability
+                  calendarKey={calendarKey}
                   selectedDate={selectedDate}
                   appLanguage={props.appLanguage}
                   userId={props.userId}
@@ -434,6 +446,8 @@ const MyAgenda = (props) => {
               )
             ) : (
               <TeamAvailability
+                calendarKey={calendarKey}
+                appLanguage={props.appLanguage}
                 clinicForTeam={clinicForTeam}
                 onClinicChange={setClinicForTeam}
                 clinicOptions={props.userData?.clinicResponseList || []}
@@ -462,12 +476,16 @@ const MyAgenda = (props) => {
                         width="48%"
                         onPress={() => setBlockAvailabilityInProgress(true)}
                         backgroundColor={Colors.lightblue6}
+                        // paddingVertical='0%'
+                        height={wp*13/100}
                       />
                       <CustomButton
                         title={t('AddAvailability')}
                         width="48%"
                         textStyle={AgendaStyles.buttonText}
                         onPress={() => setAddAvailabilityInProgress(true)}
+                        // paddingVertical='0%'
+                        height={wp*13/100}
                       />
                     </View>
                   ) : (
@@ -481,6 +499,8 @@ const MyAgenda = (props) => {
                           color: Colors.white
                         }}
                         onPress={() => setAddAvailabilityInProgress(true)}
+                        // paddingVertical='0%'
+                        height={wp*13/100}
                       />
                     </View>
                   )
@@ -619,7 +639,7 @@ const mapStateToProps = (state) => ({
   userData: state.authReducer.userData,
   GlobalSelectedClinicId: state.authReducer.selectedClinicId,
   GlobalSelectedClinicName: state.authReducer.selectedClinicName,
-  GlobalClinic : state.authReducer.globalClinic,
+  GlobalClinic: state.authReducer.globalClinic,
   appLanguage: state.authReducer.appLanguage,
 });
 

@@ -1,5 +1,6 @@
 import moment from 'moment';
 import { Colors } from '../../../../assets';
+import { LocaleConfig } from 'react-native-calendars';
 
 /**
  * Formats a date to 'DD-MM-YYYY'
@@ -82,3 +83,18 @@ export const safeFormat = (date) => {
     return '';
   }
 };
+
+export const toArabicNumerals = (input) => {
+  const arabicNumbers = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  return input.toString().replace(/\d/g, d => arabicNumbers[d]);
+};
+
+export const useNumerals = (lang) => {
+  return (num) => {
+    if (lang === 'AR') {
+      return num.toString().replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    }
+    return num;
+  };
+};
+
