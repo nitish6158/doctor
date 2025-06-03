@@ -41,6 +41,23 @@ const styles = StyleSheet.create({
     padding: 20,
     
   },
+  appointmentNotFoundImage: {
+    width: horizontalScale(200),
+    height: verticalScale(200),
+  },
+  emptyContainer:{
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+
+    height:verticalScale(400)
+  },
+  emptyText:{
+    fontSize: fontScale(20),
+    fontFamily: Fonts.Bold,
+    color: "#6C8493",
+    marginTop: verticalMarginScale(20),
+  },
   tabsContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',

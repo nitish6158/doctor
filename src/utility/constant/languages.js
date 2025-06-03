@@ -2069,7 +2069,27 @@ rememberMe: {
   EN: 'Remember Me',
   AR: 'تذكرني',
   FN: 'Se souvenir de moi',
-}
+},
+noUpcomingAppointments: {
+  en: 'No Upcoming Appointments',
+  ar: 'لا توجد مواعيد قادمة',
+  fr: 'Aucun rendez-vous à venir',
+},
+noCompletedAppointments: {
+  en: 'You Haven\'t Completed Appointments Yet',
+  ar: 'لم تقم بإكمال أي مواعيد حتى الآن',
+  fr: 'Vous n\'avez pas encore terminé de rendez-vous',
+},
+noExpiredAppointments: {
+  en: 'No Expired Appointments',
+  ar: 'لا توجد مواعيد منتهية',
+  fr: 'Aucun rendez-vous expiré',
+},
+noCancelledAppointments: {
+  en: 'No Cancelled Appointments',
+  ar: 'لا توجد مواعيد ملغاة',
+  fr: 'Aucun rendez-vous annulé',
+},
 
 
 

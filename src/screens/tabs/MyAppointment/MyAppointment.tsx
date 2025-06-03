@@ -40,7 +40,10 @@ import {Cameragallery, Loader} from '../../../components/modal';
 import moment from 'moment';
 import {connect} from 'react-redux';
 import {AppointmentData} from '../../../Redux/actions';
-import {AppointmentStatusChange, JoinSubmit} from '../../../Redux/actions/AppointmentAction';
+import {
+  AppointmentStatusChange,
+  JoinSubmit,
+} from '../../../Redux/actions/AppointmentAction';
 import {AddPrescription} from '../../../Redux/actions/AppointmentAction';
 
 const SESSION_ID =
@@ -211,8 +214,9 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
             <View style={styles.flexdrctnRow}>
               <Text style={styles.time}>
                 {format(Date.now(), 'yyyy-MM-dd') == item.appointmentDate
-                  ? 'Today'
-                  : item.appointmentDate}| {item.appointmentStartingTime}
+                  ? 'Today | '+item.appointmentStartingTime
+                  : item.appointmentDate}
+                | {item.appointmentStartingTime}
               </Text>
               <Text style={styles.time}> {item.appointmentTime}</Text>
             </View>
@@ -233,7 +237,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
         <View style={styles.midLine} />
         {selectedStatus == 1 && (
           <>
-            {joinButtonVisible  ? (
+            {joinButtonVisible ? (
               <>
                 {item.join === false ? (
                   <>
@@ -245,24 +249,32 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                       </View>
                     ) : (
                       <>
-                      {item.appointmentType == 'Offline' ?
-                      <TouchableOpacity
-                        onPress={() => {
-                          //  handleJoinPress(item.appointmentDate, item.appointmentStartingTime)
-                         props.navigation.navigate('AppointmentDetail', {item:item})
-                        }}
-                        style={styles.join}>
-                        <Text style={styles.rescheduleText}>{t('StartConsultation')}</Text>
-                      </TouchableOpacity>:
-                        <TouchableOpacity
-                        onPress={() => {
-                          //  handleJoinPress(item.appointmentDate, item.appointmentStartingTime)
-                          // AppointmentStatus(item.id, 2);
-                          JoinPatient(item)
-                        }}
-                        style={styles.join}>
-                        <Text style={styles.rescheduleText}>{t('join')}</Text>
-                      </TouchableOpacity>}
+                        {item.appointmentType == 'Offline' ? (
+                          <TouchableOpacity
+                            onPress={() => {
+                              //  handleJoinPress(item.appointmentDate, item.appointmentStartingTime)
+                              props.navigation.navigate('AppointmentDetail', {
+                                item: item,
+                              });
+                            }}
+                            style={styles.join}>
+                            <Text style={styles.rescheduleText}>
+                              {t('StartConsultation')}
+                            </Text>
+                          </TouchableOpacity>
+                        ) : (
+                          <TouchableOpacity
+                            onPress={() => {
+                              //  handleJoinPress(item.appointmentDate, item.appointmentStartingTime)
+                              // AppointmentStatus(item.id, 2);
+                              JoinPatient(item);
+                            }}
+                            style={styles.join}>
+                            <Text style={styles.rescheduleText}>
+                              {t('join')}
+                            </Text>
+                          </TouchableOpacity>
+                        )}
                       </>
                     )}
                   </>
@@ -291,8 +303,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                     style={[
                       styles.cancelButton,
                       {
-                        width:'100%'
-                        
+                        width: '100%',
                       },
                     ]}>
                     <Text style={styles.cancelText}>{t('cancel')}</Text>
@@ -566,14 +577,20 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
     getAllAppointment();
   }, []);
   const JoinPatient = (userdata: any) => {
-    const data = {
-      appointmentId: userdata.id,
-      fromTime: userdata.appointmentStartingTime,
-      toTime: userdata.appointmentEndingTime,
-      type: 'Join',
-    };
+    // const data = {
+    //   appointmentId: userdata.id,
+    //   fromTime: userdata.appointmentStartingTime,
+    //   toTime: userdata.appointmentEndingTime,
+    //   type: 'Join',
+    // };
 
-    props.JoinSubmit(data);
+    // props.JoinSubmit(data);
+    const session = {
+      sessionIdTokBox: userdata?.sessionId,
+      tokBoxTokenPublisher: userdata?.token,
+      sessionRemainingTime: null,
+    };
+    props.navigation.navigate('VideoCall', session);
   };
   useEffect(() => {
     if (props.joinSubmitData?.status == 200) {
@@ -626,9 +643,28 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
             nestedScrollEnabled={true}
             showsVerticalScrollIndicator={false}
             style={{marginBottom: verticalScale(50)}}
-             refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-      }
+            refreshControl={
+              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }
+            ListEmptyComponent={
+              <View style={styles.emptyContainer}>
+                <Image
+                  source={Images.appointmentNotFound}
+                  style={styles.appointmentNotFoundImage}
+                  resizeMode="contain"
+                />
+
+                <Text style={styles.emptyText}>
+                  {selectedStatus == 1
+                    ? t('noUpcomingAppointments')
+                    : selectedStatus == 2
+                    ? t('noCompletedAppointments')
+                    : selectedStatus == 3
+                    ? t('noExpiredAppointments')
+                    : t('noCancelledAppointments')}
+                </Text>
+              </View>
+            }
           />
         </View>
       </View>
@@ -800,6 +836,6 @@ const mapDispatchToProps = {
   AppointmentData,
   AppointmentStatusChange,
   AddPrescription,
-  JoinSubmit
+  JoinSubmit,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(MyAppointment);
