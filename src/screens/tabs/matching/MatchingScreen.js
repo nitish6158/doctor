@@ -185,7 +185,7 @@ const MatchingScreen = (props) => {
     )
 
     useEffect(() => {
-        if (addMatchingInProgess) {
+        if (addMatchingInProgess || isEditing) {
             fetchDoctorSpecialization();
             fetchDoctorCountry();
             fetchDoctorProfile()
