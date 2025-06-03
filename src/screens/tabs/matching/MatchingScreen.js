@@ -143,7 +143,7 @@ const MatchingScreen = (props) => {
     }
 
     const renderItem = ({ item }) => (
-        <ListingCard>
+        <ListingCard customStyles={MatchingStyles.listingCard}>
             <View style={MatchingStyles.detailContainer}>
                 <View style={MatchingStyles.imageContainer}>
                     <Image
@@ -200,7 +200,7 @@ const MatchingScreen = (props) => {
         if (props?.isJobAdded == 1) {
             fetchMatchingList()
         }
-    }, [props.responseCode2,])
+    }, [props.responseCode3,])
 
     useEffect(() => {
         if (props.responseCode2 === 200) {
@@ -837,6 +837,7 @@ const mapStateToProps = state => {
         addMatchingData: state.matchingReducer.addMatchingData,
         getJobData: state.matchingReducer.getJobData,
         getMyMatchingData: state.matchingReducer.myMatchingData,
+        responseCode3: state.matchingReducer.responseCode3,
         responseCode2: state.matchingReducer.responseCode2,
         responseCode: state.matchingReducer.responseCode,
         errMsg: state.matchingReducer.errMsg,
