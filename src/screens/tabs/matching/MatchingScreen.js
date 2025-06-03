@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { View, Text, ImageBackground, FlatList, Image, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, ImageBackground, FlatList, Image, TouchableOpacity, ScrollView, RefreshControl } from 'react-native';
 import { I18nManager } from 'react-native';
 import { MatchingStyles } from './MatchingStyles';
 import { FloatingBackgroundCard, ListingCard } from '../../../components/card';
@@ -135,6 +135,7 @@ const MatchingScreen = (props) => {
     const [otherProfile, setOtherProfile] = useState('');
     const [mobileNumber, setMobileNumber] = useState("");
     const [email, setEmail] = useState("");
+    const [refreshing, setRefreshing] = useState(false);
 
     const handleViewDetail = (mobile, email) => {
         setMobileNumber(mobile)
@@ -143,7 +144,7 @@ const MatchingScreen = (props) => {
     }
 
     const renderItem = ({ item }) => (
-        <ListingCard>
+        <ListingCard customStyles={MatchingStyles.listingCard}>
             <View style={MatchingStyles.detailContainer}>
                 <View style={MatchingStyles.imageContainer}>
                     <Image
@@ -190,7 +191,7 @@ const MatchingScreen = (props) => {
             fetchDoctorCountry();
             fetchDoctorProfile()
         }
-    }, [addMatchingInProgess]);
+    }, [addMatchingInProgess, isEditing]);
     useEffect(() => {
         // if (props?.userData?.isJobAdded == 1) {
         fetchJobData()
@@ -200,7 +201,7 @@ const MatchingScreen = (props) => {
         if (props?.isJobAdded == 1) {
             fetchMatchingList()
         }
-    }, [props.responseCode2,])
+    }, [props.responseCode3,])
 
     useEffect(() => {
         if (props.responseCode2 === 200) {
@@ -372,7 +373,11 @@ const MatchingScreen = (props) => {
         }, [props?.isJobAdded])
     );
 
-
+    const onRefresh = async () => {
+        setRefreshing(true);
+        await fetchMatchingList();
+        setRefreshing(false);
+    };
 
     return (
         <ImageBackground
@@ -620,6 +625,9 @@ const MatchingScreen = (props) => {
                                                 contentContainerStyle={MatchingStyles.flatlistStyle}
                                                 showsVerticalScrollIndicator={false}
                                                 scrollEnabled={false}
+                                                refreshControl={
+                                                    <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                                                }
                                             />
 
                                         </>
@@ -837,6 +845,7 @@ const mapStateToProps = state => {
         addMatchingData: state.matchingReducer.addMatchingData,
         getJobData: state.matchingReducer.getJobData,
         getMyMatchingData: state.matchingReducer.myMatchingData,
+        responseCode3: state.matchingReducer.responseCode3,
         responseCode2: state.matchingReducer.responseCode2,
         responseCode: state.matchingReducer.responseCode,
         errMsg: state.matchingReducer.errMsg,

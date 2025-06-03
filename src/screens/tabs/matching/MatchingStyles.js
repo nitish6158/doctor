@@ -27,7 +27,6 @@ export const MatchingStyles = StyleSheet.create({
     tabNameContainer:{
         width:'65%',
         alignItems:'center',
-        // backgroundColor:'green',
         alignItems:'flex-start'
     },
     tabNameContainer1:{
@@ -118,6 +117,7 @@ export const MatchingStyles = StyleSheet.create({
     flatlistStyle: {
         paddingBottom: wp * 20 / 100,
         alignItems: 'center',
+        width:"100%"
         // flex:1,
     },
     buttonStyles: {
@@ -263,8 +263,8 @@ export const MatchingStyles = StyleSheet.create({
         justifyContent: 'space-between'
     },
     listingCard: {
-        width: wp * 90 / 100,
-        alignSelf: 'center'
+        width: wp * 95 / 100,
+        alignSelf: 'center',
     },
     headingText: {
         fontFamily: Fonts.Bold,

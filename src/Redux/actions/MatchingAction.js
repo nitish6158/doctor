@@ -101,8 +101,8 @@ export const getMyMatchingAction = data => {
             "specialization": data.specialization,
             "experience": data.experience,
             "type": data.type,
+            "profie": data.profile
         }
-
         // {
         //     "pageIndex": 0,
         //     "pageSize": 0,
