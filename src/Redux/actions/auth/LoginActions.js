@@ -56,13 +56,13 @@ export const LoginAction = data => {
   };
 };
 
-export const UpdateUserInfo = id => {
+export const UpdateUserInfo = data => {
   return async (dispatch, getState) => {
     dispatch({ type: AUTH.UPDATE_ACCOUNT_REQUEST });
     const reqParam = {
     };
     const method = API_METHODS.GET;
-    const endPoint = BASE_URL + END_POINT.getDoctorDetail(id);
+    const endPoint = BASE_URL + END_POINT.getDoctorDetail(data);
     try {
       const response = await ApiHandler({ endPoint, method, reqParam });
       if (response?.data?.status === 200) {

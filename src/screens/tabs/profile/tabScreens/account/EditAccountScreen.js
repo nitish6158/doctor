@@ -350,7 +350,12 @@ const EditAccountScreen = (props) => {
   ]);
 
   const updateUserData = async () => {
-    await props.UpdateUserInfo(props.userId);
+
+      const req = {
+                doctorId: props?.userId,
+                doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+            }
+            await props.UpdateUserInfo(req);
   }
 
   useEffect(() => {

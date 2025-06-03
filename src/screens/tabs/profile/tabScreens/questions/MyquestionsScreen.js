@@ -206,7 +206,13 @@ const MyquestionsScreen = props => {
   );
 
   const updateUserData = useCallback(async () => {
-    await props.UpdateUserInfo(props.userId);
+
+ const req = {
+                    doctorId: props?.userId,
+                    doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+                }
+                await props.UpdateUserInfo(req);
+
   }, [props.userId, props.UpdateUserInfo]);
 
   const clearResponseAtReducer = useCallback(async () => {

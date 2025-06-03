@@ -177,7 +177,13 @@ const LocationScreen = (props) => {
         await props.AddLocationAction(data);
     }
     const updateUserData = useCallback(async () => {
-        await props.UpdateUserInfo(props.userId);
+
+          const req = {
+                    doctorId: props?.userId,
+                    doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+                }
+                await props.UpdateUserInfo(req);
+
     }, [props.userId,]);
 
     // useEffect(() => {
@@ -347,6 +353,7 @@ const LocationScreen = (props) => {
 const mapStateToProps = state => {
     return {
         userId: state.authReducer.userId,
+        userData: state.authReducer?.userData,
         loading: state.locationReducer.loading,
         addLocationResponseCode: state.locationReducer.addLocationResponseCode,
         deleteLocationResponseCode: state.locationReducer.deleteLocationResponseCode,

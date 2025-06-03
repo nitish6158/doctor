@@ -41,17 +41,10 @@ export const AddQuestionerAction = data => {
       const response = await ApiHandler({ endPoint, method, reqParam });
       console.log('check ', response);
       if (response?.data?.status === 200) {
-        if (response.data?.data) {
-          dispatch({
-            type: QUESTIONS.ADD_QUESTIONS_SUCCESS,
-            payload: response.data,
-          });
-        } else {
-          dispatch({
-            type: QUESTIONS.ADD_QUESTIONS_FAIL,
-            payload: response.data,
-          });
-        }
+        dispatch({
+          type: QUESTIONS.ADD_QUESTIONS_SUCCESS,
+          payload: response.data,
+        });
       } else {
         dispatch({ type: QUESTIONS.ADD_QUESTIONS_FAIL, payload: response.data });
       }

@@ -154,12 +154,22 @@ const ChatCallHistoryScreen = (props) => {
         </Text>
     </TouchableOpacity>
 </View>
-                    <FlatList
+                    {/* <FlatList
                         data={activeTab === 'Chat' ? chatData : callData}
                         renderItem={activeTab === 'Chat' ? renderChatItem : renderCallItem}
                         keyExtractor={(item) => item.id}
                         contentContainerStyle={{alignItems:'center'}}
-                    />
+                    /> */}
+
+                     <View style={ChatCallStyles.NoDataFoundContainer}>
+                                                    {!props.loading &&
+                                                        <Image
+                                                            source={Images.nodatafound}
+                                                            style={ChatCallStyles.NoDataFound}
+                                                        />
+                                                    }
+                                                </View>
+                    
                 </FloatingBackgroundCard>
             </View>
         </ImageBackground>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Modal, Image, } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Modal, Image, KeyboardAvoidingView } from 'react-native';
 import { Images, Colors, WindowWidth as wp, WindowHeight as hp, Fonts, ResponsiveFont } from '../../assets';
 import { ToastMsg } from '../Toast';
 import { AddressInput, CustomAmountInput, } from '../input';
@@ -25,37 +25,42 @@ export const AddBalanceModal = ({
             presentationStyle="overFullScreen"
             statusBarTranslucent={true}
         >
-            <View style={styles.overlay}>
+            <KeyboardAvoidingView
+                style={{ flex: 1 }}
+                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            >
+                <View style={styles.overlay}>
 
-                <TouchableOpacity style={styles.closeButton} onPress={onClose}>
-                    <Image source={Images.icon_cross} style={styles.iconClose} />
-                </TouchableOpacity>
+                    <TouchableOpacity style={styles.closeButton} onPress={onClose}>
+                        <Image source={Images.icon_cross} style={styles.iconClose} />
+                    </TouchableOpacity>
 
-                <View style={styles.modal}>
-                    <Text style={styles.title}>{t('AddAmount')}</Text>
+                    <View style={styles.modal}>
+                        <Text style={styles.title}>{t('AddAmount')}</Text>
 
-                    <View style={styles.addressContainer4}>
-                        <CustomAmountInput
-                            heading={t('Amount')}
-                            placeholder={t('EnterAmount')}
-                            value={amount}
-                            onChangeText={setAmount}
-                            required={true}
-                            width='100%'
-                        />
-                        <ButtonComp
-                            onPress={onPressPaypal}
-                            btnStyle={{ backgroundColor: '#0f4fa3', marginVertical: 16 }}
-                            text={t('PayWithPayPal')}
-                            isLoading={isLoading}
-                            disabled={!amount || isLoading}
+                        <View style={styles.addressContainer4}>
+                            <CustomAmountInput
+                                heading={t('Amount')}
+                                placeholder={t('EnterAmount')}
+                                value={amount}
+                                onChangeText={setAmount}
+                                required={true}
+                                width='100%'
+                            />
+                            <ButtonComp
+                                onPress={onPressPaypal}
+                                btnStyle={{ backgroundColor: '#0f4fa3', marginVertical: 16 }}
+                                text={t('PayWithPayPal')}
+                                isLoading={isLoading}
+                                disabled={!amount || isLoading}
 
-                        />
+                            />
+                        </View>
+
+
                     </View>
-
-
                 </View>
-            </View>
+            </KeyboardAvoidingView>
         </Modal>
     );
 };

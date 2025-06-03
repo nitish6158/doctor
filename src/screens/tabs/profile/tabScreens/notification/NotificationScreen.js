@@ -142,13 +142,21 @@ const NotificationScreen = (props) => {
 
             <View style={NotificationStyles.bottomView}>
                 <FloatingBackgroundCard>
-                    <FlatList
+                    {/* <FlatList
                         data={flatListData}
                         renderItem={renderItem}
                         keyExtractor={(item, index) => item.id ? item.id : `header-${index}`}
                         contentContainerStyle={NotificationStyles.listContainer}
                         showsVerticalScrollIndicator={false}
-                    />
+                    /> */}
+                    <View style={NotificationStyles.NoDataFoundContainer}>
+                        {!props.loading &&
+                            <Image
+                                source={Images.nodatafound}
+                                style={NotificationStyles.NoDataFound}
+                            />
+                        }
+                    </View>
                 </FloatingBackgroundCard>
             </View>
         </ImageBackground>

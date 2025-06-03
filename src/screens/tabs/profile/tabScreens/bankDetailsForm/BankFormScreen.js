@@ -196,7 +196,13 @@ const BankFormScreen = (props) => {
 
 
     const handleSuccessCase = async () => {
-        await props.UpdateUserInfo(props.userId);
+
+          const req = {
+                    doctorId: props?.userId,
+                    doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+                }
+                await props.UpdateUserInfo(req);
+
         props.navigation.navigate('BottomTabNavigator');
     }
 

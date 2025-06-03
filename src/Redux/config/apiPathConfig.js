@@ -20,7 +20,7 @@ export const END_POINT = {
   getContractUrl: userId => `/doctor/download_contract?doctorId=${userId}&type=${"DOCTOR"}`,
   // uploadContract: '/doctor/upload_contract_file',
   sendContract: data => `/doctor/send_contract?doctorId=${data.doctorId}&contract=${data.contractURL}&type=${data.type}`,
-  getDoctorDetail: Id => `/doctor/doctorDetailsById?doctorId=${Id}`,
+  getDoctorDetail: data => `/doctor/doctorDetailsById?doctorId=${data.doctorId}&doctorStaffId=${data.doctorStaffId}`,
   getClinics: doctorId => `/doctor/findAllClinicByDoctorId?doctorId=${doctorId}`,
   addAvailability: '/doctor/add_Availability',
   getAvailability: '/doctor/viewAllDoctorAvailability',
