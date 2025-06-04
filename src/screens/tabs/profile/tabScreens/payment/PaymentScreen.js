@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   View,
   Text,
@@ -21,10 +21,11 @@ import { TransactionItem } from './TransactionItem';
 import WebView from 'react-native-webview';
 import queryString from 'query-string';
 import paypalApi from './paypalApi';
-import { AddBalanceModal } from '../../../../../components/modal';
+import { AddBalanceModal, Loader } from '../../../../../components/modal';
 import ButtonComp from './ButtonComp';
 import { connect } from 'react-redux';
 import { AddPaymentAction, GetPaymentAction } from '../../../../../Redux/actions/PaymentActions';
+import { UpdateUserInfo } from '../../../../../Redux/actions';
 const SuccessModal = ({ visible, onClose }) => (
   <Modal transparent visible={visible} animationType="fade">
     <View style={styles.modalOverlay}>
@@ -128,7 +129,7 @@ const PaymentScreen = props => {
       if (approveLink) setPaypalUrl(approveLink.href);
     } catch (error) {
       let errorMessage = '[PaymentScreen] PayPal error occurred';
-      
+
       if (error?.response?.data) {
         console.log(errorMessage, error.response.data);
       } else if (error?.message) {
@@ -136,9 +137,9 @@ const PaymentScreen = props => {
       } else {
         console.log(errorMessage, error);
       }
-    
+
       alert("Something went wrong while initiating PayPal payment. Please try again.");
-    
+
       setLoading(false);
     }
   };
@@ -198,7 +199,7 @@ const PaymentScreen = props => {
         amount: amount,
         userType: 'DOCTOR',
       });
-      
+
       setSuccessModalVisible(true);
 
       // Refresh balance and transactions after success
@@ -226,17 +227,25 @@ const PaymentScreen = props => {
     setPaypalUrl(null);
     setAccessToken(null);
   };
+  const updateUserData = useCallback(async () => {
+    const req = {
+      doctorId: props?.userId,
+      doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+    }
+    await props.UpdateUserInfo(req);
+  }, [props.userId, props.UpdateUserInfo]);
+
   const fetchBalance = async () => {
     console.log('[PaymentScreen] Fetching current balance...');
     // Replace with your API call
     try {
-      // const res = await api.getBalance();
-      // setBalance(res.balance);
-      setBalance(100.4); // Dummy for now
+      await updateUserData();
     } catch (err) {
       console.error('[PaymentScreen] Error fetching balance:', err);
     }
   };
+
+
 
   const fetchTransactions = async () => {
     console.log('[PaymentScreen] Fetching transactions...');
@@ -355,7 +364,7 @@ const PaymentScreen = props => {
                   style={PaymentStyles.walletIcon}
                 />
                 <View>
-                  <Text style={PaymentStyles.balanceText}>$ 100.4</Text>
+                  <Text style={PaymentStyles.balanceText}>$ {props?.userData?.walletBalance}</Text>
                   <Text style={PaymentStyles.balanceLabel}>
                     {t('AvailableBalance')}
                   </Text>
@@ -414,6 +423,9 @@ const PaymentScreen = props => {
           onClose={() => setFailureModalVisible(false)}
         />
         {isLoading && <LoadingOverlay />}
+        <Loader
+          visible={props.updateLoading}
+        />
 
       </ImageBackground>
     </SafeAreaView>
@@ -471,15 +483,19 @@ const styles = StyleSheet.create({
 const mapStateToProps = state => {
   return {
     userId: state.authReducer.userId,
+    userData: state.authReducer.userData,
+    updateLoading: state.authReducer.updateLoading,
     addPaymentResponseCode: state.paymentReducer.addPaymentResponseCode,
     getPaymentResponseCode: state.paymentReducer.getPaymentResponseCode,
     getPaymentData: state.paymentReducer.getPaymentData,
+
   };
 };
 
 const mapDispatchToProps = {
   AddPaymentAction,
   GetPaymentAction,
+  UpdateUserInfo,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(PaymentScreen);
 

@@ -193,6 +193,7 @@ const authReducer = (state = initialState, action) => {
       return Object.assign({}, state, {
         loginStatus: false,
         isVerified: null,
+        updateLoading: false,
         status: null,
         responseCode: null,
         responseCodeLogin: null,
