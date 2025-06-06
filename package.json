@@ -84,5 +84,10 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "react-native": {
+    "hermes-engine": {
+      "buildFromSource": true
+    }
   }
 }

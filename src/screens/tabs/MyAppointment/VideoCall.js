@@ -116,10 +116,10 @@ const VideoCall = props => {
     return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
   };
   const destroy = async () => {
-    const data = {
-      time: timerRef.current,
-    };
-    await props.RemainigTime(data);
+    // const data = {
+    //   time: timerRef.current,
+    // };
+    // await props.RemainigTime(data);
     props.navigation.goBack();
   };
   const sessionEventHandlers = {
