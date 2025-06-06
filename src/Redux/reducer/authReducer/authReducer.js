@@ -70,6 +70,7 @@ const authReducer = (state = initialState, action) => {
 
     case AUTH.UPDATE_CLINIC_ID:
       return Object.assign({}, state, {
+        ...state,
         selectedClinicId: action.payload.id,
         selectedClinicName: action.payload.clinicName,
         globalClinic:action.payload,
@@ -330,6 +331,8 @@ const authReducer = (state = initialState, action) => {
       return Object.assign({}, state, {
         responseCodeLogin: null,
         errMsg: null,
+        loading: false,
+
       });
 
     case AUTH.CLEAR_RESPONSE_STATUS:

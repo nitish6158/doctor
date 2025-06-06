@@ -13,7 +13,6 @@ import { validateEmail, validatePassword } from '../../../utility/Validator';
 import * as Keychain from 'react-native-keychain';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { firebapushnotification } from '../../../components/firebase/FirebasePushNotification';
-// import { LoginAction, ClearErrorStatus } from '../../../Redux/actions/auth';
 import {
     LoginAction,
     ClearErrorStatus,
@@ -157,7 +156,7 @@ const LoginScreen = (props) => {
                 ToastMsg(props.errMsg, 'bottom')
             }
         }
-        if (props.errMsg !== null) {
+        if (props?.errMsg !== null && props.responseCode ) {
             ClearReducer();
         }
     }, [props.responseCode])

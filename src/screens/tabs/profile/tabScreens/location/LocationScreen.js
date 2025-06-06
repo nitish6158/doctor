@@ -21,7 +21,7 @@ import { FloatingBackgroundCard, ListingCard } from '../../../../../components/c
 import { CustomButton } from '../../../../../components/button';
 import { useTransition } from 'react';
 import { AddLocationModal, AvailabilityModal, DeleteLocationModal, Loader } from '../../../../../components/modal';
-import { AddLocationAction, ClearErrorStatus, GetLocationAction, UpdateUserInfo } from '../../../../../Redux/actions';
+import { AddLocationAction,  GetLocationAction, UpdateUserInfo } from '../../../../../Redux/actions';
 import { connect } from 'react-redux';
 import { ToastMsg } from '../../../../../components/Toast';
 import { ClearLocationStatus, DeleteLocationAction } from '../../../../../Redux/actions/LocationAction';

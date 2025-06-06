@@ -35,6 +35,7 @@ export const LoginAction = data => {
       const response = await ApiHandler({ endPoint, method, reqParam });
       if (response?.data?.status === 200) {
         if (response?.data?.data) {
+          console.log(response?.data?.data)
           dispatch({
             type: AUTH.LOGIN_SUCCESS,
             payload: response.data,
@@ -67,6 +68,8 @@ export const UpdateUserInfo = data => {
       const response = await ApiHandler({ endPoint, method, reqParam });
       if (response?.data?.status === 200) {
         if (response?.data?.data) {
+                    console.log(response?.data?.data)
+
           dispatch({
             type: AUTH.UPDATE_ACCOUNT_SUCCESS,
             payload: response.data,

@@ -1,17 +1,25 @@
-import React, { useState } from 'react';
-import { Image, View, TouchableOpacity, Alert, StyleSheet, Platform } from 'react-native';
-import { ToastMsg } from '../../components/Toast';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import React, {useState} from 'react';
+import {
+  Image,
+  View,
+  TouchableOpacity,
+  Alert,
+  StyleSheet,
+  Platform,
+} from 'react-native';
+import {ToastMsg} from '../../components/Toast';
+import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import HomeScreen from '../../screens/tabs/home/HomeScreen';
 import MyAppointment from '../../screens/tabs/MyAppointment/MyAppointment';
 import AgendaScreen from '../../screens/tabs/agenda/AgendaScreen';
 import MatchingScreen from '../../screens/tabs/matching/MatchingScreen';
 import ProfileScreen from '../../screens/tabs/profile/ProfileScreen';
-import { useSelector } from 'react-redux';
-import { BottomtabStyles } from './BottomtabStyles';
-import { Colors, Images } from '../../assets';
-import { WindowWidth as wp } from '../../assets';
-import { SuccessFailModal } from '../../components/modal';
+import {useSelector} from 'react-redux';
+import {BottomtabStyles} from './BottomtabStyles';
+import {Colors, Images} from '../../assets';
+import {WindowWidth as wp} from '../../assets';
+import {SuccessFailModal} from '../../components/modal';
+import {useTranslation} from '../../components/customhooks';
 const Tab = createBottomTabNavigator();
 const tabIcons = {
   HomeScreen: {
@@ -35,32 +43,43 @@ const tabIcons = {
     inactive: Images.icon_profile_disable,
   },
 };
-const TabBarIcon = ({ routeName, focused }) => (
+const TabBarIcon = ({routeName, focused}) => (
   <Image
     source={focused ? tabIcons[routeName].active : tabIcons[routeName].inactive}
-    style={{ width: 42, height: 42, resizeMode: 'contain' }}
+    style={{width: 42, height: 42, resizeMode: 'contain'}}
   />
 );
-const BottomTabNavigator = ({ navigation }) => {
+const BottomTabNavigator = ({navigation}) => {
+  const t = useTranslation();
+
   const {
     isVerified,
     individual,
     selectedClinicId,
-    selectedClinicName
-  } = useSelector((state) => state.authReducer);
-  const allowAccess = () => {
-    // if (!individual) return true;
-    // return isVerified === 1;
+    selectedClinicName,
+    userData,
+  } = useSelector(state => state.authReducer);
+  const allowAccess = name => {
+    console.log('doctorStaffResponse', userData?.doctorStaffResponse, name);
 
-    if (selectedClinicId == 0 && isVerified !== 1) return false;
-    if (selectedClinicId !== 0 && !individual) return true;
-    return true;
-
+    if (userData?.doctorStaff) {
+      const accessMap = {
+        MyAppointment: 'appointments',
+        AgendaScreen: 'agenda',
+        MatchingScreen: 'matching',
+      };
+      const key = accessMap[name];
+      return userData?.doctorStaffResponse?.[key] !== false;
+    } else {
+      if (selectedClinicId == 0 && isVerified !== 1) return false;
+      if (selectedClinicId !== 0 && !individual) return true;
+      return true;
+    }
   };
-  const protectedRoutes = ['MyAppointment', 'AgendaScreen', 'MatchingScreen',];
+  const protectedRoutes = ['MyAppointment', 'AgendaScreen', 'MatchingScreen'];
   const [modalVisible, setModalVisible] = useState(false);
   const [modalMessage, setModalMessage] = useState('');
-  const showToastModal = (msg) => {
+  const showToastModal = msg => {
     setModalMessage(msg);
     setModalVisible(true);
   };
@@ -68,31 +87,34 @@ const BottomTabNavigator = ({ navigation }) => {
   return (
     <>
       <Tab.Navigator
-        screenOptions={({ route }) => ({
+        screenOptions={({route}) => ({
           headerShown: false,
           tabBarShowLabel: false,
           tabBarHideOnKeyboard: true,
-          tabBarIcon: ({ focused }) => (
+          tabBarIcon: ({focused}) => (
             <TabBarIcon routeName={route.name} focused={focused} />
           ),
-          tabBarButton: (props) => {
+          tabBarButton: props => {
             const isProtected = protectedRoutes.includes(route.name);
             return (
               <TouchableOpacity
                 {...props}
                 activeOpacity={0.8}
                 onPress={() => {
-                  if (isProtected && !allowAccess()) {
+                  if (isProtected && !allowAccess(route.name)) {
                     // ToastMsg(
                     //   'Access Denied, Your Profile is under review', 'bottom',
                     //   'bottom'
                     // );
-                    console.log("NO")
                     // showToastModal(
                     //   'Access Denied, Your Profile is under review'
                     // );
-                     Alert.alert('Access Denied, Your Profile is under review')
-                    
+                    if (userData?.doctorStaff) {
+                      Alert.alert(t('tabAccessRestricted'));
+                    } else {
+                      Alert.alert(t('accessDeniedProfileUnderReview'));
+                    }
+
                     return;
                   }
                   props.onPress();
@@ -102,14 +124,13 @@ const BottomTabNavigator = ({ navigation }) => {
             );
           },
           tabBarStyle: styles.tabBar,
-        })}
-      >
+        })}>
         <Tab.Screen name="HomeScreen" component={HomeScreen} />
         <Tab.Screen name="MyAppointment" component={MyAppointment} />
         <Tab.Screen
           name="AgendaScreen"
           component={AgendaScreen}
-          options={{ unmountOnBlur: true }}
+          options={{unmountOnBlur: true}}
         />
         <Tab.Screen name="MatchingScreen" component={MatchingScreen} />
         <Tab.Screen name="ProfileScreen" component={ProfileScreen} />
@@ -124,14 +145,13 @@ const BottomTabNavigator = ({ navigation }) => {
 };
 const styles = StyleSheet.create({
   tabBar: {
-    width: wp * 90 / 100,
+    width: (wp * 90) / 100,
     alignSelf: 'center',
     borderWidth: 1,
     borderColor: Colors.blue,
     backgroundColor: '#fff',
     borderRadius: 25,
     bottom: 5,
-    
   },
   tabButton: {
     flex: 1,

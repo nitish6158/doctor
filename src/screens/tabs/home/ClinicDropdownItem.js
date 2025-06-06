@@ -8,25 +8,16 @@ import { HomeStyles } from './HomeStyles';
 const ClinicDropdownItem = ({
   item,
   selectedClinicId,
-  setSelectedClinicId,
-  setSelectedClinicName,
-  setMenuVisible,
-  setGlobalClinicId,
+  onSelectClinic ,
 }) => {
   if (item?.id === selectedClinicId) {
     return null;
   }
 
-  const handlePress = () => {
-    setSelectedClinicId(item?.id);
-    setSelectedClinicName(item?.clinicName);
-    setMenuVisible(false);
-    setGlobalClinicId(item);
-  };
 
   return (
     <TouchableOpacity
-      onPress={handlePress}
+      onPress={() => onSelectClinic(item)}
       style={{
         borderColor: Colors.light_blue,
         paddingHorizontal: "4.5%",

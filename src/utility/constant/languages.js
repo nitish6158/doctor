@@ -848,7 +848,7 @@ export const Languages = {
   WaitForContractUpload: {
     EN: 'Please wait while the contract is being uploaded by the admin.',
     AR: 'يرجى الانتظار بينما يتم تحميل العقد من قبل المسؤول.',
-    FN: "Veuillez patienter pendant que le contrat est téléchargé par l’administrateur.",
+    FN: 'Veuillez patienter pendant que le contrat est téléchargé par l’administrateur.',
   },
   ApplicationRejected: {
     EN: 'Your Application Has Been Rejected',
@@ -954,7 +954,7 @@ export const Languages = {
     EN: 'Add Amount',
     AR: 'إضافة المبلغ',
     FN: 'Ajouter un montant',
-  },  
+  },
   Amount: {
     EN: 'Amount',
     AR: 'المبلغ',
@@ -974,13 +974,13 @@ export const Languages = {
     EN: 'Grant all permissions to this user?',
     AR: 'منح جميع الصلاحيات لهذا المستخدم؟',
     FN: 'Accorder toutes les autorisations à cet utilisateur ?',
-  }, 
+  },
   OK: {
     EN: 'OK',
     AR: 'حسنًا',
     FN: 'OK',
   },
-  
+
   Cancel: {
     EN: 'Cancel',
     AR: 'إلغاء',
@@ -991,13 +991,13 @@ export const Languages = {
     AR: 'تمت إضافة الصلاحية',
     FN: 'Accès ajouté',
   },
-  
+
   AccessUpdated: {
     EN: 'Access Updated',
     AR: 'تم تحديث الصلاحية',
     FN: 'Accès mis à jour',
   },
-  
+
   LocationUpdated: {
     EN: 'Location Updated',
     AR: 'تم تحديث الموقع',
@@ -1805,45 +1805,45 @@ export const Languages = {
     FN: 'Numéro Siren',
   },
   EnterQuestionAndOptions: {
-    EN: "Please enter a question and at least 2 options.",
-    AR: "يرجى إدخال سؤال وخيارين على الأقل.",
-    FN: "Veuillez saisir une question et au moins deux options.",
+    EN: 'Please enter a question and at least 2 options.',
+    AR: 'يرجى إدخال سؤال وخيارين على الأقل.',
+    FN: 'Veuillez saisir une question et au moins deux options.',
   },
   ConfirmDelete: {
-    EN: "Confirm Delete",
-    AR: "تأكيد الحذف",
-    FN: "Confirmer la suppression",
+    EN: 'Confirm Delete',
+    AR: 'تأكيد الحذف',
+    FN: 'Confirmer la suppression',
   },
   DeleteQuestionConfirmation: {
-    EN: "Are you sure you want to delete this question?",
-    AR: "هل أنت متأكد أنك تريد حذف هذا السؤال؟",
-    FN: "Êtes-vous sûr de vouloir supprimer cette question ?",
+    EN: 'Are you sure you want to delete this question?',
+    AR: 'هل أنت متأكد أنك تريد حذف هذا السؤال؟',
+    FN: 'Êtes-vous sûr de vouloir supprimer cette question ?',
   },
   MyQuestions: {
-    EN: "My Questions",
-    AR: "أسئلتي",
-    FN: "Mes questions",
+    EN: 'My Questions',
+    AR: 'أسئلتي',
+    FN: 'Mes questions',
   },
   AddNewQuestion: {
-    EN: "Add New Question",
-    AR: "أضف سؤالًا جديدًا",
-    FN: "Ajouter une nouvelle question",
+    EN: 'Add New Question',
+    AR: 'أضف سؤالًا جديدًا',
+    FN: 'Ajouter une nouvelle question',
   },
 
   QuestionUpdated: {
-    EN: "Question Updated",
-    AR: "تم تحديث السؤال",
-    FN: "Question mise à jour",
+    EN: 'Question Updated',
+    AR: 'تم تحديث السؤال',
+    FN: 'Question mise à jour',
   },
   QuestionDeleted: {
-    EN: "Question Deleted",
-    AR: "تم حذف السؤال",
-    FN: "Question supprimée",
+    EN: 'Question Deleted',
+    AR: 'تم حذف السؤال',
+    FN: 'Question supprimée',
   },
   QuestionAdded: {
-    EN: "Question Added",
-    AR: "تمت إضافة السؤال",
-    FN: "Question ajoutée",
+    EN: 'Question Added',
+    AR: 'تمت إضافة السؤال',
+    FN: 'Question ajoutée',
   },
   EnterSirenNo: {
     EN: 'Enter Siren No',
@@ -2093,7 +2093,7 @@ export const Languages = {
   CancellationReason: {
     EN: 'Cancellation Reason',
     AR: 'سبب الإلغاء',
-    FN: 'Raison de l\'annulation',
+    FN: "Raison de l'annulation",
   },
   timeOut: {
     en: 'Time Out!',
@@ -2106,80 +2106,92 @@ export const Languages = {
     fr: 'Rejoindre à nouveau',
   },
   MyPayment: {
-    EN: "My Payment",
-    AR: "مدفوعاتي",
-    FN: "Mon paiement",
+    EN: 'My Payment',
+    AR: 'مدفوعاتي',
+    FN: 'Mon paiement',
   },
   My: {
-    EN: "My",
-    AR: "خاصتي",
-    FN: "Mon",
+    EN: 'My',
+    AR: 'خاصتي',
+    FN: 'Mon',
   },
 
-Clinic: {
-  EN: "Clinic",
-  AR: "عيادة",
-  FN: "Clinique",
-},
-AvailableBalance: {
-  EN: "Available Balance",
-  AR: "الرصيد المتاح",
-  FN: "Solde disponible",
-},
-AddBalance: {
-  EN: "Add Balance",
-  AR: "إضافة رصيد",
-  FN: "Ajouter du solde",
-},
-MyTransaction: {
-  EN: "My Transaction",
-  AR: "معاملتي",
-  FN: "Ma transaction",
-},
-rememberMe: {
-  EN: 'Remember Me',
-  AR: 'تذكرني',
-  FN: 'Se souvenir de moi',
-},
-noUpcomingAppointments: {
-  en: 'No Upcoming Appointments',
-  ar: 'لا توجد مواعيد قادمة',
-  fr: 'Aucun rendez-vous à venir',
-},
-noCompletedAppointments: {
-  en: 'You Haven\'t Completed Appointments Yet',
-  ar: 'لم تقم بإكمال أي مواعيد حتى الآن',
-  fr: 'Vous n\'avez pas encore terminé de rendez-vous',
-},
-noExpiredAppointments: {
-  en: 'No Expired Appointments',
-  ar: 'لا توجد مواعيد منتهية',
-  fr: 'Aucun rendez-vous expiré',
-},
-noCancelledAppointments: {
-  en: 'No Cancelled Appointments',
-  ar: 'لا توجد مواعيد ملغاة',
-  fr: 'Aucun rendez-vous annulé',
-},
   Clinic: {
-    EN: "Clinic",
-    AR: "عيادة",
-    FN: "Clinique",
+    EN: 'Clinic',
+    AR: 'عيادة',
+    FN: 'Clinique',
   },
   AvailableBalance: {
-    EN: "Available Balance",
-    AR: "الرصيد المتاح",
-    FN: "Solde disponible",
+    EN: 'Available Balance',
+    AR: 'الرصيد المتاح',
+    FN: 'Solde disponible',
   },
   AddBalance: {
-    EN: "Add Balance",
-    AR: "إضافة رصيد",
-    FN: "Ajouter du solde",
+    EN: 'Add Balance',
+    AR: 'إضافة رصيد',
+    FN: 'Ajouter du solde',
   },
   MyTransaction: {
-    EN: "My Transaction",
-    AR: "معاملتي",
-    FN: "Ma transaction",
+    EN: 'My Transaction',
+    AR: 'معاملتي',
+    FN: 'Ma transaction',
+  },
+  rememberMe: {
+    EN: 'Remember Me',
+    AR: 'تذكرني',
+    FN: 'Se souvenir de moi',
+  },
+  noUpcomingAppointments: {
+    en: 'No Upcoming Appointments',
+    ar: 'لا توجد مواعيد قادمة',
+    fr: 'Aucun rendez-vous à venir',
+  },
+  noCompletedAppointments: {
+    en: "You Haven't Completed Appointments Yet",
+    ar: 'لم تقم بإكمال أي مواعيد حتى الآن',
+    fr: "Vous n'avez pas encore terminé de rendez-vous",
+  },
+  noExpiredAppointments: {
+    en: 'No Expired Appointments',
+    ar: 'لا توجد مواعيد منتهية',
+    fr: 'Aucun rendez-vous expiré',
+  },
+  noCancelledAppointments: {
+    en: 'No Cancelled Appointments',
+    ar: 'لا توجد مواعيد ملغاة',
+    fr: 'Aucun rendez-vous annulé',
+  },
+  Clinic: {
+    EN: 'Clinic',
+    AR: 'عيادة',
+    FN: 'Clinique',
+  },
+accessDeniedProfileUnderReview: {
+  EN: 'Access Denied: Profile under review',
+  AR: 'تم رفض الوصول: الملف قيد المراجعة',
+  FN: "Accès refusé : profil en cours d'examen",
+},
+tabAccessRestricted: {
+  EN: 'Access Denied: No permission for this tab',
+  AR: 'تم رفض الوصول: لا إذن لهذا التبويب',
+  FN: "Accès refusé : aucun accès à cet onglet",
+},
+
+
+  AvailableBalance: {
+    EN: 'Available Balance',
+    AR: 'الرصيد المتاح',
+    FN: 'Solde disponible',
+  },
+  AddBalance: {
+    EN: 'Add Balance',
+    AR: 'إضافة رصيد',
+    FN: 'Ajouter du solde',
+  },
+  MyTransaction: {
+    EN: 'My Transaction',
+    AR: 'معاملتي',
+    FN: 'Ma transaction',
   },
   rememberMe: {
     EN: 'Remember Me',
@@ -2270,6 +2282,4 @@ noCancelledAppointments: {
     AR: 'المكالمة',
     FN: 'Appel',
   },
-
-
 };
