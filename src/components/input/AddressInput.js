@@ -48,19 +48,22 @@ export const AddressInput = ({
 
         <TextInput
           // style={[styles.input, { height }]}
+         
+          placeholder={placeholder}
+          value={value}
+          onChangeText={onChangeText}
+          onContentSizeChange={(e) =>
+            setHeight(e.nativeEvent.contentSize.height)
+          }    
           style={[
             styles.input,
             {
               textAlign: I18nManager.isRTL ? 'right' : 'left',
-              writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr', // 👈 This is the key!
+              writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr', 
             },
             { height }
-          ]}
-          placeholder={placeholder}
-          value={value}
-          onChangeText={onChangeText}
-          onContentSizeChange={(event) => setHeight(event.nativeEvent.contentSize.height + 10)}
-          placeholderTextColor={Colors.placeholder_color}
+          ]}   
+             placeholderTextColor={Colors.placeholder_color}
           multiline
           autoCapitalize={autocapitalize}
           onFocus={() => setIsFocused(true)}
@@ -82,10 +85,11 @@ const styles = StyleSheet.create({
     borderRightWidth: 1,
     borderBottomWidth: 1,
   },
-  input: {
+    input: {
     fontSize: ResponsiveFont(14),
     fontFamily: Fonts.Regular,
     color: Colors.black,
+    padding:8
   },
   heading: {
     fontFamily: Fonts.Bold,
