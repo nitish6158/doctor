@@ -16,6 +16,7 @@ export const Colors = {
   borderColor: '#B3D4F5',
   borderColor2: '#C6D3E7',
   blue: '#0099FF',
+  hideBlue: '#0099FFCC',
   light_blue: '#39AEFA',
   light_blue2: '#E1F3FF',
   lightblue3: '#C2E7FF',

@@ -13,16 +13,20 @@ export const MatchingDetailModal = ({ visible, onClose,mobileNumber,email }) => 
 
   return (
     <Modal
-      animationType="slide"
       transparent
       visible={visible}
-      onRequestClose={onClose}
       presentationStyle="overFullScreen"
       statusBarTranslucent={true}
+
+      animationType='fade'
+      onRequestClose={() => {}} // disables back button
+      hardwareAccelerated={true}
+      onDismiss={() => {}}
+      supportedOrientations={['portrait']}
     >
       <View style={styles.overlay}>
 
-        <TouchableOpacity style={styles.closeButton} onPress={onClose}>
+        <TouchableOpacity style={styles.closeButton} >
           <Image source={Images.icon_cross} style={styles.iconClose} />
         </TouchableOpacity>
 

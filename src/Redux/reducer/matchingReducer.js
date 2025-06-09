@@ -5,11 +5,13 @@ const initialState = {
   responseCode: null,
   responseCode2: null,
   responseCode3:null,
+  responseCodePlan:null,
   loading: false,
   data: null,
   addMatchingData: null,
   getJobData: null,
   myMatchingData:null,
+  planData:null,
 }
 
 const matchingReducer = (state = initialState, action) => {
@@ -77,12 +79,33 @@ const matchingReducer = (state = initialState, action) => {
         loading: false,
         myMatchingData: null,
       });
+      case MATCHING.GET_PLAN_REQUEST:
+        return Object.assign({}, state, {
+          responseCodePlan: null,
+          errMsg: null,
+          loading: true,
+          planData: null,
+        });
+      case MATCHING.GET_PLAN_SUCCESS:
+        return Object.assign({}, state, {
+          responseCodePlan: action?.payload?.status,
+          errMsg: action?.payload?.message,
+          loading: false,
+          planData: action?.payload?.data,
+        });
+      case MATCHING.GET_PLAN_FAIL:
+        return Object.assign({}, state, {
+          responseCodePlan: action?.payload?.status,
+          errMsg: action?.payload?.message,
+          loading: false,
+          planData: null,
+        });
     case MATCHING.CLEAR_RESPONSE_STATUS:
       return Object.assign({}, state, {
         errMsg: null,
         responseCode2:null,
         responseCode3:null,
-
+        responseCodePlan:null,
       });
 
     case MATCHING.CLEAR_REDUCER:
@@ -96,6 +119,7 @@ const matchingReducer = (state = initialState, action) => {
         getJobData: null,
         myMatchingData:null,
         responseCode3:null,
+        responseCodePlan:null,
 
       })
 

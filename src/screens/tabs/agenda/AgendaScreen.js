@@ -156,7 +156,7 @@ const MyAgenda = (props) => {
       repeatForWeek: isRepeat === 3 ? 1 : 0,
       dateArray,
       timeSlots,
-      createdByClinic: clinic.id !== 0 ? 2 : 0,
+      createdByClinic: clinic.id !== 0 ? 1 : 0,
     };
     console.log(req)
     await props.AddAvailabilityAction(req);

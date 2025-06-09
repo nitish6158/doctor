@@ -51,7 +51,8 @@ import {
     getMyMatchingAction,
     ClearStatusMatching,
     ClearMatchingReducer,
-    UpdateIsJobAddedAction
+    UpdateIsJobAddedAction,
+    getAllPlans
 } from "./MatchingAction";
 import {
     AddLocationAction,
@@ -107,6 +108,7 @@ export {
     GetAllRatingAction,
     ImageAction,
     UpdateIsJobAddedAction,
+    getAllPlans,
     AppointmentData,
     SendIndividualRequest,
     ClearStatusOfRequestIndividual,
