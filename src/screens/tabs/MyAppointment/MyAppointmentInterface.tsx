@@ -35,7 +35,7 @@ export interface renderItemInterface {
     status: string;
     date: any;
     id: string;
-
+doctorJoin:any;
     doctor: string;
 
     bookindid: string;

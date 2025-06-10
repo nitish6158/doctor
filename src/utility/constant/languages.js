@@ -2282,4 +2282,9 @@ tabAccessRestricted: {
     AR: 'المكالمة',
     FN: 'Appel',
   },
+  Complete: {
+  EN: 'Complete',
+  AR: 'اكتمال',
+  FN: 'Terminer',
+},
 };

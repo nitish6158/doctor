@@ -143,26 +143,17 @@ export const JoinSubmit = reqParam => {
     try {
       const response = await ApiHandler({endPoint, method, reqParam});
       console.log('check ', response);
-      if (response?.data?.status === 200) {
-        if (response.data?.data) {
-          dispatch({
-            type: APPOINTMENT.JOIN_APPOINTMENT_SUCCESS,
-            payload: response,
-          });
-         
-        } else {
-          dispatch({
-            type: APPOINTMENT.JOIN_APPOINTMENT_FAIL,
-            payload: response.data,
-          });
-          Alert.alert('Error', response.data?.message);
-        }
+      if (response?.data?.status == 200) {
+        dispatch({
+          type: APPOINTMENT.JOIN_APPOINTMENT_SUCCESS,
+          payload: response?.data,
+        });
       } else {
         dispatch({
           type: APPOINTMENT.JOIN_APPOINTMENT_FAIL,
           payload: response.data,
         });
-        Alert.alert('Error', response.data?.message);
+        Alert.alert('Errorrrrr', response.data?.message);
       }
     } catch (err) {
       if (err.response?.status === 401) {
@@ -194,8 +185,6 @@ export const AppointmentStatusChange = reqParam => {
           type: APPOINTMENT.STATUS_APPOINTMENT_SUCCESS,
           payload: response.data?.message,
         });
-      
-
       } else {
         dispatch({
           type: APPOINTMENT.STATUS_APPOINTMENT_FAIL,

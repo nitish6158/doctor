@@ -89,6 +89,8 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
   const [refreshing, setRefreshing] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState<number>(tabs[0].status);
   const [mediamodal, setmediamodal] = useState(false);
+  const [appointmentdata, setAppointmentdata] = useState<any>(null);
+
   const [itemid, setItemid] = useState('');
   const [data, setData] = useState({
     clinicId: 0,
@@ -214,9 +216,11 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
             <View style={styles.flexdrctnRow}>
               <Text style={styles.time}>
                 {format(Date.now(), 'yyyy-MM-dd') == item.appointmentDate
-                  ? 'Today | '+item.appointmentStartingTime
+                  ? 'Today | ' 
                   : item.appointmentDate}
-                | {item.appointmentStartingTime}
+                {moment(item?.appointmentStartingTime, 'HH:mm:ss').format(
+                  'HH:mm',
+                )}
               </Text>
               <Text style={styles.time}> {item.appointmentTime}</Text>
             </View>
@@ -239,7 +243,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
           <>
             {joinButtonVisible ? (
               <>
-                {item.join === false ? (
+                {item.doctorJoin === false ? (
                   <>
                     {joinButtonDisable ? (
                       <View style={styles.join}>
@@ -279,18 +283,30 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                     )}
                   </>
                 ) : (
-                  <TouchableOpacity
-                    onPress={() => {
-                      const session = {
-                        sessionIdTokBox: SESSION_ID,
-                        tokBoxTokenPublisher: TOKEN,
-                        sessionRemainingTime: null,
-                      };
-                      props.navigation.navigate('VideoCall', session);
-                    }}
-                    style={styles.join}>
-                    <Text style={styles.rescheduleText}>{t('rejoin')}</Text>
-                  </TouchableOpacity>
+                  <>
+                    {joinButtonDisable ? (
+                      <TouchableOpacity
+                        onPress={() => {
+                           AppointmentStatus(item?.id, 2)
+                        }}
+                        style={styles.join}>
+                        <Text style={styles.rescheduleText}>{t('Complete')}</Text>
+                      </TouchableOpacity>
+                    ) : (
+                      <TouchableOpacity
+                        onPress={() => {
+                          const session = {
+                            sessionIdTokBox: SESSION_ID,
+                            tokBoxTokenPublisher: TOKEN,
+                            sessionRemainingTime: null,
+                          };
+                          props.navigation.navigate('VideoCall', session);
+                        }}
+                        style={styles.join}>
+                        <Text style={styles.rescheduleText}>{t('rejoin')}</Text>
+                      </TouchableOpacity>
+                    )}
+                  </>
                 )}
               </>
             ) : (
@@ -518,9 +534,26 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
       pageIndex: 0,
       pageSize: 100,
       searchText: '',
-      direction: '',
-      filterByFieldName: '',
+      direction: 'desc',
+      filterByFieldName: 'id',
       status: selectedStatus,
+      doctorId: props.userId,
+      patientId: 0,
+      clinicId: 0,
+      type: '',
+    };
+
+    props.AppointmentData(data);
+    setRefreshing(false);
+  };
+  const RefreshControldetail = (status:any) => {
+    const data = {
+      pageIndex: 0,
+      pageSize: 100,
+      searchText: '',
+      direction: 'desc',
+      filterByFieldName: 'id',
+      status: status,
       doctorId: props.userId,
       patientId: 0,
       clinicId: 0,
@@ -572,34 +605,36 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
       props.AddPrescription(requiredata);
     }
   };
-  const onRefresh = useCallback(() => {
+  const onRefresh = useCallback((status:any) => {
     setRefreshing(true);
-    getAllAppointment();
+    RefreshControldetail(status);
   }, []);
   const JoinPatient = (userdata: any) => {
-    // const data = {
-    //   appointmentId: userdata.id,
-    //   fromTime: userdata.appointmentStartingTime,
-    //   toTime: userdata.appointmentEndingTime,
-    //   type: 'Join',
-    // };
-
-    // props.JoinSubmit(data);
-    const session = {
-      sessionIdTokBox: userdata?.sessionId,
-      tokBoxTokenPublisher: userdata?.token,
-      sessionRemainingTime: null,
+    const data = {
+      appointmentId: userdata.id,
+      fromTime: userdata.appointmentStartingTime,
+      toTime: userdata.appointmentEndingTime,
+      type: 'doctor',
     };
-    props.navigation.navigate('VideoCall', session);
+
+    props.JoinSubmit(data);
+    setAppointmentdata(userdata);
+    // const session = {
+    //   sessionIdTokBox: userdata?.sessionId,
+    //   tokBoxTokenPublisher: userdata?.token,
+    //   sessionRemainingTime: null,
+    // };
+    // props.navigation.navigate('VideoCall', session);
   };
   useEffect(() => {
     if (props.joinSubmitData?.status == 200) {
       const session = {
-        sessionIdTokBox: props.joinSubmitData?.data?.sessionId,
-        tokBoxTokenPublisher: props.joinSubmitData?.data?.token,
+        sessionIdTokBox: appointmentdata?.sessionId,
+        tokBoxTokenPublisher: appointmentdata?.token,
         sessionRemainingTime: null,
       };
       props.navigation.navigate('VideoCall', session);
+      setAppointmentdata(null);
     }
   }, [props.joinSubmitData]);
   return (
@@ -644,7 +679,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
             showsVerticalScrollIndicator={false}
             style={{marginBottom: verticalScale(50)}}
             refreshControl={
-              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+              <RefreshControl refreshing={refreshing} onRefresh={() => onRefresh(selectedStatus)} />
             }
             ListEmptyComponent={
               <View style={styles.emptyContainer}>
