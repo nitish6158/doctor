@@ -37,6 +37,7 @@ export const END_POINT = {
   addMatching: '/clinic/addMatching',
   myJobData: id => `/clinic/getMatchingByDoctorId?doctorId=${id}`,
   myMatchings: '/clinic/getAllClinicJobPost',
+  getAllSubscription: '/admin/getAllSubscription',
   //location api's
   addLocation: '/doctor/location/add',
   addPrescription: '/doctor/addPrescription',
@@ -60,5 +61,7 @@ export const END_POINT = {
 
   addWallet: '/doctor/addWallet',
   processPayment: '/doctor/processPayment',
+
+  NotificatioHistory: "/doctor/getNotification"
 }
 

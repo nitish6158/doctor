@@ -25,6 +25,11 @@ export const Languages = {
     AR: 'تسجيل',
     FN: "S'inscrire",
   },
+  SubscriptionPlans: {
+    EN: 'Subscription Plans',
+    AR: 'خطط الاشتراك',
+    FN: 'Forfaits d’abonnement',
+  },  
   other: {
     EN: 'Other',
     AR: 'أخرى',
@@ -991,6 +996,24 @@ export const Languages = {
     AR: 'تمت إضافة الصلاحية',
     FN: 'Accès ajouté',
   },
+  MakePayment: {
+    EN: 'Make Payment',
+    AR: 'إجراء الدفع',
+    FN: 'Effectuer le paiement',
+  },
+
+  JobPreferenceMatchesFull_Part1: {
+    EN: 'You Have',
+    AR: 'لديك',
+    FN: 'Vous Avez',
+  },
+  
+  JobPreferenceMatchesFull_Part2: {
+    EN: 'to Your Job Preference. Please Make Payment to Access Your Matchings!',
+    AR: 'مع تفضيلاتك الوظيفية. يرجى إجراء الدفع للوصول إلى تطابقاتك!',
+    FN: 'Avec Vos Préférences d’Emploi. Veuillez Effectuer le Paiement Pour Accéder à Vos Correspondances !',
+  },
+  
 
   AccessUpdated: {
     EN: 'Access Updated',

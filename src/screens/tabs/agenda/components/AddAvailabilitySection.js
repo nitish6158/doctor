@@ -1,45 +1,20 @@
-import React from 'react';
+import React,{useEffect} from 'react';
 import {
   View,
   Text,
   TouchableOpacity,
   Image,
 } from 'react-native';
-import { Calendar } from 'react-native-calendars';
 import { LocaleConfig } from 'react-native-calendars';
+import { Calendar } from 'react-native-calendars';
 import { AgendaStyles } from '../AgendaStyles';
 import { Images, Colors } from '../../../../assets';
 import { CustomButton } from '../../../../components/button';
 import { ListingCard } from '../../../../components/card';
-import { AddressInput } from '../../../../components/input';
 import { TimePicker } from '../../../../components/input';
 import { useTranslation } from '../../../../components/customhooks';
 import { CustomDropdown } from '../../../../components/dropdown';
 import { toArabicNumerals } from './calendarHelpers';
-
-LocaleConfig.locales['EN'] = {
-  monthNames: [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December',
-  ],
-  dayNames: [
-    'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
-  ],
-  dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-  today: "Today"
-};
-
-LocaleConfig.locales['AR'] = {
-  monthNames: [
-    'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
-    'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
-  ],
-  dayNames: [
-    'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'
-  ],
-  dayNamesShort: ['أحد', 'اثن', 'ثلث', 'أرب', 'خمس', 'جمع', 'سبت'],
-  today: "اليوم"
-};
 
 const AddAvailabilitySection = ({
   appLanguage,
@@ -64,34 +39,34 @@ const AddAvailabilitySection = ({
   handleAddAvailability,
 }) => {
   const t = useTranslation();
-  LocaleConfig.defaultLocale = appLanguage;
+  const locale = appLanguage === 'AR' ? 'ar-EG' : appLanguage === 'FN' ? 'fr-FR' : 'en-US';
   const renderHeader = (date) => {
     const options = { month: 'long', year: 'numeric' };
-    const locale = appLanguage === 'AR' ? 'ar-EG' : 'en-US';
     return (
       <Text style={AgendaStyles.monthName}>
         {new Date(date).toLocaleDateString(locale, options)}
       </Text>
     );
   };
-
+  
   const renderArrow = (direction) => {
     const isRTL = appLanguage === 'AR';
-
     const symbol = direction === 'left' ? '<' : '>';
     const visual = isRTL
-      ? direction === 'left' ? '>' : '<' // flip the actual symbol for RTL
+      ? direction === 'left' ? '>' : '<'
       : symbol;
-
     const alignStyle = {
-      textAlign: direction === 'left' ? 'left' : 'right',
-      paddingHorizontal: 10,
+      transform: [{ scaleX: isRTL ? -1 : 1 }],
       fontSize: 20,
-      transform: [{ scaleX: isRTL ? -1 : 1 }], // optional: flip direction cleanly
+      paddingHorizontal: 10,
     };
-
     return <Text style={[AgendaStyles.arrow, alignStyle]}>{visual}</Text>;
   };
+  
+  useEffect(() => {
+    LocaleConfig.defaultLocale = appLanguage;
+  }, [appLanguage]);
+  
   return (
     <>
       <View style={{ width: '100%', direction: appLanguage === 'AR' ? 'rtl' : 'ltr' }}>

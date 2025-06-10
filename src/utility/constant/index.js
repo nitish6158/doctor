@@ -1,3 +1,7 @@
 import { Languages } from "./languages";
-
-export {Languages}
+import {setCalendarLocale,configureCalendarLocales} from "./i18nCalendarConfig"
+export {
+    Languages,
+    setCalendarLocale,
+    configureCalendarLocales,
+}

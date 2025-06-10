@@ -40,8 +40,7 @@ export const NotificationStyles = StyleSheet.create({
     listContainer: {
         // flex: 8.5,
         // width: '100%',
-        alignSelf:'center',
-        paddingBottom:wp*20/100
+        // paddingBottom:wp*20/100,
     },
     tabNameContainer1: {
         width: '35%',
@@ -86,8 +85,8 @@ export const NotificationStyles = StyleSheet.create({
     },
     card: {
         flexDirection: 'row',
-        alignItems: 'flex-start',
-        justifyContent: 'flex-start',
+        // alignItems: 'flex-start',
+        // justifyContent: 'flex-start',
         width: wp*90/100,
     },
     sectionHeader: {

@@ -101,7 +101,8 @@ export const getMyMatchingAction = data => {
             "specialization": data.specialization,
             "experience": data.experience,
             "type": data.type,
-            "profie": data.profile
+            "profie": data.profile,
+            "languageType": data?.languageType,
         }
         // {
         //     "pageIndex": 0,
@@ -152,21 +153,58 @@ export const ClearStatusMatching = data => {
     };
 };
 
-
-
 export const ClearMatchingReducer = data => {
     return async (dispatch, getState) => {
         dispatch({ type: MATCHING.CLEAR_REDUCER })
     };
 };
 
-
-  export const UpdateIsJobAddedAction = data => {
+export const UpdateIsJobAddedAction = data => {
     return async (dispatch, getState) => {
-      dispatch({
-          type: MATCHING.SET_JOB_ADDED,
-          payload: data,
+        dispatch({
+            type: AUTH.SET_JOB_ADDED,
+            payload: data,
         });
     };
-  };
-  
+};
+
+export const getAllPlans = id => {
+    return async (dispatch, getState) => {
+        dispatch({ type: MATCHING.GET_PLAN_REQUEST });
+        const reqParam = {
+            "pageIndex": 0,
+            "pageSize": 500,
+            "searchText": "",
+            "direction": "",
+            "filterByFieldName": "",
+            "status": 1,
+            "doctorId": 0
+          }
+        const method = API_METHODS.POST;
+        const endPoint = BASE_URL + END_POINT.getAllSubscription;
+        try {
+            const response = await ApiHandler({ endPoint, method, reqParam });
+            if (response?.data?.status === 200) {
+                if (response.data?.data) {
+                    dispatch({
+                        type: MATCHING.GET_PLAN_SUCCESS,
+                        payload: response.data,
+                    });
+                }
+                else {
+                    dispatch({ type: MATCHING.GET_PLAN_FAIL, payload: response.data });
+                }
+            } else {
+                dispatch({ type: MATCHING.GET_PLAN_FAIL, payload: response.data });
+            }
+        } catch (err) {
+            if (err.response?.status === 401) {
+                dispatch({ type: MATCHING.GET_PLAN_FAIL, payload: err.response.data });
+            } else {
+                dispatch({ type: MATCHING.GET_PLAN_FAIL, payload: err });
+            }
+        }
+    };
+};
+
+

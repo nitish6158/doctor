@@ -51,7 +51,8 @@ import {
     getMyMatchingAction,
     ClearStatusMatching,
     ClearMatchingReducer,
-    UpdateIsJobAddedAction
+    UpdateIsJobAddedAction,
+    getAllPlans
 } from "./MatchingAction";
 import {
     AddLocationAction,
@@ -65,6 +66,7 @@ import { AppointmentData } from "./AppointmentAction";
 import { GetCountsAction } from "./HomeActions";
 import { AboutUsAction } from "./AboutUsAction";
 import { AddStaffAction, GetStaffAction,ClearStaffStatus } from "./StaffAction";
+import { NotificationHistoryAction } from "./NotificationAction";
 export {
     LanguageAction,
     UpdateIsVerifiedAction,
@@ -107,6 +109,7 @@ export {
     GetAllRatingAction,
     ImageAction,
     UpdateIsJobAddedAction,
+    getAllPlans,
     AppointmentData,
     SendIndividualRequest,
     ClearStatusOfRequestIndividual,
@@ -117,5 +120,6 @@ export {
     AddStaffAction,
     GetStaffAction,
     ClearStaffStatus,
+    NotificationHistoryAction,
 }
 
