@@ -61,5 +61,7 @@ export const END_POINT = {
 
   addWallet: '/doctor/addWallet',
   processPayment: '/doctor/processPayment',
+
+  NotificatioHistory: "/doctor/getNotification"
 }
 

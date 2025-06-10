@@ -66,6 +66,7 @@ import { AppointmentData } from "./AppointmentAction";
 import { GetCountsAction } from "./HomeActions";
 import { AboutUsAction } from "./AboutUsAction";
 import { AddStaffAction, GetStaffAction,ClearStaffStatus } from "./StaffAction";
+import { NotificationHistoryAction } from "./NotificationAction";
 export {
     LanguageAction,
     UpdateIsVerifiedAction,
@@ -119,5 +120,6 @@ export {
     AddStaffAction,
     GetStaffAction,
     ClearStaffStatus,
+    NotificationHistoryAction,
 }
 
