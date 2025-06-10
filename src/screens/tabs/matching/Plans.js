@@ -3,7 +3,7 @@ import React, { Component } from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import { MatchingStyles } from './MatchingStyles';
 import { htmlparse } from '../../../utility/Validator';
-export const Plans = ({ item }) => {
+export const Plans = ({ item, handlePurchase }) => {
     return (
         <View style={MatchingStyles.planCard}>
             <View style={MatchingStyles.cardTopView}>
@@ -23,9 +23,11 @@ export const Plans = ({ item }) => {
                     </View>
                 </View>
             </View>
-            <View style={MatchingStyles.modeButton3}>
+            <TouchableOpacity
+                onPress={() => handlePurchase(item)}
+                style={MatchingStyles.modeButton3}>
                 <Text style={MatchingStyles.modeText1}>Buy Now</Text>
-            </View>
+            </TouchableOpacity>
         </View>
     );
 };

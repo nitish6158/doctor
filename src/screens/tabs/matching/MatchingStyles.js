@@ -11,7 +11,11 @@ export const MatchingStyles = StyleSheet.create({
         justifyContent: 'space-around',
         alignItems: 'center',
         flexDirection: 'row',
-        // backgroundColor:'red'
+    },
+    topView3: {
+        flex: 1.5,
+        alignItems:'center',
+        flexDirection:'row'
     },
     planCard:{
         width:wp*95/100,
@@ -28,19 +32,29 @@ export const MatchingStyles = StyleSheet.create({
     },
     backIcon: {
         width: wp * 5 / 100,
-        height: wp * 5,
         resizeMode: 'contain',
-        marginLeft: '10%'
+        marginLeft: '10%',
+    },
+    backIcon3: {
+        width: wp * 5 / 100,
+        resizeMode: 'contain',
+        marginLeft: wp*5/100,
     },
     tabNameContainer: {
         width: '65%',
         alignItems: 'center',
         alignItems: 'flex-start'
     },
+    tabNameContainer4: {
+        marginLeft:wp*20/100,
+    },
     tabNameContainer1: {
         width: '35%',
         alignItems: 'center',
-        alignItems: 'flex-start'
+        alignItems: 'flex-start',
+    },
+    tabNameContainer5: {
+        width: wp*10/100,
     },
     tabName: {
         fontFamily: Fonts.Medium,

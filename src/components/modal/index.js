@@ -10,7 +10,6 @@ import { AddLocationModal } from "./AddLocationModal";
 import { DeleteLocationModal } from "./DeleteLocationModal";
 import { BlockAvailabilityModal } from "./BlockAvailabilityModal";
 import { Cameragallery } from "./Cameragallery";
-import { MakePaymentModal } from "./MakePaymentModal";
 import { SuccessFailModal } from "./SuccessFailModal";
 import AddQuestionModal from "./AddQuestionModal";
 import { BlockSlotModal } from "./BlockSlotModal";
@@ -29,7 +28,6 @@ export {
     DeleteLocationModal,
     BlockAvailabilityModal,
     Cameragallery,
-    MakePaymentModal,
     SuccessFailModal,
     AddQuestionModal,
     BlockSlotModal,

@@ -25,6 +25,11 @@ export const Languages = {
     AR: 'تسجيل',
     FN: "S'inscrire",
   },
+  SubscriptionPlans: {
+    EN: 'Subscription Plans',
+    AR: 'خطط الاشتراك',
+    FN: 'Forfaits d’abonnement',
+  },  
   other: {
     EN: 'Other',
     AR: 'أخرى',

@@ -34,7 +34,6 @@ import { ToastMsg } from '../../../components/Toast';
 import {
     AvailabilityModal,
     Loader,
-    MakePaymentModal,
     MatchingDetailModal
 } from '../../../components/modal';
 import { END_POINT, BASE_URL, API_METHODS, ApiHandler } from '../../../Redux/config';
@@ -132,7 +131,7 @@ const MatchingScreen = (props) => {
         if (props?.userData?.isJobAdded == 1) {
             fetchAllPlans()
         }
-    }, [props?.isJobAdded,]);
+    }, [props?.userData?.isJobAdded,]);
     useEffect(() => {
         if (props?.isJobAdded == 1) {
             fetchMatchingList()
@@ -270,7 +269,7 @@ const MatchingScreen = (props) => {
             "specialization": (props?.getJobData?.specialization && props?.getJobData?.specialization != '') ? props?.getJobData?.specialization : specialization,
             "experience": (props?.getJobData?.experience && props?.getJobData?.experience != '') ? props?.getJobData?.experience : experience,
             "type": props?.getJobData?.type ? props?.getJobData?.type : consultationType,
-            "languageType" : props?.appLanguage?.toLowerCase()
+            "languageType": props?.appLanguage?.toLowerCase()
         }
         await props.getMyMatchingAction(reqParam)
     }
@@ -322,6 +321,9 @@ const MatchingScreen = (props) => {
         }
     }, [props?.isJobAdded, paymentDetails]);
 
+    const handlePurchase = (plan) => {
+        console.log(plan)
+    }
 
     return (
         <ImageBackground
@@ -329,9 +331,6 @@ const MatchingScreen = (props) => {
             style={MatchingStyles.background}
             resizeMode="cover"
         >
-            {/* <View style={MatchingStyles.topView}>
-                <Text style={MatchingStyles.tabName}>{t('MyMatching')}</Text>
-            </View> */}
             {
                 (props?.isJobAdded === 1 && paymentDetails === 0)
                     ?
@@ -340,13 +339,37 @@ const MatchingScreen = (props) => {
                             isPlansShowing ?
                                 <View style={MatchingStyles?.planContainer}>
                                     <AppWrapper>
-                                        <FlatList
-                                            data={props.planData}
-                                            renderItem={Plans}
-                                            showsVerticalScrollIndicator={false}
-                                            keyExtractor={(item) => item?.id}
-                                            contentContainerStyle={{ alignItems: 'center', width:'100%'}}
-                                        />
+                                        <View style={MatchingStyles.topView3}>
+                                            <TouchableOpacity
+                                                style={MatchingStyles.tabNameContainer5}
+                                                onPress={() => {
+                                                    setIsPlansShowing(false)
+                                                }}>
+                                                <Image
+                                                    source={Images.back_Icon}
+                                                    style={[MatchingStyles.backIcon3, {
+                                                        transform: [
+                                                            {
+                                                                scaleX: I18nManager.isRTL ? -1 : 1
+                                                            }]
+                                                    }]}
+                                                />
+                                            </TouchableOpacity>
+
+                                            <View style={MatchingStyles.tabNameContainer4}>
+                                                <Text style={MatchingStyles.tabName}>{t('SubscriptionPlans')}</Text>
+                                            </View>
+
+                                        </View>
+                                        <FloatingBackgroundCard customStyles={MatchingStyles.bottomView}>
+                                            <FlatList
+                                                data={props.planData}
+                                                renderItem={({ item }) => <Plans item={item} handlePurchase={handlePurchase} />}
+                                                showsVerticalScrollIndicator={false}
+                                                keyExtractor={(item) => item?.id}
+                                                contentContainerStyle={{ alignItems: 'center', width: '100%' }}
+                                            />
+                                        </FloatingBackgroundCard>
                                     </AppWrapper>
                                 </View>
                                 :
@@ -431,16 +454,7 @@ const MatchingScreen = (props) => {
                                                             marginVertical: '1%',
                                                         }}
                                                     />
-                                                    {/* <AddressInput
-                                            heading={t('Profile')}
-                                            placeholder={t('EnterYourProfile')}
-                                            value={profile}
-                                            onChangeText={setProfile}
-                                            width='100%'
-                                            containerstyle={{
-                                                marginVertical: '1%',
-                                            }}
-                                        /> */}
+
                                                     <CustomDropdown
                                                         heading={t('SelectProfile')}
                                                         placeholder={t('Select')}
@@ -600,7 +614,6 @@ const MatchingScreen = (props) => {
                                                         </ListingCard>
                                                     }
                                                 </>
-                                                {/* <Text style={MatchingStyles.heading2}>{t('MyMatchings')}</Text> */}
                                                 {props?.getMyMatchingData && props?.getMyMatchingData?.jobPostingResponseList ?
                                                     <>
                                                         <FlatList
@@ -654,16 +667,7 @@ const MatchingScreen = (props) => {
                                                     marginVertical: '1%',
                                                 }}
                                             />
-                                            {/* <AddressInput
-                                    heading={t('Profile')}
-                                    placeholder={t('EnterYourProfile')}
-                                    value={profile}
-                                    onChangeText={setProfile}
-                                    width='100%'
-                                    containerstyle={{
-                                        marginVertical: '1%',
-                                    }}
-                                /> */}
+
                                             <CustomDropdown
                                                 heading={t('SelectProfile')}
                                                 placeholder={t('Select')}
@@ -806,16 +810,6 @@ const MatchingScreen = (props) => {
                             mobileNumber={mobileNumber}
                             email={email}
                         />
-
-                        {/* <MakePaymentModal
-                count={props?.getMyMatchingData?.jobPostingResponseList?.length || 0}
-                isModalOpen={isMakePaymentModalVisible}
-                // isModalOpen={true}
-                onClose={() => {
-                    setIsMakePaymentModalVisible(false)
-                }}
-                handleOnpress={handleMakePayment}
-            /> */}
 
                     </>
             }
