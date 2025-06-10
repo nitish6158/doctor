@@ -127,7 +127,6 @@ const MatchingScreen = (props) => {
     }, [props?.isJobAdded, props.responseCode2]);
     useEffect(() => {
         console.log("tesstttesggtg teadstg tewatwe")
-
         if (props?.userData?.isJobAdded == 1) {
             fetchAllPlans()
         }

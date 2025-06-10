@@ -24,49 +24,36 @@ import { Loader } from '../../../../../components/modal';
 const NotificationScreen = (props) => {
     const t = useTranslation();
     const today = formatDateDDMMYYYY(new Date().toISOString().split('T')[0]);
-
-    // const groupedData = notificationData.reduce((acc, item) => {
-    //     if (!acc[item.section]) acc[item.section] = [];
-    //     acc[item.section].push(item);
-    //     return acc;
-    // }, {});
-
-    // const flatListData = Object.keys(groupedData).flatMap((section) => [
-    //     { type: 'header', title: section },
-    //     ...groupedData[section].map(item => ({ ...item, type: 'item' }))
-    // ]);
-
-    const renderItem = ({ item }) => {
-        if (item.type === 'header') {
-            return <Text style={NotificationStyles.sectionHeader}>{item.title}</Text>;
-        }
-
-        return (
-            <ListingCard customStyles={NotificationStyles.card}>
-                <View style={NotificationStyles.listItem}>
-                    <Image source={item.icon} style={NotificationStyles.avatar} />
-                    <View style={NotificationStyles.textContainer}>
-                        <Text style={NotificationStyles.userName}>{item.title}</Text>
-                        <Text style={NotificationStyles.subText}>{item.subtitle}</Text>
-                    </View>
-                </View>
-            </ListingCard>
-        );
-    };
-
     const getNotificationHistory = async (date) => {
         const reqParam = {
             "clinicId": props.selectedClinicId,
             "doctorId": props.userId,
             "date": date,
         }
-        await props?.NotificationHistoryAction(reqParam);
+        const reqParam2 = {
+            "clinicId": 0,
+            "doctorId": 125,
+            "date": "10-06-2025"
+        }
+        await props?.NotificationHistoryAction(reqParam2);
     }
+    const getCombinedList = () => {
+        let finalList = [];
+        if (props?.historyData?.appointmentComingResponseList?.length > 0) {
+            finalList.push({ type: 'header', title: t('Past Appointments') });
+            finalList = finalList.concat(props.historyData.appointmentComingResponseList);
+        }
 
+        if (props?.historyData?.upcomingBookingResponseList?.length > 0) {
+            finalList.push({ type: 'header', title: t('Upcoming Bookings') });
+            finalList = finalList.concat(props.historyData.upcomingBookingResponseList);
+        }
+
+        return finalList;
+    };
     useEffect(() => {
         getNotificationHistory(today)
     }, [])
-
     return (
         <ImageBackground
             source={Images.backgroundImage}
@@ -93,14 +80,37 @@ const NotificationScreen = (props) => {
             <View style={NotificationStyles.bottomView}>
 
                 <FloatingBackgroundCard>
-                    {props?.historyData?.length > 0 ?
-                        <FlatList
-                            data={props?.historyData}
-                            renderItem={renderItem}
-                            keyExtractor={(item, index) => item.id ? item.id : `header-${index}`}
-                            contentContainerStyle={NotificationStyles.listContainer}
-                            showsVerticalScrollIndicator={false}
-                        />
+                    {props?.historyData ?
+                        <>
+                            <FlatList
+                                data={getCombinedList()}
+                                renderItem={({ item }) => {
+                                    if (item.title) {
+                                        return <Text style={NotificationStyles.sectionHeader}>{item.title}</Text>;
+                                    }
+                                    return (
+                                        <ListingCard customStyles={NotificationStyles.card}>
+                                            <View style={NotificationStyles.listItem}>
+                                                <Image source={item.icon} style={NotificationStyles.avatar} />
+                                                <View style={NotificationStyles.textContainer}>
+                                                    {/* Use item fields conditionally */}
+                                                    {item.appointmentType && <Text style={NotificationStyles.userName}>{item.appointmentType}</Text>}
+                                                    {item.fromTime && <Text style={NotificationStyles.subText}>{item.fromTime}</Text>}
+                                                    {item.toTime && <Text style={NotificationStyles.subText}>{item.toTime}</Text>}
+                                                    {item.isBooked && <Text style={NotificationStyles.subText}>{item.isBooked}</Text>}
+                                                    {item.reason && <Text style={NotificationStyles.subText}>{item.reason}</Text>}
+                                                    {/* Add other fields as needed */}
+                                                </View>
+                                            </View>
+                                        </ListingCard>
+                                    );
+                                }}
+                                keyExtractor={(item, index) => item.id ? item.id.toString() : `header-${index}`}
+                                contentContainerStyle={NotificationStyles.listContainer}
+                                showsVerticalScrollIndicator={false}
+                            />
+
+                        </>
                         :
                         <View style={NotificationStyles.NoDataFoundContainer}>
                             {!props.loading &&
@@ -113,7 +123,7 @@ const NotificationScreen = (props) => {
                 </FloatingBackgroundCard>
             </View>
             <Loader
-            visible={props.loading}
+                visible={props.loading}
             />
         </ImageBackground>
     );
