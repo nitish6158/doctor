@@ -1,7 +1,9 @@
 import { AUTH } from "../../config/types";
-
+import { I18nManager } from "react-native";
+import { setCalendarLocale, configureCalendarLocales } from "../../../utility/constant";
+configureCalendarLocales(); // ensure all locales are available early
 const initialState = {
-  appLanguage: 'EN', // can be "AR" and "FN"
+  appLanguage: I18nManager.isRTL ? 'AR' : 'EN',
   profileImageUrl: null,
   loginStatus: false,
   globalClinic: {
@@ -51,9 +53,11 @@ const authReducer = (state = initialState, action) => {
   switch (action.type) {
 
     case AUTH.SET_LANGUAGE:
-      return Object.assign({}, state, {
+      setCalendarLocale(action.payload);
+      return {
+        ...state,
         appLanguage: action.payload,
-      });
+      };
     case AUTH.SET_IMAGE:
       return Object.assign({}, state, {
         profileImageUrl: action.payload,
@@ -73,7 +77,7 @@ const authReducer = (state = initialState, action) => {
         ...state,
         selectedClinicId: action.payload.id,
         selectedClinicName: action.payload.clinicName,
-        globalClinic:action.payload,
+        globalClinic: action.payload,
       });
     case AUTH.UPDATE_JOB_DETAIL:
       return Object.assign({}, state, {
@@ -342,6 +346,7 @@ const authReducer = (state = initialState, action) => {
       });
 
     default:
+      setCalendarLocale(state.appLanguage);
       return state;
   }
 };

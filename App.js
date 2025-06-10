@@ -10,8 +10,10 @@ if (__DEV__) {
 }
 import SplashScreen from 'react-native-splash-screen';
 import { firebapushnotification } from './src/components/firebase/FirebasePushNotification';
+import { configureCalendarLocales } from './src/utility/constant';
 const App = () => {
   useEffect(() => {
+    configureCalendarLocales(); 
     firebapushnotification.requestUserPermission();
     firebapushnotification.NotificationsListener();
     SplashScreen.hide();

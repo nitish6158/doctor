@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Modal, Image,  } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Modal, Image, Pressable,  } from 'react-native';
 import { Images, Colors, WindowWidth as wp, WindowHeight as hp, Fonts, ResponsiveFont } from '../../assets';
 import { ToastMsg } from '../Toast';
 import Clipboard from '@react-native-clipboard/clipboard';
@@ -24,9 +24,11 @@ export const MatchingDetailModal = ({ visible, onClose,mobileNumber,email }) => 
       onDismiss={() => {}}
       supportedOrientations={['portrait']}
     >
-      <View style={styles.overlay}>
+      <Pressable 
+      onPress={onClose}
+      style={styles.overlay}>
 
-        <TouchableOpacity style={styles.closeButton} >
+        <TouchableOpacity style={styles.closeButton} onPress={onClose} >
           <Image source={Images.icon_cross} style={styles.iconClose} />
         </TouchableOpacity>
 
@@ -49,7 +51,7 @@ export const MatchingDetailModal = ({ visible, onClose,mobileNumber,email }) => 
             </TouchableOpacity>
           </View>
         </View>
-      </View>
+      </Pressable>
     </Modal>
   );
 };

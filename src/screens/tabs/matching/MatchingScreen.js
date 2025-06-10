@@ -270,6 +270,7 @@ const MatchingScreen = (props) => {
             "specialization": (props?.getJobData?.specialization && props?.getJobData?.specialization != '') ? props?.getJobData?.specialization : specialization,
             "experience": (props?.getJobData?.experience && props?.getJobData?.experience != '') ? props?.getJobData?.experience : experience,
             "type": props?.getJobData?.type ? props?.getJobData?.type : consultationType,
+            "languageType" : props?.appLanguage?.toLowerCase()
         }
         await props.getMyMatchingAction(reqParam)
     }
@@ -801,7 +802,7 @@ const MatchingScreen = (props) => {
                         <MatchingDetailModal
 
                             visible={isMatchingModalVisible}
-                            // onClose={() => setIsMatchingModalVisible(false)}
+                            onClose={() => setIsMatchingModalVisible(false)}
                             mobileNumber={mobileNumber}
                             email={email}
                         />
