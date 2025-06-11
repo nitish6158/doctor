@@ -1012,6 +1012,12 @@ export const Languages = {
     AR: 'تم الدفع بنجاح',
     FN: 'Paiement réussi',
   },  
+  Close: {
+    EN: 'Close',
+    AR: 'إغلاق',
+    FN: 'Fermer',
+  },
+  
   WalletDeductionNotice_Part2: {
     EN: 'from your wallet.',
     AR: 'من محفظتك.',

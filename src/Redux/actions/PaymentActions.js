@@ -127,10 +127,15 @@ export const CaptureOrderAction = data => {
     return async (dispatch, getState) => {
         dispatch({ type: PAYMENT.CAPTURE_ORDER_REQUEST });
         const reqParam = {
+            "id": data.id,
+            "amount": data.amount,
+            "userType": "DOCTOR",
+            "deductAmount": data.deductAmount,
             "orderId": data.orderId,
-        };
-        const method = API_METHODS.GET;
-        const endPoint = BASE_URL + END_POINT.captureOrder(reqParam);
+            "payerEmail": data.payerEmail
+        }
+        const method = API_METHODS.POST;
+        const endPoint = BASE_URL + END_POINT.captureOrder;
         try {
             const response = await ApiHandler({ endPoint, method, reqParam });
             if (response?.data?.status === 200) {
@@ -156,42 +161,6 @@ export const CaptureOrderAction = data => {
     };
 };
 
-export const AddPaymentAction = data => {
-    return async (dispatch, getState) => {
-        dispatch({ type: PAYMENT.ADD_PAYMENT_REQUEST });
-        const reqParam =
-        {
-            "id": data.id,
-            "amount": data.amount,
-            "userType": data.userType,
-        }
-
-        const method = API_METHODS.POST;
-        const endPoint = BASE_URL + END_POINT.addWallet;
-        try {
-            const response = await ApiHandler({ endPoint, method, reqParam });
-            if (response?.data?.status === 200) {
-                if (response.data?.data) {
-                    dispatch({
-                        type: PAYMENT.ADD_PAYMENT_SUCCESS,
-                        payload: response.data,
-                    });
-                }
-                else {
-                    dispatch({ type: PAYMENT.ADD_PAYMENT_FAIL, payload: response.data });
-                }
-            } else {
-                dispatch({ type: PAYMENT.ADD_PAYMENT_FAIL, payload: response.data });
-            }
-        } catch (err) {
-            if (err.response?.status === 401) {
-                dispatch({ type: PAYMENT.ADD_PAYMENT_FAIL, payload: err.response.data });
-            } else {
-                dispatch({ type: PAYMENT.ADD_PAYMENT_FAIL, payload: err });
-            }
-        }
-    };
-};
 
 export const ClearPaymentStatus = data => {
     return async (dispatch, getState) => {

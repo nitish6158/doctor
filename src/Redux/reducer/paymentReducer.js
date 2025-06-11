@@ -5,13 +5,11 @@ const initialState = {
   perchasePlanResponseCode: null,
   createOrderResponseCode: null,
   captureOrderResponseCode: null,
-  addPaymentResponseCode: null,
   errMsg: null,
   loading: false,
   perchasePlanData: null,
   createOrderData: null,
   captureOrderData: null,
-  addPaymentData: null,
   trasactionData: null,
 }
 
@@ -104,34 +102,12 @@ const paymentReducer = (state = initialState, action) => {
         loading: false,
         captureOrderData: null,
       });
-    case PAYMENT.ADD_PAYMENT_REQUEST:
-      return Object.assign({}, state, {
-        addStaffResponseCode: null,
-        errMsg: null,
-        loading: true,
-        addPaymentData: null,
-      });
-    case PAYMENT.ADD_PAYMENT_SUCCESS:
-      return Object.assign({}, state, {
-        addStaffResponseCode: action?.payload?.status,
-        errMsg: action?.payload?.message,
-        loading: false,
-        addPaymentData: action?.payload?.data,
-      });
-    case PAYMENT.ADD_PAYMENT_FAIL:
-      return Object.assign({}, state, {
-        addStaffResponseCode: action?.payload?.status,
-        errMsg: action?.payload?.message,
-        loading: false,
-        addPaymentData: null,
-      });
+  
 
     case PAYMENT.CLEAR_PAYMENT_STATUS:
       return Object.assign({}, state, {
-        addStaffResponseCode: null,
         errMsg: null,
         loading: false,
-        addPaymentData: null,
         perchasePlanResponseCode: null,
         createOrderResponseCode: null,
         captureOrderResponseCode: null,

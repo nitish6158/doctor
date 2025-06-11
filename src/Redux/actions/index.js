@@ -60,7 +60,6 @@ import {
 } from "./LocationAction";
 import { AddQuestionerAction, ClearStatusQuestion } from "./AddQuestionerAction";
 import {
-    AddPaymentAction,
     PerchaseAction,
     ClearPaymentStatus,
     CaptureOrderAction,
@@ -131,7 +130,6 @@ export {
     CaptureOrderAction,
     CreateOrderAction,
     GetTransactionAction,
-    AddPaymentAction,
     PerchaseAction,
     ClearPaymentStatus,
 }
