@@ -37,6 +37,7 @@ import {
     AddBalanceModal,
     AvailabilityModal,
     Loader,
+    LowBalanceModal,
     MatchingDetailModal,
     PerchasePlanModal
 } from '../../../components/modal';
@@ -301,65 +302,11 @@ const MatchingScreen = (props) => {
     };
 
 
-    const onPressPaypal = async () => {
-        if (!amount || parseFloat(amount) <= 0) {
-            alert("Please enter a valid amount.");
-            return;
-        }
-        setLoading(true);
-        try {
-            const token = await paypalApi.generateToken();
-            // Create dynamic orderDetail
-            const customOrder = {
-                intent: "CAPTURE",
-                purchase_units: [{
-                    items: [{
-                        name: "Wallet Top-up",
-                        description: `Wallet top-up of $${amount}`,
-                        quantity: "1",
-                        unit_amount: {
-                            currency_code: "USD",
-                            value: amount
-                        }
-                    }],
-                    amount: {
-                        currency_code: "USD",
-                        value: amount,
-                        breakdown: {
-                            item_total: {
-                                currency_code: "USD",
-                                value: amount
-                            }
-                        }
-                    }
-                }],
-                application_context: {
-                    return_url: "https://example.com/return",
-                    cancel_url: "https://example.com/cancel"
-                }
-            };
-
-            const res = await paypalApi.createOrder(token, customOrder);
-            setAccessToken(token);
-            setLoading(false);
-
-            const approveLink = res?.links?.find(data => data?.rel === "approve");
-            if (approveLink) setPaypalUrl(approveLink.href);
-        } catch (error) {
-            let errorMessage = '[PaymentScreen] PayPal error occurred';
-
-            if (error?.response?.data) {
-                console.log(errorMessage, error.response.data);
-            } else if (error?.message) {
-                console.log(errorMessage, error.message);
-            } else {
-                console.log(errorMessage, error);
-            }
-
-            alert("Something went wrong while initiating PayPal payment. Please try again.");
-            setLoading(false);
-        }
+    const onPressPaypal = () => {
+        setIsAddBalanceModalVisible(false)
+        props.navigation.navigate('PaymentScreen') 
     };
+
 
 
 
@@ -938,7 +885,7 @@ const MatchingScreen = (props) => {
                     </>
             }
 
-            <AddBalanceModal
+            <LowBalanceModal
                 visible={isAddBalanceModalVisible}
                 amount={amount}
                 setAmount={setAmount}

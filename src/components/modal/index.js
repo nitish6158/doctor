@@ -16,6 +16,7 @@ import { BlockSlotModal } from "./BlockSlotModal";
 import { LocationWarningModal } from "./LocationWarningModal";
 import { AddBalanceModal } from "./AddBalanceModal";
 import { PerchasePlanModal } from "./PerchasePlanModal";
+import { LowBalanceModal } from "./LowBalanceModal";
 export {
     SuccessModal,
     LogoutModal,
@@ -35,4 +36,5 @@ export {
     LocationWarningModal,
     AddBalanceModal,
     PerchasePlanModal,
+    LowBalanceModal,
 }
