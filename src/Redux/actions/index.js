@@ -59,7 +59,14 @@ import {
     GetLocationAction
 } from "./LocationAction";
 import { AddQuestionerAction, ClearStatusQuestion } from "./AddQuestionerAction";
-import { AddPaymentAction, PerchaseAction } from "./PaymentActions";
+import {
+    AddPaymentAction,
+    PerchaseAction,
+    ClearPaymentStatus,
+    CaptureOrderAction,
+    CreateOrderAction,
+    GetTransactionAction,
+} from "./PaymentActions";
 import { GetAllRatingAction } from "./getAllRatingAction";
 import { ImageAction } from "./auth/ImageAction";
 import { AppointmentData } from "./AppointmentAction";
@@ -121,7 +128,11 @@ export {
     GetStaffAction,
     ClearStaffStatus,
     NotificationHistoryAction,
+    CaptureOrderAction,
+    CreateOrderAction,
+    GetTransactionAction,
     AddPaymentAction,
-    PerchaseAction
+    PerchaseAction,
+    ClearPaymentStatus,
 }
 

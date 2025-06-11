@@ -1007,7 +1007,11 @@ export const Languages = {
     AR: 'سيتم خصم',
     FN: 'Cela déduira',
   },
-  
+  PaymentSuccess: {
+    EN: 'Payment Success',
+    AR: 'تم الدفع بنجاح',
+    FN: 'Paiement réussi',
+  },  
   WalletDeductionNotice_Part2: {
     EN: 'from your wallet.',
     AR: 'من محفظتك.',

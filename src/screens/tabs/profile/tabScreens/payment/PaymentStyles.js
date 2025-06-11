@@ -4,7 +4,7 @@ import {
   ResponsiveFont,
   Fonts,
 } from '../../../../../assets';
-import {StyleSheet} from 'react-native';
+import { StyleSheet } from 'react-native';
 
 export const PaymentStyles = StyleSheet.create({
   background: {
@@ -12,7 +12,16 @@ export const PaymentStyles = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
-
+  NoDataFoundContainer: {
+    paddingVertical: '45%',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  NoDataFound: {
+    width: wp * 40 / 100,
+    height: wp * 40 / 100,
+    resizeMode: 'contain'
+  },
   // Top header section
   topView: {
     flex: 1.5,
@@ -92,8 +101,8 @@ export const PaymentStyles = StyleSheet.create({
     borderRadius: (wp * 2) / 100,
     paddingVertical: (wp * 2) / 100,
     paddingHorizontal: (wp * 3) / 100,
-    flexDirection:'row',
-    justifyContent:'space-between'
+    flexDirection: 'row',
+    justifyContent: 'space-between'
   },
   dropdownText: {
     fontSize: ResponsiveFont(14),
@@ -177,7 +186,7 @@ export const PaymentStyles = StyleSheet.create({
   arrowRight: {
     width: (wp * 4) / 100,
     height: (wp * 4) / 100,
-    resizeMode:'contain'
+    resizeMode: 'contain'
   },
   transactionTextContainer: {
     justifyContent: 'center',
@@ -195,28 +204,63 @@ export const PaymentStyles = StyleSheet.create({
   },
   ListingCard: {
     width: '100%',
-    borderWidth:0.5,
-    borderColor:Colors.gray
+    borderWidth: 0.5,
+    borderColor: Colors.gray
   },
   transactionItem: {
-  width: '100%',
-  flexDirection: 'row',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  paddingHorizontal: '2%',
-},
-transactionLeft: {
-  flexDirection: 'row',
-  alignItems: 'center',
-},
-icon_dropdown:{
-  width:wp*4/100,
-  height:wp*4/100,
-  resizeMode:'contain'
-}
-
-
-
-
-
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: '2%',
+  },
+  transactionLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  icon_dropdown: {
+    width: wp * 4 / 100,
+    height: wp * 4 / 100,
+    resizeMode: 'contain'
+  },
+  container: { flex: 1 },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.6)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContent: {
+    width: '80%',
+    backgroundColor: Colors.white,
+    borderRadius: 12,
+    padding: 20,
+    alignItems: 'center',
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: '600',
+    marginBottom: 20,
+  },
+  modalBtn: {
+    backgroundColor: '#0f4fa3',
+    paddingHorizontal: 30,
+    paddingVertical: 10,
+    borderRadius: 8,
+  },
+  modalBtnText: {
+    color: 'white',
+    fontWeight: 'bold',
+  },
+  loadingOverlay: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: 'rgba(0,0,0,0.2)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 999,
+  },
 });

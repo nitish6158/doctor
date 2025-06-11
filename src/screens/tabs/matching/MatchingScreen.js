@@ -22,6 +22,7 @@ import { useFocusEffect } from '@react-navigation/native';
 
 import {
     addMatchingAction,
+    ClearPaymentStatus,
     ClearStatusMatching,
     getAllPlans,
     getMyJobData,
@@ -77,6 +78,7 @@ const MatchingScreen = (props) => {
     const [selectedPlan, setSelectedPlan] = useState(null)
     const [amount, setAmount] = useState(0);
     const [isLoading, setLoading] = useState(false);
+    const [isPaymentSuccessModalVisible, setPaymentSuccessModalVisible] = useState(false)
 
 
     const renderItem = ({ item }) => (
@@ -282,6 +284,7 @@ const MatchingScreen = (props) => {
     }
     const ClearStatus = async () => {
         await props.ClearStatusMatching();
+        await props.ClearPaymentStatus();
     }
     const handleEdit = () => {
         setSpecialization(props?.getJobData?.specialization ? props?.getJobData?.specialization : props?.userData?.specialization)
@@ -299,66 +302,63 @@ const MatchingScreen = (props) => {
 
 
     const onPressPaypal = async () => {
-        // if (!amount || parseFloat(amount) <= 0) {
-        //     alert("Please enter a valid amount.");
-        //     return;
-        // }
+        if (!amount || parseFloat(amount) <= 0) {
+            alert("Please enter a valid amount.");
+            return;
+        }
+        setLoading(true);
+        try {
+            const token = await paypalApi.generateToken();
+            // Create dynamic orderDetail
+            const customOrder = {
+                intent: "CAPTURE",
+                purchase_units: [{
+                    items: [{
+                        name: "Wallet Top-up",
+                        description: `Wallet top-up of $${amount}`,
+                        quantity: "1",
+                        unit_amount: {
+                            currency_code: "USD",
+                            value: amount
+                        }
+                    }],
+                    amount: {
+                        currency_code: "USD",
+                        value: amount,
+                        breakdown: {
+                            item_total: {
+                                currency_code: "USD",
+                                value: amount
+                            }
+                        }
+                    }
+                }],
+                application_context: {
+                    return_url: "https://example.com/return",
+                    cancel_url: "https://example.com/cancel"
+                }
+            };
 
-        // setLoading(true);
-        // try {
-        //     const token = await paypalApi.generateToken();
+            const res = await paypalApi.createOrder(token, customOrder);
+            setAccessToken(token);
+            setLoading(false);
 
-        //     // Create dynamic orderDetail
-        //     const customOrder = {
-        //         intent: "CAPTURE",
-        //         purchase_units: [{
-        //             items: [{
-        //                 name: "Wallet Top-up",
-        //                 description: `Wallet top-up of $${amount}`,
-        //                 quantity: "1",
-        //                 unit_amount: {
-        //                     currency_code: "USD",
-        //                     value: amount
-        //                 }
-        //             }],
-        //             amount: {
-        //                 currency_code: "USD",
-        //                 value: amount,
-        //                 breakdown: {
-        //                     item_total: {
-        //                         currency_code: "USD",
-        //                         value: amount
-        //                     }
-        //                 }
-        //             }
-        //         }],
-        //         application_context: {
-        //             return_url: "https://example.com/return",
-        //             cancel_url: "https://example.com/cancel"
-        //         }
-        //     };
+            const approveLink = res?.links?.find(data => data?.rel === "approve");
+            if (approveLink) setPaypalUrl(approveLink.href);
+        } catch (error) {
+            let errorMessage = '[PaymentScreen] PayPal error occurred';
 
-        //     const res = await paypalApi.createOrder(token, customOrder);
-        //     setAccessToken(token);
-        //     setLoading(false);
+            if (error?.response?.data) {
+                console.log(errorMessage, error.response.data);
+            } else if (error?.message) {
+                console.log(errorMessage, error.message);
+            } else {
+                console.log(errorMessage, error);
+            }
 
-        //     const approveLink = res?.links?.find(data => data?.rel === "approve");
-        //     if (approveLink) setPaypalUrl(approveLink.href);
-        // } catch (error) {
-        //     let errorMessage = '[PaymentScreen] PayPal error occurred';
-
-        //     if (error?.response?.data) {
-        //         console.log(errorMessage, error.response.data);
-        //     } else if (error?.message) {
-        //         console.log(errorMessage, error.message);
-        //     } else {
-        //         console.log(errorMessage, error);
-        //     }
-
-        //     alert("Something went wrong while initiating PayPal payment. Please try again.");
-
-        //     setLoading(false);
-        // }
+            alert("Something went wrong while initiating PayPal payment. Please try again.");
+            setLoading(false);
+        }
     };
 
 
@@ -418,9 +418,29 @@ const MatchingScreen = (props) => {
             "subscriptionId": selectedPlan.id,
             "subscriptionDuration": selectedPlan.subscriptionDuration,
         }
-        console.log("buy", reqParam)
-        // await props.PerchaseAction(reqParam)
+        // console.log("buy", reqParam)
+        await props.PerchaseAction(reqParam)
     }
+
+    useEffect(() => {
+        if (props?.perchasePlanResponseCode && props.perchasePlanResponseCode === 200) {
+            setTimeout(() => {
+                setPaymentSuccessModalVisible(true)
+            }, 1500);
+            updateUserData();
+            setPaymentSuccessModalVisible(false)
+        } else if (
+            props?.perchasePlanResponseCode
+            &&
+            props.perchasePlanResponseCode !== 200
+            &&
+            props?.errMsg && props?.errMsg !== null
+        ) {
+            ToastMsg(props?.errMsg, 'bottom')
+        }
+        ClearStatus()
+
+    }, [props.perchasePlanResponseCode])
 
     return (
         <ImageBackground
@@ -945,6 +965,14 @@ const MatchingScreen = (props) => {
                 isLoading={props?.PaymentLoading}
             />
 
+            <AvailabilityModal
+                heading={t('PaymentSuccess')}
+                isModalOpen={isPaymentSuccessModalVisible}
+                // isModalOpen={true}
+                onClose={() => setIsPerchaseModalVisible(false)}
+                type={"payment"}
+            />
+
         </ImageBackground>
     );
 };
@@ -966,7 +994,6 @@ const mapStateToProps = state => {
         responseCode: state.matchingReducer.responseCode,
         planData: state.matchingReducer.planData?.subscriptionEntityResponseList,
         errMsg: state.matchingReducer.errMsg,
-
         addPaymentResponseCode: state.paymentReducer.addPaymentResponseCode,
         perchasePlanResponseCode: state.paymentReducer.perchasePlanResponseCode,
         PaymentLoading: state.paymentReducer.loading,
@@ -985,6 +1012,6 @@ const mapDispatchToProps = {
     UpdateUserInfo,
     getAllPlans,
     PerchaseAction,
-
+    ClearPaymentStatus
 }
 export default connect(mapStateToProps, mapDispatchToProps)(MatchingScreen);

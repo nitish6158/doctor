@@ -24,15 +24,15 @@ import paypalApi from './paypalApi';
 import { AddBalanceModal, Loader } from '../../../../../components/modal';
 import ButtonComp from './ButtonComp';
 import { connect } from 'react-redux';
-import { AddPaymentAction, } from '../../../../../Redux/actions';
+import { AddPaymentAction, CaptureOrderAction, CreateOrderAction, GetTransactionAction, } from '../../../../../Redux/actions';
 import { UpdateUserInfo } from '../../../../../Redux/actions';
 const SuccessModal = ({ visible, onClose }) => (
   <Modal transparent visible={visible} animationType="fade">
-    <View style={styles.modalOverlay}>
-      <View style={styles.modalContent}>
-        <Text style={styles.modalTitle}>Payment Successful!</Text>
-        <TouchableOpacity onPress={onClose} style={styles.modalBtn}>
-          <Text style={styles.modalBtnText}>OK</Text>
+    <View style={PaymentStyles.modalOverlay}>
+      <View style={PaymentStyles.modalContent}>
+        <Text style={PaymentStyles.modalTitle}>Payment Successful!</Text>
+        <TouchableOpacity onPress={onClose} style={PaymentStyles.modalBtn}>
+          <Text style={PaymentStyles.modalBtnText}>OK</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -41,11 +41,11 @@ const SuccessModal = ({ visible, onClose }) => (
 
 const FailureModal = ({ visible, onClose }) => (
   <Modal transparent visible={visible} animationType="fade">
-    <View style={styles.modalOverlay}>
-      <View style={styles.modalContent}>
-        <Text style={styles.modalTitle}>Payment Failed!</Text>
-        <TouchableOpacity onPress={onClose} style={styles.modalBtn}>
-          <Text style={styles.modalBtnText}>Retry</Text>
+    <View style={PaymentStyles.modalOverlay}>
+      <View style={PaymentStyles.modalContent}>
+        <Text style={PaymentStyles.modalTitle}>Payment Failed!</Text>
+        <TouchableOpacity onPress={onClose} style={PaymentStyles.modalBtn}>
+          <Text style={PaymentStyles.modalBtnText}>Retry</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -80,69 +80,32 @@ const PaymentScreen = props => {
   const [transactions, setTransactions] = useState([]);
   const [autoCloseTimeout, setAutoCloseTimeout] = useState(null);
 
-
   const onPressPaypal = async () => {
     if (!amount || parseFloat(amount) <= 0) {
       alert("Please enter a valid amount.");
       return;
     }
-
     setLoading(true);
     try {
-      const token = await paypalApi.generateToken();
-
-      // Create dynamic orderDetail
-      const customOrder = {
-        intent: "CAPTURE",
-        purchase_units: [{
-          items: [{
-            name: "Wallet Top-up",
-            description: `Wallet top-up of $${amount}`,
-            quantity: "1",
-            unit_amount: {
-              currency_code: "USD",
-              value: amount
-            }
-          }],
-          amount: {
-            currency_code: "USD",
-            value: amount,
-            breakdown: {
-              item_total: {
-                currency_code: "USD",
-                value: amount
-              }
-            }
-          }
-        }],
-        application_context: {
-          return_url: "https://example.com/return",
-          cancel_url: "https://example.com/cancel"
-        }
+      const req = {
+        amount: amount,
+        currency: "USD",
       };
-
-      const res = await paypalApi.createOrder(token, customOrder);
-      setAccessToken(token);
-      setLoading(false);
-
-      const approveLink = res?.links?.find(data => data?.rel === "approve");
-      if (approveLink) setPaypalUrl(approveLink.href);
-    } catch (error) {
-      let errorMessage = '[PaymentScreen] PayPal error occurred';
-
-      if (error?.response?.data) {
-        console.log(errorMessage, error.response.data);
-      } else if (error?.message) {
-        console.log(errorMessage, error.message);
+      await props.CreateOrderAction(req);
+      const approvalUrl = props?.createOrderData?.approvalUrl;
+      if (approvalUrl) {
+        setPaypalUrl(approvalUrl);
       } else {
-        console.log(errorMessage, error);
+        alert("Unable to initiate PayPal.");
       }
-
-      alert("Something went wrong while initiating PayPal payment. Please try again.");
-
+    } catch (error) {
+      console.error('[PaymentScreen] CreateOrder failed:', error);
+      alert("Failed to create PayPal order.");
+    } finally {
       setLoading(false);
     }
   };
+
 
   const onUrlChange = (webviewState) => {
     console.log('[PaymentScreen] WebView URL changed:', webviewState.url);
@@ -180,45 +143,39 @@ const PaymentScreen = props => {
   };
 
 
-  const paymentSuccess = async (id) => {
-    console.log('[PaymentScreen] Capturing payment with ID:', id);
+  const paymentSuccess = async (orderId) => {
     try {
-      const res = await paypalApi.capturePayment(id, accessToken);
-      console.log('[PaymentScreen] Payment capture response:', res);
+      await props.CaptureOrderAction({ orderId });
 
-      // Hit AddPaymentAction here with payment info
-      console.log('[PaymentScreen] Hitting AddPaymentAction with:', {
-        id,
-        amount,
-        userType: 'user', // replace with real userType if needed
-      });
+      const isCaptured = props?.captureOrderData?.status === 'COMPLETED';
+      if (isCaptured) {
+        // Dispatch wallet update
+        await props.AddPaymentAction({
+          id: props.userId,
+          amount: amount,
+          userType: 'DOCTOR',
+        });
 
-      // Simulate API call or dispatch action here
-      await props.AddPaymentAction({
-        id: props.userId,
-        amount: amount,
-        userType: 'DOCTOR',
-      });
+        // Refresh and show success
+        setSuccessModalVisible(true);
+        await fetchBalance();
+        await fetchTransactions();
 
-      setSuccessModalVisible(true);
+        const timeout = setTimeout(() => {
+          setIsAddBalanceModalVisible(false);
+          setAmount('');
+          setSuccessModalVisible(false);
+        }, 2000);
 
-      // Refresh balance and transactions after success
-      await fetchBalance();
-      await fetchTransactions();
-
-      // Auto close AddBalanceModal after 2 seconds
-      const timeout = setTimeout(() => {
-        setIsAddBalanceModalVisible(false);
-        setAmount('');
-        setSuccessModalVisible(false);
-        console.log('[PaymentScreen] Auto-closed AddBalanceModal after payment success');
-      }, 2000);
-
-      setAutoCloseTimeout(timeout);
+        setAutoCloseTimeout(timeout);
+      } else {
+        throw new Error("Payment not captured");
+      }
     } catch (error) {
       console.error('[PaymentScreen] Payment capture error:', error);
       setFailureModalVisible(true);
     }
+
     clearPaypalState();
   };
 
@@ -269,14 +226,14 @@ const PaymentScreen = props => {
     };
   }, []);
   const LoadingOverlay = () => (
-    <View style={styles.loadingOverlay}>
+    <View style={PaymentStyles.loadingOverlay}>
       <ActivityIndicator size="large" color={Colors.blue} />
     </View>
   );
 
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={PaymentStyles.container}>
       <ImageBackground
         source={Images.backgroundImage}
         style={PaymentStyles.background}
@@ -378,7 +335,6 @@ const PaymentScreen = props => {
             </View>
 
 
-            {/* Transaction List */}
             <View style={PaymentStyles.transactionList}>
               <View style={PaymentStyles.transactionContainer}>
                 <Text style={PaymentStyles.transactionHeader}>
@@ -389,13 +345,22 @@ const PaymentScreen = props => {
                   style={PaymentStyles.filterIcon}
                 />
               </View>
+              {props.trasactionData?.length > 0 ?
+                <FlatList
+                  data={props.trasactionData || []}
+                  renderItem={renderTransaction}
+                  keyExtractor={item => item.id}
+                  showsVerticalScrollIndicator={false}
+                />
+                :
+                <View style={PaymentStyles.NoDataFoundContainer}>
+                  <Image
+                    source={Images.nodatafound}
+                    style={PaymentStyles.NoDataFound}
+                  />
+                </View>
+              }
 
-              <FlatList
-                data={transactionData}
-                renderItem={renderTransaction}
-                keyExtractor={item => item.id}
-                showsVerticalScrollIndicator={false}
-              />
             </View>
 
           </FloatingBackgroundCard>
@@ -433,157 +398,35 @@ const PaymentScreen = props => {
   );
 };
 
-const styles = StyleSheet.create({
-  // existing container style
-  container: { flex: 1 },
-
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.6)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  modalContent: {
-    width: '80%',
-    backgroundColor: Colors.white,
-    borderRadius: 12,
-    padding: 20,
-    alignItems: 'center',
-  },
-  modalTitle: {
-    fontSize: 20,
-    fontWeight: '600',
-    marginBottom: 20,
-  },
-  modalBtn: {
-    backgroundColor: '#0f4fa3',
-    paddingHorizontal: 30,
-    paddingVertical: 10,
-    borderRadius: 8,
-  },
-  modalBtnText: {
-    color: 'white',
-    fontWeight: 'bold',
-  },
-  loadingOverlay: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    right: 0,
-    backgroundColor: 'rgba(0,0,0,0.2)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 999,
-  },
-
-});
-
 
 const mapStateToProps = state => {
   return {
     userId: state.authReducer.userId,
     userData: state.authReducer.userData,
     updateLoading: state.authReducer.updateLoading,
-    addPaymentResponseCode: state.paymentReducer.addPaymentResponseCode,
 
+    loading: state.paymentReducer.loading,
+    errMsg: state.paymentReducer.errMsg,
+
+    transactionResponseCode: state.paymentReducer.transactionResponseCode,
+    trasactionData: state.paymentReducer.trasactionData,
+
+    createOrderResponseCode: state.paymentReducer.createOrderResponseCode,
+    createOrderData: state.paymentReducer.createOrderData,
+
+    captureOrderResponseCode: state.paymentReducer.captureOrderResponseCode,
+    captureOrderData: state.paymentReducer.captureOrderData,
+
+    addPaymentResponseCode: state.paymentReducer.addPaymentResponseCode,
+    addPaymentData: state.paymentReducer.addPaymentData,
   };
 };
 
 const mapDispatchToProps = {
-  AddPaymentAction,
   UpdateUserInfo,
+  AddPaymentAction,
+  GetTransactionAction,
+  CreateOrderAction,
+  CaptureOrderAction,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(PaymentScreen);
-
-
-
-
-// import { useState } from 'react';
-// import { SafeAreaView, StyleSheet, View, Modal, TouchableOpacity, Text } from 'react-native';
-// import WebView from 'react-native-webview';
-// import queryString from 'query-string';
-// import paypalApi from './paypalApi';
-// import ButtonComp from './ButtonComp';
-
-// const PaymentScreen = () => {
-//     const [paypalUrl, setPaypalUrl] = useState(null);
-//     const [accessToken, setAccessToken] = useState(null);
-//     const [isLoading, setLoading] = useState(false);
-
-//     const onPressPaypal = async () => {
-//         setLoading(true);
-//         try {
-//             const token = await paypalApi.generateToken();
-//             const res = await paypalApi.createOrder(token);
-//             setAccessToken(token);
-//             setLoading(false);
-
-//             const approveLink = res?.links?.find(data => data?.rel === "approve");
-//             if (approveLink) setPaypalUrl(approveLink.href);
-//         } catch (error) {
-//             console.log("PayPal error:", error);
-//             setLoading(false);
-//         }
-//     };
-
-//     const onUrlChange = (webviewState) => {
-//         if (webviewState.url.includes('https://example.com/cancel')) {
-//             clearPaypalState();
-//             return;
-//         }
-
-//         if (webviewState.url.includes('https://example.com/return')) {
-//             const urlValues = queryString.parseUrl(webviewState.url);
-//             const { token } = urlValues.query;
-//             if (token) paymentSuccess(token);
-//         }
-//     };
-
-//     const paymentSuccess = async (id) => {
-//         try {
-//             const res = await paypalApi.capturePayment(id, accessToken);
-//             console.log("Payment captured:", res);
-//             alert("Payment successful!");
-//         } catch (error) {
-//             console.log("Payment capture error:", error);
-//         }
-//         clearPaypalState();
-//     };
-
-//     const clearPaypalState = () => {
-//         setPaypalUrl(null);
-//         setAccessToken(null);
-//     };
-
-//     return (
-//         <SafeAreaView style={styles.container}>
-//             <View style={{ padding: 16 }}>
-//                 <ButtonComp
-//                     onPress={onPressPaypal}
-//                     btnStyle={{ backgroundColor: '#0f4fa3', marginVertical: 16 }}
-//                     text="Pay with PayPal"
-//                     isLoading={isLoading}
-//                 />
-
-//                 <Modal visible={!!paypalUrl}>
-//                     <TouchableOpacity onPress={clearPaypalState} style={{ margin: 24 }}>
-//                         <Text>Close</Text>
-//                     </TouchableOpacity>
-//                     <WebView
-//                         source={{ uri: paypalUrl }}
-//                         onNavigationStateChange={onUrlChange}
-//                     />
-//                 </Modal>
-//             </View>
-//         </SafeAreaView>
-//     );
-// };
-
-// const styles = StyleSheet.create({
-//     container: {
-//         flex: 1,
-//     },
-// });
-
-// export default PaymentScreen;

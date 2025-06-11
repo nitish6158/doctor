@@ -66,7 +66,10 @@ export const AvailabilityModal = ({
                               type == "locationUpdate" ?
                                 Images.location_Updated
                                 :
-                                Images.icon_availability
+                                type == "payment" ?
+                                  Images.icon_checkbox_enable
+                                  :
+                                  Images.icon_availability
 
               } style={{
                 width: (wp * 25) / 100,
