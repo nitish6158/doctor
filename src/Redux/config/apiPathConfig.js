@@ -60,8 +60,8 @@ export const END_POINT = {
   deleteStaff: '',
 
   addWallet: '/doctor/addWallet',
-  processPayment: '/doctor/processPayment',
+  perchasePlan:"/doctor/processPayment",
 
-  NotificatioHistory: "/doctor/getNotification"
+  NotificatioHistory: "/doctor/getNotification",
 }
 

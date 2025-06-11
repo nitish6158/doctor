@@ -24,7 +24,7 @@ import paypalApi from './paypalApi';
 import { AddBalanceModal, Loader } from '../../../../../components/modal';
 import ButtonComp from './ButtonComp';
 import { connect } from 'react-redux';
-import { AddPaymentAction, GetPaymentAction } from '../../../../../Redux/actions/PaymentActions';
+import { AddPaymentAction, } from '../../../../../Redux/actions';
 import { UpdateUserInfo } from '../../../../../Redux/actions';
 const SuccessModal = ({ visible, onClose }) => (
   <Modal transparent visible={visible} animationType="fade">
@@ -486,15 +486,12 @@ const mapStateToProps = state => {
     userData: state.authReducer.userData,
     updateLoading: state.authReducer.updateLoading,
     addPaymentResponseCode: state.paymentReducer.addPaymentResponseCode,
-    getPaymentResponseCode: state.paymentReducer.getPaymentResponseCode,
-    getPaymentData: state.paymentReducer.getPaymentData,
 
   };
 };
 
 const mapDispatchToProps = {
   AddPaymentAction,
-  GetPaymentAction,
   UpdateUserInfo,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(PaymentScreen);

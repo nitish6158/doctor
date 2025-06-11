@@ -2,11 +2,11 @@ import { PAYMENT } from '../config/types';
 
 const initialState = {
   addPaymentResponseCode: null,
-  getPaymentResponseCode: null,
+  perchasePlanResponseCode: null,
   errMsg: null,
   loading: false,
   addPaymentData: null,
-  getPaymentData: null,
+  perchasePlanData: null,
 }
 
 const paymentReducer = (state = initialState, action) => {
@@ -33,36 +33,35 @@ const paymentReducer = (state = initialState, action) => {
         addPaymentData: null,
       });
 
-
-    case PAYMENT.GET_PAYMENT_REQUEST:
+    case PAYMENT.PURCHASE_REQUEST:
       return Object.assign({}, state, {
-        getPaymentResponseCode: null,
+        perchasePlanResponseCode: null,
         errMsg: null,
         loading: true,
-        getPaymentData: null,
+        perchasePlanData: null,
       });
-    case PAYMENT.GET_PAYMENT_SUCCESS:
+    case PAYMENT.PURCHASE_SUCCESS:
       return Object.assign({}, state, {
-        getPaymentResponseCode: action?.payload?.status,
+        perchasePlanResponseCode: action?.payload?.status,
         errMsg: action?.payload?.message,
         loading: false,
-        getPaymentData: action?.payload?.data,
+        perchasePlanData: action?.payload?.data,
       });
-    case PAYMENT.GET_PAYMENT_FAIL:
+    case PAYMENT.PURCHASE_FAIL:
       return Object.assign({}, state, {
-        getPaymentResponseCode: action?.payload?.status,
-        // errMsg: action?.payload?.message,
+        perchasePlanResponseCode: action?.payload?.status,
+        errMsg: action?.payload?.message,
         loading: false,
-        getPaymentData: null,
+        perchasePlanData: null,
       });
 
     case PAYMENT.CLEAR_PAYMENT_STATUS:
       return Object.assign({}, state, {
         addStaffResponseCode: null,
-        getPaymentResponseCode: null,
         errMsg: null,
         loading: false,
         addPaymentData: null,
+        perchasePlanResponseCode: null,
       });
 
     default:

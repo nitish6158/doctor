@@ -26,15 +26,18 @@ import {
     getAllPlans,
     getMyJobData,
     getMyMatchingAction,
+    PerchaseAction,
     UpdateIsJobAddedAction,
     UpdateUserInfo
 } from '../../../Redux/actions';
 import { connect } from 'react-redux';
 import { ToastMsg } from '../../../components/Toast';
 import {
+    AddBalanceModal,
     AvailabilityModal,
     Loader,
-    MatchingDetailModal
+    MatchingDetailModal,
+    PerchasePlanModal
 } from '../../../components/modal';
 import { END_POINT, BASE_URL, API_METHODS, ApiHandler } from '../../../Redux/config';
 import { Plans } from './Plans';
@@ -69,6 +72,11 @@ const MatchingScreen = (props) => {
         setEmail(email);
         setIsMatchingModalVisible(true)
     }
+    const [isAddBalanceModalVisible, setIsAddBalanceModalVisible] = useState(false)
+    const [isPerchaseModalVisible, setIsPerchaseModalVisible] = useState(false)
+    const [selectedPlan, setSelectedPlan] = useState(null)
+    const [amount, setAmount] = useState(0);
+    const [isLoading, setLoading] = useState(false);
 
 
     const renderItem = ({ item }) => (
@@ -289,6 +297,72 @@ const MatchingScreen = (props) => {
         setIsPlansShowing(true)
     };
 
+
+    const onPressPaypal = async () => {
+        // if (!amount || parseFloat(amount) <= 0) {
+        //     alert("Please enter a valid amount.");
+        //     return;
+        // }
+
+        // setLoading(true);
+        // try {
+        //     const token = await paypalApi.generateToken();
+
+        //     // Create dynamic orderDetail
+        //     const customOrder = {
+        //         intent: "CAPTURE",
+        //         purchase_units: [{
+        //             items: [{
+        //                 name: "Wallet Top-up",
+        //                 description: `Wallet top-up of $${amount}`,
+        //                 quantity: "1",
+        //                 unit_amount: {
+        //                     currency_code: "USD",
+        //                     value: amount
+        //                 }
+        //             }],
+        //             amount: {
+        //                 currency_code: "USD",
+        //                 value: amount,
+        //                 breakdown: {
+        //                     item_total: {
+        //                         currency_code: "USD",
+        //                         value: amount
+        //                     }
+        //                 }
+        //             }
+        //         }],
+        //         application_context: {
+        //             return_url: "https://example.com/return",
+        //             cancel_url: "https://example.com/cancel"
+        //         }
+        //     };
+
+        //     const res = await paypalApi.createOrder(token, customOrder);
+        //     setAccessToken(token);
+        //     setLoading(false);
+
+        //     const approveLink = res?.links?.find(data => data?.rel === "approve");
+        //     if (approveLink) setPaypalUrl(approveLink.href);
+        // } catch (error) {
+        //     let errorMessage = '[PaymentScreen] PayPal error occurred';
+
+        //     if (error?.response?.data) {
+        //         console.log(errorMessage, error.response.data);
+        //     } else if (error?.message) {
+        //         console.log(errorMessage, error.message);
+        //     } else {
+        //         console.log(errorMessage, error);
+        //     }
+
+        //     alert("Something went wrong while initiating PayPal payment. Please try again.");
+
+        //     setLoading(false);
+        // }
+    };
+
+
+
     useFocusEffect(
         useCallback(() => {
             setIsAddMatchingprogress(false);
@@ -320,8 +394,32 @@ const MatchingScreen = (props) => {
         }
     }, [props?.isJobAdded, paymentDetails]);
 
+    const handleExecute = (plan) => {
+        setIsPerchaseModalVisible(true)
+    }
+
     const handlePurchase = (plan) => {
-        console.log(plan)
+        setSelectedPlan(plan)
+        if (plan?.price > props?.userData?.walletBalance) {
+            const reqAmount = plan?.price - props?.userData?.walletBalance;
+            setAmount(reqAmount)
+            setIsAddBalanceModalVisible(true)
+        } else {
+            handleExecute(plan)
+            setAmount(plan?.price)
+        }
+    }
+
+    const handleAction = async () => {
+        const reqParam = {
+            "doctorId": props.userId,
+            "walletAmountUsed": selectedPlan?.price,
+            "payerEmail": props?.userData?.email,
+            "subscriptionId": selectedPlan.id,
+            "subscriptionDuration": selectedPlan.subscriptionDuration,
+        }
+        console.log("buy", reqParam)
+        // await props.PerchaseAction(reqParam)
     }
 
     return (
@@ -361,13 +459,20 @@ const MatchingScreen = (props) => {
 
                                         </View>
                                         <FloatingBackgroundCard customStyles={MatchingStyles.bottomView}>
-                                            <FlatList
-                                                data={props.planData}
-                                                renderItem={({ item }) => <Plans item={item} handlePurchase={handlePurchase} />}
-                                                showsVerticalScrollIndicator={false}
-                                                keyExtractor={(item) => item?.id}
-                                                contentContainerStyle={{ alignItems: 'center', width: '100%' }}
-                                            />
+                                            {
+                                                props?.loading ?
+                                                    <Loader
+                                                        visible={props?.loading}
+                                                    />
+                                                    :
+                                                    <FlatList
+                                                        data={props.planData}
+                                                        renderItem={({ item }) => <Plans item={item} handlePurchase={handlePurchase} />}
+                                                        showsVerticalScrollIndicator={false}
+                                                        keyExtractor={(item) => item?.id}
+                                                        contentContainerStyle={{ alignItems: 'center', width: '100%' }}
+                                                    />
+                                            }
                                         </FloatingBackgroundCard>
                                     </AppWrapper>
                                 </View>
@@ -813,6 +918,33 @@ const MatchingScreen = (props) => {
                     </>
             }
 
+            <AddBalanceModal
+                visible={isAddBalanceModalVisible}
+                amount={amount}
+                setAmount={setAmount}
+                onClose={() => {
+                    console.log('[PaymentScreen] AddBalanceModal closed by user');
+                    setIsAddBalanceModalVisible(false);
+                    setAmount('');
+                }}
+                onPressPaypal={onPressPaypal}
+                isLoading={isLoading}
+                editable={false}
+                heading={true}
+                walletBalance={props?.userData?.walletBalance}
+            />
+            <PerchasePlanModal
+                visible={isPerchaseModalVisible}
+                plan={selectedPlan}
+                onClose={() => {
+                    console.log('[PaymentScreen] AddBalanceModal closed by user');
+                    setIsPerchaseModalVisible(false);
+                    setAmount('');
+                }}
+                onPressConform={handleAction}
+                isLoading={props?.PaymentLoading}
+            />
+
         </ImageBackground>
     );
 };
@@ -835,6 +967,12 @@ const mapStateToProps = state => {
         planData: state.matchingReducer.planData?.subscriptionEntityResponseList,
         errMsg: state.matchingReducer.errMsg,
 
+        addPaymentResponseCode: state.paymentReducer.addPaymentResponseCode,
+        perchasePlanResponseCode: state.paymentReducer.perchasePlanResponseCode,
+        PaymentLoading: state.paymentReducer.loading,
+        addPaymentData: state.paymentReducer.addPaymentData,
+        perchasePlanData: state.paymentReducer.perchasePlanData,
+
     };
 };
 
@@ -846,6 +984,7 @@ const mapDispatchToProps = {
     UpdateIsJobAddedAction,
     UpdateUserInfo,
     getAllPlans,
+    PerchaseAction,
 
 }
 export default connect(mapStateToProps, mapDispatchToProps)(MatchingScreen);

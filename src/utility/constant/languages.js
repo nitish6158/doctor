@@ -673,6 +673,28 @@ export const Languages = {
     AR: 'أدخل تأكيد كلمة المرور',
     FN: 'Entrez le mot de passe de confirmation',
   },
+  WalletBalanceMessage_Part1: {
+    EN: 'Your current wallet balance is',
+    AR: 'رصيد محفظتك الحالي هو',
+    FN: 'Votre solde actuel est de',
+  },
+  
+  WalletBalanceMessage_Part2: {
+    EN: 'Please add',
+    AR: 'يرجى إضافة',
+    FN: 'Veuillez ajouter',
+  },
+  
+  WalletBalanceMessage_Part3: {
+    EN: 'to your wallet.',
+    AR: 'إلى محفظتك.',
+    FN: 'à votre portefeuille.',
+  },
+  Conform: {
+    EN: 'Conform',
+    AR: 'يتوافق',
+    FN: 'Se conformer',
+  },  
   submit: {
     EN: 'Submit',
     AR: 'إرسال',
@@ -975,6 +997,23 @@ export const Languages = {
     AR: 'الدفع عبر باي بال',
     FN: 'Payer avec PayPal',
   },
+  PayFromWallet: {
+    EN: 'Pay from Wallet',
+    AR: 'الدفع من المحفظة',
+    FN: 'Payer depuis le portefeuille',
+  },
+  WalletDeductionNotice_Part1: {
+    EN: 'This will take',
+    AR: 'سيتم خصم',
+    FN: 'Cela déduira',
+  },
+  
+  WalletDeductionNotice_Part2: {
+    EN: 'from your wallet.',
+    AR: 'من محفظتك.',
+    FN: 'de votre portefeuille.',
+  },
+  
   ConfirmAllPermissions: {
     EN: 'Grant all permissions to this user?',
     AR: 'منح جميع الصلاحيات لهذا المستخدم؟',

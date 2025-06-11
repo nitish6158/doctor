@@ -13,6 +13,9 @@ export const AddBalanceModal = ({
     onClose,
     onPressPaypal,
     isLoading,
+    editable = true,
+    heading = false,
+    walletBalance,
 }) => {
     const t = useTranslation()
 
@@ -37,7 +40,16 @@ export const AddBalanceModal = ({
 
                     <View style={styles.modal}>
                         <Text style={styles.title}>{t('AddAmount')}</Text>
-
+                        {
+                            heading &&
+                            <Text style={styles.paymentText}>
+                                {t('WalletBalanceMessage_Part1')}{' '}
+                                <Text style={styles.paymentHighlight}>${walletBalance}</Text>,{' '}
+                                {t('WalletBalanceMessage_Part2')}{' '}
+                                <Text style={styles.paymentHighlight}>${amount}</Text>{' '}
+                                {t('WalletBalanceMessage_Part3')}
+                            </Text>
+                        }
                         <View style={styles.addressContainer4}>
                             <CustomAmountInput
                                 heading={t('Amount')}
@@ -46,6 +58,7 @@ export const AddBalanceModal = ({
                                 onChangeText={setAmount}
                                 required={true}
                                 width='100%'
+                                editable={editable}
                             />
                             <ButtonComp
                                 onPress={onPressPaypal}
@@ -160,6 +173,18 @@ const styles = StyleSheet.create({
         marginVertical: '3%',
         width: '100%'
     },
-
+    paymentHighlight: {
+        color: Colors.blue,
+        fontFamily: Fonts.Bold,
+        fontSize: ResponsiveFont(16),
+        lineHeight: ResponsiveFont('125%'),
+    },
+    paymentText: {
+        fontSize: ResponsiveFont(16),
+        color: Colors.black,
+        fontFamily: Fonts.Bold,
+        width: wp * 90 / 100,
+        lineHeight: ResponsiveFont('125%'),
+    },
 });
 

@@ -1,4 +1,4 @@
-import { LanguageAction ,UpdateIsVerifiedAction} from "./auth/LanguageAction";
+import { LanguageAction, UpdateIsVerifiedAction } from "./auth/LanguageAction";
 import {
     LoginAction,
     LogoutAction,
@@ -44,7 +44,7 @@ import {
     RestoreSlotAction
 } from "./AvailabilityAction";
 import { UpdateClinicIdAction } from "./updateClinicIdAction";
-import { SendIndividualRequest,ClearStatusOfRequestIndividual } from "./auth/SendIndividualRequest";
+import { SendIndividualRequest, ClearStatusOfRequestIndividual } from "./auth/SendIndividualRequest";
 import {
     addMatchingAction,
     getMyJobData,
@@ -58,14 +58,14 @@ import {
     AddLocationAction,
     GetLocationAction
 } from "./LocationAction";
-import { AddQuestionerAction ,ClearStatusQuestion} from "./AddQuestionerAction";
- 
+import { AddQuestionerAction, ClearStatusQuestion } from "./AddQuestionerAction";
+import { AddPaymentAction, PerchaseAction } from "./PaymentActions";
 import { GetAllRatingAction } from "./getAllRatingAction";
 import { ImageAction } from "./auth/ImageAction";
 import { AppointmentData } from "./AppointmentAction";
 import { GetCountsAction } from "./HomeActions";
 import { AboutUsAction } from "./AboutUsAction";
-import { AddStaffAction, GetStaffAction,ClearStaffStatus } from "./StaffAction";
+import { AddStaffAction, GetStaffAction, ClearStaffStatus } from "./StaffAction";
 import { NotificationHistoryAction } from "./NotificationAction";
 export {
     LanguageAction,
@@ -121,5 +121,7 @@ export {
     GetStaffAction,
     ClearStaffStatus,
     NotificationHistoryAction,
+    AddPaymentAction,
+    PerchaseAction
 }
 
