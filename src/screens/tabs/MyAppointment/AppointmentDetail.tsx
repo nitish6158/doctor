@@ -90,7 +90,7 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
   const [isFilterModalVisible, setIsFilterModalVisible] = useState(false);
   const [questionModalVisible, setQuestionModalVisible] = useState(false);
   const [resumeModalVisible, setResumeModalVisible] = useState(false);
-  const [otp, setOtp] = useState(['', '', '', '']);
+  const [otp, setOtp] = useState(['', '', '', '','','']);
   const [prescriptionModalVisible, setPrescriptionModalVisible] =
     useState(false);
   const [isAboutDoctorModalVisible, setIsAboutDoctorModalVisible] =
@@ -212,7 +212,7 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
     setIsAboutDoctorModalVisible(false);
     const data = {
       appointmentId: item.id,
-      otp: otp,
+      otp: otp.join(''),
     };
     setTimeout(() => {
       props.VerifyingOtpDoctor(data);

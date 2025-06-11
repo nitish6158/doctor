@@ -98,26 +98,18 @@ export const VerifyingOtpDoctor = reqParam => {
     try {
       const response = await ApiHandler({endPoint, method, reqParam});
       console.log('check ', response);
-      if (response?.data?.status === 200) {
-        if (response.data?.data) {
-          dispatch({
-            type: APPOINTMENT.OTP_VERIFY_SUCCESS,
-            payload: response.data,
-          });
-          Alert.alert('Success', response.data?.message);
-        } else {
-          dispatch({
-            type: APPOINTMENT.OTP_VERIFY_FAIL,
-            payload: response.data,
-          });
-          Alert.alert('Error', response.data?.message);
-        }
+      if (response?.data?.status == 200) {
+        dispatch({
+          type: APPOINTMENT.OTP_VERIFY_SUCCESS,
+          payload: response.data,
+        });
+        Alert.alert('Success', response.data?.message);
       } else {
         dispatch({
           type: APPOINTMENT.OTP_VERIFY_FAIL,
           payload: response.data,
         });
-        Alert.alert('Error', response.data?.message);
+        Alert.alert('Error2', response.data?.message);
       }
     } catch (err) {
       if (err.response?.status === 401) {
@@ -125,10 +117,10 @@ export const VerifyingOtpDoctor = reqParam => {
           type: APPOINTMENT.OTP_VERIFY_FAIL,
           payload: err.response.data,
         });
-        Alert.alert('Error', err?.message);
+        Alert.alert('Error4', err?.message);
       } else {
         dispatch({type: APPOINTMENT.OTP_VERIFY_FAIL, payload: err});
-        Alert.alert('Error', err?.message);
+        Alert.alert('Error5', err?.message);
       }
     }
   };

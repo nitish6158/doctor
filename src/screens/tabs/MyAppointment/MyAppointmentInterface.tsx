@@ -2,7 +2,7 @@ export interface MyAppointmentInterface {
   JoinSubmit(data: { appointmentId: any; fromTime: any; toTime: any; type: string; }): unknown;
   joinSubmitData: any;
   OtpVerify: any;
-  VerifyingOtpDoctor(data: { appointmentId: any; otp: string[]; }): unknown;
+  VerifyingOtpDoctor(data: { appointmentId: any; otp: any; }): unknown;
   AddPrescription: any;
   appointmentStatusData: any;
   AppointmentStatusChange(data: { id: any; status: number; }): unknown;
