@@ -1,5 +1,4 @@
 import { PAYMENT } from '../config/types';
-
 const initialState = {
   transactionResponseCode: null,
   perchasePlanResponseCode: null,
@@ -12,7 +11,6 @@ const initialState = {
   captureOrderData: null,
   trasactionData: null,
 }
-
 const paymentReducer = (state = initialState, action) => {
   switch (action.type) {
 
@@ -102,8 +100,6 @@ const paymentReducer = (state = initialState, action) => {
         loading: false,
         captureOrderData: null,
       });
-  
-
     case PAYMENT.CLEAR_PAYMENT_STATUS:
       return Object.assign({}, state, {
         errMsg: null,
@@ -112,7 +108,9 @@ const paymentReducer = (state = initialState, action) => {
         createOrderResponseCode: null,
         captureOrderResponseCode: null,
         transactionResponseCode: null,
-
+        perchasePlanData: null,
+        createOrderData: null,
+        captureOrderData: null,
       });
 
     default:

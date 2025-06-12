@@ -1,36 +1,51 @@
 import React from 'react';
-import { View, Text, Image } from 'react-native';
+import { View, Text, Image, Pressable } from 'react-native';
 import { Images } from '../../../../../assets';
 import { PaymentStyles } from './PaymentStyles';
 
-export const TransactionItem = ({ amount, date, type }) => {
-  const isCredit = type === 'credit';
+export const TransactionItem = ({ item, showFullDetail, shouldShowDetail }) => {
   return (
-    <View style={PaymentStyles.transactionItem}>
-      
-      {/* Left Side: Icon + Text */}
-      <View style={PaymentStyles.transactionLeft}>
-        <Image
-          source={isCredit ? Images.arrow_green : Images.arrow_red}
-          style={PaymentStyles.transactionIcon}
-        />
-        <View style={PaymentStyles.transactionTextContainer}>
-          <Text
-            style={[
-              PaymentStyles.transactionAmount,
-              { color: isCredit ? 'green' : 'red' },
-            ]}>
-            {isCredit ? `$ ${amount}` : `- $ ${amount}`}
-          </Text>
-          <Text style={PaymentStyles.transactionDate}>{date}</Text>
+    <View style={{ width: '100%' }}>
+      <View style={PaymentStyles.transactionItem}>
+        <View style={PaymentStyles.transactionLeft}>
+          <Image
+            source={item?.credit ? Images.arrow_green : Images.arrow_red}
+            style={PaymentStyles.transactionIcon}
+          />
+          <View style={PaymentStyles.transactionTextContainer}>
+            <Text
+              style={[
+                PaymentStyles.transactionAmount,
+                { color: item?.credit ? 'green' : 'red' },
+              ]}>
+              {item?.credit ? `$ ${item?.walletAmountAdd}` : `- $ ${item?.walletAmountUsed}`}
+            </Text>
+            <Text style={PaymentStyles.transactionDate}>{item?.transactionDate}</Text>
+          </View>
         </View>
+        <Pressable
+          onPress={() => showFullDetail(item)}
+        >
+          <Image
+            source={Images.icon_dropdown}
+            style={[PaymentStyles.arrowRight, {
+              transform: [
+                {
+                  scaleY: shouldShowDetail ? -1 : 1
+                }
+              ]
+            }]}
+          />
+        </Pressable>
       </View>
-
-      {/* Right Arrow */}
-      <Image
-        source={Images.arrowRightGray}
-        style={PaymentStyles.arrowRight}
-      />
+      {shouldShowDetail &&
+        <View style={PaymentStyles.transactionItem3}>
+          <View style={PaymentStyles.transactionTextContainer}>
+            <Text style={PaymentStyles.transactionDate}>Order ID</Text>
+            <Text style={PaymentStyles.transactionDate}>{item?.orderId}</Text>
+          </View>
+        </View>
+      }
     </View>
   );
 };

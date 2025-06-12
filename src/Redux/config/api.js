@@ -1,11 +1,23 @@
 import axios from 'axios';
+import { LogoutAction } from '../actions';
 import {store} from './index';
 export const contentType = 'application/json';
+
 export function apiConfig(headerValue) {
   const url = axios.create({
     headers: apiHeaders(headerValue),
-  
   });
+  url.interceptors.response.use(
+    (response) => response,
+    (error) => {
+      const status = error.response?.status;
+      const message = error.response?.data?.message;
+      if (status === 401 || message === 'unauthorize user') {
+        store.dispatch(LogoutAction());
+      }
+      return Promise.reject(error); 
+    }
+  );
   return url;
 }
 
@@ -26,5 +38,5 @@ export function apiHeaders(headerValue = 0) {
       ? "Bearer "+ state.authReducer.authToken
       : '',
   };
-  return headers;
+  return headers; 
 }

@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect ,useRef} from 'react';
+import { useNavigationContainerRef } from '@react-navigation/native'; 
 import { useSelector } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Colors } from '../assets';
@@ -33,6 +34,8 @@ const Stack = createStackNavigator();
 const AppNavigator = () => {
   const loginStatus = useSelector(state => state.authReducer.loginStatus);
   const [initialRoute, setInitialRoute] = useState(null);
+  const navigationRef = useNavigationContainerRef(); 
+  const isNavigationReady = useRef(false);
 
   useEffect(() => {
     const checkOnboardingStatus = async () => {
@@ -54,6 +57,15 @@ const AppNavigator = () => {
     checkOnboardingStatus();
   }, [loginStatus]);
 
+   useEffect(() => {
+    if (isNavigationReady.current && initialRoute && !loginStatus) {
+      navigationRef.reset({
+        index: 0,
+        routes: [{ name: 'OnboardingScreen' }],
+      });
+    }
+  }, [loginStatus]);
+  
   if (!initialRoute) return null;
 
   return (

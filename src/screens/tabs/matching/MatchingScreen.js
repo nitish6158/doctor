@@ -371,11 +371,13 @@ const MatchingScreen = (props) => {
 
     useEffect(() => {
         if (props?.perchasePlanResponseCode && props.perchasePlanResponseCode === 200) {
+            setIsPerchaseModalVisible(false);
+            setAmount('');
+            setPaymentSuccessModalVisible(true)
             setTimeout(() => {
-                setPaymentSuccessModalVisible(true)
+                setPaymentSuccessModalVisible(false)
             }, 1500);
             updateUserData();
-            setPaymentSuccessModalVisible(false)
         } else if (
             props?.perchasePlanResponseCode
             &&
@@ -386,7 +388,6 @@ const MatchingScreen = (props) => {
             ToastMsg(props?.errMsg, 'bottom')
         }
         ClearStatus()
-
     }, [props.perchasePlanResponseCode])
 
     return (
@@ -904,7 +905,6 @@ const MatchingScreen = (props) => {
                 visible={isPerchaseModalVisible}
                 plan={selectedPlan}
                 onClose={() => {
-                    console.log('[PaymentScreen] AddBalanceModal closed by user');
                     setIsPerchaseModalVisible(false);
                     setAmount('');
                 }}
@@ -915,7 +915,6 @@ const MatchingScreen = (props) => {
             <AvailabilityModal
                 heading={t('PaymentSuccess')}
                 isModalOpen={isPaymentSuccessModalVisible}
-                // isModalOpen={true}
                 onClose={() => setIsPerchaseModalVisible(false)}
                 type={"payment"}
             />

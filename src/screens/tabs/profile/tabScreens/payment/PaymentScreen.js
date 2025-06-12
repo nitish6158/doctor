@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   View,
   Text,
@@ -21,8 +21,7 @@ import { TransactionItem } from './TransactionItem';
 import WebView from 'react-native-webview';
 import queryString from 'query-string';
 import { AddBalanceModal, Loader } from '../../../../../components/modal';
-import ButtonComp from './ButtonComp';
-import { formatDateDDMMYYYY } from '../../../agenda/components/calendarHelpers';
+import { formatDateYYYYMMDD } from '../../../agenda/components/calendarHelpers';
 import { connect } from 'react-redux';
 import { CaptureOrderAction, ClearPaymentStatus, CreateOrderAction, GetTransactionAction, } from '../../../../../Redux/actions';
 import { UpdateUserInfo } from '../../../../../Redux/actions';
@@ -54,35 +53,55 @@ const FailureModal = ({ visible, onClose }) => (
 
 const PaymentScreen = props => {
   const t = useTranslation();
-  const today = formatDateDDMMYYYY(new Date().toISOString().split('T')[0]);
-
+  const captureOnceRef = useRef(false);
+  const [paypalUrl, setPaypalUrl] = useState(null);
+  useEffect(() => {
+    setPaypalUrl(null);
+    clearReducer();
+  }, []);
+  const today = formatDateYYYYMMDD(new Date().toISOString().split('T')[0]);
   const [activeTab, setActiveTab] = useState(t('My'));
   const [customAmount, setCustomAmount] = useState('');
   const [amount, setAmount] = useState('');
   const [isAddBalanceModalVisible, setIsAddBalanceModalVisible] = useState(false)
-
-  const renderTransaction = ({ item }) => (
-    <ListingCard customStyles={PaymentStyles.ListingCard}>
-      <TransactionItem amount={item.amount} date={item.date} type={item.type} />
-    </ListingCard>
-  );
-
-  const [paypalUrl, setPaypalUrl] = useState(null);
   const [successModalVisible, setSuccessModalVisible] = useState(false);
   const [failureModalVisible, setFailureModalVisible] = useState(false);
   const [hasCaptured, setHasCaptured] = useState(false);
   const [isCaptureHandled, setIsCaptureHandled] = useState(false);
   const [paypalOrderId, setPaypalOrderId] = useState('');
+  const [isCreatingOrder, setIsCreatingOrder] = useState(false);
+  const [expandedItems, setExpandedItems] = useState({});
+  const [expandedItemId, setExpandedItemId] = useState(null);
+
+
+
+  const renderTransaction = ({ item }) => (
+    <ListingCard customStyles={PaymentStyles.ListingCard}>
+      <TransactionItem
+        item={item}
+        showFullDetail={showFullDetail}
+        shouldShowDetail={expandedItemId === item.id}
+      />
+    </ListingCard>
+  );
+
+  const showFullDetail = (item) => {
+    setExpandedItemId(prevId => (prevId === item.id ? null : item.id));
+  };
+
+
 
   const onPressPaypal = async () => {
+    if (isCreatingOrder) return;
+
     if (!amount || parseFloat(amount) <= 0) {
       alert("Please enter a valid amount.");
       return;
     }
-    // Reset states
+    setIsCreatingOrder(true);
     setHasCaptured(false);
     setIsCaptureHandled(false);
-    props.ClearPaymentStatus();
+    clearReducer();
 
     try {
       const req = {
@@ -94,43 +113,56 @@ const PaymentScreen = props => {
     } catch (error) {
       console.error('[PaymentScreen] CreateOrder failed:', error);
       alert("Failed to create PayPal order.");
+    } finally {
+      setIsCreatingOrder(false);
     }
   };
-
-
 
   const onUrlChange = (webviewState) => {
-    console.log('[PaymentScreen] WebView URL changed:', webviewState.url);
+    const url = webviewState?.url;
+    const isPageLoaded = webviewState?.loading === false;
 
-    if (webviewState.url.includes('https://example.com/cancel')) {
-      console.log('[PaymentScreen] User cancelled the PayPal payment');
-      clearPaypalState();
-      setFailureModalVisible(true);
-      return;
+    console.log('[WebView] URL Changed:', url);
+    // if (url.includes('paypal-success')) {  when backend is ready
+
+    if (!url || !isPageLoaded || captureOnceRef.current) return;
+
+    // ✅ TEMP JUGAAD: Detect PayPal success on example.com
+    if (url.includes('example.com/return') || url.includes('paypal-success')) {
+      const urlValues = queryString.parseUrl(url);
+      const { token, PayerID } = urlValues.query;
+
+      if (token && PayerID) {
+        console.log('[JUGAAD] Detected success from PayPal. Token:', token);
+        paymentSuccess(token); // ⬅️ your CaptureOrderAction trigger
+      }
     }
 
-    if (webviewState.url.includes('https://example.com/return')) {
-      const urlValues = queryString.parseUrl(webviewState.url);
-      const { token } = urlValues.query;
-      if (token) {
-        console.log('[PaymentScreen] Payment token found:', token);
-        paymentSuccess(token);
-      }
+    // 🚫 Cancel URL (fallback, not working for now)
+    if (url.includes('example.com/cancel') || url.includes('paypal-cancel')) {
+      console.log('[WebView] Payment cancelled');
+      clearPaypalState();
+      setFailureModalVisible(true);
     }
   };
 
+
+
   const onClosePaypalModal = () => {
+    captureOnceRef.current = false;
     clearPaypalState();
-    props.ClearPaymentStatus();
+    clearReducer();
     setFailureModalVisible(true);
     setHasCaptured(false);
   };
 
   const paymentSuccess = async (orderId) => {
-    setPaypalOrderId(orderId);
-    if (hasCaptured) return; // prevent double capture
+    if (!orderId || captureOnceRef.current) return;
 
-    setHasCaptured(true); // mark as captured
+    captureOnceRef.current = true;
+    setPaypalOrderId(orderId);
+    setHasCaptured(true);
+    setIsCaptureHandled(true);
 
     const reqParam = {
       id: props.userId,
@@ -139,9 +171,15 @@ const PaymentScreen = props => {
       orderId: orderId,
       payerEmail: props?.userData?.email,
     };
-    await props.CaptureOrderAction(reqParam);
-  };
 
+    try {
+      await props.CaptureOrderAction(reqParam);
+    } catch (err) {
+      console.error('[PaymentScreen] CaptureOrderAction failed:', err);
+    } finally {
+      clearPaypalState(); // Always close WebView
+    }
+  };
 
   const clearReducer = async () => {
     await props.ClearPaymentStatus()
@@ -198,44 +236,44 @@ const PaymentScreen = props => {
       setPaypalUrl(props.createOrderData.approvalUrl);
     }
   }, [props.createOrderData]);
-
-
   useEffect(() => {
-    if (!isCaptureHandled && props.captureOrderResponseCode === 200) {
-      setIsCaptureHandled(true);
-
+    if (props.captureOrderResponseCode === 200 && !successModalVisible) {
+      console.log('[useEffect] Capture successful, showing success modal');
+  
+      clearPaypalState();
       setSuccessModalVisible(true);
       refresh();
+  
       setTimeout(() => {
+        captureOnceRef.current = false;
         setIsAddBalanceModalVisible(false);
         setAmount('');
         setSuccessModalVisible(false);
-        setHasCaptured(false); // allow future captures
-        setIsCaptureHandled(false); // reset
-        props.ClearPaymentStatus(); // clear redux
-      }, 2000);
-
-      clearPaypalState();
-    } else if (!isCaptureHandled && props.captureOrderResponseCode && props.errMsg) {
-      setIsCaptureHandled(true);
-
-      setFailureModalVisible(true);
-      clearPaypalState();
-      setTimeout(() => {
         setHasCaptured(false);
         setIsCaptureHandled(false);
-        props.ClearPaymentStatus(); // clear redux
+        clearReducer();
       }, 2000);
     }
-  }, [props.captureOrderResponseCode, props.errMsg]);
-
-  const LoadingOverlay = () => (
-    <View style={PaymentStyles.loadingOverlay}>
-      <ActivityIndicator size="large" color={Colors.blue} />
-    </View>
-  );
-
-
+  
+    if (
+      props.captureOrderResponseCode &&
+      props.captureOrderResponseCode !== 200 &&
+      !failureModalVisible
+    ) {
+      console.log('[useEffect] Capture failed, showing failure modal');
+  
+      setFailureModalVisible(true);
+      clearPaypalState();
+  
+      setTimeout(() => {
+        captureOnceRef.current = false;
+        setHasCaptured(false);
+        setIsCaptureHandled(false);
+        clearReducer();
+      }, 2000);
+    }
+  }, [props.captureOrderResponseCode]);
+  
   return (
     <SafeAreaView style={PaymentStyles.container}>
       <ImageBackground
@@ -252,13 +290,14 @@ const PaymentScreen = props => {
                 {
                   scaleX: I18nManager.isRTL ? -1 : 1
                 }]
-            }]} />
+            }]}
+            />
           </TouchableOpacity>
           <View style={PaymentStyles.tabNameContainer}>
             <Text style={PaymentStyles.tabName}>{t('MyPayment')}</Text>
           </View>
         </View>
-        <Modal visible={!!paypalUrl}>
+        <Modal visible={!!paypalUrl} onRequestClose={onClosePaypalModal}>
           <TouchableOpacity onPress={onClosePaypalModal} style={{ margin: 24 }}>
             <Text>{t('Close')}</Text>
           </TouchableOpacity>
@@ -354,7 +393,7 @@ const PaymentScreen = props => {
                 <FlatList
                   data={props.trasactionData || []}
                   renderItem={renderTransaction}
-                  keyExtractor={item => item.id}
+                  keyExtractor={item => item.id?.toString()}
                   showsVerticalScrollIndicator={false}
                 />
                 :
@@ -384,6 +423,7 @@ const PaymentScreen = props => {
           onPressPaypal={onPressPaypal}
           isLoading={props.loading}
           editable={!props.loading}
+          isCreatingOrder={isCreatingOrder}
         />
         <SuccessModal
           visible={successModalVisible}
@@ -393,7 +433,6 @@ const PaymentScreen = props => {
           visible={failureModalVisible}
           onClose={() => setFailureModalVisible(false)}
         />
-        {props.loading && <LoadingOverlay />}
         <Loader
           visible={props.updateLoading}
         />
@@ -415,7 +454,7 @@ const mapStateToProps = state => {
     errMsg: state.paymentReducer.errMsg,
 
     transactionResponseCode: state.paymentReducer.transactionResponseCode,
-    trasactionData: state.paymentReducer.trasactionData,
+    trasactionData: state.paymentReducer.trasactionData?.transactionMasterResponseList,
 
     createOrderResponseCode: state.paymentReducer.createOrderResponseCode,
     createOrderData: state.paymentReducer.createOrderData,

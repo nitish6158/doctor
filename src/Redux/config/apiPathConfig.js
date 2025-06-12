@@ -23,7 +23,7 @@ export const END_POINT = {
   getDoctorDetail: data => `/doctor/doctorDetailsById?doctorId=${data.doctorId}&doctorStaffId=${data.doctorStaffId}`,
   getClinics: doctorId => `/doctor/findAllClinicByDoctorId?doctorId=${doctorId}`,
   addAvailability: '/doctor/add_Availability',
-  getAvailability: '/doctor/viewAllDoctorAvailability',
+  getAvailability: '/doctor/getAllDoctorAvailability',
   blockAvailabilityByDate: '/doctor/blockDoctorAvailabilityByDate',
   blockAvailabilityByDateAndClinic: '/doctor/blockClinicDoctorAvailabilityByDate',
   blockAvailabilityByTime: '/doctor/blockDoctorAvailabilityByDateAndSlot',

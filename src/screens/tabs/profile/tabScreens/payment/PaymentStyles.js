@@ -214,9 +214,14 @@ export const PaymentStyles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: '2%',
   },
+  transactionItem3: {
+    width: '85%',
+    marginLeft:'2%',
+  },
   transactionLeft: {
     flexDirection: 'row',
     alignItems: 'center',
+    width:'90%'
   },
   icon_dropdown: {
     width: wp * 4 / 100,
