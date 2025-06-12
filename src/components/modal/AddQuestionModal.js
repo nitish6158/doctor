@@ -9,6 +9,7 @@ import {
   StyleSheet,
   ScrollView,
   Pressable,
+  KeyboardAvoidingView
 } from 'react-native';
 import {
   Images,
@@ -57,72 +58,77 @@ const AddQuestionModal = ({
       presentationStyle="overFullScreen"
       statusBarTranslucent={true}
     >
-      <View style={styles.modalOverlay}>
-        <Pressable style={styles.closeButton} onPress={onClose}>
-          <Image source={Images.icon_cross} style={styles.iconClose} />
-        </Pressable>
-        <View style={styles.bottomSheet}>
-          <ScrollView showsVerticalScrollIndicator={false}>
-            <Text style={styles.modalTitle}>
-              {isEditMode ? 'Edit Question' : 'Add New Question'}
-            </Text>
-            <Text style={styles.label}>Question</Text>
-            {/* <TextInput
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
+        <View style={styles.modalOverlay}>
+          <Pressable style={styles.closeButton} onPress={onClose}>
+            <Image source={Images.icon_cross} style={styles.iconClose} />
+          </Pressable>
+          <View style={styles.bottomSheet}>
+            <ScrollView showsVerticalScrollIndicator={false}>
+              <Text style={styles.modalTitle}>
+                {isEditMode ? 'Edit Question' : 'Add New Question'}
+              </Text>
+              <Text style={styles.label}>Question</Text>
+              {/* <TextInput
               style={styles.inputField}
               placeholder="Enter Your Question"
               value={question}
               onChangeText={setQuestion}
             /> */}
-            <CustomTextInput
-              style={styles.inputField}
-              placeholder="Enter Your Question"
-              value={question}
-              onChangeText={setQuestion}
-              width='100%'
-              icon={false}
-            />
-            <View style={{ flexDirection: "row", justifyContent: 'space-between' }}>
-              <Text style={styles.label}>Options ({options.length}/4)</Text>
-              {options.length < 4 && (
-                <TouchableOpacity onPress={handleAddOption} style={styles.addOptionButton}>
-                  <Image
-                    source={Images.icon_question_add}
-                    style={styles.addOptionIcon}
-                    resizeMode="contain"
-                  />
-                </TouchableOpacity>
-              )}
-            </View>
-            {options.map((opt, index) => (
-              <View key={index} style={styles.optionRow}>
-                <View style={{ flexDirection: "row", justifyContent: 'space-between', }}>
-                  <Text style={styles.optionLabel}>Question {index + 1}</Text>
-                  <TouchableOpacity onPress={() => handleDeleteOption(index)}>
+              <CustomTextInput
+                style={styles.inputField}
+                placeholder="Enter Your Question"
+                value={question}
+                onChangeText={setQuestion}
+                width='100%'
+                icon={false}
+              />
+              <View style={{ flexDirection: "row", justifyContent: 'space-between' }}>
+                <Text style={styles.label}>Options ({options.length}/4)</Text>
+                {options.length < 4 && (
+                  <TouchableOpacity onPress={handleAddOption} style={styles.addOptionButton}>
                     <Image
-                      source={Images.deleteCover}
-                      style={styles.optionDeleteIcon}
+                      source={Images.icon_question_add}
+                      style={styles.addOptionIcon}
                       resizeMode="contain"
                     />
                   </TouchableOpacity>
-                </View>
-                <CustomTextInput
-                  // style={styles.optionInput}
-                  placeholder="Enter Option"
-                  value={opt}
-                  width='100%'
-                  onChangeText={(text) => handleOptionChange(text, index)}
-                  icon={false}
-                  marginVertical= '0%' 
-                />
+                )}
               </View>
-            ))}
+              {options.map((opt, index) => (
+                <View key={index} style={styles.optionRow}>
+                  <View style={{ flexDirection: "row", justifyContent: 'space-between', }}>
+                    <Text style={styles.optionLabel}>Question {index + 1}</Text>
+                    <TouchableOpacity onPress={() => handleDeleteOption(index)}>
+                      <Image
+                        source={Images.deleteCover}
+                        style={styles.optionDeleteIcon}
+                        resizeMode="contain"
+                      />
+                    </TouchableOpacity>
+                  </View>
+                  <CustomTextInput
+                    // style={styles.optionInput}
+                    placeholder="Enter Option"
+                    value={opt}
+                    width='100%'
+                    onChangeText={(text) => handleOptionChange(text, index)}
+                    icon={false}
+                    marginVertical='0%'
+                  />
+                </View>
+              ))}
 
-            <TouchableOpacity onPress={onAddQuestion} style={styles.submitButton}>
-              <Text style={styles.submitButtonText}>{isEditMode ? "Update Question" : "Add Question"}</Text>
-            </TouchableOpacity>
-          </ScrollView>
+              <TouchableOpacity onPress={onAddQuestion} style={styles.submitButton}>
+                <Text style={styles.submitButtonText}>{isEditMode ? "Update Question" : "Add Question"}</Text>
+              </TouchableOpacity>
+            </ScrollView>
+          </View>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 };

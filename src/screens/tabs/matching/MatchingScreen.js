@@ -93,7 +93,7 @@ const MatchingScreen = (props) => {
                 </View>
                 <View style={MatchingStyles.textContainer}>
                     <Text style={MatchingStyles.title}>
-                        {item.title}
+                        {item.title} / {item.specialty}
                     </Text>
                     <View style={{ flexDirection: 'row', }}>
                         <Text style={MatchingStyles.subTitle}>{item.clinicName}</Text>
