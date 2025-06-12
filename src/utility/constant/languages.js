@@ -673,6 +673,28 @@ export const Languages = {
     AR: 'أدخل تأكيد كلمة المرور',
     FN: 'Entrez le mot de passe de confirmation',
   },
+  WalletBalanceMessage_Part1: {
+    EN: 'Your current wallet balance is',
+    AR: 'رصيد محفظتك الحالي هو',
+    FN: 'Votre solde actuel est de',
+  },
+  
+  WalletBalanceMessage_Part2: {
+    EN: 'Please add',
+    AR: 'يرجى إضافة',
+    FN: 'Veuillez ajouter',
+  },
+  
+  WalletBalanceMessage_Part3: {
+    EN: 'to your wallet.',
+    AR: 'إلى محفظتك.',
+    FN: 'à votre portefeuille.',
+  },
+  Conform: {
+    EN: 'Conform',
+    AR: 'يتوافق',
+    FN: 'Se conformer',
+  },  
   submit: {
     EN: 'Submit',
     AR: 'إرسال',
@@ -975,6 +997,33 @@ export const Languages = {
     AR: 'الدفع عبر باي بال',
     FN: 'Payer avec PayPal',
   },
+  PayFromWallet: {
+    EN: 'Pay from Wallet',
+    AR: 'الدفع من المحفظة',
+    FN: 'Payer depuis le portefeuille',
+  },
+  WalletDeductionNotice_Part1: {
+    EN: 'This will take',
+    AR: 'سيتم خصم',
+    FN: 'Cela déduira',
+  },
+  PaymentSuccess: {
+    EN: 'Payment Success',
+    AR: 'تم الدفع بنجاح',
+    FN: 'Paiement réussi',
+  },  
+  Close: {
+    EN: 'Close',
+    AR: 'إغلاق',
+    FN: 'Fermer',
+  },
+  
+  WalletDeductionNotice_Part2: {
+    EN: 'from your wallet.',
+    AR: 'من محفظتك.',
+    FN: 'de votre portefeuille.',
+  },
+  
   ConfirmAllPermissions: {
     EN: 'Grant all permissions to this user?',
     AR: 'منح جميع الصلاحيات لهذا المستخدم؟',
@@ -2084,9 +2133,9 @@ export const Languages = {
     FN: 'Vérification OTP',
   },
   Enter4DigitCode: {
-    EN: 'Please Enter 4 Digit Code to Start Offline Consultation',
-    AR: 'يرجى إدخال رمز مكون من 4 أرقام لبدء الاستشارة دون اتصال',
-    FN: 'Veuillez entrer un code à 4 chiffres pour commencer une consultation hors ligne',
+    EN: 'Please Enter 6 Digit Code to Start Offline Consultation',
+    AR: 'يرجى إدخال رمز مكون من 6 أرقام لبدء الاستشارة دون اتصال',
+    FN: 'Veuillez entrer un code à 6 chiffres pour commencer une consultation hors ligne',
   },
   Start: {
     EN: 'Start',
@@ -2165,24 +2214,24 @@ export const Languages = {
     FN: 'Se souvenir de moi',
   },
   noUpcomingAppointments: {
-    en: 'No Upcoming Appointments',
-    ar: 'لا توجد مواعيد قادمة',
-    fr: 'Aucun rendez-vous à venir',
+    EN: 'No Upcoming Appointments',
+    AR: 'لا توجد مواعيد قادمة',
+    FN: 'Aucun rendez-vous à venir',
   },
   noCompletedAppointments: {
-    en: "You Haven't Completed Appointments Yet",
-    ar: 'لم تقم بإكمال أي مواعيد حتى الآن',
-    fr: "Vous n'avez pas encore terminé de rendez-vous",
+    EN: "You Haven't Completed Appointments Yet",
+    AR: 'لم تقم بإكمال أي مواعيد حتى الآن',
+    FN: "Vous n'avez pas encore terminé de rendez-vous",
   },
   noExpiredAppointments: {
-    en: 'No Expired Appointments',
-    ar: 'لا توجد مواعيد منتهية',
-    fr: 'Aucun rendez-vous expiré',
+    EN: 'No Expired Appointments',
+    AR: 'لا توجد مواعيد منتهية',
+    FN: 'Aucun rendez-vous expiré',
   },
   noCancelledAppointments: {
-    en: 'No Cancelled Appointments',
-    ar: 'لا توجد مواعيد ملغاة',
-    fr: 'Aucun rendez-vous annulé',
+    EN: 'No Cancelled Appointments',
+    AR: 'لا توجد مواعيد ملغاة',
+    FN: 'Aucun rendez-vous annulé',
   },
   Clinic: {
     EN: 'Clinic',

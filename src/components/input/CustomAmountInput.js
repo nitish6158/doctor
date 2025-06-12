@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState,useEffect } from 'react';
 import { View, TextInput, StyleSheet, Image, Text, TouchableOpacity } from 'react-native';
 import { Colors, Fonts, ResponsiveFont, WindowHeight as hp, WindowWidth as wp } from '../../assets';
 import { Images } from '../../assets/Images';
@@ -6,7 +6,7 @@ import { I18nManager } from 'react-native';
 
 export const CustomAmountInput = ({
   placeholder = 'Enter Amount',
-  value,
+  value ,
   onChangeText,
   width = '95%',
   height = hp * 0.07,
@@ -17,7 +17,11 @@ export const CustomAmountInput = ({
   isInvalidAmount = false,
   icon = true,
   marginVertical = '2%',
+  editable=true
 }) => {
+  useEffect(()=>{
+      console.log(value)
+  },[value])
   const [isFocused, setIsFocused] = useState(false);
 
   const handleAmountChange = (text) => {
@@ -60,12 +64,13 @@ export const CustomAmountInput = ({
             }
           ]}
           placeholder={placeholder}
-          value={value}
+          value={value ? String(value) : ''}
           keyboardType="decimal-pad"
           onChangeText={handleAmountChange}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           placeholderTextColor={Colors.placeholder_color}
+          editable={editable}
         />
       </View>
     </View>

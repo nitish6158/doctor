@@ -1,68 +1,118 @@
 import { PAYMENT } from '../config/types';
 
 const initialState = {
-  addPaymentResponseCode: null,
-  getPaymentResponseCode: null,
+  transactionResponseCode: null,
+  perchasePlanResponseCode: null,
+  createOrderResponseCode: null,
+  captureOrderResponseCode: null,
   errMsg: null,
   loading: false,
-  addPaymentData: null,
-  getPaymentData: null,
+  perchasePlanData: null,
+  createOrderData: null,
+  captureOrderData: null,
+  trasactionData: null,
 }
 
 const paymentReducer = (state = initialState, action) => {
   switch (action.type) {
-    case PAYMENT.ADD_PAYMENT_REQUEST:
+
+    case PAYMENT.TRANSACTION_REQUEST:
       return Object.assign({}, state, {
-        addStaffResponseCode: null,
+        transactionResponseCode: null,
         errMsg: null,
         loading: true,
-        addPaymentData: null,
+        trasactionData: null,
       });
-    case PAYMENT.ADD_PAYMENT_SUCCESS:
+    case PAYMENT.TRANSACTION_SUCCESS:
       return Object.assign({}, state, {
-        addStaffResponseCode: action?.payload?.status,
+        transactionResponseCode: action?.payload?.status,
         errMsg: action?.payload?.message,
         loading: false,
-        addPaymentData: action?.payload?.data,
+        trasactionData: action?.payload?.data,
       });
-    case PAYMENT.ADD_PAYMENT_FAIL:
+    case PAYMENT.TRANSACTION_FAIL:
       return Object.assign({}, state, {
-        addStaffResponseCode: action?.payload?.status,
+        transactionResponseCode: action?.payload?.status,
         errMsg: action?.payload?.message,
         loading: false,
-        addPaymentData: null,
+        trasactionData: null,
       });
-
-
-    case PAYMENT.GET_PAYMENT_REQUEST:
+    case PAYMENT.PURCHASE_REQUEST:
       return Object.assign({}, state, {
-        getPaymentResponseCode: null,
+        perchasePlanResponseCode: null,
         errMsg: null,
         loading: true,
-        getPaymentData: null,
+        perchasePlanData: null,
       });
-    case PAYMENT.GET_PAYMENT_SUCCESS:
+    case PAYMENT.PURCHASE_SUCCESS:
       return Object.assign({}, state, {
-        getPaymentResponseCode: action?.payload?.status,
+        perchasePlanResponseCode: action?.payload?.status,
         errMsg: action?.payload?.message,
         loading: false,
-        getPaymentData: action?.payload?.data,
+        perchasePlanData: action?.payload?.data,
       });
-    case PAYMENT.GET_PAYMENT_FAIL:
+    case PAYMENT.PURCHASE_FAIL:
       return Object.assign({}, state, {
-        getPaymentResponseCode: action?.payload?.status,
-        // errMsg: action?.payload?.message,
+        perchasePlanResponseCode: action?.payload?.status,
+        errMsg: action?.payload?.message,
         loading: false,
-        getPaymentData: null,
+        perchasePlanData: null,
       });
+
+    case PAYMENT.CREATE_ORDER_REQUEST:
+      return Object.assign({}, state, {
+        createOrderResponseCode: null,
+        errMsg: null,
+        loading: true,
+        createOrderData: null,
+      });
+    case PAYMENT.CREATE_ORDER_SUCCESS:
+      return Object.assign({}, state, {
+        createOrderResponseCode: action?.payload?.status,
+        errMsg: action?.payload?.message,
+        loading: false,
+        createOrderData: action?.payload?.data,
+      });
+    case PAYMENT.CREATE_ORDER_FAIL:
+      return Object.assign({}, state, {
+        createOrderResponseCode: action?.payload?.status,
+        errMsg: action?.payload?.message,
+        loading: false,
+        createOrderData: null,
+      });
+
+    case PAYMENT.CAPTURE_ORDER_REQUEST:
+      return Object.assign({}, state, {
+        captureOrderResponseCode: null,
+        errMsg: null,
+        loading: true,
+        captureOrderData: null,
+      });
+    case PAYMENT.CAPTURE_ORDER_SUCCESS:
+      return Object.assign({}, state, {
+        captureOrderResponseCode: action?.payload?.status,
+        errMsg: action?.payload?.message,
+        loading: false,
+        captureOrderData: action?.payload?.data,
+      });
+    case PAYMENT.CAPTURE_ORDER_FAIL:
+      return Object.assign({}, state, {
+        captureOrderResponseCode: action?.payload?.status,
+        errMsg: action?.payload?.message,
+        loading: false,
+        captureOrderData: null,
+      });
+  
 
     case PAYMENT.CLEAR_PAYMENT_STATUS:
       return Object.assign({}, state, {
-        addStaffResponseCode: null,
-        getPaymentResponseCode: null,
         errMsg: null,
         loading: false,
-        addPaymentData: null,
+        perchasePlanResponseCode: null,
+        createOrderResponseCode: null,
+        captureOrderResponseCode: null,
+        transactionResponseCode: null,
+
       });
 
     default:

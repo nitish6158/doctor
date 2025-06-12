@@ -59,9 +59,10 @@ export const END_POINT = {
   getStaff: '/admin/getAllDoctorStaff',
   deleteStaff: '',
 
-  addWallet: '/doctor/addWallet',
-  processPayment: '/doctor/processPayment',
-
-  NotificatioHistory: "/doctor/getNotification"
+  perchasePlan:"/doctor/processPayment",
+  transactionHistory:"/doctor/getAllTransactionList",
+  createOrder: data => `/doctor/create-order?currency=${data.currency}&amount=${data.amount}`,
+  captureOrder: '/doctor/addWalletNew',
+  NotificatioHistory: "/doctor/getNotification",
 }
 

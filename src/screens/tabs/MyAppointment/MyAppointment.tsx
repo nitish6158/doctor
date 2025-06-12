@@ -214,12 +214,17 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
               </View>
             )}
             <View style={styles.flexdrctnRow}>
-              <Text style={styles.time}>
+              <Text style={[styles.time, {marginRight: 5}]}>
                 {format(Date.now(), 'yyyy-MM-dd') == item.appointmentDate
-                  ? 'Today | ' 
+                  ? 'Today' 
                   : item.appointmentDate}
-                {moment(item?.appointmentStartingTime, 'HH:mm:ss').format(
-                  'HH:mm',
+               
+                
+              </Text>
+               <Text style={styles.time}>
+             
+               | {moment(item?.appointmentStartingTime, 'HH:mm:ss').format(
+                  'h:mm A',
                 )}
               </Text>
               <Text style={styles.time}> {item.appointmentTime}</Text>
@@ -371,7 +376,8 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                       fontSize: fontScale(12),
                       color: Colors.black,
                     }}>
-                    {item.joiningTime}
+                   
+                      {moment(item?.joiningTime, "HH:mm").format("h:mm A")}
                   </Text>
                 </View>
                 <Image
@@ -398,7 +404,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                       fontSize: fontScale(12),
                       color: Colors.black,
                     }}>
-                    {item.endingTime}
+                    {moment(item?.endingTime, "HH:mm").format("h:mm A")}
                   </Text>
                 </View>
               </View>
@@ -419,7 +425,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                   borderRadius: radiusScale(10),
                   alignItems: 'center',
                   justifyContent: 'center',
-                  width: '45%',
+                  // width: '45%',
                 }}>
                 <Text
                   style={{
@@ -461,7 +467,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                     fontSize: fontScale(12),
                     color: '#292D32',
                   }}>
-                  {item.joiningTime}
+                  {item?.joiningTime}
                 </Text>
               </View>
               {/* <Image
@@ -495,7 +501,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                     fontSize: fontScale(12),
                     color: '#E74424',
                   }}>
-                  {item.endingTime}
+                  {item?.endingTime}
                 </Text>
               </View>
             </View>

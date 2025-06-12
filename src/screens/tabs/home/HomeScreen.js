@@ -148,7 +148,7 @@ const HomeScreen = props => {
   const setGlobalClinicId = async obj => {
     await props.UpdateClinicIdAction(obj);
     // await updateUserData();
-    await getConsultationCounts();
+    await getConsultationCounts(obj.id);
   };
 
   const handleCloseBankModal = () => {
@@ -174,9 +174,9 @@ const HomeScreen = props => {
     await props.UpdateUserInfo(req);
   }, [props.userId, props.UpdateUserInfo]);
 
-  const getConsultationCounts = async () => {
+  const getConsultationCounts = async ( clinicId = props.GlobalSelectedClinicId) => {
     await props.GetCountsAction({
-      clinicId: selectedClinicId,
+      clinicId: clinicId,
       userId: props.userId,
     });
   };
@@ -184,7 +184,7 @@ const HomeScreen = props => {
   const onRefresh = async () => {
     setRefreshing(true);
     await updateUserData();
-    await getConsultationCounts();
+    await getConsultationCounts(props.GlobalSelectedClinicId);
     setRefreshing(false);
   };
 
@@ -221,7 +221,7 @@ const HomeScreen = props => {
     if (props?.userData?.clinicResponseList?.length > 0) {
       // setGlobalClinicId(props?.userData?.clinicResponseList?.[0]);
       // updateUserData();
-      getConsultationCounts();
+      getConsultationCounts(props.GlobalSelectedClinicId);
     }
   }, []);
   const clearStatus = async () => {
@@ -236,7 +236,7 @@ const HomeScreen = props => {
   
   const handleClinicSelect = async clinic => {
     await props.UpdateClinicIdAction(clinic);
-    await getConsultationCounts(); // Refresh any clinic-specific data
+    await getConsultationCounts(clinic.id); 
     setMenuVisible(false);
   };
 

@@ -25,8 +25,17 @@ const styles = StyleSheet.create({
     marginTop: verticalMarginScale(10),
     // backgroundColor:"red"
   },
-  timerText: {fontFamily:Fonts.Medium,fontSize:fontScale(14),color:Colors.black},
-  resumeModalContainer:{flexDirection: 'row', marginTop: verticalScale(30),width:"100%",justifyContent:"space-between"},
+  timerText: {
+    fontFamily: Fonts.Medium,
+    fontSize: fontScale(14),
+    color: Colors.black,
+  },
+  resumeModalContainer: {
+    flexDirection: 'row',
+    marginTop: verticalScale(30),
+    width: '100%',
+    justifyContent: 'space-between',
+  },
   headerTxt: {
     color: '#FFFFFF',
     fontSize: fontScale(22),
@@ -39,24 +48,23 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 40,
     borderTopLeftRadius: 40,
     padding: 20,
-    
   },
   appointmentNotFoundImage: {
     width: horizontalScale(200),
     height: verticalScale(200),
   },
-  emptyContainer:{
+  emptyContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-
-    height:verticalScale(400)
+    height: verticalScale(400),
   },
-  emptyText:{
+  emptyText: {
     fontSize: fontScale(20),
     fontFamily: Fonts.Bold,
-    color: "#6C8493",
+    color: '#6C8493',
     marginTop: verticalMarginScale(20),
+    textAlign:"center"
   },
   tabsContainer: {
     flexDirection: 'row',
@@ -186,13 +194,11 @@ const styles = StyleSheet.create({
     width: horizontalScale(150),
     height: verticalScale(60),
     borderRadius: radiusScale(20),
-   
   },
   rescheduleButton1: {
     width: horizontalScale(185),
     height: verticalScale(60),
     borderRadius: radiusScale(20),
-   
   },
   cancelText: {
     fontSize: fontScale(14),
@@ -245,8 +251,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginTop: verticalMarginScale(20),
-    width:"80%"
-    
+    width: '100%',
   },
   digit: {
     fontSize: fontScale(18),
@@ -320,18 +325,18 @@ const styles = StyleSheet.create({
     color: Colors.font_blue,
     marginTop: verticalScale(10),
   },
-  dropDownIcon:{
+  dropDownIcon: {
     width: horizontalScale(20),
     height: verticalScale(20),
     marginLeft: horizontalScale(10),
   },
-  qustionopenclose:{
-    flexDirection:"row",
-    justifyContent:"space-between",
-    alignItems:"center",
+  qustionopenclose: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginVertical: verticalMarginScale(10),
-    paddingRight:horizontalScale(10),
-    marginTop:verticalMarginScale(20),
+    paddingRight: horizontalScale(10),
+    marginTop: verticalMarginScale(20),
   },
   prescriptioncard: {
     // width: horizontalScale(393),
@@ -375,7 +380,7 @@ const styles = StyleSheet.create({
   calendarIcon: {
     width: horizontalScale(12),
     height: verticalScale(12),
-    marginRight:horizontalMarginScale(5),
+    marginRight: horizontalMarginScale(5),
   },
   downloadContainer: {
     width: horizontalScale(40),
@@ -393,9 +398,9 @@ const styles = StyleSheet.create({
     width: verticalScale(50),
     height: verticalScale(55),
     borderBottomWidth: 1,
-    borderRightWidth:0.5,
-    borderLeftWidth:0.5,
-    borderTopWidth:0.1,
+    borderRightWidth: 0.5,
+    borderLeftWidth: 0.5,
+    borderTopWidth: 0.1,
     borderColor: Colors.gray,
     textAlign: 'center',
     fontSize: fontScale(20),
@@ -403,18 +408,16 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.Medium,
     backgroundColor: Colors.white,
   },
-  timerContainer:{
-    alignItems:"center",
-    width:"100%",
-    justifyContent:"center",
-    marginTop:verticalMarginScale(20),
-  
-
+  timerContainer: {
+    alignItems: 'center',
+    width: '100%',
+    justifyContent: 'center',
+    marginTop: verticalMarginScale(20),
   },
   cancellationText: {
     fontFamily: Fonts.Regular,
     fontSize: fontScale(12),
-    color: "#292D32",
+    color: '#292D32',
   },
   cancellationContainer: {
     borderBottomWidth: 1,

@@ -22,19 +22,24 @@ import { useFocusEffect } from '@react-navigation/native';
 
 import {
     addMatchingAction,
+    ClearPaymentStatus,
     ClearStatusMatching,
     getAllPlans,
     getMyJobData,
     getMyMatchingAction,
+    PerchaseAction,
     UpdateIsJobAddedAction,
     UpdateUserInfo
 } from '../../../Redux/actions';
 import { connect } from 'react-redux';
 import { ToastMsg } from '../../../components/Toast';
 import {
+    AddBalanceModal,
     AvailabilityModal,
     Loader,
-    MatchingDetailModal
+    LowBalanceModal,
+    MatchingDetailModal,
+    PerchasePlanModal
 } from '../../../components/modal';
 import { END_POINT, BASE_URL, API_METHODS, ApiHandler } from '../../../Redux/config';
 import { Plans } from './Plans';
@@ -69,6 +74,12 @@ const MatchingScreen = (props) => {
         setEmail(email);
         setIsMatchingModalVisible(true)
     }
+    const [isAddBalanceModalVisible, setIsAddBalanceModalVisible] = useState(false)
+    const [isPerchaseModalVisible, setIsPerchaseModalVisible] = useState(false)
+    const [selectedPlan, setSelectedPlan] = useState(null)
+    const [amount, setAmount] = useState(0);
+    const [isLoading, setLoading] = useState(false);
+    const [isPaymentSuccessModalVisible, setPaymentSuccessModalVisible] = useState(false)
 
 
     const renderItem = ({ item }) => (
@@ -274,6 +285,7 @@ const MatchingScreen = (props) => {
     }
     const ClearStatus = async () => {
         await props.ClearStatusMatching();
+        await props.ClearPaymentStatus();
     }
     const handleEdit = () => {
         setSpecialization(props?.getJobData?.specialization ? props?.getJobData?.specialization : props?.userData?.specialization)
@@ -288,6 +300,15 @@ const MatchingScreen = (props) => {
     const showPlans = () => {
         setIsPlansShowing(true)
     };
+
+
+    const onPressPaypal = () => {
+        setIsAddBalanceModalVisible(false)
+        props.navigation.navigate('PaymentScreen') 
+    };
+
+
+
 
     useFocusEffect(
         useCallback(() => {
@@ -320,9 +341,53 @@ const MatchingScreen = (props) => {
         }
     }, [props?.isJobAdded, paymentDetails]);
 
-    const handlePurchase = (plan) => {
-        console.log(plan)
+    const handleExecute = (plan) => {
+        setIsPerchaseModalVisible(true)
     }
+
+    const handlePurchase = (plan) => {
+        setSelectedPlan(plan)
+        if (plan?.price > props?.userData?.walletBalance) {
+            const reqAmount = plan?.price - props?.userData?.walletBalance;
+            setAmount(reqAmount)
+            setIsAddBalanceModalVisible(true)
+        } else {
+            handleExecute(plan)
+            setAmount(plan?.price)
+        }
+    }
+
+    const handleAction = async () => {
+        const reqParam = {
+            "doctorId": props.userId,
+            "walletAmountUsed": selectedPlan?.price,
+            "payerEmail": props?.userData?.email,
+            "subscriptionId": selectedPlan.id,
+            "subscriptionDuration": selectedPlan.subscriptionDuration,
+        }
+        // console.log("buy", reqParam)
+        await props.PerchaseAction(reqParam)
+    }
+
+    useEffect(() => {
+        if (props?.perchasePlanResponseCode && props.perchasePlanResponseCode === 200) {
+            setTimeout(() => {
+                setPaymentSuccessModalVisible(true)
+            }, 1500);
+            updateUserData();
+            setPaymentSuccessModalVisible(false)
+        } else if (
+            props?.perchasePlanResponseCode
+            &&
+            props.perchasePlanResponseCode !== 200
+            &&
+            props?.errMsg && props?.errMsg !== null
+        ) {
+            ToastMsg(props?.errMsg, 'bottom')
+        }
+        ClearStatus()
+
+    }, [props.perchasePlanResponseCode])
 
     return (
         <ImageBackground
@@ -361,13 +426,20 @@ const MatchingScreen = (props) => {
 
                                         </View>
                                         <FloatingBackgroundCard customStyles={MatchingStyles.bottomView}>
-                                            <FlatList
-                                                data={props.planData}
-                                                renderItem={({ item }) => <Plans item={item} handlePurchase={handlePurchase} />}
-                                                showsVerticalScrollIndicator={false}
-                                                keyExtractor={(item) => item?.id}
-                                                contentContainerStyle={{ alignItems: 'center', width: '100%' }}
-                                            />
+                                            {
+                                                props?.loading ?
+                                                    <Loader
+                                                        visible={props?.loading}
+                                                    />
+                                                    :
+                                                    <FlatList
+                                                        data={props.planData}
+                                                        renderItem={({ item }) => <Plans item={item} handlePurchase={handlePurchase} />}
+                                                        showsVerticalScrollIndicator={false}
+                                                        keyExtractor={(item) => item?.id}
+                                                        contentContainerStyle={{ alignItems: 'center', width: '100%' }}
+                                                    />
+                                            }
                                         </FloatingBackgroundCard>
                                     </AppWrapper>
                                 </View>
@@ -813,6 +885,41 @@ const MatchingScreen = (props) => {
                     </>
             }
 
+            <LowBalanceModal
+                visible={isAddBalanceModalVisible}
+                amount={amount}
+                setAmount={setAmount}
+                onClose={() => {
+                    console.log('[PaymentScreen] AddBalanceModal closed by user');
+                    setIsAddBalanceModalVisible(false);
+                    setAmount('');
+                }}
+                onPressPaypal={onPressPaypal}
+                isLoading={isLoading}
+                editable={false}
+                heading={true}
+                walletBalance={props?.userData?.walletBalance}
+            />
+            <PerchasePlanModal
+                visible={isPerchaseModalVisible}
+                plan={selectedPlan}
+                onClose={() => {
+                    console.log('[PaymentScreen] AddBalanceModal closed by user');
+                    setIsPerchaseModalVisible(false);
+                    setAmount('');
+                }}
+                onPressConform={handleAction}
+                isLoading={props?.PaymentLoading}
+            />
+
+            <AvailabilityModal
+                heading={t('PaymentSuccess')}
+                isModalOpen={isPaymentSuccessModalVisible}
+                // isModalOpen={true}
+                onClose={() => setIsPerchaseModalVisible(false)}
+                type={"payment"}
+            />
+
         </ImageBackground>
     );
 };
@@ -834,6 +941,11 @@ const mapStateToProps = state => {
         responseCode: state.matchingReducer.responseCode,
         planData: state.matchingReducer.planData?.subscriptionEntityResponseList,
         errMsg: state.matchingReducer.errMsg,
+        addPaymentResponseCode: state.paymentReducer.addPaymentResponseCode,
+        perchasePlanResponseCode: state.paymentReducer.perchasePlanResponseCode,
+        PaymentLoading: state.paymentReducer.loading,
+        addPaymentData: state.paymentReducer.addPaymentData,
+        perchasePlanData: state.paymentReducer.perchasePlanData,
 
     };
 };
@@ -846,6 +958,7 @@ const mapDispatchToProps = {
     UpdateIsJobAddedAction,
     UpdateUserInfo,
     getAllPlans,
-
+    PerchaseAction,
+    ClearPaymentStatus
 }
 export default connect(mapStateToProps, mapDispatchToProps)(MatchingScreen);
