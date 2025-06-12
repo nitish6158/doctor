@@ -7,34 +7,6 @@ import { ListingCard } from '../../../../components/card';
 import { AvailabilityList } from '../AvailabilityList';
 import { useTranslation } from '../../../../components/customhooks';
 import { formatDateDDMMYYYY, toArabicNumerals, } from './calendarHelpers';
-import { LocaleConfig } from 'react-native-calendars';
-import { I18nManager } from 'react-native';
-
-LocaleConfig.locales['EN'] = {
-  monthNames: [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December',
-  ],
-  dayNames: [
-    'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
-  ],
-  dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-  today: "Today"
-};
-
-LocaleConfig.locales['AR'] = {
-  monthNames: [
-    'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
-    'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
-  ],
-  dayNames: [
-    'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'
-  ],
-  dayNamesShort: ['أحد', 'اثن', 'ثلث', 'أرب', 'خمس', 'جمع', 'سبت'],
-  today: "اليوم"
-};
-
-LocaleConfig.locales['FN'] = LocaleConfig.locales['EN'];
 const MyAvailability = ({
   calendarKey,
   userId,
@@ -64,17 +36,16 @@ const MyAvailability = ({
   };
 
 
-  LocaleConfig.defaultLocale = appLanguage;
-
   const renderHeader = (date) => {
+    const locale = appLanguage === 'AR' ? 'ar-EG' : appLanguage === 'FN' ? 'fr-FR' : 'en-US';
     const options = { month: 'long', year: 'numeric' };
-    const locale = appLanguage === 'AR' ? 'ar-EG' : 'en-US';
     return (
       <Text style={AgendaStyles.monthName}>
         {new Date(date).toLocaleDateString(locale, options)}
       </Text>
     );
   };
+  
 
 
 

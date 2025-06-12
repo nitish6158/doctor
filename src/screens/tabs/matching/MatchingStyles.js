@@ -10,9 +10,21 @@ export const MatchingStyles = StyleSheet.create({
         flex: 1.5,
         justifyContent: 'space-around',
         alignItems: 'center',
-        flexDirection:'row',
-        // backgroundColor:'red'
-
+        flexDirection: 'row',
+    },
+    topView3: {
+        flex: 1.5,
+        alignItems:'center',
+        flexDirection:'row'
+    },
+    planCard:{
+        width:wp*95/100,
+        marginVertical:'1%',
+        borderRadius:wp*5/100,
+        padding:wp*5/100,
+        borderWidth:0.5,
+        borderColor:Colors.blue,
+        backgroundColor:Colors.white
     },
     bottomView: {
         flex: 8.5,
@@ -20,20 +32,29 @@ export const MatchingStyles = StyleSheet.create({
     },
     backIcon: {
         width: wp * 5 / 100,
-        height: wp * 5,
         resizeMode: 'contain',
-        marginLeft:'10%'
+        marginLeft: '10%',
     },
-    tabNameContainer:{
-        width:'65%',
-        alignItems:'center',
-        alignItems:'flex-start'
+    backIcon3: {
+        width: wp * 5 / 100,
+        resizeMode: 'contain',
+        marginLeft: wp*5/100,
     },
-    tabNameContainer1:{
-        width:'35%',
-        alignItems:'center',
-        // backgroundColor:'red',
-        alignItems:'flex-start'
+    tabNameContainer: {
+        width: '65%',
+        alignItems: 'center',
+        alignItems: 'flex-start'
+    },
+    tabNameContainer4: {
+        marginLeft:wp*20/100,
+    },
+    tabNameContainer1: {
+        width: '35%',
+        alignItems: 'center',
+        alignItems: 'flex-start',
+    },
+    tabNameContainer5: {
+        width: wp*10/100,
     },
     tabName: {
         fontFamily: Fonts.Medium,
@@ -117,7 +138,7 @@ export const MatchingStyles = StyleSheet.create({
     flatlistStyle: {
         paddingBottom: wp * 20 / 100,
         alignItems: 'center',
-        width:"100%"
+        width: "100%"
         // flex:1,
     },
     buttonStyles: {
@@ -134,8 +155,8 @@ export const MatchingStyles = StyleSheet.create({
         fontSize: ResponsiveFont(18),
         // lineHeight: ResponsiveFont(18),
         color: Colors.black,
-        textAlign:"center",
-        width:'90%',
+        textAlign: "center",
+        width: '90%',
     },
     tabButton: {
         paddingVertical: '3%',
@@ -151,7 +172,7 @@ export const MatchingStyles = StyleSheet.create({
         fontSize: ResponsiveFont(18),
         // lineHeight: ResponsiveFont(17),
         color: Colors.blue,
-        textAlign:'center',
+        textAlign: 'center',
     },
     matchingContainer: {
         width: wp * 100 / 100,
@@ -301,7 +322,10 @@ export const MatchingStyles = StyleSheet.create({
         width: '50%',
         marginVertical: '1%'
     },
-
+    part3: {
+        width: '95%',
+        marginVertical: '1%'
+    },
     modeButton1: {
         paddingVertical: '3%',
         // marginHorizontal: '2%',
@@ -312,6 +336,18 @@ export const MatchingStyles = StyleSheet.create({
         width: '40%',
         alignItems: 'center',
         justifyContent: 'center',
+    },
+    modeButton3: {
+        paddingVertical: '3%',
+        // marginHorizontal: '2%',
+        borderRadius: (wp * 2) / 100,
+        borderColor: Colors.blue,
+        borderWidth: 1,
+        backgroundColor: Colors.lightblue6,
+        width: '40%',
+        alignItems: 'center',
+        justifyContent: 'center',
+        alignSelf:'flex-end'
     },
     modeText1: {
         fontFamily: Fonts.Bold,
@@ -328,5 +364,59 @@ export const MatchingStyles = StyleSheet.create({
         width: wp * 40 / 100,
         height: wp * 40 / 100,
         resizeMode: 'contain'
-    }
+    },
+    paymentReminderWrapper: {
+        paddingHorizontal: 10,
+        marginTop: 10,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor:Colors.blue,
+        flex:1,
+    },
+    paymentReminderCard: {
+        width: '95%',
+        backgroundColor: Colors.white,
+        borderRadius: (wp * 8) / 100,
+        alignItems: 'center',
+        paddingVertical: wp * 4 / 100,
+        elevation: 4,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.3,
+        shadowRadius: 5,
+    },
+    paymentImage: {
+        width: (wp * 75) / 100,
+        height: (wp * 55) / 100,
+    },
+    paymentText: {
+        fontSize: ResponsiveFont(16),
+        color: Colors.black,
+        fontFamily: Fonts.Bold,
+        textAlign: 'center',
+        width: wp * 90 / 100,
+        lineHeight: ResponsiveFont('125%'),
+    },
+    paymentHighlight: {
+        color: Colors.blue,
+        fontFamily: Fonts.Bold,
+    },
+    paymentButton: {
+        backgroundColor: Colors.lightblue3,
+        width: wp * 45 / 100,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: 25,
+        paddingVertical: wp * 2 / 100,
+        marginTop: wp * 3 / 100,
+    },
+    paymentButtonText: {
+        fontSize: ResponsiveFont(18),
+        color: Colors.blue,
+        fontFamily: Fonts.SemiBold,
+    },
+    planContainer:{
+        flex:1,
+        width:'100%'
+    },
 });

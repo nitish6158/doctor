@@ -10,12 +10,13 @@ import { AddLocationModal } from "./AddLocationModal";
 import { DeleteLocationModal } from "./DeleteLocationModal";
 import { BlockAvailabilityModal } from "./BlockAvailabilityModal";
 import { Cameragallery } from "./Cameragallery";
-import { MakePaymentModal } from "./MakePaymentModal";
 import { SuccessFailModal } from "./SuccessFailModal";
 import AddQuestionModal from "./AddQuestionModal";
 import { BlockSlotModal } from "./BlockSlotModal";
 import { LocationWarningModal } from "./LocationWarningModal";
 import { AddBalanceModal } from "./AddBalanceModal";
+import { PerchasePlanModal } from "./PerchasePlanModal";
+import { LowBalanceModal } from "./LowBalanceModal";
 export {
     SuccessModal,
     LogoutModal,
@@ -29,10 +30,11 @@ export {
     DeleteLocationModal,
     BlockAvailabilityModal,
     Cameragallery,
-    MakePaymentModal,
     SuccessFailModal,
     AddQuestionModal,
     BlockSlotModal,
     LocationWarningModal,
     AddBalanceModal,
+    PerchasePlanModal,
+    LowBalanceModal,
 }

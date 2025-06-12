@@ -57,6 +57,7 @@ export const AddAvailabilityAction = data => {
             "createdByClinic": data.createdByClinic
         }
 
+        console.log(reqParam)
 
         const method = API_METHODS.POST;
         const endPoint = BASE_URL + END_POINT.addAvailability;

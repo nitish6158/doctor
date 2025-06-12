@@ -37,6 +37,7 @@ export const END_POINT = {
   addMatching: '/clinic/addMatching',
   myJobData: id => `/clinic/getMatchingByDoctorId?doctorId=${id}`,
   myMatchings: '/clinic/getAllClinicJobPost',
+  getAllSubscription: '/admin/getAllSubscription',
   //location api's
   addLocation: '/doctor/location/add',
   addPrescription: '/doctor/addPrescription',
@@ -58,7 +59,10 @@ export const END_POINT = {
   getStaff: '/admin/getAllDoctorStaff',
   deleteStaff: '',
 
-  addWallet: '/doctor/addWallet',
-  processPayment: '/doctor/processPayment',
+  perchasePlan:"/doctor/processPayment",
+  transactionHistory:"/doctor/getAllTransactionList",
+  createOrder: data => `/doctor/create-order?currency=${data.currency}&amount=${data.amount}`,
+  captureOrder: '/doctor/addWalletNew',
+  NotificatioHistory: "/doctor/getNotification",
 }
 

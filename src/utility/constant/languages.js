@@ -25,6 +25,11 @@ export const Languages = {
     AR: 'تسجيل',
     FN: "S'inscrire",
   },
+  SubscriptionPlans: {
+    EN: 'Subscription Plans',
+    AR: 'خطط الاشتراك',
+    FN: 'Forfaits d’abonnement',
+  },  
   other: {
     EN: 'Other',
     AR: 'أخرى',
@@ -668,6 +673,28 @@ export const Languages = {
     AR: 'أدخل تأكيد كلمة المرور',
     FN: 'Entrez le mot de passe de confirmation',
   },
+  WalletBalanceMessage_Part1: {
+    EN: 'Your current wallet balance is',
+    AR: 'رصيد محفظتك الحالي هو',
+    FN: 'Votre solde actuel est de',
+  },
+  
+  WalletBalanceMessage_Part2: {
+    EN: 'Please add',
+    AR: 'يرجى إضافة',
+    FN: 'Veuillez ajouter',
+  },
+  
+  WalletBalanceMessage_Part3: {
+    EN: 'to your wallet.',
+    AR: 'إلى محفظتك.',
+    FN: 'à votre portefeuille.',
+  },
+  Conform: {
+    EN: 'Conform',
+    AR: 'يتوافق',
+    FN: 'Se conformer',
+  },  
   submit: {
     EN: 'Submit',
     AR: 'إرسال',
@@ -970,6 +997,33 @@ export const Languages = {
     AR: 'الدفع عبر باي بال',
     FN: 'Payer avec PayPal',
   },
+  PayFromWallet: {
+    EN: 'Pay from Wallet',
+    AR: 'الدفع من المحفظة',
+    FN: 'Payer depuis le portefeuille',
+  },
+  WalletDeductionNotice_Part1: {
+    EN: 'This will take',
+    AR: 'سيتم خصم',
+    FN: 'Cela déduira',
+  },
+  PaymentSuccess: {
+    EN: 'Payment Success',
+    AR: 'تم الدفع بنجاح',
+    FN: 'Paiement réussi',
+  },  
+  Close: {
+    EN: 'Close',
+    AR: 'إغلاق',
+    FN: 'Fermer',
+  },
+  
+  WalletDeductionNotice_Part2: {
+    EN: 'from your wallet.',
+    AR: 'من محفظتك.',
+    FN: 'de votre portefeuille.',
+  },
+  
   ConfirmAllPermissions: {
     EN: 'Grant all permissions to this user?',
     AR: 'منح جميع الصلاحيات لهذا المستخدم؟',
@@ -991,6 +1045,24 @@ export const Languages = {
     AR: 'تمت إضافة الصلاحية',
     FN: 'Accès ajouté',
   },
+  MakePayment: {
+    EN: 'Make Payment',
+    AR: 'إجراء الدفع',
+    FN: 'Effectuer le paiement',
+  },
+
+  JobPreferenceMatchesFull_Part1: {
+    EN: 'You Have',
+    AR: 'لديك',
+    FN: 'Vous Avez',
+  },
+  
+  JobPreferenceMatchesFull_Part2: {
+    EN: 'to Your Job Preference. Please Make Payment to Access Your Matchings!',
+    AR: 'مع تفضيلاتك الوظيفية. يرجى إجراء الدفع للوصول إلى تطابقاتك!',
+    FN: 'Avec Vos Préférences d’Emploi. Veuillez Effectuer le Paiement Pour Accéder à Vos Correspondances !',
+  },
+  
 
   AccessUpdated: {
     EN: 'Access Updated',

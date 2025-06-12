@@ -15,23 +15,6 @@ import { useTranslation } from '../../../../components/customhooks';
 import { CustomDropdown } from '../../../../components/dropdown';
 import { LocaleConfig } from 'react-native-calendars';
 import { toArabicNumerals } from './calendarHelpers'; // Make sure this is imported
-LocaleConfig.locales['EN'] = {
-  monthNames: ['January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'],
-  dayNames: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-  dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-  today: 'Today',
-};
-
-LocaleConfig.locales['AR'] = {
-  monthNames: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
-    'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
-  dayNames: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
-  dayNamesShort: ['أحد', 'اثن', 'ثلث', 'أرب', 'خمس', 'جمع', 'سبت'],
-  today: 'اليوم',
-};
-
-LocaleConfig.locales['FN'] = LocaleConfig.locales['EN'];
 
 const TeamAvailability = ({
   appLanguage,
@@ -47,34 +30,32 @@ const TeamAvailability = ({
   teamAvailabilityList
 }) => {
   const t = useTranslation();
-  LocaleConfig.defaultLocale = appLanguage;
-
   const renderHeader = (date) => {
+    const locale = appLanguage === 'AR' ? 'ar-EG' : appLanguage === 'FN' ? 'fr-FR' : 'en-US';
     const options = { month: 'long', year: 'numeric' };
     return (
       <Text style={AgendaStyles.monthName}>
-        {new Date(date).toLocaleDateString('en-US', options)}
+        {new Date(date).toLocaleDateString(locale, options)}
       </Text>
     );
   };
-
+  
   const renderArrow = (direction) => {
     const isRTL = appLanguage === 'AR';
-
     const symbol = direction === 'left' ? '<' : '>';
     const visual = isRTL
-      ? direction === 'left' ? '>' : '<' // flip the actual symbol for RTL
+      ? direction === 'left' ? '>' : '<'
       : symbol;
-
     const alignStyle = {
-      textAlign: direction === 'left' ? 'left' : 'right',
-      paddingHorizontal: 10,
+      transform: [{ scaleX: isRTL ? -1 : 1 }],
       fontSize: 20,
-      transform: [{ scaleX: isRTL ? -1 : 1 }], // optional: flip direction cleanly
+      paddingHorizontal: 10,
     };
-
     return <Text style={[AgendaStyles.arrow, alignStyle]}>{visual}</Text>;
   };
+  
+  LocaleConfig.defaultLocale = appLanguage;
+  
 
   const renderDoctor = ({ item }) => <DoctorCard item={item} />;
 

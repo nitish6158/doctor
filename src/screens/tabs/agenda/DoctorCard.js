@@ -48,9 +48,12 @@ const DoctorCard = ({ item }) => {
                 <View style={AgendaStyles.tabContainer3}>
                     {item?.slotResponseList?.map((slot) => (
                         <View key={slot.timeSlotId} style={[AgendaStyles.tabButton5, {
-                            borderColor: slot.type == 'online' ? Colors.blue : Colors.light_gray2
+                            borderColor: slot.type?.toLowerCase() == 'online' ? Colors.blue : Colors.light_gray2,
+                            backgroundColor: slot.type?.toLowerCase() == 'online' ? Colors.shadowBlue : Colors.gray,
                         }]}>
-                            <Text style={AgendaStyles.tabText}>{slot.fromTime + "-" + slot.toTime}</Text>
+                            <Text style={[AgendaStyles.tabText,{
+                                color :  slot.type?.toLowerCase() == 'online' ? Colors.blue : Colors.shadowBlue
+                            }]}>{slot.fromTime + "-" + slot.toTime}</Text>
                         </View>
                     ))}
                 </View>
