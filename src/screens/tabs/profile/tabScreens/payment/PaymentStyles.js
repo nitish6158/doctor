@@ -115,7 +115,7 @@ export const PaymentStyles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     backgroundColor: Colors.white,
-    marginTop: (wp * 4) / 100,
+    marginTop: '2%',
     width: '90%',
     alignSelf: 'center',
     borderRadius: (wp * 2.5) / 100,

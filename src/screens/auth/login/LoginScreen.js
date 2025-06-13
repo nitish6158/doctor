@@ -148,17 +148,15 @@ const LoginScreen = (props) => {
             }
             setTimeout(() => {
                 setIsmodal(false)
-            }, 2500)
+            }, 1500)
             handleNavigation('BottomTabNavigator');
-        }
-        else {
-            if (props.errMsg !== null) {
-                ToastMsg(props.errMsg, 'bottom')
-            }
-        }
-        if (props?.errMsg !== null && props.responseCode ) {
             ClearReducer();
         }
+        else if (props.errMsg !== null) {
+            ToastMsg(props.errMsg, 'bottom'),
+                ClearReducer();
+        }
+
     }, [props.responseCode])
 
     useEffect(() => {

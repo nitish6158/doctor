@@ -145,7 +145,7 @@ const ProfileScreen = props => {
     handleImageUpload(false);
   };
   const allowAccess = name => {
-    if (props?.userData.doctorStaff) {
+    if (props?.userData?.doctorStaff) {
       const screenAccessMap = {
         EditAccountScreen: 'account',
         BankFormScreen: 'bank',

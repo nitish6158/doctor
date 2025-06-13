@@ -5,7 +5,8 @@ const ButtonComp = ({
     onPress = () => { },
     disabled = false,
     btnStyle = {},
-    isLoading = false
+    isLoading = false,
+    fontColor= 'white',
 }) => {
     return (
         <TouchableOpacity
@@ -17,7 +18,7 @@ const ButtonComp = ({
             }}
             disabled={disabled}
         >
-            {isLoading ? <ActivityIndicator size={'small'} /> : <Text style={styles.textStyle}>{text}</Text>}
+            {isLoading ? <ActivityIndicator size={'small'} /> : <Text style={[styles.textStyle,{color:fontColor}]}>{text}</Text>}
         </TouchableOpacity>
     );
 };

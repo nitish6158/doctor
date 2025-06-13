@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useCallback} from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   View,
   ScrollView,
@@ -18,13 +18,13 @@ import {
   WindowWidth as wp,
   Images,
 } from '../../../assets';
-import {HomeStyles} from './HomeStyles';
-import {CustomButton} from '../../../components/button';
-import {FloatingBackgroundCard} from '../../../components/card';
-import {connect} from 'react-redux';
-import {useTranslation} from '../../../components/customhooks';
-import {useFocusEffect} from '@react-navigation/native';
-import {BankModal, Loader, SuccessFailModal} from '../../../components/modal';
+import { HomeStyles } from './HomeStyles';
+import { CustomButton } from '../../../components/button';
+import { FloatingBackgroundCard } from '../../../components/card';
+import { connect } from 'react-redux';
+import { useTranslation } from '../../../components/customhooks';
+import { useFocusEffect } from '@react-navigation/native';
+import { BankModal, Loader } from '../../../components/modal';
 import {
   UpdateUserInfo,
   GetAllClinicAction,
@@ -33,26 +33,9 @@ import {
   GetCountsAction,
   ClearStatusOfRequestIndividual,
 } from '../../../Redux/actions';
-import {FILE_BASE_URL} from '../../../Redux/config';
+import { FILE_BASE_URL } from '../../../Redux/config';
 import ClinicDropdownItem from './ClinicDropdownItem';
-const localclinic = [
-  {
-    id: '1',
-    clinicName: 'CHL',
-  },
-  {
-    id: '2',
-    clinicName: 'bHL',
-  },
-  {
-    id: '3',
-    clinicName: 'ChghgL',
-  },
-  {
-    id: '5',
-    clinicName: 'CsdsddHL',
-  },
-];
+
 const HomeScreen = props => {
   const t = useTranslation();
 
@@ -60,31 +43,6 @@ const HomeScreen = props => {
 
   const userProfilePicture = FILE_BASE_URL + props?.profileImageUrl;
   const [menuVisible, setMenuVisible] = useState(false);
-
-  // const [selectedClinicName, setSelectedClinicName]
-  //     = useState(
-  //         props?.userData?.clinicResponseList?.length > 0
-  //             ?
-  //             props?.userData?.clinicResponseList?.[0].clinicName
-  //             :
-  //             t('Self'))
-
-  // const [selectedClinicId, setSelectedClinicId]
-  //     =
-  //     useState(
-  //         props?.userData?.clinicResponseList?.length > 0
-  //             ?
-  //             props?.userData?.clinicResponseList?.[0].id
-  //             :
-  //             0
-  //     )
-  // const [selectedClinicId, setSelectedClinicId] = useState(
-  //   props.GlobalSelectedClinicId || 0,
-  // );
-  // const [selectedClinicName, setSelectedClinicName] = useState(
-  //   props.GlobalSelectedClinicName || t('Self'),
-  // );
-
   const selectedClinicId = props.GlobalSelectedClinicId;
   const selectedClinicName = props.GlobalSelectedClinicName || t('Self');
 
@@ -92,7 +50,7 @@ const HomeScreen = props => {
     ...(props.userData?.clinicResponseList?.filter(
       item => item?.id !== selectedClinicId,
     ) || []),
-    {id: 0, clinicName: t('Self')},
+    { id: 0, clinicName: t('Self') },
   ]);
   const openMenu = () => {
     setMenuVisible(true);
@@ -127,35 +85,12 @@ const HomeScreen = props => {
     }, []),
   );
 
-  // useFocusEffect(
-  //     useCallback(() => {
-  //         // if (props?.isVerified === 1 || !props.individual) return; // Stop polling if already verified
-
-  //         const interval = setInterval(() => {
-  //             updateUserData();
-  //         }, 50000);
-
-  //         return () => {
-  //             clearInterval(interval); // Cleanup when screen is unfocused
-  //         };
-  //     }, [props?.isVerified, updateUserData])
-  // );
-  const fetchAllClinics = async () => {
-    await props.GetAllClinicAction(props.userId);
-    // await props.GetAllClinicAction(25);
-  };
-
-  const setGlobalClinicId = async obj => {
-    await props.UpdateClinicIdAction(obj);
-    // await updateUserData();
-    await getConsultationCounts(obj.id);
-  };
 
   const handleCloseBankModal = () => {
     setIsBankModalOpen(false);
   };
 
-  const renderClinicName = ({item}) => (
+  const renderClinicName = ({ item }) => (
     <ClinicDropdownItem
       item={item}
       selectedClinicId={selectedClinicId}
@@ -174,7 +109,7 @@ const HomeScreen = props => {
     await props.UpdateUserInfo(req);
   }, [props.userId, props.UpdateUserInfo]);
 
-  const getConsultationCounts = async ( clinicId = props.GlobalSelectedClinicId) => {
+  const getConsultationCounts = async (clinicId = props.GlobalSelectedClinicId) => {
     await props.GetCountsAction({
       clinicId: clinicId,
       userId: props.userId,
@@ -188,7 +123,7 @@ const HomeScreen = props => {
     setRefreshing(false);
   };
 
-  const renderItem = ({item}) => item;
+  const renderItem = ({ item }) => item;
 
   const rejectionData = (t, userData) => {
     const items = [
@@ -233,10 +168,10 @@ const HomeScreen = props => {
       clearStatus();
     }
   }, [props.individualRequestStatus]);
-  
+
   const handleClinicSelect = async clinic => {
     await props.UpdateClinicIdAction(clinic);
-    await getConsultationCounts(clinic.id); 
+    await getConsultationCounts(clinic.id);
     setMenuVisible(false);
   };
 
@@ -246,7 +181,7 @@ const HomeScreen = props => {
       style={HomeStyles.background}
       resizeMode="cover">
       <ScrollView
-        contentContainerStyle={{flex: 1}}
+        contentContainerStyle={{ flex: 1 }}
         nestedScrollEnabled={true}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -256,7 +191,7 @@ const HomeScreen = props => {
             if (menuVisible) setMenuVisible(false);
             // Keyboard.dismiss();
           }}
-          style={{flex: 1, height: '100%', width: '100%'}}>
+          style={{ flex: 1, height: '100%', width: '100%' }}>
           <View style={HomeStyles.topView}>
             <View style={HomeStyles.header}>
               <View style={HomeStyles.buttonHeader}>
@@ -292,7 +227,7 @@ const HomeScreen = props => {
                         </TouchableOpacity>
                       )}
                     </View>
-                    <View style={{flexDirection: 'row'}}>
+                    <View style={{ flexDirection: 'row' }}>
                       <TouchableOpacity
                         onPress={() => {
                           props.navigation.navigate('ChatCallHistoryScreen');
@@ -325,15 +260,16 @@ const HomeScreen = props => {
             </View>
             <View style={HomeStyles.details}>
               <View style={HomeStyles.textContainer}>
-                <Text style={HomeStyles.doctorName}>
-                  {`${
-                    props?.userData?.firstName?.charAt(0).toUpperCase() +
-                    props?.userData?.firstName?.slice(1).toLowerCase()
-                  } ${
-                    props?.userData?.lastName?.charAt(0).toUpperCase() +
-                    props?.userData?.lastName?.slice(1).toLowerCase()
-                  }`}
-                </Text>
+                {props?.userData &&
+                  <Text style={HomeStyles.doctorName}>
+                    {`${props?.userData?.firstName?.charAt(0).toUpperCase() +
+                      props?.userData?.firstName?.slice(1).toLowerCase()
+                      } ${props?.userData?.lastName?.charAt(0).toUpperCase() +
+                      props?.userData?.lastName?.slice(1).toLowerCase()
+                      }`
+                    }
+                  </Text>
+                }
                 <View style={HomeStyles.specialityContainer}>
                   <Text style={HomeStyles.speciality}>
                     {props?.userData?.specialization}
@@ -342,7 +278,7 @@ const HomeScreen = props => {
               </View>
               {props?.userData?.image && props?.userData?.image != '' ? (
                 <Image
-                  source={{uri: userProfilePicture}}
+                  source={{ uri: userProfilePicture }}
                   style={HomeStyles.doctorImage}
                 />
               ) : (
@@ -358,10 +294,10 @@ const HomeScreen = props => {
             <FloatingBackgroundCard customStyles={HomeStyles.customStyles}>
               {(props.userData?.clinicResponseList?.length > 0 &&
                 selectedClinicId != 0) ||
-              (props.userData?.clinicResponseList?.length > 0 &&
-                selectedClinicId == 0 &&
-                props.isVerified == 1) ||
-              (selectedClinicId == 0 && props.isVerified == 1) ? (
+                (props.userData?.clinicResponseList?.length > 0 &&
+                  selectedClinicId == 0 &&
+                  props.isVerified == 1) ||
+                (selectedClinicId == 0 && props.isVerified == 1) ? (
                 <View>
                   <View style={HomeStyles.dashboardtextContainer}>
                     <Text style={HomeStyles.dashboardtext}>
@@ -386,7 +322,7 @@ const HomeScreen = props => {
                         <View
                           style={[
                             HomeStyles.totalArea,
-                            {borderRightWidth: 0.5, width: '40%'},
+                            { borderRightWidth: 0.5, width: '40%' },
                           ]}>
                           <Text style={HomeStyles.totalText}>{t('Total')}</Text>
                           <Text style={HomeStyles.totalValue}>
@@ -396,7 +332,7 @@ const HomeScreen = props => {
                         <View
                           style={[
                             HomeStyles.totalArea,
-                            {borderLeftWidth: 0.5, width: '60%'},
+                            { borderLeftWidth: 0.5, width: '60%' },
                           ]}>
                           <Text style={HomeStyles.totalText}>
                             {t('Completed')}
@@ -435,7 +371,7 @@ const HomeScreen = props => {
                         <View
                           style={[
                             HomeStyles.totalArea,
-                            {borderRightWidth: 0.5, width: '40%'},
+                            { borderRightWidth: 0.5, width: '40%' },
                           ]}>
                           <Text style={HomeStyles.totalText}>{t('Total')}</Text>
                           <Text style={HomeStyles.totalValue}>0</Text>
@@ -443,7 +379,7 @@ const HomeScreen = props => {
                         <View
                           style={[
                             HomeStyles.totalArea,
-                            {borderLeftWidth: 0.5, width: '60%'},
+                            { borderLeftWidth: 0.5, width: '60%' },
                           ]}>
                           <Text style={HomeStyles.totalText}>{t('New')}</Text>
                           <Text style={HomeStyles.totalValue}>0</Text>
@@ -477,6 +413,7 @@ const HomeScreen = props => {
                 </View>
               ) : selectedClinicId == 0 &&
                 props.isVerified != 1 &&
+                props?.userId &&
                 props.isVerified != 4 &&
                 !props.individual &&
                 !props.userData?.clinic ? (
@@ -529,7 +466,7 @@ const HomeScreen = props => {
                   </Text>
                 </View>
               ) : props.isVerified === 3 && selectedClinicId == 0 ? (
-                <View style={{flex: 1}}>
+                <View style={{ flex: 1 }}>
                   <FlatList
                     data={rejectionData(t, props.userData)}
                     renderItem={renderItem}
@@ -599,7 +536,7 @@ const HomeScreen = props => {
             <View style={HomeStyles.cardView}>
               <FlatList
                 data={[
-                  {id: 0, clinicName: t('Self')},
+                  { id: 0, clinicName: t('Self') },
                   ...(props.userData?.clinicResponseList?.filter(
                     item => item?.id !== selectedClinicId,
                   ) || []),

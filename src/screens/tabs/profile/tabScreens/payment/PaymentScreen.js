@@ -10,6 +10,7 @@ import {
   StyleSheet,
   Modal,
   ActivityIndicator,
+  Pressable,
 } from 'react-native';
 import { I18nManager } from 'react-native';
 import { PaymentStyles } from './PaymentStyles';
@@ -20,11 +21,13 @@ import { ListingCard } from '../../../../../components/card';
 import { TransactionItem } from './TransactionItem';
 import WebView from 'react-native-webview';
 import queryString from 'query-string';
-import { AddBalanceModal, Loader } from '../../../../../components/modal';
-import { formatDateYYYYMMDD } from '../../../agenda/components/calendarHelpers';
+import { AddBalanceModal, Loader, TransactionFilterModal } from '../../../../../components/modal';
+import { formatDateYYYYMMDD, formatDateDDMMYYYY } from '../../../agenda/components/calendarHelpers';
 import { connect } from 'react-redux';
 import { CaptureOrderAction, ClearPaymentStatus, CreateOrderAction, GetTransactionAction, } from '../../../../../Redux/actions';
 import { UpdateUserInfo } from '../../../../../Redux/actions';
+import { CustomDropdown } from '../../../../../components/dropdown';
+import moment from 'moment';
 const SuccessModal = ({ visible, onClose }) => (
   <Modal transparent visible={visible} animationType="fade">
     <View style={PaymentStyles.modalOverlay}>
@@ -59,21 +62,28 @@ const PaymentScreen = props => {
     setPaypalUrl(null);
     clearReducer();
   }, []);
-  const today = formatDateYYYYMMDD(new Date().toISOString().split('T')[0]);
+  const today = formatDateDDMMYYYY(new Date());
+
+  // const today = formatDateYYYYMMDD(new Date().toISOString().split('T')[0]);
   const [activeTab, setActiveTab] = useState(t('My'));
   const [customAmount, setCustomAmount] = useState('');
   const [amount, setAmount] = useState('');
   const [isAddBalanceModalVisible, setIsAddBalanceModalVisible] = useState(false)
   const [successModalVisible, setSuccessModalVisible] = useState(false);
   const [failureModalVisible, setFailureModalVisible] = useState(false);
+  const [isFilterModalVisible, setIsFilterModalVisible] = useState(false);
   const [hasCaptured, setHasCaptured] = useState(false);
   const [isCaptureHandled, setIsCaptureHandled] = useState(false);
   const [paypalOrderId, setPaypalOrderId] = useState('');
   const [isCreatingOrder, setIsCreatingOrder] = useState(false);
   const [expandedItems, setExpandedItems] = useState({});
   const [expandedItemId, setExpandedItemId] = useState(null);
-
-
+  const [clinicForTeam, setClinicForTeam] = useState({
+    id: props.GlobalSelectedClinicId || 0,
+    clinicName: props.GlobalSelectedClinicName || '',
+  });
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
 
   const renderTransaction = ({ item }) => (
     <ListingCard customStyles={PaymentStyles.ListingCard}>
@@ -88,8 +98,6 @@ const PaymentScreen = props => {
   const showFullDetail = (item) => {
     setExpandedItemId(prevId => (prevId === item.id ? null : item.id));
   };
-
-
 
   const onPressPaypal = async () => {
     if (isCreatingOrder) return;
@@ -123,30 +131,25 @@ const PaymentScreen = props => {
     const isPageLoaded = webviewState?.loading === false;
 
     console.log('[WebView] URL Changed:', url);
-    // if (url.includes('paypal-success')) {  when backend is ready
 
     if (!url || !isPageLoaded || captureOnceRef.current) return;
 
-    // ✅ TEMP JUGAAD: Detect PayPal success on example.com
     if (url.includes('example.com/return') || url.includes('paypal-success')) {
       const urlValues = queryString.parseUrl(url);
       const { token, PayerID } = urlValues.query;
 
       if (token && PayerID) {
         console.log('[JUGAAD] Detected success from PayPal. Token:', token);
-        paymentSuccess(token); // ⬅️ your CaptureOrderAction trigger
+        paymentSuccess(token);
       }
     }
 
-    // 🚫 Cancel URL (fallback, not working for now)
     if (url.includes('example.com/cancel') || url.includes('paypal-cancel')) {
       console.log('[WebView] Payment cancelled');
       clearPaypalState();
       setFailureModalVisible(true);
     }
   };
-
-
 
   const onClosePaypalModal = () => {
     captureOnceRef.current = false;
@@ -177,7 +180,7 @@ const PaymentScreen = props => {
     } catch (err) {
       console.error('[PaymentScreen] CaptureOrderAction failed:', err);
     } finally {
-      clearPaypalState(); // Always close WebView
+      clearPaypalState();
     }
   };
 
@@ -189,6 +192,7 @@ const PaymentScreen = props => {
     console.log('[PaymentScreen] Clearing PayPal payment state...');
     setPaypalUrl(null);
   };
+
   const updateUserData = useCallback(async () => {
     const req = {
       doctorId: props?.userId,
@@ -205,45 +209,59 @@ const PaymentScreen = props => {
     }
   };
 
-  const fetchTransactions = async () => {
+  const fetchTransactions = async (startDate,endDate) => {
+    let cId = 0;
+    let sDate = startDate;
+    let eDate = endDate;
+    if (activeTab != t('My') && clinicForTeam?.id) {
+      cId = clinicForTeam?.id;
+    }
+    if (sDate && eDate) {
+      sDate = formatDateYYYYMMDD(moment(startDate, "DD-MM-YYYY").toDate());
+      eDate = formatDateYYYYMMDD(moment(endDate, "DD-MM-YYYY").toDate());
+    }
     const reqParam = {
       "pageIndex": 0,
       "pageSize": 500,
       "searchText": "",
-      "direction": "",
+      "direction": "desc",
       "filterByFieldName": "",
-      "clinicId": 0,
+      "clinicId": cId,
       "doctorId": props.userId,
       "patientId": 0,
       "userType": "DOCTOR",
-      "fromDate": today,
-      "toDate": today,
+      "fromDate": sDate,
+      "toDate": eDate,
     }
     await props.GetTransactionAction(reqParam)
   }
 
   const refresh = () => {
+    fetchTransactions(startDate,endDate);
+  }
+
+  const userDataUpdate = () => {
     fetchBalance();
-    fetchTransactions();
   }
 
   useEffect(() => {
     refresh()
-  }, []);
+  }, [clinicForTeam, activeTab]);
 
   useEffect(() => {
     if (props.createOrderData?.approvalUrl) {
       setPaypalUrl(props.createOrderData.approvalUrl);
     }
   }, [props.createOrderData]);
+
   useEffect(() => {
     if (props.captureOrderResponseCode === 200 && !successModalVisible) {
       console.log('[useEffect] Capture successful, showing success modal');
-  
+
       clearPaypalState();
       setSuccessModalVisible(true);
       refresh();
-  
+      userDataUpdate()
       setTimeout(() => {
         captureOnceRef.current = false;
         setIsAddBalanceModalVisible(false);
@@ -254,17 +272,16 @@ const PaymentScreen = props => {
         clearReducer();
       }, 2000);
     }
-  
     if (
       props.captureOrderResponseCode &&
       props.captureOrderResponseCode !== 200 &&
       !failureModalVisible
     ) {
       console.log('[useEffect] Capture failed, showing failure modal');
-  
+
       setFailureModalVisible(true);
       clearPaypalState();
-  
+
       setTimeout(() => {
         captureOnceRef.current = false;
         setHasCaptured(false);
@@ -273,7 +290,7 @@ const PaymentScreen = props => {
       }, 2000);
     }
   }, [props.captureOrderResponseCode]);
-  
+
   return (
     <SafeAreaView style={PaymentStyles.container}>
       <ImageBackground
@@ -310,54 +327,71 @@ const PaymentScreen = props => {
 
         <View style={PaymentStyles.bottomView}>
           <FloatingBackgroundCard>
-            {/* Tabs */}
-            <View style={PaymentStyles.tabSwitchContainer}>
-              <TouchableOpacity
-                style={[
-                  PaymentStyles.tabBtn,
-                  activeTab === t('My') && PaymentStyles.activeTab,
-                ]}
-                onPress={() => setActiveTab(t('My'))}>
-                <Text
+            {
+              props?.userData?.clinicResponseList?.length > 0 &&
+              <View style={PaymentStyles.tabSwitchContainer}>
+                <TouchableOpacity
                   style={[
-                    PaymentStyles.tabText,
-                    activeTab === t('My') && PaymentStyles.activeTabText,
-                  ]}>
-                  {t('My')}
-                </Text>
-              </TouchableOpacity>
+                    PaymentStyles.tabBtn,
+                    activeTab === t('My') && PaymentStyles.activeTab,
+                  ]}
+                  onPress={() => {
+                    setActiveTab(t('My'))
+                    setStartDate("")
+                    setEndDate("")
+                  }}>
+                  <Text
+                    style={[
+                      PaymentStyles.tabText,
+                      activeTab === t('My') && PaymentStyles.activeTabText,
+                    ]}>
+                    {t('My')}
+                  </Text>
+                </TouchableOpacity>
 
-              <TouchableOpacity
-                style={[
-                  PaymentStyles.tabBtn,
-                  activeTab === t('Clinic') && PaymentStyles.activeTab,
-                ]}
-                onPress={() => setActiveTab(t('Clinic'))}>
-                <Text
+                <TouchableOpacity
                   style={[
-                    PaymentStyles.tabText,
-                    activeTab === t('Clinic') && PaymentStyles.activeTabText,
-                  ]}>
-                  {t('Clinic')}
-                </Text>
-              </TouchableOpacity>
-            </View>
-
-            {/* Clinic Dropdown */}
-            {activeTab === t('Clinic') && (
-              <View style={PaymentStyles.dropdownContainer}>
-                <Text style={PaymentStyles.dropdownLabel}>{t('SelectClinic')}</Text>
-                <View style={PaymentStyles.dropdown}>
-                  <Text style={PaymentStyles.dropdownText}>{t('Select')}</Text>
-                  <Image
-                    source={Images.icon_dropdown}
-                    style={PaymentStyles.icon_dropdown}
-                  />
-                </View>
+                    PaymentStyles.tabBtn,
+                    activeTab === t('Clinic') && PaymentStyles.activeTab,
+                  ]}
+                  onPress={() => {
+                    setActiveTab(t('Clinic'))
+                    setStartDate("")
+                    setEndDate("")
+                  }}>
+                  <Text
+                    style={[
+                      PaymentStyles.tabText,
+                      activeTab === t('Clinic') && PaymentStyles.activeTabText,
+                    ]}>
+                    {t('Clinic')}
+                  </Text>
+                </TouchableOpacity>
               </View>
-            )}
+            }
 
-            {/* Balance Card */}
+            {activeTab === t('Clinic')
+              &&
+              props?.userData?.clinicResponseList?.length > 0
+              &&
+              (
+                <CustomDropdown
+                  heading={t('SelectClinic')}
+                  placeholder={t('Select')}
+                  selectedValue={clinicForTeam}
+                  onValueChange={setClinicForTeam}
+                  options={props.userData?.clinicResponseList}
+                  width="90%"
+                  type="clinic"
+                  key={clinicForTeam?.id || 0}
+                  // height={'23%'}
+                  borderRadius={10}
+                  containerstyle={{
+                    marginTop: '2%'
+                  }}
+                />
+              )}
+
             <View style={PaymentStyles.balanceCard}>
               <View style={PaymentStyles.balanceLeft}>
                 <Image
@@ -372,22 +406,29 @@ const PaymentScreen = props => {
                 </View>
               </View>
               <TouchableOpacity
-                onPress={() => setIsAddBalanceModalVisible(true)}
+                onPress={() => {
+                  setIsAddBalanceModalVisible(true)
+                  setStartDate("")
+                  setEndDate("")
+                }}
                 style={PaymentStyles.addBalanceBtn}>
                 <Text style={PaymentStyles.addBalanceText}>{t('AddBalance')}</Text>
               </TouchableOpacity>
             </View>
 
-
             <View style={PaymentStyles.transactionList}>
               <View style={PaymentStyles.transactionContainer}>
                 <Text style={PaymentStyles.transactionHeader}>
-                  {t('MyTransaction')}
+                  {activeTab == t('My') ? t('MyTransaction') : t('ClinicTransactions')}
                 </Text>
-                <Image
-                  source={Images.filterIcon}
-                  style={PaymentStyles.filterIcon}
-                />
+                <Pressable
+                  onPress={() => setIsFilterModalVisible(true)}
+                >
+                  <Image
+                    source={Images.filterIcon}
+                    style={PaymentStyles.filterIcon}
+                  />
+                </Pressable>
               </View>
               {props.trasactionData?.length > 0 ?
                 <FlatList
@@ -419,6 +460,8 @@ const PaymentScreen = props => {
             console.log('[PaymentScreen] AddBalanceModal closed by user');
             setIsAddBalanceModalVisible(false);
             setAmount('');
+            setStartDate("")
+            setEndDate("")
           }}
           onPressPaypal={onPressPaypal}
           isLoading={props.loading}
@@ -434,7 +477,27 @@ const PaymentScreen = props => {
           onClose={() => setFailureModalVisible(false)}
         />
         <Loader
-          visible={props.updateLoading}
+          visible={props.updateLoading || props.loading}
+        />
+        <TransactionFilterModal
+          today={today}
+          visible={isFilterModalVisible}
+          onPressSuccess={(tempStartDate,tempEndDate) => {
+            setIsFilterModalVisible(false)
+            fetchTransactions(tempStartDate,tempEndDate)
+          }}
+          onClose={() => {
+            setStartDate("")
+            setEndDate("")
+            setIsFilterModalVisible(false)
+          }}
+          onClose2={()=>
+            setIsFilterModalVisible(false)
+          }
+          startDate={startDate}
+          endDate={endDate}
+          setStartDate={setStartDate}
+          setEndDate={setEndDate}
         />
 
       </ImageBackground>
@@ -449,6 +512,9 @@ const mapStateToProps = state => {
     userId: state.authReducer.userId,
     userData: state.authReducer.userData,
     updateLoading: state.authReducer.updateLoading,
+
+    GlobalSelectedClinicId: state.authReducer.selectedClinicId,
+    GlobalSelectedClinicName: state.authReducer.selectedClinicName,
 
     loading: state.paymentReducer.loading,
     errMsg: state.paymentReducer.errMsg,

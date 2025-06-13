@@ -1313,6 +1313,33 @@ export const Languages = {
     AR: 'يرجى اختيار فترة زمنية من هذه البطاقة للتعديل.',
     FN: 'Veuillez sélectionner un créneau de cette carte pour le modifier.',
   },
+  Select: {
+    EN: 'Select',
+    AR: 'اختر',
+    FN: 'Sélectionner',
+  }, 
+  Filter: {
+    EN: 'Filter',
+    AR: 'تصفية',
+    FN: 'Filtrer',
+  },
+  SuccessfulPayments: {
+    EN: 'Successful Payments',
+    AR: 'المدفوعات الناجحة',
+    FN: 'Paiements réussis',
+  },
+  
+  FailedPayments: {
+    EN: 'Failed Payments',
+    AR: 'المدفوعات الفاشلة',
+    FN: 'Paiements échoués',
+  },
+  ClinicTransactions: {
+    EN: 'Clinic Transactions',
+    AR: 'معاملات العيادة',
+    FN: 'Transactions de la clinique',
+  },
+  
   Edit: {
     EN: 'Edit',
     AR: 'تعديل',
