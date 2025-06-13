@@ -14,6 +14,7 @@ export const getAvailabilityAction = data => {
             "doctorId": data.doctorId,
             "date": data.date,
             "clinicId": data.clinicId,
+            "languageType":data.languageType,
 
         }
         const method = API_METHODS.POST;

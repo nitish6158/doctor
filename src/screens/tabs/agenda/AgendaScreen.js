@@ -176,10 +176,14 @@ const MyAgenda = (props) => {
 
   const fetchMyAvailability = async () => {
     const date = formatDateDDMMYYYY(selectedDate);
+    let languageType = props?.appLanguage?.toUpperCase() == 'FN'
+      ? 'FR'
+      : props?.appLanguage?.toUpperCase()
     await props.getAvailabilityAction({
       doctorId: props.userId,
       clinicId: props.GlobalSelectedClinicId,
       date,
+      languageType: props.appLanguage
     });
   };
 
@@ -477,7 +481,7 @@ const MyAgenda = (props) => {
                         onPress={() => setBlockAvailabilityInProgress(true)}
                         backgroundColor={Colors.lightblue6}
                         // paddingVertical='0%'
-                        height={wp*13/100}
+                        height={wp * 13 / 100}
                       />
                       <CustomButton
                         title={t('AddAvailability')}
@@ -485,7 +489,7 @@ const MyAgenda = (props) => {
                         textStyle={AgendaStyles.buttonText}
                         onPress={() => setAddAvailabilityInProgress(true)}
                         // paddingVertical='0%'
-                        height={wp*13/100}
+                        height={wp * 13 / 100}
                       />
                     </View>
                   ) : (
@@ -500,7 +504,7 @@ const MyAgenda = (props) => {
                         }}
                         onPress={() => setAddAvailabilityInProgress(true)}
                         // paddingVertical='0%'
-                        height={wp*13/100}
+                        height={wp * 13 / 100}
                       />
                     </View>
                   )

@@ -38,7 +38,7 @@ export const AvailabilityList = ({
                                     <Text style={AgendaStyles.date}>{date}</Text>
                                     <View style={AgendaStyles.modeButton}>
                                         <Text style={AgendaStyles.modeText}>
-                                            {type.charAt(0).toUpperCase() + type.slice(1)}
+                                            {type == 'online' ? t('Online') : t('Offline') }
                                         </Text>
                                     </View>
                                 </View>
