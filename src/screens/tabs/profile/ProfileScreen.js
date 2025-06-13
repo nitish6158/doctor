@@ -190,7 +190,11 @@ const ProfileScreen = props => {
         </TouchableOpacity>
       </View>
     ) : !props?.userData?.contractDoctor &&
-      item?.screenName == 'ContractScreen' ? null : (
+      item?.screenName == 'ContractScreen' ? null :
+      
+      props?.GlobalSelectedClinicId !==0 &&
+      item?.screenName == 'LocationScreen' ? null :
+      (
       <View style={ProfileStyles.menuItemcontainer}>
         <TouchableOpacity
           onPress={() => {
