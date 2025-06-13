@@ -216,14 +216,12 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
             <View style={styles.flexdrctnRow}>
               <Text style={[styles.time, {marginRight: 5}]}>
                 {format(Date.now(), 'yyyy-MM-dd') == item.appointmentDate
-                  ? 'Today' 
+                  ? 'Today'
                   : item.appointmentDate}
-               
-                
               </Text>
-               <Text style={styles.time}>
-             
-               | {moment(item?.appointmentStartingTime, 'HH:mm:ss').format(
+              <Text style={styles.time}>
+                |{' '}
+                {moment(item?.appointmentStartingTime, 'HH:mm:ss').format(
                   'h:mm A',
                 )}
               </Text>
@@ -292,10 +290,12 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                     {joinButtonDisable ? (
                       <TouchableOpacity
                         onPress={() => {
-                           AppointmentStatus(item?.id, 2)
+                          AppointmentStatus(item, 2);
                         }}
                         style={styles.join}>
-                        <Text style={styles.rescheduleText}>{t('Complete')}</Text>
+                        <Text style={styles.rescheduleText}>
+                          {t('Complete')}
+                        </Text>
                       </TouchableOpacity>
                     ) : (
                       <TouchableOpacity
@@ -376,8 +376,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                       fontSize: fontScale(12),
                       color: Colors.black,
                     }}>
-                   
-                      {moment(item?.joiningTime, "HH:mm").format("h:mm A")}
+                    {moment(item?.joiningTime, 'HH:mm').format('h:mm A')}
                   </Text>
                 </View>
                 <Image
@@ -404,7 +403,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                       fontSize: fontScale(12),
                       color: Colors.black,
                     }}>
-                    {moment(item?.endingTime, "HH:mm").format("h:mm A")}
+                    {moment(item?.endingTime, 'HH:mm').format('h:mm A')}
                   </Text>
                 </View>
               </View>
@@ -552,7 +551,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
     props.AppointmentData(data);
     setRefreshing(false);
   };
-  const RefreshControldetail = (status:any) => {
+  const RefreshControldetail = (status: any) => {
     const data = {
       pageIndex: 0,
       pageSize: 100,
@@ -569,18 +568,28 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
     props.AppointmentData(data);
     setRefreshing(false);
   };
-  const AppointmentStatus = (id: string, status: any) => {
+  const AppointmentStatus = (item: any, status: any) => {
     if (status == 5 && reasion == '') {
       Alert.alert('Please enter reason for cancellation');
       return false;
     }
     setIsFilterModalVisible(false);
     const data = {
-      id: id,
+      id: item?.id,
       status: status,
       reason: reasion ? reasion : '',
     };
-
+    const share = item?.fees ? item.fees / 2 : 0;
+    const data1 = {
+      bookingId: item.id,
+      status: status,
+      reason: reasion ? reasion : '',
+      doctorId: item?.clinicResponse == null ? item?.doctorResponse?.id : 0,
+      clinicId: item?.clinicResponse != null ? item?.clinicResponse?.id : 0,
+      doctorShare: item?.clinicResponse == null ? share : 0,
+      clinicShare: item?.clinicResponse != null ? share : 0,
+      adminShare: share,
+    };
     props.AppointmentStatusChange(data);
     setReasion('');
   };
@@ -611,7 +620,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
       props.AddPrescription(requiredata);
     }
   };
-  const onRefresh = useCallback((status:any) => {
+  const onRefresh = useCallback((status: any) => {
     setRefreshing(true);
     RefreshControldetail(status);
   }, []);
@@ -685,7 +694,10 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
             showsVerticalScrollIndicator={false}
             style={{marginBottom: verticalScale(50)}}
             refreshControl={
-              <RefreshControl refreshing={refreshing} onRefresh={() => onRefresh(selectedStatus)} />
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={() => onRefresh(selectedStatus)}
+              />
             }
             ListEmptyComponent={
               <View style={styles.emptyContainer}>
