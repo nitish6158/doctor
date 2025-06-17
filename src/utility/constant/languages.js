@@ -1375,6 +1375,48 @@ export const Languages = {
     AR: 'حدث خطأ أثناء التحميل.',
     FN: "Une erreur s'est produite lors du téléchargement.",
   },
+  EditQuestion: {
+    EN: 'Edit Question',
+    AR: 'تعديل السؤال',
+    FN: 'Modifier la question',
+  }, 
+  Question: {
+    EN: 'Question',
+    AR: 'سؤال',
+    FN: 'Question',
+  },   
+  EnterYourQuestion: {
+    EN: 'Enter your question',
+    AR: 'أدخل سؤالك',
+    FN: 'Entrez votre question',
+  },
+  StartTimeAndEndTimeCannotBeSame: {
+    EN: 'Start time and end time cannot be the same',
+    AR: 'لا يمكن أن يكون وقت البدء ووقت الانتهاء متساويين',
+    FN: 'L’heure de début et de fin ne peuvent pas être identiques',
+  },  
+  Options: {
+    EN: 'Options',
+    AR: 'خيارات',
+    FN: 'Options',
+  },  
+  EnterOption: {
+    EN: 'Enter option',
+    AR: 'أدخل الخيار',
+    FN: 'Entrez une option',
+  },
+  UpdateQuestion: {
+    EN: 'Update Question',
+    AR: 'تحديث السؤال',
+    FN: 'Mettre à jour la question',
+  },
+  
+  AddQuestion: {
+    EN: 'Add Question',
+    AR: 'إضافة سؤال',
+    FN: 'Ajouter une question',
+  },
+    
   NoMediaSelected: {
     EN: 'No media selected',
     AR: 'لم يتم تحديد أي وسائط',

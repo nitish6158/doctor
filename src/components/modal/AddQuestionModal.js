@@ -3,13 +3,12 @@ import {
   Modal,
   View,
   Text,
-  TextInput,
-  TouchableOpacity,
   Image,
+  TouchableOpacity,
   StyleSheet,
-  ScrollView,
-  Pressable,
-  KeyboardAvoidingView
+  Platform,
+  TouchableWithoutFeedback,
+  Keyboard,
 } from 'react-native';
 import {
   Images,
@@ -21,6 +20,7 @@ import {
 } from '../../assets';
 import { CustomTextInput } from '../input';
 import { useTranslation } from '../customhooks';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 const AddQuestionModal = ({
   visible,
@@ -31,8 +31,10 @@ const AddQuestionModal = ({
   setOptions,
   onAddQuestion,
   isEditMode,
+  loading,
 }) => {
-  const t = useTranslation()
+  const t = useTranslation();
+
   const handleAddOption = () => {
     if (options.length < 4) {
       setOptions([...options, '']);
@@ -53,43 +55,44 @@ const AddQuestionModal = ({
   return (
     <Modal
       visible={visible}
-      transparent
       animationType="slide"
-      presentationStyle="overFullScreen"
-      statusBarTranslucent={true}
+      transparent
+      statusBarTranslucent
     >
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      >
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <View style={styles.modalOverlay}>
-          <Pressable style={styles.closeButton} onPress={onClose}>
-            <Image source={Images.icon_cross} style={styles.iconClose} />
-          </Pressable>
-          <View style={styles.bottomSheet}>
-            <ScrollView showsVerticalScrollIndicator={false}>
+        <TouchableOpacity onPress={onClose} style={styles.closeButton}>
+              <Image source={Images.icon_cross} style={styles.iconClose} />
+            </TouchableOpacity>
+
+          <View style={styles.sheetContainer}>
+           
+            <KeyboardAwareScrollView
+              showsVerticalScrollIndicator={false}
+              enableOnAndroid
+              extraScrollHeight={Platform.OS === 'ios' ? 40 : 100}
+              keyboardShouldPersistTaps="handled"
+              contentContainerStyle={styles.scrollView}
+            >
               <Text style={styles.modalTitle}>
-                {isEditMode ? 'Edit Question' : 'Add New Question'}
+                {isEditMode ? t('EditQuestion') : t('AddNewQuestion')}
               </Text>
-              <Text style={styles.label}>Question</Text>
-              {/* <TextInput
-              style={styles.inputField}
-              placeholder="Enter Your Question"
-              value={question}
-              onChangeText={setQuestion}
-            /> */}
+
+              <Text style={styles.label}>{t('Question')}</Text>
               <CustomTextInput
-                style={styles.inputField}
-                placeholder="Enter Your Question"
+                placeholder={t('EnterYourQuestion')}
                 value={question}
                 onChangeText={setQuestion}
-                width='100%'
+                width="100%"
                 icon={false}
               />
-              <View style={{ flexDirection: "row", justifyContent: 'space-between' }}>
-                <Text style={styles.label}>Options ({options.length}/4)</Text>
+
+              <View style={styles.optionHeader}>
+                <Text style={styles.label}>
+                  {t('Options')} ({options.length}/4)
+                </Text>
                 {options.length < 4 && (
-                  <TouchableOpacity onPress={handleAddOption} style={styles.addOptionButton}>
+                  <TouchableOpacity onPress={handleAddOption}>
                     <Image
                       source={Images.icon_question_add}
                       style={styles.addOptionIcon}
@@ -98,10 +101,11 @@ const AddQuestionModal = ({
                   </TouchableOpacity>
                 )}
               </View>
+
               {options.map((opt, index) => (
-                <View key={index} style={styles.optionRow}>
-                  <View style={{ flexDirection: "row", justifyContent: 'space-between', }}>
-                    <Text style={styles.optionLabel}>Question {index + 1}</Text>
+                <View key={index} style={styles.optionBlock}>
+                  <View style={styles.optionTopRow}>
+                    <Text style={styles.optionLabel}>{t('Option')} {index + 1}</Text>
                     <TouchableOpacity onPress={() => handleDeleteOption(index)}>
                       <Image
                         source={Images.deleteCover}
@@ -111,24 +115,29 @@ const AddQuestionModal = ({
                     </TouchableOpacity>
                   </View>
                   <CustomTextInput
-                    // style={styles.optionInput}
-                    placeholder="Enter Option"
+                    placeholder={t('EnterOption')}
                     value={opt}
-                    width='100%'
+                    width="100%"
                     onChangeText={(text) => handleOptionChange(text, index)}
                     icon={false}
-                    marginVertical='0%'
+                    marginVertical="0%"
                   />
                 </View>
               ))}
 
-              <TouchableOpacity onPress={onAddQuestion} style={styles.submitButton}>
-                <Text style={styles.submitButtonText}>{isEditMode ? "Update Question" : "Add Question"}</Text>
+              <TouchableOpacity
+                onPress={onAddQuestion}
+                style={styles.submitButton}
+                disabled={loading}
+              >
+                <Text style={styles.submitButtonText}>
+                  {isEditMode ? t('UpdateQuestion') : t('AddQuestion')}
+                </Text>
               </TouchableOpacity>
-            </ScrollView>
+            </KeyboardAwareScrollView>
           </View>
         </View>
-      </KeyboardAvoidingView>
+      </TouchableWithoutFeedback>
     </Modal>
   );
 };
@@ -139,120 +148,78 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.4)',
     justifyContent: 'flex-end',
   },
-  closeButton: {
-    alignSelf: 'center',
-    marginBottom: '2%',
-    backgroundColor: Colors.white,
-    padding: '4%',
-    borderRadius: '50%',
-
-  },
-  bottomSheet: {
+  sheetContainer: {
     backgroundColor: Colors.white,
     borderTopRightRadius: wp * 6 / 100,
     borderTopLeftRadius: wp * 6 / 100,
     paddingHorizontal: wp * 5 / 100,
     paddingTop: wp * 3 / 100,
-    paddingBottom: hp * 4 / 100,
-    // maxHeight: hp * 80 / 100,
+    maxHeight: hp * 85 / 100,
+    paddingBottom: 20,
   },
-
-  crossIconContainer: {
+  closeButton: {
     alignSelf: 'center',
     backgroundColor: Colors.white,
-    borderRadius: 50,
-    padding: wp * 1 / 100,
+    padding: wp * 2 / 100,
+    borderRadius: 100,
     marginBottom: wp * 3 / 100,
   },
-
-  crossIcon: {
-    width: wp * 10 / 100,
-    height: wp * 10 / 100,
+  iconClose: {
+    width: wp * 5 / 100,
+    height: wp * 5 / 100,
+    resizeMode: 'contain',
   },
-
+  scrollView: {
+    paddingBottom: 50,
+  },
   modalTitle: {
     fontFamily: Fonts.Bold,
     fontSize: ResponsiveFont(18),
     textAlign: 'center',
-    marginBottom: wp * 4 / 100,
     color: Colors.black,
+    marginBottom: wp * 4 / 100,
   },
-
   label: {
     fontFamily: Fonts.Bold,
     fontSize: ResponsiveFont(14),
+    color: Colors.black,
     marginBottom: wp * 2 / 100,
-    color: Colors.black,
   },
-
-  inputField: {
-    borderWidth: 1,
-    borderColor: Colors.blue,
-    borderRadius: 10,
-    paddingHorizontal: 15,
-    paddingVertical: wp * 4 / 100,
-    marginBottom: wp * 4 / 100,
-    fontFamily: Fonts.Regular,
-    fontSize: ResponsiveFont(14),
-    color: Colors.black,
-    width: '100%',
+  optionHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: wp * 2 / 100,
   },
-
-  optionRow: {
-    marginVertical: wp * 2 / 100,
-  },
-
-  optionLabel: {
-    fontFamily: Fonts.SemiBold,
-    fontSize: ResponsiveFont(13),
-    color: Colors.black,
-    marginBottom: wp * 1 / 100,
-  },
-
-  optionInputWrapper: {
-    // flexDirection: 'row',
-    // alignItems: 'center',
-    // flex:1,
-    // width:'100%',
-    backgroundColor: 'red'
-  },
-
-  optionInput: {
-    flex: 1,
-    borderWidth: 1,
-    borderColor: Colors.blue,
-    borderRadius: 10,
-    padding: wp * 4 / 100,
-    fontFamily: Fonts.Regular,
-    fontSize: ResponsiveFont(14),
-    width: '100%',
-  },
-
-  optionDeleteIcon: {
-    width: wp * 6.5 / 100,
-    height: wp * 6.5 / 100,
-    marginLeft: wp * 2 / 100,
-  },
-
-  addOptionButton: {
-    marginTop: wp * 1 / 100,
-    alignSelf: 'flex-start',
-  },
-
   addOptionIcon: {
     width: wp * 6 / 100,
     height: wp * 6 / 100,
   },
-
+  optionBlock: {
+    marginVertical: wp * 2 / 100,
+  },
+  optionTopRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: wp * 1 / 100,
+  },
+  optionLabel: {
+    fontFamily: Fonts.SemiBold,
+    fontSize: ResponsiveFont(13),
+    color: Colors.black,
+  },
+  optionDeleteIcon: {
+    width: wp * 6.5 / 100,
+    height: wp * 6.5 / 100,
+  },
   submitButton: {
     backgroundColor: Colors.blue,
     paddingVertical: wp * 3.5 / 100,
     borderRadius: 10,
     alignItems: 'center',
     marginTop: wp * 5 / 100,
-    width: '100%'
+    marginBottom: wp * 5 / 100,
   },
-
   submitButtonText: {
     color: Colors.white,
     fontSize: ResponsiveFont(16),
