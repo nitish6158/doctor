@@ -145,7 +145,7 @@ const ProfileScreen = props => {
     handleImageUpload(false);
   };
   const allowAccess = name => {
-    if (props?.userData.doctorStaff) {
+    if (props?.userData?.doctorStaff) {
       const screenAccessMap = {
         EditAccountScreen: 'account',
         BankFormScreen: 'bank',
@@ -190,7 +190,11 @@ const ProfileScreen = props => {
         </TouchableOpacity>
       </View>
     ) : !props?.userData?.contractDoctor &&
-      item?.screenName == 'ContractScreen' ? null : (
+      item?.screenName == 'ContractScreen' ? null :
+      
+      props?.GlobalSelectedClinicId !==0 &&
+      item?.screenName == 'LocationScreen' ? null :
+      (
       <View style={ProfileStyles.menuItemcontainer}>
         <TouchableOpacity
           onPress={() => {

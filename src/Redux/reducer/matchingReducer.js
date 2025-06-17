@@ -106,6 +106,7 @@ const matchingReducer = (state = initialState, action) => {
         responseCode2:null,
         responseCode3:null,
         responseCodePlan:null,
+        responseCode: null,
       });
 
     case MATCHING.CLEAR_REDUCER:

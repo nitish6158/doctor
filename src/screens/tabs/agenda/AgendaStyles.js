@@ -356,7 +356,8 @@ export const AgendaStyles = StyleSheet.create({
         alignItems: 'center',
         borderRadius: (wp * 12) / 100,
         padding: '3.5%',
-        marginHorizontal: '1.5%'
+        margin: '1.5%',
+        alignSelf:'flex-end'
 
     },
     crossButtonContainer2: {

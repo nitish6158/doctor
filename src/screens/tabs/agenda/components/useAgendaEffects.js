@@ -70,6 +70,7 @@ export const useAgendaEffects = ({
 
   useEffect(() => {
     if (isMyAvailabilityTabActive) {
+      console.log("Availability hit hui he auto with clinic id",props.GlobalSelectedClinicId)
       fetchMyAvailability();
     }
     if (

@@ -10,8 +10,7 @@ import {
 export const SendContract = data => {
   return async (dispatch, getState) => {
     dispatch({ type: CONTRACT.CONTRACT_REQUEST });
-    const reqParam = {
-    };
+    const reqParam = {};
     const method = API_METHODS.GET;
     const endPoint = BASE_URL + END_POINT.sendContract(data);
     try {

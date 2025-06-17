@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, Platform, Alert } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import moment from 'moment';
 import { Colors } from '../../assets';
@@ -10,28 +10,39 @@ export const TimePicker = ({
   onChange,
   label = "Select Time",
   width = '48%',
-  minTime = null, // NEW: Minimum selectable time
+  minTime = null,
   editable = true,
 }) => {
   const [show, setShow] = useState(false);
   const [selectedTime, setSelectedTime] = useState(value ? moment(value, 'HH:mm').toDate() : new Date());
+  const t = useTranslation();
+
   useEffect(() => {
     if (value) {
       const parsed = moment(value, 'HH:mm').toDate();
       setSelectedTime(parsed);
     }
   }, [value]);
-  const t = useTranslation();
+
   const handleChange = (event, date) => {
     setShow(false);
     if (date) {
+      const formattedTime = moment(date).format('HH:mm');
 
-      if (minTime && moment(date).isBefore(moment(minTime, 'HH:mm'))) {
-        Alert.alert(t('InvalidTime'), `t('SelectTimeAfter) ${minTime}`);
+      if (formattedTime === value) return;
+
+      // Validate: Prevent time equal to minTime
+      if (minTime && formattedTime === minTime) {
+        Alert.alert(t('InvalidTime'), `${t('StartTimeAndEndTimeCannotBeSame')}`);
         return;
       }
 
-      const formattedTime = moment(date).format('HH:mm');
+      // Validate: Prevent time before minTime
+      if (minTime && moment(date).isBefore(moment(minTime, 'HH:mm'))) {
+        Alert.alert(t('InvalidTime'), `${t('SelectTimeAfter')} ${minTime}`);
+        return;
+      }
+
       setSelectedTime(date);
       onChange && onChange(formattedTime);
     }
@@ -60,13 +71,11 @@ export const TimePicker = ({
         <DateTimePicker
           value={selectedTime}
           mode="time"
-          // display={Platform.OS === 'ios' ? 'spinner' : 'default'}
           is24Hour={true}
           onChange={handleChange}
-          display={Platform.OS === 'ios' ? 'spinner' : 'spinner'} // or "default" if you prefer
+          display={Platform.OS === 'ios' ? 'spinner' : 'spinner'}
         />
       )}
     </View>
   );
 };
-

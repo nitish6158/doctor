@@ -9,6 +9,10 @@ export const formatDateDDMMYYYY = (date = new Date()) => {
   return moment(date).format('DD-MM-YYYY');
 };
 
+export const formatDateYYYYMMDD = (date = new Date()) => {
+  return moment(date).format('YYYY-MM-DD');
+};
+
 /**
  * Formats a date string to locale month-year string (e.g., "May 2025")
  */

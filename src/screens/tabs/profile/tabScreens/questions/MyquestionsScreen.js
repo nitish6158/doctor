@@ -283,6 +283,8 @@ const MyquestionsScreen = props => {
             <TouchableOpacity
               style={MyquestionsStyles.addButton}
               onPress={() => {
+                setIsEditMode(false);
+                setEditingQuestionId(null);
                 setIsModalOpen(true);
                 setQuestion('');
                 setOptions(['', '']);
@@ -297,7 +299,13 @@ const MyquestionsScreen = props => {
 
       <AddQuestionModal
         visible={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        onClose={() =>{ 
+          setIsModalOpen(false)
+          setIsEditMode(false);
+          setEditingQuestionId(null);
+          setQuestion('');
+          setOptions(['', '']);
+        }}
         question={question}
         setQuestion={setQuestion}
         options={options}

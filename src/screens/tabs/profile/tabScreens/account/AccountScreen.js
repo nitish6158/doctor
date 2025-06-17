@@ -116,7 +116,7 @@ const AccountScreen = (props) => {
     "name": 'something',
   } || {});
   const { uploadFile, loading, fileUrl, error } = useFileUpload(END_POINT.fileUpload);
-  const [uploadedFile, setUploadedFile] = useState(null);
+  const [uploadedFile, setUploadedFile] = useState('');
   const [profile, setProfile] = useState(props?.userData?.profile);
   const [otherProfile, setOtherProfile] = useState('');
   const [specialization, setSpecialization] = useState(props?.userData?.specialization);
@@ -333,7 +333,7 @@ const AccountScreen = (props) => {
     setApiStatus({ user: null, bank: null, contract: null });
     handleBankDetails();
     handleUserDetail();
-    sendContract();
+    sendContractAction();
   }
 
   const handleUserDetail = async () => {
@@ -409,14 +409,14 @@ const AccountScreen = (props) => {
 
   }
 
-  const sendContract = async () => {
-    const contractData = {
+  const sendContractAction = async () => {
+    const req = {
       doctorId: props.userId,
       contractURL: uploadedFile,
       type: "DOCTOR"
     };
     // console.log(contractData)
-    props.SendContract(contractData)
+    props.SendContract(req)
 
   };
 

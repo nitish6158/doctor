@@ -38,7 +38,7 @@ export const AvailabilityList = ({
                                     <Text style={AgendaStyles.date}>{date}</Text>
                                     <View style={AgendaStyles.modeButton}>
                                         <Text style={AgendaStyles.modeText}>
-                                            {type.charAt(0).toUpperCase() + type.slice(1)}
+                                            {type == 'online' ? t('Online') : t('Offline') }
                                         </Text>
                                     </View>
                                 </View>
@@ -69,7 +69,8 @@ export const AvailabilityList = ({
                                                     Colors.shadowBlue :
                                                     Colors.red4
                                             },
-                                            isSelected && { backgroundColor: Colors.lightblue3 }
+                                            item?.isBooked && { backgroundColor: Colors.green },
+                                            isSelected && { backgroundColor: Colors.lightblue3 },
                                             ]}
                                             onPress={() => {
                                                 setSelectedSlot({
@@ -83,7 +84,12 @@ export const AvailabilityList = ({
                                                 });
                                             }}
                                         >
-                                            <Text style={[AgendaStyles.tabText, { color: slot.isBlockedByTime ? Colors.red5 : Colors.black }]}>
+                                            <Text style={[
+                                                AgendaStyles.tabText,
+                                                { color: item?.isBooked ? Colors.white : Colors.black },
+                                                { color: slot.isBlockedByTime ? Colors.red5 : Colors.black },
+                                            ]
+                                            }>
                                                 {slot.startTime}-{slot.endTime}
                                             </Text>
                                         </TouchableOpacity>
@@ -119,7 +125,7 @@ export const AvailabilityList = ({
 
                             }
 
-                             <View style={AgendaStyles.AvailalitytbuttonContainer}>
+                            <View style={AgendaStyles.AvailalitytbuttonContainer}>
                                 <TouchableOpacity
                                     style={AgendaStyles.deleteButtonContainer}
                                     onPress={() => {
@@ -147,7 +153,7 @@ export const AvailabilityList = ({
                                             onEditPress({
                                                 ...slotToEdit,
                                                 location: slotToEdit.location || item.location || item.address || '', // fallback safely
-                                              });                                              
+                                            });
                                         } else {
                                             ToastMsg(t('SelectSlotToEditFromCard'), "bottom");
                                         }
@@ -156,7 +162,7 @@ export const AvailabilityList = ({
                                     <Text style={AgendaStyles.text}>{t('Edit')}</Text>
                                 </TouchableOpacity>
 
-                            </View> 
+                            </View>
                             {/* {isSelectedCard && selectedTimeSlot &&
                                 <View style={AgendaStyles.AvailalitytbuttonContainer3}>
                                     <TouchableOpacity

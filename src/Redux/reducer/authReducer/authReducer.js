@@ -4,6 +4,7 @@ import { setCalendarLocale, configureCalendarLocales } from "../../../utility/co
 configureCalendarLocales(); // ensure all locales are available early
 const initialState = {
   appLanguage: I18nManager.isRTL ? 'AR' : 'EN',
+  appName:'Medicine',
   profileImageUrl: null,
   loginStatus: false,
   globalClinic: {

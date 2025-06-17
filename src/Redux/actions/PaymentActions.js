@@ -102,6 +102,7 @@ export const CreateOrderAction = data => {
             const response = await ApiHandler({ endPoint, method, reqParam });
             if (response?.data?.status === 200) {
                 if (response.data?.data) {
+                    console.log("RESPONSE",response)
                     dispatch({
                         type: PAYMENT.CREATE_ORDER_SUCCESS,
                         payload: response.data,
@@ -139,15 +140,11 @@ export const CaptureOrderAction = data => {
         try {
             const response = await ApiHandler({ endPoint, method, reqParam });
             if (response?.data?.status === 200) {
-                if (response.data?.data) {
-                    dispatch({
-                        type: PAYMENT.CAPTURE_ORDER_SUCCESS,
-                        payload: response.data,
-                    });
-                }
-                else {
-                    dispatch({ type: PAYMENT.CAPTURE_ORDER_FAIL, payload: response.data });
-                }
+                console.log("Response of the captureorder",response)
+                dispatch({
+                    type: PAYMENT.CAPTURE_ORDER_SUCCESS,
+                    payload: response.data,
+                });
             } else {
                 dispatch({ type: PAYMENT.CAPTURE_ORDER_FAIL, payload: response.data });
             }
@@ -160,7 +157,6 @@ export const CaptureOrderAction = data => {
         }
     };
 };
-
 
 export const ClearPaymentStatus = data => {
     return async (dispatch, getState) => {

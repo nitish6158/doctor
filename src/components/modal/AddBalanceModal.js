@@ -16,6 +16,7 @@ export const AddBalanceModal = ({
     editable = true,
     heading = false,
     walletBalance,
+    isCreatingOrder,
 }) => {
     const t = useTranslation()
 
@@ -65,8 +66,7 @@ export const AddBalanceModal = ({
                                 btnStyle={{ backgroundColor: '#0f4fa3', marginVertical: 16 }}
                                 text={t('PayWithPayPal')}
                                 isLoading={isLoading}
-                                disabled={!amount || isLoading}
-
+                                disabled={!amount || isCreatingOrder || isLoading}
                             />
                         </View>
 

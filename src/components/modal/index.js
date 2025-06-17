@@ -17,6 +17,7 @@ import { LocationWarningModal } from "./LocationWarningModal";
 import { AddBalanceModal } from "./AddBalanceModal";
 import { PerchasePlanModal } from "./PerchasePlanModal";
 import { LowBalanceModal } from "./LowBalanceModal";
+import { TransactionFilterModal } from "./TransactionFilterModal";
 export {
     SuccessModal,
     LogoutModal,
@@ -37,4 +38,5 @@ export {
     AddBalanceModal,
     PerchasePlanModal,
     LowBalanceModal,
+    TransactionFilterModal,
 }
