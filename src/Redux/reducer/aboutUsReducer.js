@@ -4,32 +4,36 @@ const initialState = {
   responseCode: null,
   errMsg: null,
   loading: false,
-  data:null,
-}
+  data: {}, // store content per type
+};
 
 const aboutUsReducer = (state = initialState, action) => {
   switch (action.type) {
     case ABOUTUS.ABOUT_US_REQUEST:
-      return Object.assign({}, state, {
-        responseCode: null,
-        errMsg: null,
+      return {
+        ...state,
         loading: true,
-        data:null,
-      });
+      };
+
     case ABOUTUS.ABOUT_US__SUCCESS:
-      return Object.assign({}, state, {
-        responseCode: action?.payload?.status,
-        errMsg: action?.payload?.message,
+      return {
+        ...state,
         loading: false,
-        data:action?.payload?.data,
-      });
+        responseCode: action.payload.status,
+        errMsg: action.payload.message,
+        data: {
+          ...state.data,
+          [action.payload.type]: action.payload.data,
+        },
+      };
+
     case ABOUTUS.ABOUT_US_FAIL:
-      return Object.assign({}, state, {
-        responseCode: action?.payload?.status,
-        errMsg: action?.payload?.message,
+      return {
+        ...state,
         loading: false,
-        data:null,
-      });
+        responseCode: action.payload?.status,
+        errMsg: action.payload?.message || 'Something went wrong',
+      };
 
     default:
       return state;

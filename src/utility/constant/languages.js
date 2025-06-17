@@ -1395,6 +1395,46 @@ export const Languages = {
     AR: 'لا يمكن أن يكون وقت البدء ووقت الانتهاء متساويين',
     FN: 'L’heure de début et de fin ne peuvent pas être identiques',
   },  
+  About: {
+    EN: 'About',
+    AR: 'حول',
+    FN: 'À propos',
+  },
+  App: {
+    EN: 'App',
+    AR: 'تطبيق',
+    FN: 'Application',
+  },
+  AboutUs: {
+    EN: 'About Us',
+    AR: 'معلومات عنا',
+    FN: 'À propos de nous',
+  },  
+  TermsAndConditions: {
+    EN: 'Terms and Conditions',
+    AR: 'الشروط والأحكام',
+    FN: 'Termes et conditions',
+  },
+  PrivacyPolicy: {
+    EN: 'Privacy Policy',
+    AR: 'سياسة الخصوصية',
+    FN: 'Politique de confidentialité',
+  },
+  CancellationPolicy: {
+    EN: 'Cancellation Policy',
+    AR: 'سياسة الإلغاء',
+    FN: 'Politique d’annulation',
+  },
+  ReschedulingPolicy: {
+    EN: 'Rescheduling Policy',
+    AR: 'سياسة إعادة الجدولة',
+    FN: 'Politique de reprogrammation',
+  },
+  ContactUs: {
+    EN: 'Contact Us',
+    AR: 'اتصل بنا',
+    FN: 'Contactez-nous',
+  },         
   Options: {
     EN: 'Options',
     AR: 'خيارات',
