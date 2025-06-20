@@ -29,7 +29,7 @@ export const Languages = {
     EN: 'Subscription Plans',
     AR: 'خطط الاشتراك',
     FN: 'Forfaits d’abonnement',
-  },  
+  },
   other: {
     EN: 'Other',
     AR: 'أخرى',
@@ -678,13 +678,13 @@ export const Languages = {
     AR: 'رصيد محفظتك الحالي هو',
     FN: 'Votre solde actuel est de',
   },
-  
+
   WalletBalanceMessage_Part2: {
     EN: 'Please add',
     AR: 'يرجى إضافة',
     FN: 'Veuillez ajouter',
   },
-  
+
   WalletBalanceMessage_Part3: {
     EN: 'to your wallet.',
     AR: 'إلى محفظتك.',
@@ -694,7 +694,7 @@ export const Languages = {
     EN: 'Conform',
     AR: 'يتوافق',
     FN: 'Se conformer',
-  },  
+  },
   submit: {
     EN: 'Submit',
     AR: 'إرسال',
@@ -1011,19 +1011,19 @@ export const Languages = {
     EN: 'Payment Success',
     AR: 'تم الدفع بنجاح',
     FN: 'Paiement réussi',
-  },  
+  },
   Close: {
     EN: 'Close',
     AR: 'إغلاق',
     FN: 'Fermer',
   },
-  
+
   WalletDeductionNotice_Part2: {
     EN: 'from your wallet.',
     AR: 'من محفظتك.',
     FN: 'de votre portefeuille.',
   },
-  
+
   ConfirmAllPermissions: {
     EN: 'Grant all permissions to this user?',
     AR: 'منح جميع الصلاحيات لهذا المستخدم؟',
@@ -1056,13 +1056,12 @@ export const Languages = {
     AR: 'لديك',
     FN: 'Vous Avez',
   },
-  
+
   JobPreferenceMatchesFull_Part2: {
     EN: 'to Your Job Preference. Please Make Payment to Access Your Matchings!',
     AR: 'مع تفضيلاتك الوظيفية. يرجى إجراء الدفع للوصول إلى تطابقاتك!',
     FN: 'Avec Vos Préférences d’Emploi. Veuillez Effectuer le Paiement Pour Accéder à Vos Correspondances !',
   },
-  
 
   AccessUpdated: {
     EN: 'Access Updated',
@@ -1317,7 +1316,7 @@ export const Languages = {
     EN: 'Select',
     AR: 'اختر',
     FN: 'Sélectionner',
-  }, 
+  },
   Filter: {
     EN: 'Filter',
     AR: 'تصفية',
@@ -1328,7 +1327,7 @@ export const Languages = {
     AR: 'المدفوعات الناجحة',
     FN: 'Paiements réussis',
   },
-  
+
   FailedPayments: {
     EN: 'Failed Payments',
     AR: 'المدفوعات الفاشلة',
@@ -1339,7 +1338,7 @@ export const Languages = {
     AR: 'معاملات العيادة',
     FN: 'Transactions de la clinique',
   },
-  
+
   Edit: {
     EN: 'Edit',
     AR: 'تعديل',
@@ -1379,12 +1378,12 @@ export const Languages = {
     EN: 'Edit Question',
     AR: 'تعديل السؤال',
     FN: 'Modifier la question',
-  }, 
+  },
   Question: {
     EN: 'Question',
     AR: 'سؤال',
     FN: 'Question',
-  },   
+  },
   EnterYourQuestion: {
     EN: 'Enter your question',
     AR: 'أدخل سؤالك',
@@ -1394,7 +1393,7 @@ export const Languages = {
     EN: 'Start time and end time cannot be the same',
     AR: 'لا يمكن أن يكون وقت البدء ووقت الانتهاء متساويين',
     FN: 'L’heure de début et de fin ne peuvent pas être identiques',
-  },  
+  },
   About: {
     EN: 'About',
     AR: 'حول',
@@ -1409,7 +1408,7 @@ export const Languages = {
     EN: 'About Us',
     AR: 'معلومات عنا',
     FN: 'À propos de nous',
-  },  
+  },
   TermsAndConditions: {
     EN: 'Terms and Conditions',
     AR: 'الشروط والأحكام',
@@ -1434,12 +1433,12 @@ export const Languages = {
     EN: 'Contact Us',
     AR: 'اتصل بنا',
     FN: 'Contactez-nous',
-  },         
+  },
   Options: {
     EN: 'Options',
     AR: 'خيارات',
     FN: 'Options',
-  },  
+  },
   EnterOption: {
     EN: 'Enter option',
     AR: 'أدخل الخيار',
@@ -1450,13 +1449,13 @@ export const Languages = {
     AR: 'تحديث السؤال',
     FN: 'Mettre à jour la question',
   },
-  
+
   AddQuestion: {
     EN: 'Add Question',
     AR: 'إضافة سؤال',
     FN: 'Ajouter une question',
   },
-    
+
   NoMediaSelected: {
     EN: 'No media selected',
     AR: 'لم يتم تحديد أي وسائط',
@@ -2347,17 +2346,16 @@ export const Languages = {
     AR: 'عيادة',
     FN: 'Clinique',
   },
-accessDeniedProfileUnderReview: {
-  EN: 'Access Denied: Profile under review',
-  AR: 'تم رفض الوصول: الملف قيد المراجعة',
-  FN: "Accès refusé : profil en cours d'examen",
-},
-tabAccessRestricted: {
-  EN: 'Access Denied: No permission for this tab',
-  AR: 'تم رفض الوصول: لا إذن لهذا التبويب',
-  FN: "Accès refusé : aucun accès à cet onglet",
-},
-
+  accessDeniedProfileUnderReview: {
+    EN: 'Access Denied: Profile under review',
+    AR: 'تم رفض الوصول: الملف قيد المراجعة',
+    FN: "Accès refusé : profil en cours d'examen",
+  },
+  tabAccessRestricted: {
+    EN: 'Access Denied: No permission for this tab',
+    AR: 'تم رفض الوصول: لا إذن لهذا التبويب',
+    FN: 'Accès refusé : aucun accès à cet onglet',
+  },
 
   AvailableBalance: {
     EN: 'Available Balance',
@@ -2464,8 +2462,23 @@ tabAccessRestricted: {
     FN: 'Appel',
   },
   Complete: {
-  EN: 'Complete',
-  AR: 'اكتمال',
-  FN: 'Terminer',
+    EN: 'Complete',
+    AR: 'اكتمال',
+    FN: 'Terminer',
+  },
+  CannotJoinSessionYet: {
+    EN: 'You cannot join your session until the session time starts.',
+    AR: 'لا يمكنك الانضمام إلى الجلسة حتى يبدأ وقت الجلسة.',
+    FN: "Vous ne pouvez pas rejoindre votre session avant l'heure de début.",
+  },
+  AbleToJoinBefore15Min: {
+  EN: 'You can join the session 15 minutes before it starts.',
+  AR: 'يمكنك الانضمام إلى الجلسة قبل 15 دقيقة من بدايتها.',
+  FN: 'Vous pouvez rejoindre la session 15 minutes avant le début.',
+},
+ExpirationTime: {
+  EN: 'Expiration Time',
+  AR: 'وقت الانتهاء',
+  FN: "Heure d'expiration",
 },
 };

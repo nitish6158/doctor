@@ -1,20 +1,58 @@
 export interface MyAppointmentInterface {
-  JoinSubmit(data: { appointmentId: any; fromTime: any; toTime: any; type: string; }): unknown;
+  JoinSubmit(data: {
+    appointmentId: any;
+    fromTime: any;
+    toTime: any;
+    type: string;
+  },item:any,navigation:any): unknown;
   joinSubmitData: any;
   OtpVerify: any;
-  VerifyingOtpDoctor(data: { appointmentId: any; otp: any; }): unknown;
+  VerifyingOtpDoctor(data: {appointmentId: any; otp: any}): unknown;
   AddPrescription: any;
   appointmentStatusData: any;
-  AppointmentStatusChange(data: { id: any; status: number; }): unknown;
+  AppointmentStatusChange(data: {}): unknown;
   route: any;
-  AppointmentData(data: { pageIndex: number; pageSize: number; status: number; doctorId: number; patientId: any; clinicId: number; type: string; }): unknown;
+  AppointmentData(data: {
+    pageIndex: number;
+    pageSize: number;
+    status: number;
+    doctorId: number;
+    patientId: any;
+    clinicId: number;
+    type: string;
+  }): unknown;
   userId: any;
   loading: any;
-  appointmentListData: ArrayLike<{ appointmentTime: any; bookingDate: any; slotStartFrom: any; appointmentDate: string; appointmentType: string; doctorResponse: any; otp: any; adress: string; status: string; date: any; id: string; doctor: string; bookindid: string; time: string; message: string; image: any; Mode: string; }> | null | undefined;
+  appointmentListData:
+    | ArrayLike<{
+        appointmentTime: any;
+        bookingDate: any;
+        slotStartFrom: any;
+        appointmentDate: string;
+        appointmentType: string;
+        doctorResponse: any;
+        otp: any;
+        adress: string;
+        status: string;
+        date: any;
+        id: string;
+        doctor: string;
+        bookindid: string;
+        time: string;
+        message: string;
+        image: any;
+        Mode: string;
+      }>
+    | null
+    | undefined;
   navigation: any;
 }
 export interface renderItemInterface {
   item: {
+    token: any;
+    sessionId: any;
+    appointmentEndingTime(appointmentEndingTime: any, arg1: string): unknown;
+    updatedDate: any;
     appointmentStartingTime: string;
     join: boolean;
     reason: any;
@@ -23,10 +61,10 @@ export interface renderItemInterface {
     clinicResponse: any;
     appointmentMode: any;
     patientResponse: any;
-    fullName:any;
+    fullName: any;
     appointmentTime: any;
-    bookingDate:any;
-    slotStartFrom:any;
+    bookingDate: any;
+    slotStartFrom: any;
     appointmentDate: string;
     appointmentType: string;
     doctorResponse: any;
@@ -34,11 +72,11 @@ export interface renderItemInterface {
     adress: string;
     status: string;
     date: any;
-    id: string;
-doctorJoin:any;
+    id: any;
+    doctorJoin: any;
     doctor: string;
 
-    bookindid: string;
+    bookindid: any;
 
     time: string;
 

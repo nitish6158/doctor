@@ -125,7 +125,7 @@ export const VerifyingOtpDoctor = reqParam => {
     }
   };
 };
-export const JoinSubmit = reqParam => {
+export const JoinSubmit = (reqParam, data,navigation) => {
   console.log('reqParam ', reqParam);
   return async (dispatch, getState) => {
     dispatch({type: APPOINTMENT.JOIN_APPOINTMENT_REQUEST});
@@ -140,6 +140,12 @@ export const JoinSubmit = reqParam => {
           type: APPOINTMENT.JOIN_APPOINTMENT_SUCCESS,
           payload: response?.data,
         });
+        const session = {
+          sessionIdTokBox: data?.sessionId,
+          tokBoxTokenPublisher: data?.token,
+          sessionRemainingTime: null,
+        };
+        navigation.navigate('VideoCall',session);
       } else {
         dispatch({
           type: APPOINTMENT.JOIN_APPOINTMENT_FAIL,
@@ -166,10 +172,10 @@ export const AppointmentStatusChange = reqParam => {
   return async (dispatch, getState) => {
     dispatch({type: APPOINTMENT.STATUS_APPOINTMENT_REQUEST});
 
-    const method = API_METHODS.GET;
-    const endPoint = BASE_URL + END_POINT.statusAppointment(reqParam);
+    const method = API_METHODS.POST;
+    const endPoint = BASE_URL + END_POINT.statusAppointment;
     try {
-      const response = await ApiHandler({endPoint, method, reqParam: {}});
+      const response = await ApiHandler({endPoint, method, reqParam});
       console.log('check ', response);
       if (response?.data?.status === 200) {
         console.log('check11 ', response);

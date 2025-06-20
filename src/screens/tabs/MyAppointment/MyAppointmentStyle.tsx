@@ -108,6 +108,7 @@ const styles = StyleSheet.create({
   },
   topView: {
     flexDirection: 'row',
+    
   },
   bottomView: {
     flexDirection: 'row',
@@ -131,6 +132,7 @@ const styles = StyleSheet.create({
     height: verticalScale(109),
 
     justifyContent: 'space-between',
+   
   },
   doctor: {
     fontSize: fontScale(16),

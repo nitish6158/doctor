@@ -43,6 +43,7 @@ import {AppointmentData} from '../../../Redux/actions';
 import {APPOINTMENT, FILE_BASE_URL} from '../../../Redux/config';
 import {
   AppointmentStatusChange,
+  JoinSubmit,
   VerifyingOtpDoctor,
 } from '../../../Redux/actions/AppointmentAction';
 import {Dispatch} from 'react';
@@ -90,7 +91,7 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
   const [isFilterModalVisible, setIsFilterModalVisible] = useState(false);
   const [questionModalVisible, setQuestionModalVisible] = useState(false);
   const [resumeModalVisible, setResumeModalVisible] = useState(false);
-  const [otp, setOtp] = useState(['', '', '', '','','']);
+  const [otp, setOtp] = useState(['', '', '', '', '', '']);
   const [prescriptionModalVisible, setPrescriptionModalVisible] =
     useState(false);
   const [isAboutDoctorModalVisible, setIsAboutDoctorModalVisible] =
@@ -192,15 +193,15 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
       }, 10);
     }
   };
-  const AppointmentStatus = (id: string,status:any) => {
+  const AppointmentStatus = (id: string, status: any) => {
     if (status == 5 && reasion == '') {
       Alert.alert('Please enter reason for cancellation');
-      return false
+      return false;
     }
     const data = {
       id: id,
       status: status,
-      reason:status==5?reasion:'', 
+      reason: status == 5 ? reasion : '',
     };
 
     props.AppointmentStatusChange(data);
@@ -223,6 +224,59 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
       setTimerShow(true);
     }
   }, [props.OtpVerify]);
+  const shouldShowButton = (bookingDate: string, bookingTime: string) => {
+    // Combine booking date and time into a single moment object
+    const bookingDateTime = moment(
+      `${bookingDate} ${bookingTime}`,
+      'YYYY-MM-DD HH:mm:ss',
+    );
+
+    // Subtract 15 minutes from the booking datetime
+    const timeBeforeBooking = moment(bookingDateTime).subtract(15, 'minutes');
+
+    // Get the current moment
+    const now = moment();
+
+    // Return true if current time is after or equal to 15 minutes before booking time
+    return now.isSameOrAfter(timeBeforeBooking);
+  };
+  const joinFunction = () => {
+    const joinButtonVisible = item
+      ? shouldShowButton(item?.appointmentDate, item?.appointmentStartingTime)
+      : false;
+    if (joinButtonVisible) {
+      JoinPatient();
+    } else {
+      Alert.alert(t('AbleToJoinBefore15Min'));
+    }
+  };
+  const JoinPatient = () => {
+    const data = {
+      appointmentId: item?.id,
+      fromTime: item?.appointmentStartingTime,
+      toTime: item?.appointmentEndingTime,
+      type: 'doctor',
+    };
+
+    props.JoinSubmit(data, item, props.navigation);
+
+    // const session = {
+    //   sessionIdTokBox: userdata?.sessionId,
+    //   tokBoxTokenPublisher: userdata?.token,
+    //   sessionRemainingTime: null,
+    // };
+    // props.navigation.navigate('VideoCall', session);
+  };
+  // useEffect(() => {
+  //   if (props.joinSubmitData?.status == 200) {
+  //     const session = {
+  //       sessionIdTokBox: item?.sessionId,
+  //       tokBoxTokenPublisher: item?.token,
+  //       sessionRemainingTime: null,
+  //     };
+  //     props.navigation.navigate('VideoCall', session);
+  //   }
+  // }, [props.joinSubmitData]);
   return (
     <ImageBackground source={Images.backgroundImage} style={styles.bg}>
       <View style={styles.mainContainer}>
@@ -329,26 +383,28 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
               ))}
             </>
           )}
-          <View style={styles.qustionopenclose}>
-            <Text style={styles.questiontext}>{t('Prescription')}</Text>
-            <TouchableOpacity
-              onPress={() =>
-                setPrescriptionModalVisible(!prescriptionModalVisible)
-              }>
-              <Image
-                source={Images.icon_dropdown}
-                resizeMode="contain"
-                style={[
-                  styles.dropDownIcon,
-                  {
-                    transform: prescriptionModalVisible
-                      ? [{rotate: '180deg'}]
-                      : '',
-                  },
-                ]}
-              />
-            </TouchableOpacity>
-          </View>
+          {item?.patientPrescription !== 'prescription' && (
+            <View style={styles.qustionopenclose}>
+              <Text style={styles.questiontext}>{t('Prescription')}</Text>
+              <TouchableOpacity
+                onPress={() =>
+                  setPrescriptionModalVisible(!prescriptionModalVisible)
+                }>
+                <Image
+                  source={Images.icon_dropdown}
+                  resizeMode="contain"
+                  style={[
+                    styles.dropDownIcon,
+                    {
+                      transform: prescriptionModalVisible
+                        ? [{rotate: '180deg'}]
+                        : '',
+                    },
+                  ]}
+                />
+              </TouchableOpacity>
+            </View>
+          )}
           {prescriptionModalVisible && (
             <>
               <View style={styles.prescriptioncard}>
@@ -379,20 +435,60 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
             ]}>
             {timerShow === false ? (
               <>
-                <TouchableOpacity
-                  onPress={() => setIsFilterModalVisible(true)}
-                  style={[styles.cancelButton, styles.cancelButton1]}>
-                  <Text style={styles.cancelText}>{t('Cancel')}</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => {
-                    setIsAboutDoctorModalVisible(true);
-                  }}
-                  style={[styles.rescheduleButton, styles.rescheduleButton1]}>
-                  <Text style={styles.rescheduleText}>
-                    {t('StartConsultation')}
-                  </Text>
-                </TouchableOpacity>
+                {item?.appointmentType == 'Offline' ? (
+                  <>
+                    <TouchableOpacity
+                      onPress={() => setIsFilterModalVisible(true)}
+                      style={[styles.cancelButton, styles.cancelButton1]}>
+                      <Text style={styles.cancelText}>{t('Cancel')}</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() => {
+                        setIsAboutDoctorModalVisible(true);
+                      }}
+                      style={[
+                        styles.rescheduleButton,
+                        styles.rescheduleButton1,
+                      ]}>
+                      <Text style={styles.rescheduleText}>
+                        {t('StartConsultation')}
+                      </Text>
+                    </TouchableOpacity>
+                  </>
+                ) : (
+                  <>
+                    {item.doctorJoin === false ? (
+                      <TouchableOpacity
+                        onPress={() => {
+                          joinFunction();
+                        }}
+                        style={[
+                          styles.rescheduleButton,
+                          styles.rescheduleButton1,
+                          {width: '100%'},
+                        ]}>
+                        <Text style={styles.rescheduleText}>{t('join')}</Text>
+                      </TouchableOpacity>
+                    ) : (
+                      <TouchableOpacity
+                        onPress={() => {
+                          const session = {
+                            sessionIdTokBox: item?.sessionId,
+                            tokBoxTokenPublisher: item?.token,
+                            sessionRemainingTime: null,
+                          };
+                          props.navigation.navigate('VideoCall', session);
+                        }}
+                        style={[
+                          styles.rescheduleButton,
+                          styles.rescheduleButton1,
+                          {width: '100%'},
+                        ]}>
+                        <Text style={styles.rescheduleText}>{t('rejoin')}</Text>
+                      </TouchableOpacity>
+                    )}
+                  </>
+                )}
               </>
             ) : (
               <View style={styles.timerContainer}>
@@ -511,7 +607,7 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
             <AppButton
               style={{marginTop: verticalScale(70)}}
               title={t('CancelAppointments')}
-              onPress={() => AppointmentStatus(item.id,5)}
+              onPress={() => AppointmentStatus(item.id, 5)}
             />
           </View>
         </View>
@@ -548,7 +644,7 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
 
             <View style={styles.resumeModalContainer}>
               <TouchableOpacity
-                onPress={() => AppointmentStatus(item.id,2)}
+                onPress={() => AppointmentStatus(item.id, 2)}
                 style={[styles.cancelButton, styles.cancelButton1]}>
                 <Text style={styles.cancelText}>{t('EndConsultation')}</Text>
               </TouchableOpacity>
@@ -648,6 +744,7 @@ const mapStateToProps = (state: {
     userId: state.authReducer?.userId,
     appointmentListData: state.appointmentReducer?.appointmentListData,
     appointmentStatusData: state.appointmentReducer?.appointmentStatusData,
+    joinSubmitData: state.appointmentReducer?.joinSubmitData,
     OtpVerify: state.appointmentReducer?.OtpVerify,
     loading: state.appointmentReducer?.loading,
   };
@@ -657,5 +754,6 @@ const mapDispatchToProps = {
   AppointmentData,
   AppointmentStatusChange,
   VerifyingOtpDoctor,
+  JoinSubmit,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(AppointmentDetail);

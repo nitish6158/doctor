@@ -45,6 +45,7 @@ import {
   JoinSubmit,
 } from '../../../Redux/actions/AppointmentAction';
 import {AddPrescription} from '../../../Redux/actions/AppointmentAction';
+import {FILE_BASE_URL} from '../../../Redux/config';
 
 const SESSION_ID =
   '1_MX5hYjMyN2YyZS1hODZlLTRhMDQtYmZjZC0wYWM0MWM0MzFhZDJ-fjE3MjI5NDQ2Mjk4MDB-VDllWVdGOGRtUnZ2emlRcnhZMHhqcENWfn5-';
@@ -52,6 +53,7 @@ const TOKEN =
   'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBsaWNhdGlvbl9pZCI6ImFiMzI3ZjJlLWE4NmUtNGEwNC1iZmNkLTBhYzQxYzQzMWFkMiIsImV4cCI6MTcyMzAzMTAzMiwicm9sZSI6InB1Ymxpc2hlciIsInNlc3Npb25faWQiOiIxX01YNWhZak15TjJZeVpTMWhPRFpsTFRSaE1EUXRZbVpqWkMwd1lXTTBNV00wTXpGaFpESi1makUzTWpJNU5EUTJNams0TURCLVZEbGxXVmRHT0dSdFVuWjJlbWxSY25oWk1IaHFjRU5XZm41LSIsInNjb3BlIjoic2Vzc2lvbi5jb25uZWN0IiwiaWF0IjoxNzIyOTQ0NjMyLCJqdGkiOiJmZDFmM2Y3ZC00NDZhLTQ4ZDItOGI0YS1hODI5NmU5ZjMwNjcifQ.sOmLd6htQW5s2EvBB59XQ55OB4gI2lAB4_StBu4t7SxIK2_YQ5v4dv6WQYrC0nTkxeQeS51QnCsKcoVjBF6n1gXgS9uFg3Im2vQf-MoNyAGHouf-XWC5cgwsw-M1z_S1Nnxt-PsbaYkbV2rj1DnqkSlZvWheUYJYldkvu0zJkP8j_9p7P3WQ1JwfLfmRrjyGJiTHaO3wCVWOxOIpj6WFEdIvdyN16aH6UMqozHfzjvUCsfeW-TwbmbCmsddVO6kVkaZ82R6Fb7jx7U6e-P3JBPULsnoZj17qRq-9piUnYHBpRB5gd68eKqJPk1TB-OV5psi3YWW1ra3pW8pa7vtb9g';
 
 const MyAppointment: React.FC<MyAppointmentInterface> = props => {
+  var appId = '9d62dbe3-5323-457c-b36c-3eb32d53b86a';
   const t = useTranslation();
   const {handleImageUpload, isUploading} = useMediaSelectorAndUploader(
     (uploadedUrl: React.SetStateAction<null>) => {
@@ -91,7 +93,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
   const [mediamodal, setmediamodal] = useState(false);
   const [appointmentdata, setAppointmentdata] = useState<any>(null);
 
-  const [itemid, setItemid] = useState('');
+  const [itemid, setItemid] = useState<any>(null);
   const [data, setData] = useState({
     clinicId: 0,
     doctorId: 0,
@@ -103,6 +105,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
   const tabWidths = useRef([]);
   const tabPositions = useRef([]);
   const [isFilterModalVisible, setIsFilterModalVisible] = useState(false);
+  const [imageError, setImageError] = useState(false);
   const [isAboutDoctorModalVisible, setIsAboutDoctorModalVisible] =
     useState(false);
   const [reasion, setReasion] = useState('');
@@ -196,9 +199,24 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
     // const [startTime, endTime] = timeRange.split('-');
     return (
       <View style={styles.card}>
-        <View style={styles.topView}>
+        <TouchableOpacity
+          onPress={() => {
+            //  handleJoinPress(item.appointmentDate, item.appointmentStartingTime)
+            props.navigation.navigate('AppointmentDetail', {
+              item: item,
+            });
+          }}
+          style={styles.topView}>
           <View>
-            <Image source={Images.doctor2} style={styles.image} />
+            <Image
+              source={
+                imageError
+                  ? Images.doctor2
+                  : {uri: FILE_BASE_URL + item?.patientResponse?.image}
+              }
+              onError={() => setImageError(true)}
+              style={styles.image}
+            />
           </View>
           <View style={styles.infoContainer}>
             <View style={[styles.flexdrctnRow, styles.nameView]}>
@@ -240,7 +258,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
               </View>
             )}
           </View>
-        </View>
+        </TouchableOpacity>
         <View style={styles.midLine} />
         {selectedStatus == 1 && (
           <>
@@ -301,11 +319,12 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                       <TouchableOpacity
                         onPress={() => {
                           const session = {
-                            sessionIdTokBox: SESSION_ID,
-                            tokBoxTokenPublisher: TOKEN,
+                            sessionIdTokBox: item?.sessionId,
+                            tokBoxTokenPublisher: item?.token,
                             sessionRemainingTime: null,
+                            apiKey: appId,
                           };
-                          props.navigation.navigate('VideoCall', session);
+                          props.navigation.navigate('ChatScreen', session);
                         }}
                         style={styles.join}>
                         <Text style={styles.rescheduleText}>{t('rejoin')}</Text>
@@ -319,12 +338,12 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                 <View style={styles.bottomView}>
                   <TouchableOpacity
                     onPress={() => {
-                      setIsFilterModalVisible(true), setItemid(item.id);
+                      setIsFilterModalVisible(true), setItemid(item);
                     }}
                     style={[
                       styles.cancelButton,
                       {
-                        width: '100%',
+                        width: '47%',
                       },
                     ]}>
                     <Text style={styles.cancelText}>{t('cancel')}</Text>
@@ -336,6 +355,30 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                       </Text>
                     </TouchableOpacity>
                   )} */}
+                  <TouchableOpacity
+                    // onPress={() => {
+                    //   Alert.alert(t('AbleToJoinBefore15Min'));
+                    // }}
+                    onPress={() => {
+                      const session = {
+                        sessionIdTokBox: item?.sessionId,
+                        tokBoxTokenPublisher: item?.token,
+                        sessionRemainingTime: null,
+                        apiKey: appId,
+                      };
+                      props.navigation.navigate('ChatScreen', session);
+                    }}
+                    style={[
+                      styles.cancelButton,
+                      {
+                        width: '47%',
+                        backgroundColor: Colors.light_gray,
+                      },
+                    ]}>
+                    <Text style={[styles.cancelText, {color: Colors.white}]}>
+                      {t('join')}
+                    </Text>
+                  </TouchableOpacity>
                 </View>
               </>
             )}
@@ -438,6 +481,78 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
             </View>
           </>
         )}
+        {selectedStatus === 3 && (
+          <>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                paddingHorizontal: 10,
+                borderWidth: 0.5,
+                borderColor: Colors.borderColor,
+                height: verticalScale(50),
+                borderRadius: radiusScale(10),
+              }}>
+              <View style={{alignItems: 'center'}}>
+                <Text
+                  style={{
+                    fontFamily: Fonts.Regular,
+                    fontSize: fontScale(8),
+                    color: '#292D32',
+                  }}>
+                  {t('startTime')}
+                </Text>
+                <Text
+                  style={{
+                    fontFamily: Fonts.Regular,
+                    fontSize: fontScale(12),
+                    color: '#292D32',
+                  }}>
+                  {moment(item?.appointmentStartingTime, 'HH:mm:ss').format(
+                    'h:mm A',
+                  )}
+                </Text>
+              </View>
+              {/* <Image
+                  source={IMAGES.blueArrowhorizontol}
+                  resizeMode="contain"
+                  style={{
+                    width: horizontalScale(25),
+                    height: verticalScale(25),
+                    marginHorizontal: horizontalScale(10),
+                  }}
+                /> */}
+              <View
+                style={{
+                  height: verticalScale(3),
+                  backgroundColor: '#E74424',
+                  width: '65%',
+                }}
+              />
+              <View style={{alignItems: 'center'}}>
+                <Text
+                  style={{
+                    fontFamily: Fonts.Regular,
+                    fontSize: fontScale(8),
+                    color: '#E74424',
+                  }}>
+                  {t('ExpirationTime')}
+                </Text>
+                <Text
+                  style={{
+                    fontFamily: Fonts.Regular,
+                    fontSize: fontScale(12),
+                    color: '#E74424',
+                  }}>
+                  {moment(item?.appointmentStartingTime, 'HH:mm:ss').format(
+                    'h:mm A',
+                  )}
+                </Text>
+              </View>
+            </View>
+          </>
+        )}
         {(selectedStatus === 4 || selectedStatus === 5) && (
           <>
             <View
@@ -466,7 +581,9 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                     fontSize: fontScale(12),
                     color: '#292D32',
                   }}>
-                  {item?.joiningTime}
+                  {moment(item?.appointmentStartingTime, 'HH:mm:ss').format(
+                    'h:mm A',
+                  )}
                 </Text>
               </View>
               {/* <Image
@@ -500,7 +617,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                     fontSize: fontScale(12),
                     color: '#E74424',
                   }}>
-                  {item?.endingTime}
+                  {moment(item?.updatedDate).format('DD-MM-YYYY')}
                 </Text>
               </View>
             </View>
@@ -573,18 +690,21 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
       Alert.alert('Please enter reason for cancellation');
       return false;
     }
+    console.log('item', item);
+
     setIsFilterModalVisible(false);
-    const data = {
-      id: item?.id,
-      status: status,
-      reason: reasion ? reasion : '',
-    };
+    // const data = {
+    //   id: item?.id,
+    //   status: status,
+    //   reason: reasion ? reasion : '',
+    // };
     const share = item?.fees ? item.fees / 2 : 0;
-    const data1 = {
-      bookingId: item.id,
+    const data = {
+      bookingId: item?.id,
       status: status,
       reason: reasion ? reasion : '',
-      doctorId: item?.clinicResponse == null ? item?.doctorResponse?.id : 0,
+      doctorId: item?.doctorResponse?.id,
+      // doctorId: item?.clinicResponse == null ? item?.doctorResponse?.id : 0,
       clinicId: item?.clinicResponse != null ? item?.clinicResponse?.id : 0,
       doctorShare: item?.clinicResponse == null ? share : 0,
       clinicShare: item?.clinicResponse != null ? share : 0,
@@ -632,7 +752,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
       type: 'doctor',
     };
 
-    props.JoinSubmit(data);
+    props.JoinSubmit(data, userdata, props.navigation);
     setAppointmentdata(userdata);
     // const session = {
     //   sessionIdTokBox: userdata?.sessionId,
@@ -641,17 +761,17 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
     // };
     // props.navigation.navigate('VideoCall', session);
   };
-  useEffect(() => {
-    if (props.joinSubmitData?.status == 200) {
-      const session = {
-        sessionIdTokBox: appointmentdata?.sessionId,
-        tokBoxTokenPublisher: appointmentdata?.token,
-        sessionRemainingTime: null,
-      };
-      props.navigation.navigate('VideoCall', session);
-      setAppointmentdata(null);
-    }
-  }, [props.joinSubmitData]);
+  // useEffect(() => {
+  //   if (props.joinSubmitData?.status == 200) {
+  //     const session = {
+  //       sessionIdTokBox: appointmentdata?.sessionId,
+  //       tokBoxTokenPublisher: appointmentdata?.token,
+  //       sessionRemainingTime: null,
+  //     };
+  //     props.navigation.navigate('VideoCall', session);
+  //     setAppointmentdata(null);
+  //   }
+  // }, [props.joinSubmitData]);
   return (
     <ImageBackground source={Images.backgroundImage} style={styles.bg}>
       <View style={styles.mainContainer}>
