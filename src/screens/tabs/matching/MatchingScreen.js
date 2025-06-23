@@ -391,6 +391,7 @@ const MatchingScreen = (props) => {
     }, [props.perchasePlanResponseCode])
 
     return (
+        <AppWrapper>
         <ImageBackground
             source={Images.backgroundImage}
             style={MatchingStyles.background}
@@ -403,7 +404,6 @@ const MatchingScreen = (props) => {
                         {
                             isPlansShowing ?
                                 <View style={MatchingStyles?.planContainer}>
-                                    <AppWrapper>
                                         <View style={MatchingStyles.topView3}>
                                             <TouchableOpacity
                                                 style={MatchingStyles.tabNameContainer5}
@@ -442,7 +442,6 @@ const MatchingScreen = (props) => {
                                                     />
                                             }
                                         </FloatingBackgroundCard>
-                                    </AppWrapper>
                                 </View>
                                 :
                                 <View style={MatchingStyles.paymentReminderWrapper}>
@@ -920,6 +919,7 @@ const MatchingScreen = (props) => {
             />
 
         </ImageBackground>
+        </AppWrapper>
     );
 };
 

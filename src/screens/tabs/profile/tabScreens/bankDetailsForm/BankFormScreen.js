@@ -203,7 +203,7 @@ const BankFormScreen = (props) => {
                 }
                 await props.UpdateUserInfo(req);
 
-        props.navigation.navigate('BottomTabNavigator');
+        props.navigation.navigate('DrawerNavigator');
     }
 
     const clearStatusReducer = async () => {

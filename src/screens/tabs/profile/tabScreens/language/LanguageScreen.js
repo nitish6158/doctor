@@ -31,7 +31,7 @@ const LanguageScreen = props => {
     if (selectedLanguage !== props.appLanguage) {
       await props.LanguageAction(selectedLanguage);
     }
-    props.navigation.navigate('BottomTabNavigator');
+    props.navigation.navigate('DrawerNavigator');
   };
 
   return (

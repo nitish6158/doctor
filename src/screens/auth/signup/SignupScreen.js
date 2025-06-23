@@ -181,9 +181,9 @@ const SignupScreen = props => {
     const reqParams = {
       userName: userName,
       password: password,
-      firstName: firstName,
-      lastName: lastName,
-      email: email,
+      firstName: firstName?.toLowerCase(),
+      lastName: lastName?.toLowerCase(),
+      email: email?.toLowerCase(),
       mobileNo: cleanedPhone,
       profile: selectedProfile,
       cv: uploadedFile,
@@ -261,7 +261,7 @@ const SignupScreen = props => {
     setIsmodal(true);
     setTimeout(() => {
       setIsmodal(false);
-      props.navigation.navigate('BottomTabNavigator');
+      props.navigation.navigate('DrawerNavigator');
     }, 2500);
   };
   const ClearReducer = async () => {

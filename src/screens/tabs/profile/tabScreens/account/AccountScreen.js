@@ -425,7 +425,7 @@ const AccountScreen = (props) => {
     SetIsVerified();
     setTimeout(() => {
       setSuccessModalVisible(false)
-      props.navigation.navigate("BottomTabNavigator")
+      props.navigation.navigate("DrawerNavigator")
       if (!props.contractLoading &&
         !props.loading &&
         !props.Bankloading) {
@@ -611,7 +611,7 @@ const AccountScreen = (props) => {
             <TouchableOpacity
               style={AccountStyle.backIconContainer}
               onPress={() => {
-                props.navigation.navigate("BottomTabNavigator")
+                props.navigation.navigate("DrawerNavigator")
               }}>
               <Image
                 source={Images.back_Icon}
@@ -845,6 +845,7 @@ const AccountScreen = (props) => {
                         width='100%'
                         editIcon={true}
                         isEditable={false}
+                        maxLength = {5}
                       />
                       <View style={{ width: '100%', marginVertical: '1%' }}>
                         {/* <AddressInput

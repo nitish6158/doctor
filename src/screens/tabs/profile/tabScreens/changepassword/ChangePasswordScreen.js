@@ -68,7 +68,7 @@ const ChangePasswordScreen = (props) => {
         setIsmodal(true);
         setTimeout(() => {
             setIsmodal(false)
-            props.navigation.navigate('BottomTabNavigator');
+            props.navigation.navigate('DrawerNavigator');
         }, 2500)
     };
     const ClearReducer = async () => {

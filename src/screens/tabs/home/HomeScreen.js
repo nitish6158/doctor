@@ -35,6 +35,7 @@ import {
 } from '../../../Redux/actions';
 import { FILE_BASE_URL } from '../../../Redux/config';
 import ClinicDropdownItem from './ClinicDropdownItem';
+import AppWrapper from '../../../components/AppWrapper';
 
 const HomeScreen = props => {
   const t = useTranslation();
@@ -176,6 +177,7 @@ const HomeScreen = props => {
   };
 
   return (
+    <AppWrapper>
     <ImageBackground
       source={Images.backgroundImage}
       style={HomeStyles.background}
@@ -552,6 +554,7 @@ const HomeScreen = props => {
         </Pressable>
       </ScrollView>
     </ImageBackground>
+    </AppWrapper>
   );
 };
 

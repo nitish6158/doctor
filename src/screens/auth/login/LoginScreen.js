@@ -149,7 +149,7 @@ const LoginScreen = (props) => {
             setTimeout(() => {
                 setIsmodal(false)
             }, 1500)
-            handleNavigation('BottomTabNavigator');
+            handleNavigation('DrawerNavigator');
             ClearReducer();
         }
         else if (props.errMsg !== null) {

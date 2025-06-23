@@ -1,5 +1,5 @@
 //import liraries
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,21 +9,21 @@ import {
   ImageBackground,
   Alert,
 } from 'react-native';
-import {ProfileStyles} from './ProfileStyles';
-import {Images} from '../../../assets';
-import {Loader, LogoutModal, SuccessFailModal} from '../../../components/modal';
-import {useTranslation} from '../../../components/customhooks';
-import {connect} from 'react-redux';
+import { ProfileStyles } from './ProfileStyles';
+import { Images } from '../../../assets';
+import { Loader, LogoutModal, SuccessFailModal } from '../../../components/modal';
+import { useTranslation } from '../../../components/customhooks';
+import { connect } from 'react-redux';
 // import { LogoutAction } from '../../../Redux/actions/auth';
 import {
   ClearMatchingReducer,
   ImageAction,
   LogoutAction,
 } from '../../../Redux/actions';
-import {ToastMsg} from '../../../components/Toast';
-import {FILE_BASE_URL} from '../../../Redux/config';
-import {useMediaSelectorAndUploader} from '../../../components/customhooks';
-import {Cameragallery} from '../../../components/modal';
+import { ToastMsg } from '../../../components/Toast';
+import { FILE_BASE_URL } from '../../../Redux/config';
+import { useMediaSelectorAndUploader } from '../../../components/customhooks';
+import { Cameragallery } from '../../../components/modal';
 
 const ProfileScreen = props => {
   const t = useTranslation();
@@ -127,11 +127,11 @@ const ProfileScreen = props => {
     await props.LogoutAction();
     await props.ClearMatchingReducer();
     setLogoutModalVisible(false);
-    props.navigation.navigate('OnboardingScreen', {fromLanguageScreen: false});
+    // props.navigation.navigate('OnboardingScreen', {fromLanguageScreen: false});
   };
   const [profileImage, setProfileImage] = useState(props?.profileImageUrl);
 
-  const {handleImageUpload, isUploading} = useMediaSelectorAndUploader(
+  const { handleImageUpload, isUploading } = useMediaSelectorAndUploader(
     uploadedUrl => {
       setProfileImage(uploadedUrl);
       setProfileImageInReducer(uploadedUrl);
@@ -179,7 +179,7 @@ const ProfileScreen = props => {
     setModalMessage(msg);
     setModalVisible(true);
   };
-  const renderItem = ({item}) =>
+  const renderItem = ({ item }) =>
     item?.isLogout ? (
       <View style={ProfileStyles.buttonContainer}>
         <TouchableOpacity
@@ -191,40 +191,40 @@ const ProfileScreen = props => {
       </View>
     ) : !props?.userData?.contractDoctor &&
       item?.screenName == 'ContractScreen' ? null :
-      
-      props?.GlobalSelectedClinicId !==0 &&
-      item?.screenName == 'LocationScreen' ? null :
-      (
-      <View style={ProfileStyles.menuItemcontainer}>
-        <TouchableOpacity
-          onPress={() => {
-            if (
-              // item?.isProtected &&
-              !allowAccess(item?.screenName)
-            ) {
-              // ToastMsg(t('AccessDeniedFeature'), 'bottom')
-              // showToastModal(t('AccessDeniedFeature'));
-              if (props?.userData?.doctorStaff) {
-                Alert.alert(t('tabAccessRestricted'));
-              } else {
-                Alert.alert(t('AccessDeniedFeature'));
-              }
-            } else if (item.screenName != '') {
-              props.navigation.navigate(item.screenName);
-            }
-          }}
-          style={ProfileStyles.menuItem}>
-          <View style={ProfileStyles.iconContainer}>
-            <Image
-              source={item.icon}
-              style={ProfileStyles.iconstyle}
-              resizeMode="contain"
-            />
+
+      props?.GlobalSelectedClinicId !== 0 &&
+        item?.screenName == 'LocationScreen' ? null :
+        (
+          <View style={ProfileStyles.menuItemcontainer}>
+            <TouchableOpacity
+              onPress={() => {
+                if (
+                  // item?.isProtected &&
+                  !allowAccess(item?.screenName)
+                ) {
+                  // ToastMsg(t('AccessDeniedFeature'), 'bottom')
+                  // showToastModal(t('AccessDeniedFeature'));
+                  if (props?.userData?.doctorStaff) {
+                    Alert.alert(t('tabAccessRestricted'));
+                  } else {
+                    Alert.alert(t('AccessDeniedFeature'));
+                  }
+                } else if (item.screenName != '') {
+                  props.navigation.navigate(item.screenName);
+                }
+              }}
+              style={ProfileStyles.menuItem}>
+              <View style={ProfileStyles.iconContainer}>
+                <Image
+                  source={item.icon}
+                  style={ProfileStyles.iconstyle}
+                  resizeMode="contain"
+                />
+              </View>
+              <Text style={ProfileStyles.menuText}>{item.label}</Text>
+            </TouchableOpacity>
           </View>
-          <Text style={ProfileStyles.menuText}>{item.label}</Text>
-        </TouchableOpacity>
-      </View>
-    );
+        );
   return (
     <View style={ProfileStyles.container}>
       <View style={ProfileStyles.topView}>
@@ -232,40 +232,17 @@ const ProfileScreen = props => {
           source={Images.icon_profileBackground}
           style={ProfileStyles.profileCover}
           resizeMode="contain">
-          {/* <ImageBackground
-                        source={
-                            {
-                                uri: 'https://randomuser.mee/api/portraits/men/17.jpg'
-                            }
-                        }
-                        style={ProfileStyles.profileImage}
-                    >
-                        <View style={ProfileStyles.editIcon}>
-                            <Image
-                                source={Images.icon_edit}
-                                style={ProfileStyles.editIconstyle}
-                            />
-                        </View>
-                    </ImageBackground> */}
-
-          <View style={{position: 'relative'}}>
+          <View style={{ position: 'relative' }}>
             <Image
               source={
                 props?.userData?.image && props?.userData?.image != ''
                   ? {
-                      uri: FILE_BASE_URL + profileImage,
-                    }
+                    uri: FILE_BASE_URL + profileImage,
+                  }
                   : Images.Thumbnail
               }
               style={ProfileStyles.profilePic}
             />
-            {/*<TouchableOpacity
-                            onPress={handleUploadPicture}
-                            style={ProfileStyles.editImageIcon}
-
-                        >
-                            <Image source={Images.editProfile} style={ProfileStyles.inputIcon} />
-            </TouchableOpacity>*/}
           </View>
         </ImageBackground>
         <View style={ProfileStyles.textContainer}>
