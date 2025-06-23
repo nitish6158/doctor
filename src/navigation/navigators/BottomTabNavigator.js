@@ -172,7 +172,7 @@ const styles = StyleSheet.create({
 
     width: '100%',
     backgroundColor: Colors.white,
-    height: hp * 7.28 / 100,
+    height: Platform.OS == 'ios' ?  hp * 9 / 100 :  hp * 7.28 / 100,
   },
   tabButton: {
     flex: 1,
