@@ -10,6 +10,7 @@ import {
   RefreshControl,
   FlatList,
   Pressable,
+  Platform
 } from 'react-native';
 import {
   Colors,
@@ -36,10 +37,11 @@ import {
 import { FILE_BASE_URL } from '../../../Redux/config';
 import ClinicDropdownItem from './ClinicDropdownItem';
 import AppWrapper from '../../../components/AppWrapper';
-
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 const HomeScreen = props => {
   const t = useTranslation();
-
+  const insets = useSafeAreaInsets();
+  const statusBarHeight = Platform.OS === 'android' ? insets.top : 0;
   const [refreshing, setRefreshing] = useState(false);
 
   const userProfilePicture = FILE_BASE_URL + props?.profileImageUrl;
@@ -535,7 +537,7 @@ const HomeScreen = props => {
             />
           </View>
           {props.userData?.clinicResponseList?.length > 0 && menuVisible && (
-            <View style={HomeStyles.cardView}>
+            <View style={[HomeStyles.cardView,{top:statusBarHeight}]}>
               <FlatList
                 data={[
                   { id: 0, clinicName: t('Self') },

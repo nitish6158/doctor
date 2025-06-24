@@ -14,12 +14,11 @@ export const HomeStyles = StyleSheet.create({
     },
     cardView: {
         position: "absolute",
-        maxHeight: "40%",
+        // maxHeight: "50%",
         width: (wp * 55) / 100,
         backgroundColor: Colors.lightblue4,
-        top: "10%",
         marginLeft: '3%',
-        borderRadius: 10
+        borderRadius: 10,
     },
     header: {
         flex: 1,

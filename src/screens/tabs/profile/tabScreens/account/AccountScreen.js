@@ -333,8 +333,13 @@ const AccountScreen = (props) => {
     setApiStatus({ user: null, bank: null, contract: null });
     handleBankDetails();
     handleUserDetail();
-    sendContractAction();
   }
+  useEffect(() => {
+    const allParamsReady = uploadedFile && props?.BankResponseCode;
+    if (allParamsReady) {
+      sendContractAction();
+    }
+  }, [props?.BankResponseCode]);
 
   const handleUserDetail = async () => {
     const selectedProfile = (
@@ -506,11 +511,11 @@ const AccountScreen = (props) => {
 
   const updateUserData = async () => {
 
-      const req = {
-                doctorId: props?.userId,
-                doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
-            }
-            await props.UpdateUserInfo(req);
+    const req = {
+      doctorId: props?.userId,
+      doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+    }
+    await props.UpdateUserInfo(req);
   }
 
   useEffect(() => {
@@ -845,7 +850,7 @@ const AccountScreen = (props) => {
                         width='100%'
                         editIcon={true}
                         isEditable={false}
-                        maxLength = {5}
+                        maxLength={5}
                       />
                       <View style={{ width: '100%', marginVertical: '1%' }}>
                         {/* <AddressInput
@@ -1123,6 +1128,7 @@ const AccountScreen = (props) => {
             || props.Bankloading
             || props.userProfileUpdateLoading
             || props.contractLoading
+            || downloadLoading
           }
         />
         <SuccessModal

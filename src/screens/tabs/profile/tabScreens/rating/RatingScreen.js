@@ -85,12 +85,12 @@ const RatingScreen = props => {
     const reqParam = {
       pageIndex: 0,
       pageSize: 0,
-      searchText: '',
-      direction: '',
-      filterByFieldName: '',
+      searchText: "",
+      direction: "",
+      filterByFieldName: "",
       clinicId: 0,
       doctorId: props.userId,
-      //   doctorId: 1,
+      laguageType:props?.appLanguage?.toLowerCase()
     };
     await props.GetAllRatingAction(reqParam);
   };
@@ -157,6 +157,8 @@ const mapStateToProps = state => ({
   getRatingResponseCode: state.getAllRatingReducer.getRatingResponseCode,
   userData: state.authReducer.userData,
   userId: state.authReducer.userId,
+      appLanguage: state.authReducer.appLanguage,
+
 });
 
 const mapDispatchToProps = {
