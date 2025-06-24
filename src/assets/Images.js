@@ -3,6 +3,7 @@ export const Images = {
   doctorImage: require('./images/doctor.png'),
   login_background_scroll: require('./images/login_background_scroll.png'),
   login_background: require('./images/login_background.png'),
+  login_background2: require('./images/login_background2.png'),
   language_convert: require('./images/languageConvert.png'),
   medicine: require('./images/medicine.png'),
   english: require('./images/english.png'),

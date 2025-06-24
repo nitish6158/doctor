@@ -13,11 +13,13 @@ export const GetAllRatingAction = data => {
         {
             "pageIndex": 0,
             "pageSize": 0,
-            "searchText": '',
-            "direction": '',
-            "filterByFieldName": '',
+            "searchText": "",
+            "direction": "",
+            "filterByFieldName": "",
             "clinicId": 0,
-            "doctorId": data.doctorId
+            "doctorId": data.doctorId,
+            "patientId": 0,
+            "laguageType": data.laguageType
         }
         const method = API_METHODS.POST;
         const endPoint = BASE_URL + END_POINT.getAllRating;

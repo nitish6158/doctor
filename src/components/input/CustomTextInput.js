@@ -24,6 +24,7 @@ export const CustomTextInput = ({
   onPressEditIcon,
   icon = true,
   marginVertical = '2%',
+  ...rest
 }) => {
   const [isFocused, setIsFocused] = useState(false);
   const [secureText, setSecureText] = useState(type === 'password' ? true : false); // Default: true for password
@@ -109,6 +110,7 @@ export const CustomTextInput = ({
           autoCapitalize={
             type === 'email' || type === 'userName' ? 'none' : 'sentences'
           }
+        {...rest}
         />
         {type === 'password' && (
           <TouchableOpacity onPress={() => setSecureText(!secureText)}>

@@ -2,6 +2,11 @@ import { StyleSheet } from 'react-native';
 import { WindowWidth as wp, Colors, Fonts, ResponsiveFont } from '../../../assets';
 import { BottomTabView } from '@react-navigation/bottom-tabs';
 export const ProfileStyles = StyleSheet.create({
+    background: {
+        flex: 1,
+        width: '100%',
+        height: '100%',
+    },
     container: {
         flex: 1,
         justifyContent: 'center',
@@ -13,6 +18,9 @@ export const ProfileStyles = StyleSheet.create({
     },
     buttonContainer: {
         width: "100%",
+        // backgroundColor: 'red',
+        marginVertical: '2%',
+
     },
     logoutButton: {
         flexDirection: 'row',
@@ -33,14 +41,14 @@ export const ProfileStyles = StyleSheet.create({
     menuItemcontainer: {
         flexDirection: 'row',
         width: '100%',
-        marginVertical: '1%'
+        marginVertical: '1%',
     },
     menuItem: {
         flexDirection: 'row',
-        width: '45%',
+        width: '75%',
         paddingVertical: '1.5%',
         justifyContent: 'flex-start',
-        alignItems: 'center'
+        alignItems: 'center',
     },
     menuText: {
         fontFamily: Fonts.Bold,
@@ -51,7 +59,7 @@ export const ProfileStyles = StyleSheet.create({
 
     },
     topView: {
-        flex: 2,
+        // flex: 2,
         // backgroundColor:'red',
         width: '100%',
         paddingHorizontal: '6%',
@@ -59,8 +67,9 @@ export const ProfileStyles = StyleSheet.create({
         justifyContent: 'flex-end'
     },
     bottomView: {
-        flex: 8,
+        flex: 1,
         width: '100%',
+        // backgroundColor:'green'
     },
     profileCover: {
         width: (wp * 25) / 100,
@@ -154,11 +163,11 @@ export const ProfileStyles = StyleSheet.create({
         // paddingVertical:7,
         alignItems: 'center',
         justifyContent: 'center'
-      },
-      inputIcon: {
-        width: wp*3/100,
-        height: wp*3/100,
+    },
+    inputIcon: {
+        width: wp * 3 / 100,
+        height: wp * 3 / 100,
         resizeMode: 'contain',
         // marginRight: 10,
-      },
+    },
 });

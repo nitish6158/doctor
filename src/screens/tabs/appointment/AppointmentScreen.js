@@ -19,6 +19,7 @@ import { FloatingBackgroundCard } from '../../../components/card';
 import { ListingCard } from '../../../components/card';
 import { CustomButton } from '../../../components/button';
 import { useTranslation } from '../../../components/customhooks';
+import AppWrapper from '../../../components/AppWrapper';
 const tabs = [
     "Upcoming",
     "Completed",
@@ -141,6 +142,7 @@ const AppointmentScreen = () => {
     )
 
     return (
+        <AppWrapper>
         <ImageBackground
             source={Images.backgroundImage}
             style={AppointmentStyles.background}
@@ -189,6 +191,7 @@ const AppointmentScreen = () => {
                 </FloatingBackgroundCard>
             </View>
         </ImageBackground>
+        </AppWrapper>
     );
 };
 

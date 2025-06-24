@@ -14,12 +14,11 @@ export const HomeStyles = StyleSheet.create({
     },
     cardView: {
         position: "absolute",
-        maxHeight: "40%",
+        // maxHeight: "50%",
         width: (wp * 55) / 100,
         backgroundColor: Colors.lightblue4,
-        top: "10%",
         marginLeft: '3%',
-        borderRadius: 10
+        borderRadius: 10,
     },
     header: {
         flex: 1,
@@ -27,6 +26,7 @@ export const HomeStyles = StyleSheet.create({
     textHeader: {
         flex: 1,
         paddingHorizontal: '3%',
+        justifyContent:"flex-end"
     },
     textHeaderContent: {
         fontFamily: Fonts.SemiBold,
@@ -34,13 +34,15 @@ export const HomeStyles = StyleSheet.create({
         color: Colors.white,
     },
     buttonHeader: {
-        flex: 1,
+        // flex: 1,
         justifyContent: 'center',
         paddingHorizontal: '3%',
+
     },
     buttonContainer: {
         flexDirection: 'row',
         width: '100%',
+
     },
     buttonSubContainer: {
         flexDirection: 'row',
@@ -326,14 +328,14 @@ export const HomeStyles = StyleSheet.create({
         width: '95%',
         marginVertical: '3%'
     },
-    reqButton:{
+    reqButton: {
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor:Colors.light_blue,
-        borderWidth:1,
-        borderColor:Colors.blue,
-        width:wp*85/100,
-        borderRadius:20,
+        backgroundColor: Colors.light_blue,
+        borderWidth: 1,
+        borderColor: Colors.blue,
+        width: wp * 85 / 100,
+        borderRadius: 20,
     },
     resiontextContainer: {
         backgroundColor: Colors.shadowBlue,

@@ -11,7 +11,7 @@ import AuthStack from './AuthStack';
 //onboarding
 import OnboardingScreen from '../screens/onboarding/OnboardingScreen';
 import OnboardingLanguageScreen from '../screens/onboarding/OnboardingLanguageScreen';
-import BottomTabNavigator from './bottomtab/BottomTabNavigator';
+import DrawerNavigator from './navigators/DrawerNavigator';
 // container flow screens
 import ChatCallHistoryScreen from '../screens/container/history/ChatCallHistoryScreen';
 // profile tab flow screen
@@ -43,7 +43,7 @@ const AppNavigator = () => {
       try {
         const onboardingCompleted = await AsyncStorage.getItem('onboardingCompleted');
         if (loginStatus) {
-          setInitialRoute('BottomTabNavigator');
+          setInitialRoute('DrawerNavigator');
         } else if (onboardingCompleted === 'true') {
           setInitialRoute('OnboardingScreen');
         } else {
@@ -102,8 +102,8 @@ const AppNavigator = () => {
           component={AuthStack}
         />
         <Stack.Screen
-          name="BottomTabNavigator"
-          component={BottomTabNavigator}
+          name="DrawerNavigator"
+          component={DrawerNavigator}
         />
 
         {/* // container flow screens */}

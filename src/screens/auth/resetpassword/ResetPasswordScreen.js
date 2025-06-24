@@ -76,7 +76,7 @@ const ResetPasswordScreen = (props) => {
 
                         <CustomButton
                             title={t('ResetPassword')}
-                            onPress={() => {handleNavigation('BottomTabNavigator')}}
+                            onPress={() => {handleNavigation('DrawerNavigator')}}
                             backgroundColor={Colors.blue}
                             textColor={Colors.white}
                             textStyle={LogintextStyle}

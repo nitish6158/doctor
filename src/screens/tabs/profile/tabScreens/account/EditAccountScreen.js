@@ -307,7 +307,7 @@ const EditAccountScreen = (props) => {
     setSuccessModalVisible(true)
     setTimeout(() => {
       setSuccessModalVisible(false)
-      props.navigation.navigate("BottomTabNavigator")
+      props.navigation.navigate("DrawerNavigator")
       if (!props.loading) {
         ClearAllStatus()
       }
@@ -351,11 +351,11 @@ const EditAccountScreen = (props) => {
 
   const updateUserData = async () => {
 
-      const req = {
-                doctorId: props?.userId,
-                doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
-            }
-            await props.UpdateUserInfo(req);
+    const req = {
+      doctorId: props?.userId,
+      doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+    }
+    await props.UpdateUserInfo(req);
   }
 
   useEffect(() => {
@@ -664,6 +664,7 @@ const EditAccountScreen = (props) => {
                         width='100%'
                         editIcon={true}
                         isEditable={false}
+                        maxLength={5}
                       />
                       <View style={{ width: '100%', marginVertical: '1%' }}>
                         <MultiSelectDropdown

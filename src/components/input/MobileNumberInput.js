@@ -64,7 +64,7 @@ export const MobileNumberInput = ({
                             <CustomDropdown
                                 headingLine={false}
                                 heading={''}
-                                placeholder={dropdownHeading}
+                                placeholder={"+1"}
                                 options={countries}
                                 selectedValue={selectedCode}
                                 onValueChange={(newVal) => {

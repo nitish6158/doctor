@@ -333,8 +333,13 @@ const AccountScreen = (props) => {
     setApiStatus({ user: null, bank: null, contract: null });
     handleBankDetails();
     handleUserDetail();
-    sendContractAction();
   }
+  useEffect(() => {
+    const allParamsReady = uploadedFile && props?.BankResponseCode;
+    if (allParamsReady) {
+      sendContractAction();
+    }
+  }, [props?.BankResponseCode]);
 
   const handleUserDetail = async () => {
     const selectedProfile = (
@@ -425,7 +430,7 @@ const AccountScreen = (props) => {
     SetIsVerified();
     setTimeout(() => {
       setSuccessModalVisible(false)
-      props.navigation.navigate("BottomTabNavigator")
+      props.navigation.navigate("DrawerNavigator")
       if (!props.contractLoading &&
         !props.loading &&
         !props.Bankloading) {
@@ -506,11 +511,11 @@ const AccountScreen = (props) => {
 
   const updateUserData = async () => {
 
-      const req = {
-                doctorId: props?.userId,
-                doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
-            }
-            await props.UpdateUserInfo(req);
+    const req = {
+      doctorId: props?.userId,
+      doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+    }
+    await props.UpdateUserInfo(req);
   }
 
   useEffect(() => {
@@ -611,7 +616,7 @@ const AccountScreen = (props) => {
             <TouchableOpacity
               style={AccountStyle.backIconContainer}
               onPress={() => {
-                props.navigation.navigate("BottomTabNavigator")
+                props.navigation.navigate("DrawerNavigator")
               }}>
               <Image
                 source={Images.back_Icon}
@@ -845,6 +850,7 @@ const AccountScreen = (props) => {
                         width='100%'
                         editIcon={true}
                         isEditable={false}
+                        maxLength={5}
                       />
                       <View style={{ width: '100%', marginVertical: '1%' }}>
                         {/* <AddressInput
@@ -1122,6 +1128,7 @@ const AccountScreen = (props) => {
             || props.Bankloading
             || props.userProfileUpdateLoading
             || props.contractLoading
+            || downloadLoading
           }
         />
         <SuccessModal

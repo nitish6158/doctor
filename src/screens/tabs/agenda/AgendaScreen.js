@@ -58,6 +58,7 @@ import {
   generateWeekDates,
 } from './components/calendarHelpers';
 import { useFocusEffect } from '@react-navigation/native';
+import AppWrapper from '../../../components/AppWrapper';
 
 const MyAgenda = (props) => {
   const t = useTranslation();
@@ -292,6 +293,7 @@ const MyAgenda = (props) => {
   });
 
   return (
+    <AppWrapper>
     <ImageBackground
       source={Images.backgroundImage}
       style={AgendaStyles.background}
@@ -624,6 +626,7 @@ const MyAgenda = (props) => {
 
       <Loader visible={props.loading} />
     </ImageBackground>
+    </AppWrapper>
   );
 };
 

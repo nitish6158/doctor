@@ -1,4 +1,6 @@
+import 'react-native-gesture-handler';
 import React, { useEffect } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import AppNavigator from './src/navigation/AppNavigator';
 import { View } from 'react-native';
 import { store, persistor } from './src/Redux/config';
@@ -11,6 +13,7 @@ if (__DEV__) {
 import SplashScreen from 'react-native-splash-screen';
 import { firebapushnotification } from './src/components/firebase/FirebasePushNotification';
 import { configureCalendarLocales } from './src/utility/constant';
+
 const App = () => {
   useEffect(() => {
     configureCalendarLocales(); 
@@ -22,13 +25,19 @@ const App = () => {
   return (
       <Provider store={store}>
         <PersistGate loading={null} persistor={persistor}>
+              <GestureHandlerRootView style={{ flex: 1 }}>
+
           <CustomStatusBar />
           <View style={{ flex: 1 }}>
             <AppNavigator />
           </View>
+              </GestureHandlerRootView>
+
         </PersistGate>
       </Provider>
   )
 };
 
 export default App;
+
+
