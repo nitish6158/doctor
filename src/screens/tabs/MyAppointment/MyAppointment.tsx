@@ -320,11 +320,11 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                         onPress={() => {
                           const session = {
                             sessionIdTokBox: item?.sessionId,
-                            tokBoxTokenPublisher: item?.token,
+                            tokBoxTokenPublisher: item?.doctorToken,
                             sessionRemainingTime: null,
                             apiKey: appId,
                           };
-                          props.navigation.navigate('ChatScreen', session);
+                          props.navigation.navigate('VideoCall', session);
                         }}
                         style={styles.join}>
                         <Text style={styles.rescheduleText}>{t('rejoin')}</Text>
@@ -362,7 +362,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                     onPress={() => {
                       const session = {
                         sessionIdTokBox: item?.sessionId,
-                        tokBoxTokenPublisher: item?.token,
+                        tokBoxTokenPublisher: item?.doctorToken,
                         sessionRemainingTime: null,
                         apiKey: appId,
                       };

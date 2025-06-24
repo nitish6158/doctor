@@ -142,7 +142,7 @@ export const JoinSubmit = (reqParam, data,navigation) => {
         });
         const session = {
           sessionIdTokBox: data?.sessionId,
-          tokBoxTokenPublisher: data?.token,
+          tokBoxTokenPublisher: data?.doctorToken,
           sessionRemainingTime: null,
         };
         navigation.navigate('VideoCall',session);

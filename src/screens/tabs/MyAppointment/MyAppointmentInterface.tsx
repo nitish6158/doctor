@@ -49,6 +49,8 @@ export interface MyAppointmentInterface {
 }
 export interface renderItemInterface {
   item: {
+    doctorToken: any;
+    patientToken: any;
     token: any;
     sessionId: any;
     appointmentEndingTime(appointmentEndingTime: any, arg1: string): unknown;

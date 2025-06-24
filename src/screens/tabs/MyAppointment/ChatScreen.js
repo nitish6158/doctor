@@ -38,7 +38,8 @@ const ChatScreen = ({ route }) => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <>
+    <SafeAreaView>    </SafeAreaView>
       <OTSession
         apiKey={session.apiKey}
         sessionId={session.sessionIdTokBox}
@@ -89,7 +90,8 @@ const ChatScreen = ({ route }) => {
           </View>
         </KeyboardAvoidingView>
       </OTSession>
-    </SafeAreaView>
+      </>
+
   );
 };
 
