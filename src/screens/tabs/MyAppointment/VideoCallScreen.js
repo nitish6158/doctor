@@ -1,24 +1,22 @@
-import React, { useEffect, useState } from 'react';
-import { View, PermissionsAndroid, Platform } from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {View, PermissionsAndroid, Platform} from 'react-native';
 import {
   createAgoraRtcEngine,
-  RtcLocalView,
-  RtcRemoteView,
+  RtcSurfaceView,
   ChannelProfileType,
-  VideoRenderMode
+  ClientRoleType,
 } from 'react-native-agora';
-import axios from 'axios';
 
-const APP_ID = '4a3ccad39f694541bac8237fb981531d';
-const CHANNEL_NAME = 'video';
+const APP_ID = '3a3ccad39f694541bac8237fb981531d';
+const CHANNEL_NAME = 'appointment_channel';
 
-export default function VideoCallScreen(props) {
+export default function VideoCallScreen() {
   const [engine, setEngine] = useState(null);
   const [joined, setJoined] = useState(false);
   const [remoteUids, setRemoteUids] = useState([]);
-const userId=props.route.params?.userId || 'defaultUserId'; // Replace with actual user ID or logic to get it
-console.log('User ID:', userId);
-useEffect(() => {
+  const userId = 0; // Example UID
+
+  useEffect(() => {
     const start = async () => {
       if (Platform.OS === 'android') {
         await PermissionsAndroid.requestMultiple([
@@ -27,19 +25,25 @@ useEffect(() => {
         ]);
       }
 
-      // const res = await axios.get(`https://YOUR_BACKEND/rtc-token?uid=${userId}&channel=${CHANNEL_NAME}`);
-      const rtcToken ="007eJxTYCj6JMaoe26C0aaZDDNf/+fTq54VPdmCYyOHlv/ZpC3THj5VYDBONE5OTkwxtkwzszQxNTFMSky2MDI2T0uytDA0NTZMeTM1OqMhkJEhryGRlZEBAkF8VoayzJTUfAYGADU5H1U=";
-      // const rtcToken = res.data.rtcToken;
+      const rtcToken =
+        '007eJxTYEiO7s/Ld/HbvVP5SchWJq6UwmkHrn6P7hC17L4erml0zkSBwTjRODk5McXYMs3M0sTUxDApMdnCyNg8LcnSwtDU2DClcl90RkMgI0PCPClmRgYIBPGFGRILCvIz80pyU/NK4pMzEvPyUnMYGADz+SRE';
 
       const rtcEngine = createAgoraRtcEngine();
-      rtcEngine.initialize({ appId: APP_ID });
+      rtcEngine.initialize({appId: APP_ID});
       rtcEngine.setChannelProfile(ChannelProfileType.Communication);
+      rtcEngine.setClientRole(ClientRoleType.Broadcaster);
       rtcEngine.enableVideo();
 
       rtcEngine.registerEventHandler({
-        onJoinChannelSuccess: () => setJoined(true),
-        onUserJoined: uid => setRemoteUids(prev => [...prev, uid]),
-        onUserOffline: uid => setRemoteUids(prev => prev.filter(id => id !== uid)),
+        onJoinChannelSuccess: () => {
+          setJoined(true);
+        },
+        onUserJoined: uid => {
+          setRemoteUids(prev => [...prev, uid]);
+        },
+        onUserOffline: uid => {
+          setRemoteUids(prev => prev.filter(id => id !== uid));
+        },
       });
 
       rtcEngine.joinChannel(rtcToken, CHANNEL_NAME, userId);
@@ -50,20 +54,25 @@ useEffect(() => {
 
     return () => {
       engine?.leaveChannel();
-      engine?.destroy();
+      engine?.release();
     };
   }, []);
-
+  console.log('joined', joined);
   return (
-    <View style={{ flex: 1 }}>
-      {joined && <RtcLocalView.SurfaceView channelId={CHANNEL_NAME} style={{ flex: 1 }} renderMode={VideoRenderMode.Hidden} />}
+    <View style={{flex: 1}}>
+      {joined && (
+        <RtcSurfaceView
+          canvas={{uid: 0}}
+          style={{flex: 1}}
+          zOrderMediaOverlay={true}
+        />
+      )}
       {remoteUids.map(uid => (
-        <RtcRemoteView.SurfaceView
+        <RtcSurfaceView
           key={uid}
-          uid={uid}
-          channelId={CHANNEL_NAME}
-          style={{ flex: 1 }}
-          renderMode={VideoRenderMode.Hidden}
+          canvas={{uid: uid}}
+          style={{flex: 1}}
+          zOrderMediaOverlay={true}
         />
       ))}
     </View>
