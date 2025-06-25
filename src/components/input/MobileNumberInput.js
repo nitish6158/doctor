@@ -96,25 +96,9 @@ export const MobileNumberInput = ({
                             flexDirection: "row",
                             borderRightWidth: 1,
                             borderRightColor: Colors.black,
-                            paddingVertical: wp * 3 / 100,
-                            paddingHorizontal: wp * 3 / 100,
+                            padding: wp * 3 / 100,
+                            // backgroundColor:'green'
                         }}>
-                            {/* <CustomDropdown
-                        heading={''}
-                        placeholder={"Select"}
-                        options={countries}
-                        selectedValue={selectedCode}
-                        onValueChange={(newVal) => {
-                            onChangeCode(newVal);
-                        }}
-                        type="phone"
-                        width="100%"
-                        borderRadius={10}
-                        // style={{ borderRightWidth: 1, borderColor: Colors.borderColor2 }}
-                        textStyle={{ fontSize: ResponsiveFont(14) }}
-                        containerstyle={{ marginBottom: 1 }}
-                        editable={!codeDisable}
-                    /> */}
                             {selectedCode ?
                                 <View style={styles.flagContainer}>
                                     <Image
@@ -128,9 +112,16 @@ export const MobileNumberInput = ({
                                     style={styles.flag2}
                                 />
                             }
-                            <Text style={styles.dropdownText}>
-                                {selectedCode?.code || dropdownHeading}
-                            </Text>
+                            <>
+                                {selectedCode ?
+                                    <Text style={styles.dropdownText}>
+                                        {selectedCode?.code || dropdownHeading}
+                                    </Text>
+                                    :
+                                    <Text style={styles.placeholderText}>{dropdownHeading}</Text>
+                                }
+                            </>
+
                         </View>
                 }
 
@@ -150,7 +141,7 @@ export const MobileNumberInput = ({
                                 textAlign: I18nManager.isRTL ? 'right' : 'left',
                                 writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr', // 👈 This is the key!
                             }
-                        ]} 
+                        ]}
                         placeholder={inboxPlaceHolder}
                         placeholderTextColor={Colors.placeholder_color}
                         value={value}
@@ -226,5 +217,8 @@ const styles = StyleSheet.create({
         width: wp * 15 / 100,
 
     },
+    placeholderText: {
+        color: Colors.placeholder_color,
+    }
 });
 

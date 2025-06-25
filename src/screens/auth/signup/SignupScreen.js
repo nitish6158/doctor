@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect,useRef } from 'react';
 import {
   View,
   Text,
@@ -73,6 +73,7 @@ const formatUri = uri => {
 };
 const SignupScreen = props => {
   const t = useTranslation();
+const autoDismissTimer = useRef(null);
   const lang = props?.appLanguage?.toLowerCase();
   const [specializationArr, setSpecializationArr] = useState(null);
   const [profileArr, setProfileArr] = useState(null);
@@ -239,8 +240,8 @@ const SignupScreen = props => {
       ToastMsg(t('PleaseMobileNumber'), 'bottom');
       return false;
     }
-    const cleanedPhone = phone.replace(/^0+/, ''); 
-    
+    const cleanedPhone = phone.replace(/^0+/, '');
+
     if (!password) {
       ToastMsg(t('PleasePassword'), 'bottom');
       return false;
@@ -257,13 +258,35 @@ const SignupScreen = props => {
     if (step < 2) setStep(step + 1);
   };
 
+  // const handleSignup = () => {
+  //   setIsmodal(true);
+  //   setTimeout(() => {
+  //     setIsmodal(false);
+  //     props.navigation.reset({
+  //       index: 0,
+  //       routes: [{ name: 'DrawerNavigator' }],
+  //     });
+  //   }, 2500);
+  // };
+
   const handleSignup = () => {
     setIsmodal(true);
-    setTimeout(() => {
-      setIsmodal(false);
-      props.navigation.navigate('DrawerNavigator');
+    // Auto-close the modal after 2.5 seconds
+    autoDismissTimer.current = setTimeout(() => {
+      handleSuccessModalClose();
     }, 2500);
   };
+
+  const handleSuccessModalClose = () => {
+    setIsmodal(false);
+    clearTimeout(autoDismissTimer.current); // Clear if user closed manually
+    props.navigation.reset({
+      index: 0,
+      routes: [{ name: 'DrawerNavigator' }],
+    });
+  };
+
+
   const ClearReducer = async () => {
     await props.ClearStatusSignup();
   };
@@ -484,7 +507,7 @@ const SignupScreen = props => {
                   countries={countryArr}
                   required={true}
                   codeDisable={true}
-                  dropdownHeading={t('Select')}
+                  dropdownHeading={t('Code')}
                   inboxPlaceHolder={t('enterNumber')}
                 />
                 <CustomTextInput
@@ -690,13 +713,20 @@ const SignupScreen = props => {
               width="100%"
               paddingVertical="0%"
             />
-            <SuccessModal
+            {/* <SuccessModal
               heading={t('SignUpSuccessful')}
               subHeading={t('welcomeToMedicineApp')}
               isModalOpen={isModal}
               onClose={() => {
                 setIsmodal(false);
               }}
+            /> */}
+
+            <SuccessModal
+              heading={t('SignUpSuccessful')}
+              subHeading={t('welcomeToMedicineApp')}
+              isModalOpen={isModal}
+              onClose={handleSuccessModalClose} // Manual close support
             />
 
             <Cameragallery

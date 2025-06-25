@@ -1,9 +1,8 @@
-// ClinicDropdownItem.js
 
 import React from 'react';
 import { TouchableOpacity, View, Text, Image } from 'react-native';
-import { Colors, Images } from '../../../assets';
-import { HomeStyles } from './HomeStyles';
+import { Colors, Images } from '../../../../assets';
+import { HomeStyles } from '../HomeStyles';
 
 const ClinicDropdownItem = ({
   item,

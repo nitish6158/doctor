@@ -26,7 +26,7 @@ export const HomeStyles = StyleSheet.create({
     textHeader: {
         flex: 1,
         paddingHorizontal: '3%',
-        justifyContent:"flex-end"
+        justifyContent: "flex-end"
     },
     textHeaderContent: {
         fontFamily: Fonts.SemiBold,
@@ -206,12 +206,12 @@ export const HomeStyles = StyleSheet.create({
     dashboardBox: {
         backgroundColor: Colors.white,
         width: (wp * 45) / 100,
-        height: (wp * 55) / 100,
+        height: (wp * 50) / 100,
         justifyContent: 'space-between',
         alignItems: 'center',
         padding: (wp * 2.5) / 100,
         borderWidth: wp * 0.1 / 100,
-        borderRadius: wp * 4 / 100,
+        borderRadius: wp * 6 / 100,
         borderColor: Colors.blue,
     },
     dashboardBoxTitleContainer: {
@@ -290,6 +290,12 @@ export const HomeStyles = StyleSheet.create({
     cardImage2: {
         width: wp * 27 / 100,
         height: wp * 30 / 100,
+        resizeMode: 'contain',
+        alignSelf: 'center'
+    },
+    cardImage3: {
+        width: wp * 25 / 100,
+        height: wp * 27 / 100,
         resizeMode: 'contain',
         alignSelf: 'center'
     },

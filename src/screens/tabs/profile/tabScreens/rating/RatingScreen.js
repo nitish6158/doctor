@@ -63,7 +63,7 @@ const RatingScreen = props => {
         <View style={RatingStyles.listItem}>
           <Image source={Images.ratingUserIcon} style={RatingStyles.avatar} />
           <View style={RatingStyles.textContainer}>
-            <Text style={RatingStyles.userName}>{item?.doctorName}</Text>
+            <Text style={RatingStyles.userName}>{item?.patientName}</Text>
             {/* <Text style={RatingStyles.userName}>{t('Anonymous')}</Text> */}
             <View style={RatingStyles.starRow}>
               {[...Array(5)].map((_, index) => (

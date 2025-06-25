@@ -1,0 +1,58 @@
+// DashboardSection.js
+import React from 'react';
+import { View, Text, Image, } from 'react-native';
+import { CustomButton } from '../../../../components/button';
+import { Images } from '../../../../assets';
+import { HomeStyles } from '../HomeStyles';
+
+export const DashboardSection = ({ countObject, navigation, t }) => (
+  <View>
+    <View style={HomeStyles.dashboardtextContainer}>
+      <Text style={HomeStyles.dashboardtext}>{t('Dashboard')}</Text>
+    </View>
+    <View style={HomeStyles.dashboardItemContainer}>
+      {[{
+        icon: Images.icon_firstAddBox,
+        label: 'Consultations',
+        total: countObject?.total || 0,
+        subTotal: countObject?.completed || 0,
+        subLabel: 'Completed',
+        navigateTo: 'MyAppointment',
+      }, {
+        icon: Images.icon_chat2,
+        label: 'Chat',
+        total: 0,
+        subTotal: 0,
+        subLabel: 'New',
+        navigateTo: 'ChatCallHistoryScreen',
+      }].map((item, idx) => (
+        <View key={idx} style={HomeStyles.dashboardBox}>
+          <View style={HomeStyles.dashboardBoxTitleContainer}>
+            <View style={HomeStyles.dashboardBoxIconContainer}>
+              <Image source={item.icon} style={HomeStyles.firstAddBoxIcon} />
+            </View>
+            <Text style={HomeStyles.boxHeadingText}>{t(item.label)}</Text>
+          </View>
+          <View style={HomeStyles.dashboardUnderBox}>
+            <View style={[HomeStyles.totalArea, { borderRightWidth: 0.5, width: '40%' }]}>
+              <Text style={HomeStyles.totalText}>{t('Total')}</Text>
+              <Text style={HomeStyles.totalValue}>{item.total}</Text>
+            </View>
+            <View style={[HomeStyles.totalArea, { borderLeftWidth: 0.5, width: '60%' }]}>
+              <Text style={HomeStyles.totalText}>{t(item.subLabel)}</Text>
+              <Text style={HomeStyles.totalValue}>{item.subTotal}</Text>
+            </View>
+          </View>
+          <CustomButton
+            title={t('ViewMore')}
+            width="100%"
+            height={'20%'}
+            textStyle={HomeStyles.buttonTextStyle}
+            type={'home'}
+            onPress={() => navigation.navigate(item.navigateTo)}
+          />
+        </View>
+      ))}
+    </View>
+  </View>
+);

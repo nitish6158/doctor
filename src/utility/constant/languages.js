@@ -770,6 +770,11 @@ export const Languages = {
     AR: 'ملفك الفردي قيد المراجعة',
     FN: 'Votre profil individuel est en cours de vérification',
   },
+  ProfileUnderReview: {
+    EN: 'Your profile is currently under review.',
+    AR: 'ملفك الشخصي قيد المراجعة حالياً.',
+    FN: 'Votre profil est actuellement en cours d’examen.',
+  },
   ChooseYourSector: {
     EN: 'Please choose your sector',
     AR: 'يرجى اختيار القطاع الخاص بك',
@@ -862,11 +867,6 @@ export const Languages = {
     AR: 'تم رفض ملفك الشخصي من قبل المسؤول',
     FN: "Votre profil a été rejeté par l'administrateur",
   },
-  ProfileUnderReview: {
-    EN: 'Your profile is currently under review',
-    AR: 'ملفك الشخصي قيد المراجعة حاليًا',
-    FN: "Votre profil est actuellement en cours d'examen",
-  },
   ContractNotVerified: {
     EN: 'Your contract has yet to be verified',
     AR: 'لم يتم التحقق من عقدك بعد',
@@ -881,6 +881,11 @@ export const Languages = {
     EN: 'Your Application Has Been Rejected',
     AR: 'تم رفض طلبك',
     FN: 'Votre demande a été rejetée',
+  },
+  ApplicationRejectedNote: {
+    EN: 'For more information, please contact the admin via the "Contact Us" section in the menu.',
+    AR: 'لمزيد من المعلومات، يرجى التواصل مع الإدارة من خلال قسم "اتصل بنا" في القائمة.',
+    FN: 'Pour plus d’informations, veuillez contacter l’administration via la section "Contactez-nous" dans le menu.',
   },
   ApplicationRejectionReason: {
     EN: 'Reason for Application Rejection',
@@ -1316,6 +1321,11 @@ export const Languages = {
     EN: 'Select',
     AR: 'اختر',
     FN: 'Sélectionner',
+  },
+  Code: {
+    EN: 'Code',
+    AR: 'رمز',
+    FN: 'Code',
   },
   Filter: {
     EN: 'Filter',
@@ -2472,13 +2482,13 @@ export const Languages = {
     FN: "Vous ne pouvez pas rejoindre votre session avant l'heure de début.",
   },
   AbleToJoinBefore15Min: {
-  EN: 'You can join the session 15 minutes before it starts.',
-  AR: 'يمكنك الانضمام إلى الجلسة قبل 15 دقيقة من بدايتها.',
-  FN: 'Vous pouvez rejoindre la session 15 minutes avant le début.',
-},
-ExpirationTime: {
-  EN: 'Expiration Time',
-  AR: 'وقت الانتهاء',
-  FN: "Heure d'expiration",
-},
+    EN: 'You can join the session 15 minutes before it starts.',
+    AR: 'يمكنك الانضمام إلى الجلسة قبل 15 دقيقة من بدايتها.',
+    FN: 'Vous pouvez rejoindre la session 15 minutes avant le début.',
+  },
+  ExpirationTime: {
+    EN: 'Expiration Time',
+    AR: 'وقت الانتهاء',
+    FN: "Heure d'expiration",
+  },
 };
