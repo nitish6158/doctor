@@ -366,7 +366,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                         sessionRemainingTime: null,
                         apiKey: appId,
                       };
-                      props.navigation.navigate('ChatScreen', session);
+                      props.navigation.navigate('VideoCallScreen',{userId: props.userId});
                     }}
                     style={[
                       styles.cancelButton,
