@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect,useRef } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -73,7 +73,7 @@ const formatUri = uri => {
 };
 const SignupScreen = props => {
   const t = useTranslation();
-const autoDismissTimer = useRef(null);
+  const autoDismissTimer = useRef(null);
   const lang = props?.appLanguage?.toLowerCase();
   const [specializationArr, setSpecializationArr] = useState(null);
   const [profileArr, setProfileArr] = useState(null);
@@ -142,11 +142,14 @@ const autoDismissTimer = useRef(null);
       ToastMsg(t('SelectMRNDocument'), 'bottom');
       return false;
     }
+    if (!uploadPicMRN) {
+      ToastMsg(t('PleaseUploadMRNDocument'), 'bottom');
+      return false;
+    }
     if (profile == '') {
       ToastMsg(t('PleaseSelectProfile'), 'bottom');
       return false;
     }
-
     if ((
       profile === 'Other'
       ||
@@ -208,19 +211,19 @@ const autoDismissTimer = useRef(null);
       ToastMsg(t('PleaseFirstName'), 'bottom');
       return false;
     }
-    // if (!validateFirstName(firstName)) {
-    //   ToastMsg(t('ValidFirstName'), 'bottom');
-    //   return false;
-    // }
+    if (!validateFirstName(firstName)) {
+      ToastMsg(t('ValidFirstName'), 'bottom');
+      return false;
+    }
 
     if (!lastName) {
       ToastMsg(t('PleaseLastName'), 'bottom');
       return false;
     }
-    // if (!validateLastName(lastName)) {
-    //   ToastMsg(t('ValidLastName'), 'bottom');
-    //   return false;
-    // }
+    if (!validateLastName(lastName)) {
+      ToastMsg(t('ValidLastName'), 'bottom');
+      return false;
+    }
 
     if (!email) {
       ToastMsg(t('PleaseEmailId'), 'bottom');

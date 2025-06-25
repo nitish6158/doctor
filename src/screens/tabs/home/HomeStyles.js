@@ -350,6 +350,11 @@ export const HomeStyles = StyleSheet.create({
         marginVertical: wp * 2 / 100,
         // width: wp * 90 / 100,
     },
+    resiontextContainer3: {
+        backgroundColor: Colors.shadowBlue,
+        borderRadius: 10,
+        padding: wp * 2 / 100,
+    },
     resion: {
         fontFamily: Fonts.Bold,
         fontSize: ResponsiveFont(17),

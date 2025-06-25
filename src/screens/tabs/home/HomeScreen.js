@@ -28,22 +28,24 @@ import { useFocusEffect } from '@react-navigation/native';
 import { BankModal, Loader } from '../../../components/modal';
 import {
   UpdateUserInfo,
-  GetAllClinicAction,
   UpdateClinicIdAction,
   SendIndividualRequest,
   GetCountsAction,
   ClearStatusOfRequestIndividual,
 } from '../../../Redux/actions';
 import { FILE_BASE_URL } from '../../../Redux/config';
+
 import ClinicDropdownItem from './components/ClinicDropdownItem';
 import { CompleteProfileView } from './components/CompleteProfileView';
 import { DashboardSection } from './components/DashboardSection';
 import { RequestAccountView } from './components/RequestAccountView';
 import { UnderReviewView } from './components/UnderReviewView';
 import AppWrapper from '../../../components/AppWrapper';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PendingProfile } from './components/PendingProfile';
 import { RejectedProfile } from './components/RejectedProfile';
+
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
 const HomeScreen = props => {
   const t = useTranslation();
   const insets = useSafeAreaInsets();
@@ -116,7 +118,7 @@ const HomeScreen = props => {
         : 0,
     };
     await props.UpdateUserInfo(req);
-  }, [props.userId, props.UpdateUserInfo]);
+  }, [props.userId, props.UpdateUserInfo, props.individualRequestStatus]);
 
   const getConsultationCounts = async (clinicId = props.GlobalSelectedClinicId) => {
     await props.GetCountsAction({
@@ -146,6 +148,7 @@ const HomeScreen = props => {
   };
   useEffect(() => {
     if (props.individualRequestStatus == 200) {
+      updateUserData();
       clearStatus();
     }
   }, [props.individualRequestStatus]);
@@ -403,7 +406,6 @@ const mapStateToProps = state => {
 
 const mapDispatchToProps = {
   UpdateUserInfo,
-  GetAllClinicAction,
   UpdateClinicIdAction,
   SendIndividualRequest,
   GetCountsAction,

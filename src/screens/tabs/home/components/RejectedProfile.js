@@ -22,7 +22,7 @@ export const RejectedProfile = ({t, userData}) => {
           numberOfLines={null}
           ellipsizeMode="tail">{userData.remark}</Text>
       </View>
-      <View style={HomeStyles.resiontextContainer}>
+      <View style={HomeStyles.resiontextContainer3}>
         <Text
           style={HomeStyles.resiontext}
           numberOfLines={null}

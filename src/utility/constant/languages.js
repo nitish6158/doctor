@@ -343,14 +343,18 @@ export const Languages = {
 
   NationalID: {
     EN: 'National ID / Iqama Number',
-    AR: 'الهوية الوطنية / رقم الإقامة',
-    FN: 'Identité nationale / Numéro de résidence',
+    AR: 'رقم الهوية الوطنية / رقم الإقامة',
+    FN: 'Numéro d’identification nationale / Numéro Iqama',
   },
-
   EnterNationalIDNumber: {
-    EN: 'Enter National ID Number',
-    AR: 'أدخل رقم الهوية الوطنية',
-    FN: 'Entrez le numéro d’identité nationale',
+    EN: 'Enter National ID or Iqama Number',
+    AR: 'أدخل رقم الهوية الوطنية أو رقم الإقامة',
+    FN: 'Entrez le numéro d’identification ou le numéro Iqama',
+  },
+  InvalidNationalID: {
+    EN: 'Invalid National ID or Iqama number.',
+    AR: 'رقم الهوية الوطنية أو رقم الإقامة غير صالح.',
+    FN: 'Numéro d’identification ou numéro Iqama invalide.',
   },
 
   SignDownloadContract: {
@@ -1778,7 +1782,16 @@ export const Languages = {
     AR: 'تحميل صورة لوثيقة رقم السجل الطبي',
     FN: 'Télécharger une photo pour le document MRN',
   },
-
+  PleaseUploadMRNDocument: {
+    EN: 'Please upload a picture of the MRN document',
+    AR: 'يرجى تحميل صورة من مستند MRN',
+    FN: 'Veuillez télécharger une photo du document MRN',
+  },
+  InvalidIBAN: {
+    EN: 'Invalid IBAN number.',
+    AR: 'رقم IBAN غير صالح.',
+    FN: 'Numéro IBAN invalide.',
+  },
   uploadPicture: {
     EN: 'Upload Picture',
     AR: 'تحميل صورة',
@@ -1990,9 +2003,9 @@ export const Languages = {
     FN: "Entrez l'IBAN",
   },
   SirenNo: {
-    EN: 'Siren No',
-    AR: 'رقم سيرين',
-    FN: 'Numéro Siren',
+    EN: 'SIREN Number',
+    AR: 'رقم SIREN',
+    FN: 'Numéro SIREN',
   },
   EnterQuestionAndOptions: {
     EN: 'Please enter a question and at least 2 options.',
@@ -2036,9 +2049,14 @@ export const Languages = {
     FN: 'Question ajoutée',
   },
   EnterSirenNo: {
-    EN: 'Enter Siren No',
-    AR: 'أدخل رقم سيرين',
-    FN: 'Entrez le numéro Siren',
+    EN: 'Enter your SIREN number',
+    AR: 'أدخل رقم SIREN الخاص بك',
+    FN: 'Entrez votre numéro SIREN',
+  },
+  InvalidSirenNo: {
+    EN: 'Invalid SIREN number. It must be 9 digits.',
+    AR: 'رقم SIREN غير صالح. يجب أن يتكون من 9 أرقام.',
+    FN: 'Numéro SIREN invalide. Il doit comporter 9 chiffres.',
   },
   Male: {
     EN: 'Male',
@@ -2062,6 +2080,18 @@ export const Languages = {
     AR: 'أضف تفاصيل البنك',
     FN: 'Ajouter les coordonnées bancaires',
   },
+  BankAddress: {
+    EN: 'Bank Address',
+    AR: 'عنوان البنك',
+    FN: 'Adresse de la banque',
+  },
+  EnterBankAddress: {
+    EN: 'Enter Bank Address',
+    AR: 'أدخل عنوان البنك',
+    FN: 'Entrez l’adresse de la banque',
+  },
+
+
   EnterCurrentPassword: {
     EN: 'Please enter current password',
     AR: 'يرجى إدخال كلمة المرور الحالية',

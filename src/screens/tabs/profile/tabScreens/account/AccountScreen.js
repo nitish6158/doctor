@@ -15,6 +15,7 @@ import { Images } from '../../../../../assets';
 import { Cameragallery, Loader, SuccessModal } from '../../../../../components/modal';
 import { AccountStyle } from './AccountStyles';
 import { FloatingBackgroundCard } from '../../../../../components/card';
+import * as IBAN from 'iban';
 import {
   CustomButton,
   UploadFileButton,
@@ -62,6 +63,8 @@ import {
   validateEmail,
 } from '../../../../../utility/Validator';
 import AppWrapper from '../../../../../components/AppWrapper';
+import { validateSiren } from '../../../../../utility/Validator';
+import { validateNationalIDOrIqama } from '../../../../../utility/Validator';
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
   lineHeight: ResponsiveFont(49),
@@ -69,6 +72,7 @@ const NexttextStyle = {
 
 
 const AccountScreen = (props) => {
+  const successModalTimer = useRef(null);
   const [successModalVisible, setSuccessModalVisible] = useState(false)
   const t = useTranslation();
   const scrollRef = useRef(null);
@@ -137,6 +141,7 @@ const AccountScreen = (props) => {
   const [bankName, setBankName] = useState(props?.userData?.bankDetailsResponse?.bankName);
   const [bankAccountType, setBankAccountType] = useState(props?.userData?.bankDetailsResponse?.accountType);
   const [nationalId, setNationalId] = useState(props?.userData?.bankDetailsResponse?.nationalId);
+  const [permanenetAddress, setPermanentAddress] = useState(props?.userData?.address);
   const [address, setAddress] = useState(props?.userData?.bankDetailsResponse?.bankAddress);
   const [bankCode, setBankCode] = useState(props?.userData?.bankDetailsResponse?.bankCode);
   const [branchName, setBranchName] = useState(props?.userData?.bankDetailsResponse?.branchName);
@@ -145,6 +150,7 @@ const AccountScreen = (props) => {
   const [sirenNo, setSirenNo] = useState(props?.userData?.bankDetailsResponse?.sirenNo);
   const [mrnDoc, setMrnDoc] = useState(props?.userData?.mrnDoc);
   const [mrnImage, setMrnImage] = useState(props?.userData?.mrnImage);
+  const [mediamodal, setmediamodal] = useState(false)
 
   const setProfileImageInReducer = async (data) => {
     await props.ImageAction(data);
@@ -153,16 +159,22 @@ const AccountScreen = (props) => {
     isUploading
   } = useMediaSelectorAndUploader(
     (uploadedUrl) => {
-      setProfileImage(uploadedUrl);
-      setProfileImageInReducer(uploadedUrl);
+      if (mediamodal) {
+        setMrnImage(uploadedUrl)
+      } else {
+        setProfileImage(uploadedUrl);
+        setProfileImageInReducer(uploadedUrl);
+      }
     },
     () => setmediamodal(false)
   );
-  const [mediamodal, setmediamodal] = useState(false)
 
-  const handleUploadPicture = async () => {
-    // setmediamodal(true);
-    handleImageUpload(false)
+  const handleUploadPicture = async (value) => {
+    if (value) {
+      setmediamodal(true);
+    } else {
+      handleImageUpload(false)
+    }
   };
 
 
@@ -255,25 +267,62 @@ const AccountScreen = (props) => {
       setUploadedFile(response?.fileUrl);
     }
   };
+  const handleUploadCV = async () => {
+    const response = await uploadFile();
+    if (response?.success) {
+      setCv(response?.fileUrl);
+    }
+  };
+  const handleMRNUpload = async () => {
+    const response = await uploadFile();
+    if (response?.success) {
+      setMrnDoc(response?.fileUrl);
+    }
+  };
+
   const handleFinishSetup = async () => {
+
+    if (!firstName) {
+      ToastMsg(t('PleaseFirstName'), 'bottom');
+      return false;
+    }
+
+    if (!lastName) {
+      ToastMsg(t('PleaseLastName'), 'bottom');
+      return false;
+    }
+
+    if (!email) {
+      ToastMsg(t('PleaseEmailId'), 'bottom');
+      return false;
+    }
+
+    if (!validateEmail(email)) {
+      ToastMsg(t('ValidEmailId'), 'bottom');
+      return false;
+    }
+
     if (!phone) {
       ToastMsg(t('PleaseMobileNumber'), 'bottom');
       return false;
     }
-    const cleanedPhone = phone.replace(/^0+/, '');
-    if (profileImage == '' || !profileImage) {
-      ToastMsg(t('UploadYourPicture'), 'bottom');
+
+    if (!dob) {
+      ToastMsg(t('SelectDateOfBirth'), 'bottom');
+      return false;
+    }
+    if (permanenetAddress == '' || !permanenetAddress) {
+      ToastMsg(t('EnterAddress'), 'bottom');
       return false;
     }
 
-    if ((
-      profile === 'Other'
-      ||
-      profile === 'أخرى'
-      ||
-      profile === 'Autre'
-    ) && otherProfile == '') {
-      ToastMsg(t('EnterProfileName'), 'bottom');
+    if (!selectedGender) {
+      ToastMsg(t('PleaseSelectGender'), 'bottom');
+      return false;
+    }
+
+    if (profileImage == '' || !profileImage) {
+      ToastMsg(t('UploadYourPicture'), 'bottom');
       return false;
     }
 
@@ -297,8 +346,38 @@ const AccountScreen = (props) => {
       return false;
     }
 
-    if (uploadedFile == null || !uploadedFile || uploadedFile == '') {
+    if (selectedSector == '' || !selectedSector) {
+      ToastMsg(t('ChooseYourSector'), 'bottom');
+      return false;
+    }
+
+    if (!!!cv) {
+      ToastMsg(t('PleaseUploadCV'), 'bottom');
+      return false;
+    }
+
+    if (!!!mrnDoc) {
+      ToastMsg(t('SelectMRNDocument'), 'bottom');
+      return false;
+    }
+
+    if (!!!mrnImage) {
+      ToastMsg(t('PleaseUploadMRNDocument'), 'bottom');
+      return false;
+    }
+
+    if (selectedSector == '') {
+      ToastMsg(t('SelectSector'), 'bottom');
+      return false;
+    }
+
+    if (!uploadedFile) {
       ToastMsg(t('UploadSignedContract'), 'bottom');
+      return false;
+    }
+
+    if ((profile === 'Other' || profile === 'أخرى' || profile === 'Autre') && otherProfile == '') {
+      ToastMsg(t('EnterProfileName'), 'bottom');
       return false;
     }
 
@@ -306,10 +385,12 @@ const AccountScreen = (props) => {
       ToastMsg(t('EnterAccountHolderName'), 'bottom');
       return false;
     }
+
     if (bankAccountNumber == '' || !bankAccountNumber) {
       ToastMsg(t('EnterBankAccountNumber'), 'bottom');
       return false;
     }
+
     if (bankName == '' || !bankName) {
       ToastMsg(t('EnterBankName'), 'bottom');
       return false;
@@ -318,14 +399,51 @@ const AccountScreen = (props) => {
       ToastMsg(t('EnterBankAccountType'), 'bottom');
       return false;
     }
+
     if (address == '' || !address) {
-      ToastMsg(t('EnterAddress'), 'bottom');
+      ToastMsg(t('EnterBankAddress'), 'bottom');
       return false;
     }
+
     if (branchName == '' || !branchName) {
       ToastMsg(t('EnterBranchName'), 'bottom');
       return false;
     }
+
+    if (showBankCode && !bankCode) {
+      ToastMsg(t('EnterBankCode'), 'bottom');
+      return false;
+    }
+
+    if (showNationalId && !nationalId) {
+      ToastMsg(t('EnterNationalIDNumber'), 'bottom');
+      return false;
+    }
+    if (showNationalId && !validateNationalIDOrIqama(nationalId)) {
+      ToastMsg(t('InvalidNationalID'), 'bottom');
+      return false;
+    }
+
+    if (showIban && !iban) {
+      ToastMsg(t('EnterIBAN'), 'bottom');
+      return false;
+    }
+
+    if (showIban && !IBAN.isValid(iban)) {
+      ToastMsg(t('InvalidIBAN'), 'bottom');
+      return false;
+    }
+
+    if (showSirenNo && !sirenNo) {
+      ToastMsg(t('EnterSirenNo'), 'bottom');
+      return false;
+    }
+
+    if (showSirenNo && !validateSiren(sirenNo)) {
+      ToastMsg(t('InvalidSirenNo'), 'bottom');
+      return false;
+    }
+
     handleActions()
   };
 
@@ -358,7 +476,7 @@ const AccountScreen = (props) => {
       "cv": cv,
       "specialization": specialization,
       "country": country,
-      "address": address,
+      "address": permanenetAddress,
       "language": props.appLanguage?.toLowerCase(),
       "gender": selectedGender,
       "code": selectedCode?.code,
@@ -426,18 +544,32 @@ const AccountScreen = (props) => {
   };
 
   const handleSuccess = () => {
-    setSuccessModalVisible(true)
+    setSuccessModalVisible(true);
     SetIsVerified();
-    setTimeout(() => {
-      setSuccessModalVisible(false)
-      props.navigation.navigate("DrawerNavigator")
-      if (!props.contractLoading &&
-        !props.loading &&
-        !props.Bankloading) {
-        ClearAllStatus()
-      }
-    }, 1500)
-  }
+    successModalTimer.current = setTimeout(() => {
+      handleModalClose();
+    }, 2000); 
+  };
+
+  const handleModalClose = () => {
+    setSuccessModalVisible(false);
+    clearTimeout(successModalTimer.current);
+
+    props.navigation.reset({
+      index: 0,
+      routes: [{ name: 'DrawerNavigator' }],
+    });
+
+    if (
+      !props.contractLoading &&
+      !props.loading &&
+      !props.Bankloading
+    ) {
+      ClearAllStatus();
+    }
+  };
+
+
   const handleFailer = () => {
     if (
       props?.BankResponseCode != 200
@@ -528,18 +660,10 @@ const AccountScreen = (props) => {
         ToastMsg(t('PleaseFirstName'), 'bottom');
         return false;
       }
-      // if (!validateFirstName(firstName)) {
-      //   ToastMsg(t('ValidFirstName'), 'bottom');
-      //   return false;
-      // }
       if (!lastName) {
         ToastMsg(t('PleaseLastName'), 'bottom');
         return false;
       }
-      // if (!validateLastName(lastName)) {
-      //   ToastMsg(t('ValidLastName'), 'bottom');
-      //   return false;
-      // }
       if (!email) {
         ToastMsg(t('PleaseEmailId'), 'bottom');
         return false;
@@ -554,6 +678,10 @@ const AccountScreen = (props) => {
       }
       if (!dob) {
         ToastMsg(t('SelectDateOfBirth'), 'bottom');
+        return false;
+      }
+      if (permanenetAddress == '' || !permanenetAddress) {
+        ToastMsg(t('EnterAddress'), 'bottom');
         return false;
       }
       if (!selectedGender) {
@@ -584,6 +712,22 @@ const AccountScreen = (props) => {
       }
       if (selectedSector == '' || !selectedSector) {
         ToastMsg(t('ChooseYourSector'), 'bottom');
+        return false;
+      }
+      if (!!!cv) {
+        ToastMsg(t('PleaseUploadCV'), 'bottom');
+        return false;
+      }
+      if (!!!mrnDoc) {
+        ToastMsg(t('SelectMRNDocument'), 'bottom');
+        return false;
+      }
+      if (!!!mrnImage) {
+        ToastMsg(t('PleaseUploadMRNDocument'), 'bottom');
+        return false;
+      }
+      if (selectedSector == '') {
+        ToastMsg(t('SelectSector'), 'bottom');
         return false;
       }
       setSelectedStep(selectedStep + 1);
@@ -700,15 +844,24 @@ const AccountScreen = (props) => {
                           dropdown={true}
                         />
                       </View>
-                      {/* <View style={{ width: '100%', marginVertical: '1%',backgroundColor:'red'}}> */}
                       <DateOfBirth
                         value={dob}
                         onDateChange={(newDob) => {
                           setDob(newDob);
                         }}
                       />
-
-                      {/* </View> */}
+                      {!!!props?.userData?.address &&
+                        <View style={{ width: '100%', marginTop: '3%' }}>
+                          <AddressInput
+                            heading={t('Address')}
+                            placeholder={t('EnterAddress')}
+                            value={permanenetAddress}
+                            onChangeText={setPermanentAddress}
+                            width='100%'
+                            autocapitalize="sentence"
+                          />
+                        </View>
+                      }
 
                       <View style={{ marginVertical: '1%' }}>
                         <View style={{
@@ -724,11 +877,6 @@ const AccountScreen = (props) => {
                             style={AccountStyle.editIcon}
                             resizeMode='contain'
                           />
-                          {/* {editIcon && (
-                        <TouchableOpacity onPress={onPressEditIcon}>
-                          <Image source={Images.editBlack} style={styles.editIcon} resizeMode='contain' />
-                        </TouchableOpacity>
-                      )} */}
                         </View>
 
                         <View style={SignupStyles.genderContainer}>
@@ -759,11 +907,6 @@ const AccountScreen = (props) => {
                             style={AccountStyle.thumbnailIMG}
                             resizeMode='contain'
                           />
-                          {/* <TouchableOpacity 
-                      onPress={()=>{handleUploadPicture()}}
-                      style={AccountStyle.editImageIcon2}>
-                        <Image source={Images.editProfile} style={AccountStyle.inputIcon} />
-                      </TouchableOpacity> */}
                         </View>
 
                         <View style={AccountStyle.editImageDetail}>
@@ -853,15 +996,6 @@ const AccountScreen = (props) => {
                         maxLength={5}
                       />
                       <View style={{ width: '100%', marginVertical: '1%' }}>
-                        {/* <AddressInput
-                        heading={t('LanguageKnown')}
-                        placeholder={t('EnterLanguages')}
-                        value={language}
-                        onChangeText={setLanguage}
-                        width='100%'
-                        autocapitalize="words"
-                        editIcon={true}
-                      /> */}
 
                         <MultiSelectDropdown
                           heading="Languages"
@@ -869,7 +1003,7 @@ const AccountScreen = (props) => {
                           options={languageArr}
                           selectedItems={language}
                           onSelectionChange={(selectedArray) => {
-                            setLanguage(selectedArray); // ✅ Receives updated string array
+                            setLanguage(selectedArray);
                           }}
                         />
                       </View>
@@ -897,19 +1031,31 @@ const AccountScreen = (props) => {
                           </TouchableOpacity>
                         ))}
                       </View>
-                      {props?.isVerified == 1 &&
-                        <DownloadButton
-                          heading={t('CV')}
-                          title={t('CVPDF')}
-                          onPress={() => downloadFile(FILE_BASE_URL + "" + props?.userData?.cv)}
-                          width='100%'
-                          textStyle={AccountStyle.textStyle}
-                          disabled={downloadLoading}
-                          paddingVertical="0%"
-                        />
-                      }
 
-
+                      <UploadFileButton
+                        heading={t('CVMustIncludePhoto')}
+                        title={t('UploadCV')}
+                        onPress={handleUploadCV}
+                        width="100%"
+                        fileurl={cv}
+                        required={true}
+                      />
+                      <UploadFileButton
+                        heading={t('MRNDocument')}
+                        title={t('UploadMRNDocument')}
+                        onPress={handleMRNUpload}
+                        width="100%"
+                        fileurl={mrnDoc}
+                        required={true}
+                      />
+                      <UploadFileButton
+                        heading={t('uploadPicture')}
+                        title={t('uploadPictureForMRN')}
+                        onPress={() => handleUploadPicture(true)}
+                        width="100%"
+                        fileurl={mrnImage}
+                        required={true}
+                      />
                     </>
                   }
 
@@ -984,8 +1130,8 @@ const AccountScreen = (props) => {
                       />
 
                       <AddressInput
-                        heading={t('Address')}
-                        placeholder={t('EnterAddress')}
+                        heading={t('BankAddress')}
+                        placeholder={t('EnterBankAddress')}
                         value={address}
                         onChangeText={setAddress}
                         width='90%'
@@ -1027,6 +1173,7 @@ const AccountScreen = (props) => {
                           onChangeText={setIban}
                           type="text"
                           width='90%'
+                          maxLength={34}
                         />
                       )}
                       {showSirenNo && (
@@ -1037,6 +1184,7 @@ const AccountScreen = (props) => {
                           onChangeText={setSirenNo}
                           type="text"
                           width='90%'
+                          maxLength={12}
                         />
                       )}
 
@@ -1093,7 +1241,7 @@ const AccountScreen = (props) => {
                   style={AccountStyle.profilePic}
                 />
                 <TouchableOpacity
-                  onPress={handleUploadPicture}
+                  onPress={() => { handleUploadPicture(false) }}
                   style={AccountStyle.editImageIcon}
 
                 >
@@ -1111,11 +1259,9 @@ const AccountScreen = (props) => {
           mediamodal={mediamodal}
           Camerapopen={() => {
             handleImageUpload(true)
-
           }}
           Galleryopen={() => {
             handleImageUpload(false)
-
           }}
           Canclemedia={() => {
             setmediamodal(false);
@@ -1131,14 +1277,21 @@ const AccountScreen = (props) => {
             || downloadLoading
           }
         />
-        <SuccessModal
+        {/* <SuccessModal
           heading={t('Success')}
           subHeading={t('ProfileUpdatedSuccessfully')}
           isModalOpen={successModalVisible}
           onClose={() => {
             setSuccessModalVisible(false)
           }}
+        /> */}
+        <SuccessModal
+          heading={t('Success')}
+          subHeading={t('ProfileUpdatedSuccessfully')}
+          isModalOpen={successModalVisible}
+          onClose={handleModalClose}
         />
+
       </ImageBackground>
     </AppWrapper>
   );
