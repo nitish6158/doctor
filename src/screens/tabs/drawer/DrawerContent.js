@@ -10,7 +10,7 @@ import {
   Platform
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ProfileStyles } from './ProfileStyles';
+import { DrawerContentStyles } from './DrawerContentStyles';
 import { Images } from '../../../assets';
 import { Loader, LogoutModal, SuccessFailModal } from '../../../components/modal';
 import { useTranslation } from '../../../components/customhooks';
@@ -183,12 +183,12 @@ const DrawerContent = (props) => {
   };
   const renderItem = ({ item }) =>
     item?.isLogout ? (
-      <View style={ProfileStyles.buttonContainer}>
+      <View style={DrawerContentStyles.buttonContainer}>
         <TouchableOpacity
-          style={ProfileStyles.logoutButton}
+          style={DrawerContentStyles.logoutButton}
           onPress={handleLogoutPress}>
-          <Text style={ProfileStyles.logoutText}>{t('Logout')}</Text>
-          <Image source={item.icon} style={ProfileStyles.logoutIconstyle} />
+          <Text style={DrawerContentStyles.logoutText}>{t('Logout')}</Text>
+          <Image source={item.icon} style={DrawerContentStyles.logoutIconstyle} />
         </TouchableOpacity>
       </View>
     ) : !props?.userData?.contractDoctor &&
@@ -197,7 +197,7 @@ const DrawerContent = (props) => {
       props?.GlobalSelectedClinicId !== 0 &&
         item?.screenName == 'LocationScreen' ? null :
         (
-          <View style={ProfileStyles.menuItemcontainer}>
+          <View style={DrawerContentStyles.menuItemcontainer}>
             <TouchableOpacity
               onPress={() => {
                 if (
@@ -215,29 +215,29 @@ const DrawerContent = (props) => {
                   props.navigation.navigate(item.screenName);
                 }
               }}
-              style={ProfileStyles.menuItem}>
-              <View style={ProfileStyles.iconContainer}>
+              style={DrawerContentStyles.menuItem}>
+              <View style={DrawerContentStyles.iconContainer}>
                 <Image
                   source={item.icon}
-                  style={ProfileStyles.iconstyle}
+                  style={DrawerContentStyles.iconstyle}
                   resizeMode="contain"
                 />
               </View>
-              <Text style={ProfileStyles.menuText}>{item.label}</Text>
+              <Text style={DrawerContentStyles.menuText}>{item.label}</Text>
             </TouchableOpacity>
           </View>
         );
   return (
     <ImageBackground
       source={Images.login_background}
-      style={ProfileStyles.background}
+      style={DrawerContentStyles.background}
       resizeMode="cover">
       <View style={{ marginTop: statusBarHeight }} />
-      <View style={ProfileStyles.container}>
-        <View style={ProfileStyles.topView}>
+      <View style={DrawerContentStyles.container}>
+        <View style={DrawerContentStyles.topView}>
           <ImageBackground
             source={Images.icon_profileBackground}
-            style={ProfileStyles.profileCover}
+            style={DrawerContentStyles.profileCover}
             resizeMode="contain">
             <View style={{ position: 'relative' }}>
               <Image
@@ -248,23 +248,23 @@ const DrawerContent = (props) => {
                     }
                     : Images.Thumbnail
                 }
-                style={ProfileStyles.profilePic}
+                style={DrawerContentStyles.profilePic}
               />
             </View>
           </ImageBackground>
-          <View style={ProfileStyles.textContainer}>
-            <Text style={ProfileStyles.profileName}>{t('DoctorTitle')}</Text>
-            <Text style={ProfileStyles.profileName}> {props.firstName}</Text>
-            <Text style={ProfileStyles.profileName}> {props.lastName}</Text>
+          <View style={DrawerContentStyles.textContainer}>
+            <Text style={DrawerContentStyles.profileName}>{t('DoctorTitle')}</Text>
+            <Text style={DrawerContentStyles.profileName}> {props.firstName}</Text>
+            <Text style={DrawerContentStyles.profileName}> {props.lastName}</Text>
           </View>
         </View>
 
-        <View style={ProfileStyles.bottomView}>
+        <View style={DrawerContentStyles.bottomView}>
           <FlatList
             data={menuItems}
             keyExtractor={item => item.label}
             renderItem={renderItem}
-            contentContainerStyle={ProfileStyles.listContainer}
+            contentContainerStyle={DrawerContentStyles.listContainer}
           />
         </View>
 

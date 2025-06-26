@@ -14,21 +14,22 @@ import OnboardingLanguageScreen from '../screens/onboarding/OnboardingLanguageSc
 import DrawerNavigator from './navigators/DrawerNavigator';
 // container flow screens
 import ChatCallHistoryScreen from '../screens/container/history/ChatCallHistoryScreen';
-// profile tab flow screen
-import LocationScreen from '../screens/tabs/profile/tabScreens/location/LocationScreen';
-import ContractScreen from '../screens/tabs/profile/tabScreens/contract/ContractScreen';
-import BankFormScreen from '../screens/tabs/profile/tabScreens/bankDetailsForm/BankFormScreen';
-import AccountScreen from '../screens/tabs/profile/tabScreens/account/AccountScreen';
-import RatingScreen from '../screens/tabs/profile/tabScreens/rating/RatingScreen';
-import NotificationScreen from '../screens/tabs/profile/tabScreens/notification/NotificationScreen';
-import ChangePasswordScreen from '../screens/tabs/profile/tabScreens/changepassword/ChangePasswordScreen';
-import LanguageScreen from '../screens/tabs/profile/tabScreens/language/LanguageScreen';
-import AboutScreen from '../screens/tabs/profile/tabScreens/about/AboutScreen';
-import PaymentScreen from '../screens/tabs/profile/tabScreens/payment/PaymentScreen';
-import MyquestionsScreen from '../screens/tabs/profile/tabScreens/questions/MyquestionsScreen';
-import AccessScreen from '../screens/tabs/profile/tabScreens/access/AccessScreen';
+// drawer tab flow screen
+import LocationScreen from '../screens/tabs/drawer/tabScreens/location/LocationScreen';
+import ContractScreen from '../screens/tabs/drawer/tabScreens/contract/ContractScreen';
+import BankFormScreen from '../screens/tabs/drawer/tabScreens/bankDetailsForm/BankFormScreen';
+import AccountScreen from '../screens/tabs/drawer/tabScreens/account/AccountScreen';
+import RatingScreen from '../screens/tabs/drawer/tabScreens/rating/RatingScreen';
+import NotificationScreen from '../screens/tabs/drawer/tabScreens/notification/NotificationScreen';
+import ChangePasswordScreen from '../screens/tabs/drawer/tabScreens/changepassword/ChangePasswordScreen';
+import LanguageScreen from '../screens/tabs/drawer/tabScreens/language/LanguageScreen';
+import AboutScreen from '../screens/tabs/drawer/tabScreens/about/AboutScreen';
+import PolicyScreen from '../screens/tabs/drawer/tabScreens/policy/PolicyScreen';
+import PaymentScreen from '../screens/tabs/drawer/tabScreens/payment/PaymentScreen';
+import MyquestionsScreen from '../screens/tabs/drawer/tabScreens/questions/MyquestionsScreen';
+import AccessScreen from '../screens/tabs/drawer/tabScreens/access/AccessScreen';
 import AppointmentDetail from '../screens/tabs/MyAppointment/AppointmentDetail';
-import EditAccountScreen from '../screens/tabs/profile/tabScreens/account/EditAccountScreen';
+import EditAccountScreen from '../screens/tabs/drawer/tabScreens/account/EditAccountScreen';
 import VideoCall from '../screens/tabs/MyAppointment/VideoCall';
 import ChatScreen from '../screens/tabs/MyAppointment/ChatScreen';
 const Stack = createStackNavigator();
@@ -123,7 +124,7 @@ const AppNavigator = () => {
           component={ChatCallHistoryScreen}
         />
 
-        {/* // profile tab flow screen */}
+        {/* // drawer tab flow screen */}
         <Stack.Screen
           name="AccountScreen"
           component={AccountScreen}
@@ -155,6 +156,10 @@ const AppNavigator = () => {
         <Stack.Screen
           name="AboutScreen"
           component={AboutScreen}
+        />
+        <Stack.Screen
+          name="PolicyScreen"
+          component={PolicyScreen}
         />
         <Stack.Screen
           name="PaymentScreen"

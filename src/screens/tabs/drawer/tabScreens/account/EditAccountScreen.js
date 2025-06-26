@@ -71,14 +71,6 @@ const EditAccountScreen = (props) => {
     { label: 'Public', icon: Images.Online_Icon },
     { label: 'Both', icon: Images.Online_Icon },
   ];
-
-  const {
-    downloadFile,
-    loading: downloadLoading,
-    error: downloadError,
-    success
-  } = usePdfDownloader();
-
   const [apiStatus, setApiStatus] = useState({
     user: null
   });
@@ -110,16 +102,6 @@ const EditAccountScreen = (props) => {
   const [profileImage, setProfileImage] = useState(props?.profileImageUrl);
   const [selectedSector, setSelectedSector] = useState(props?.userData?.sector);
   const [address, setAddress] = useState(props?.userData?.address);
-
-  const setProfileImageInReducer = async (data) => {
-    await props.ImageAction(data);
-  };
-  const handleUploadPicture = async () => {
-    // setmediamodal(true);
-    handleImageUpload(false)
-  };
-
-
   const { handleImageUpload,
     isUploading
   } = useMediaSelectorAndUploader(
@@ -129,13 +111,19 @@ const EditAccountScreen = (props) => {
     },
     () => { }
   );
-
-  useEffect(() => {
-    fetchDoctorProfile();
-    fetchLangueges();
-    fetchDoctorSpecialization();
-    fetchDoctorCountry();
-  }, []);
+    const {
+    downloadFile,
+    loading: downloadLoading,
+    error: downloadError,
+    success
+  } = usePdfDownloader();
+  const setProfileImageInReducer = async (data) => {
+    await props.ImageAction(data);
+  };
+  const handleUploadPicture = async () => {
+    // setmediamodal(true);
+    handleImageUpload(false)
+  };
   const fetchDoctorProfile = async () => {
     try {
       const data = await getRequest(END_POINT.getDoctorProfile(lang));
@@ -174,12 +162,9 @@ const EditAccountScreen = (props) => {
       console.warn("Error fetching specializations:", err);
     }
   };
-
-
   const ClearAllStatus = async () => {
     await props.ClearUpdateUerStatus()
   }
-
   const handleFinishSetup = async () => {
     if (!firstName) {
       ToastMsg(t('PleaseFirstName'), 'bottom');
@@ -259,12 +244,10 @@ const EditAccountScreen = (props) => {
     }
     handleActions()
   };
-
   const handleActions = async () => {
     setApiStatus({ user: null, bank: null, contract: null });
     handleUserDetail();
   }
-
   const handleUserDetail = async () => {
     const selectedProfile = (
       profile === 'Other'
@@ -302,7 +285,6 @@ const EditAccountScreen = (props) => {
     // console.log(reqParams)
     await props.UpdateUserProfileAction(reqParams);
   }
-
   const handleSuccess = () => {
     setSuccessModalVisible(true)
     setTimeout(() => {
@@ -326,43 +308,14 @@ const EditAccountScreen = (props) => {
       ClearAllStatus()
     }
   }
-
-  useEffect(() => {
-    const { user } = apiStatus;
-    const allLoaded = [user].every(status => status !== null);
-    const allSuccessful = user === 200;
-
-    if (allLoaded) {
-      if (allSuccessful) {
-        handleSuccess();
-      } else {
-        handleFailer();
-      }
-    }
-  }, [apiStatus]);
-
-  useEffect(() => {
-    setApiStatus({
-      user: props.updateUseResponseCode,
-    });
-  }, [
-    props.updateUseResponseCode,
-  ]);
-
   const updateUserData = async () => {
-
     const req = {
       doctorId: props?.userId,
       doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
     }
     await props.UpdateUserInfo(req);
   }
-
-  useEffect(() => {
-    updateUserData()
-  }, [props.updateUseResponseCode])
-
-  const handleNextPage = () => {
+    const handleNextPage = () => {
     if (selectedStep == 0) {
       if (!firstName) {
         ToastMsg(t('PleaseFirstName'), 'bottom');
@@ -407,6 +360,40 @@ const EditAccountScreen = (props) => {
       setSelectedStep(selectedStep + 1);
     }
   }
+
+  useEffect(() => {
+    const { user } = apiStatus;
+    const allLoaded = [user].every(status => status !== null);
+    const allSuccessful = user === 200;
+
+    if (allLoaded) {
+      if (allSuccessful) {
+        handleSuccess();
+      } else {
+        handleFailer();
+      }
+    }
+  }, [apiStatus]);
+
+  useEffect(() => {
+    setApiStatus({
+      user: props.updateUseResponseCode,
+    });
+  }, [
+    props.updateUseResponseCode,
+  ]);
+
+  useEffect(() => {
+    fetchDoctorProfile();
+    fetchLangueges();
+    fetchDoctorSpecialization();
+    fetchDoctorCountry();
+  }, []);
+
+  useEffect(() => {
+    updateUserData()
+  }, [props.updateUseResponseCode])
+
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTo({ y: 0, animated: true });
@@ -421,10 +408,7 @@ const EditAccountScreen = (props) => {
         resizeMode="cover"
       >
         <View style={AccountStyle.header}>
-          {/* Wrapper to hold both elements without conflict */}
           <View style={AccountStyle.header5}>
-
-            {/* Absolutely positioned back button on the left */}
             <TouchableOpacity
               style={AccountStyle.backIconContainer}
               onPress={() => {
@@ -444,15 +428,11 @@ const EditAccountScreen = (props) => {
                 ]}
               />
             </TouchableOpacity>
-
-            {/* Centered title */}
             <View style={AccountStyle.centerContainer}>
               <Text style={AccountStyle.tabName}>{t('MyProfile')}</Text>
             </View>
           </View>
         </View>
-
-
         <FloatingBackgroundCard customStyles={AccountStyle.floatingCard}>
           <View style={{ flex: 1, width: "100%", alignItems: 'center' }}>
             <View style={AccountStyle.blankSpace}></View>

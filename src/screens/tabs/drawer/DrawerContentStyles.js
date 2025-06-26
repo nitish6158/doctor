@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 import { WindowWidth as wp, Colors, Fonts, ResponsiveFont } from '../../../assets';
 import { BottomTabView } from '@react-navigation/bottom-tabs';
-export const ProfileStyles = StyleSheet.create({
+export const DrawerContentStyles = StyleSheet.create({
     background: {
         flex: 1,
         width: '100%',
