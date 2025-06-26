@@ -14,7 +14,7 @@ export default function VideoCallScreen() {
   const [engine, setEngine] = useState(null);
   const [joined, setJoined] = useState(false);
   const [remoteUids, setRemoteUids] = useState([]);
-  const userId = 0; // Example UID
+  const userId = 1; // Example UID
 
   useEffect(() => {
     const start = async () => {
@@ -35,17 +35,19 @@ export default function VideoCallScreen() {
       rtcEngine.enableVideo();
 
       rtcEngine.registerEventHandler({
-        onJoinChannelSuccess: () => {
+        onJoinChannelSuccess: (channel, uid) => {
+          console.log('✅ Local Joined', uid);
           setJoined(true);
         },
         onUserJoined: uid => {
+          console.log('✅ Remote User Joined:', uid);
           setRemoteUids(prev => [...prev, uid]);
         },
         onUserOffline: uid => {
+          console.log('⚠️ Remote User Offline:', uid);
           setRemoteUids(prev => prev.filter(id => id !== uid));
         },
       });
-
       rtcEngine.joinChannel(rtcToken, CHANNEL_NAME, userId);
       setEngine(rtcEngine);
     };
@@ -58,11 +60,12 @@ export default function VideoCallScreen() {
     };
   }, []);
   console.log('joined', joined);
+  console.log('remoteUids', remoteUids);
   return (
     <View style={{flex: 1}}>
       {joined && (
         <RtcSurfaceView
-          canvas={{uid: 0}}
+          canvas={{uid: 1}}
           style={{flex: 1}}
           zOrderMediaOverlay={true}
         />

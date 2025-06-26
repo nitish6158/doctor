@@ -229,9 +229,12 @@ const LoginScreen = (props) => {
                                 />
                                 <Text style={{ color: Colors.blue, fontWeight: 'bold' }}>{t('rememberMe')}</Text>
                             </TouchableOpacity>
-                            <TouchableOpacity onPress={() => handleNavigation('ForgotPasswordScreen')}>
+                            <TouchableOpacity onPress={() => handleNavigation('VideoCallScreen')}>
                                 <Text style={{ color: Colors.blue, fontWeight: 'bold' }}>{t('forgetPassword')}</Text>
                             </TouchableOpacity>
+                            {/* <TouchableOpacity onPress={() => handleNavigation('ForgotPasswordScreen')}>
+                                <Text style={{ color: Colors.blue, fontWeight: 'bold' }}>{t('forgetPassword')}</Text>
+                            </TouchableOpacity> */}
                         </View>
 
                         {/* <CustomTextInput

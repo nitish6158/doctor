@@ -356,18 +356,10 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                     </TouchableOpacity>
                   )} */}
                   <TouchableOpacity
-                    // onPress={() => {
-                    //   Alert.alert(t('AbleToJoinBefore15Min'));
-                    // }}
                     onPress={() => {
-                      const session = {
-                        sessionIdTokBox: item?.sessionId,
-                        tokBoxTokenPublisher: item?.doctorToken,
-                        sessionRemainingTime: null,
-                        apiKey: appId,
-                      };
-                      props.navigation.navigate('VideoCallScreen',{userId: props.userId});
+                      Alert.alert(t('AbleToJoinBefore15Min'));
                     }}
+                   
                     style={[
                       styles.cancelButton,
                       {

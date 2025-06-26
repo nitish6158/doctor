@@ -4,6 +4,7 @@ import LoginScreen from '../screens/auth/login/LoginScreen';
 import SignupScreen from '../screens/auth/signup/SignupScreen';
 import ForgotPasswordScreen from '../screens/auth/forgotpassword/ForgotPasswordScreen';
 import ResetPasswordScreen from '../screens/auth/resetpassword/ResetPasswordScreen';
+import VideoCallScreen from '../screens/tabs/MyAppointment/VideoCallScreen';
 
 const Stack = createStackNavigator();
 
@@ -13,6 +14,7 @@ const AuthStack = () => (
     <Stack.Screen name="SignupScreen" component={SignupScreen} />
     <Stack.Screen name="ForgotPasswordScreen" component={ForgotPasswordScreen} />
     <Stack.Screen name="ResetPasswordScreen" component={ResetPasswordScreen} />
+    <Stack.Screen name="VideoCallScreen" component={VideoCallScreen} />
   </Stack.Navigator>
 );
 
