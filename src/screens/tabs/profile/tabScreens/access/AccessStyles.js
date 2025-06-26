@@ -4,7 +4,7 @@ import {
   ResponsiveFont,
   Fonts,
 } from '../../../../../assets';
-import {StyleSheet} from 'react-native';
+import { StyleSheet } from 'react-native';
 
 export const AccessStyles = StyleSheet.create({
   background: {
@@ -21,12 +21,6 @@ export const AccessStyles = StyleSheet.create({
   bottomView: {
     flex: 8.5,
   },
-  tabName: {
-    fontFamily: Fonts.Medium,
-    fontSize: ResponsiveFont(22),
-    lineHeight: ResponsiveFont(50),
-    color: Colors.white,
-  },
   tabNameContainer: {
     width: '65%',
     alignItems: 'center',
@@ -36,12 +30,6 @@ export const AccessStyles = StyleSheet.create({
     width: '42%',
     alignItems: 'center',
     alignItems: 'flex-start',
-  },
-  backIcon: {
-    resizeMode: 'contain',
-    width: (wp * 5) / 100,
-    height: (wp * 5) / 100,
-    marginLeft: '10%',
   },
   permissionHeading: {
     fontFamily: Fonts.Bold,
@@ -55,9 +43,9 @@ export const AccessStyles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginVertical: '1.5%',
-    width: wp*95/100,
+    width: wp * 95 / 100,
     borderWidth: 1.5,
-    borderColor:Colors.borderColor,
+    borderColor: Colors.borderColor,
     paddingVertical: (wp * 3.3) / 100,
     borderRadius: 13,
   },
@@ -76,8 +64,8 @@ export const AccessStyles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     width: '100%',
-    flex:1,
-    
+    flex: 1,
+
   },
   accessIcon: {
     width: (wp * 45) / 100,
@@ -88,16 +76,45 @@ export const AccessStyles = StyleSheet.create({
     fontSize: ResponsiveFont(18),
     color: Colors.black,
     textAlign: 'center',
-    width:'70%'
+    width: '70%'
   },
-  card:{
-    width:wp*95/100,
+  card: {
+    width: wp * 95 / 100,
   },
-  buttonContainer:{
-    position:'absolute',
-    bottom:0,
-    paddingVertical:'5%',
-    width:'100%',
-    alignItems:'center'
+  buttonContainer: {
+    position: 'absolute',
+    bottom: 0,
+    paddingVertical: '5%',
+    width: '100%',
+    alignItems: 'center'
+  },
+  header: {
+    flex: 1,
+  },
+  header5: {
+    position: 'relative',
+    justifyContent: 'center'
+  },
+  backIconContainer: {
+    position: 'absolute',
+    left: 0,
+    paddingHorizontal: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 10,
+  },
+  backIcon: {
+    width: wp * 5 / 100,
+    height: wp * 5 / 100,
+    resizeMode: 'contain',
+  },
+  centerContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tabName: {
+    fontFamily: Fonts.Medium,
+    fontSize: ResponsiveFont(22),
+    color: Colors.white,
   },
 });

@@ -22,6 +22,7 @@ import {
 } from '../../../../../components/button';
 import { LanguageAction } from '../../../../../Redux/actions';
 import { connect } from 'react-redux';
+import AppWrapper from '../../../../../components/AppWrapper';
 
 const LanguageScreen = props => {
   const t = useTranslation();
@@ -35,70 +36,101 @@ const LanguageScreen = props => {
   };
 
   return (
-    <ImageBackground
-      source={Images.backgroundImage}
-      style={LanguageStyles.background}
-      resizeMode="cover">
-      <View style={LanguageStyles.topView}>
-        <TouchableOpacity
-          style={LanguageStyles.tabNameContainer1}
-          onPress={() => props.navigation.goBack()}>
-          <Image source={Images.back_Icon} style={[LanguageStyles.backIcon, {
-            transform: [
-              {
-                scaleX: I18nManager.isRTL ? -1 : 1
-              }]
-          }]} />
-        </TouchableOpacity>
-        <View style={LanguageStyles.tabNameContainer}>
-          <Text style={LanguageStyles.tabName}>{t('Language')}</Text>
+    <AppWrapper>
+      <ImageBackground
+        source={Images.backgroundImage}
+        style={LanguageStyles.background}
+        resizeMode="cover">
+
+        {/* <View style={LanguageStyles.topView}>
+          <TouchableOpacity
+            style={LanguageStyles.tabNameContainer1}
+            onPress={() => props.navigation.goBack()}>
+            <Image source={Images.back_Icon} style={[LanguageStyles.backIcon, {
+              transform: [
+                {
+                  scaleX: I18nManager.isRTL ? -1 : 1
+                }]
+            }]} />
+          </TouchableOpacity>
+          <View style={LanguageStyles.tabNameContainer}>
+            <Text style={LanguageStyles.tabName}>{t('Language')}</Text>
+          </View>
+        </View> */}
+
+        <View style={LanguageStyles.header}>
+          <View style={LanguageStyles.header5}>
+            <TouchableOpacity
+              style={LanguageStyles.backIconContainer}
+              onPress={() => {
+                props.navigation.goBack();
+              }}>
+              <Image
+                source={Images.back_Icon}
+                style={[
+                  LanguageStyles.backIcon,
+                  {
+                    transform: [
+                      {
+                        scaleX: I18nManager.isRTL ? -1 : 1
+                      }
+                    ]
+                  }
+                ]}
+              />
+            </TouchableOpacity>
+            <View style={LanguageStyles.centerContainer}>
+              <Text style={LanguageStyles.tabName}>{t('Language')}</Text>
+            </View>
+          </View>
         </View>
-      </View>
 
-      <View style={LanguageStyles.bottomView}>
-        <FloatingBackgroundCard>
-          <View style={LanguageStyles.textContainer}>
-            <Text style={LanguageStyles.heading}>
-              {t('ChoosePreferredLanguage')}
-            </Text>
-          </View>
-          <View style={LanguageStyles.bottomView}>
-            <LanguageSelectionButton
-              placeholder="English"
-              selectedValue={selectedLanguage === 'EN' ? 'English' : ''}
-              type="english"
-              isSelected={selectedLanguage === 'EN'}
-              onPress={() => setSelectedLanguage('EN')}
-            />
 
-            <LanguageSelectionButton
-              placeholder="Langue"
-              selectedValue={selectedLanguage === 'FN' ? 'Langue' : ''}
-              type="france"
-              isSelected={selectedLanguage === 'FN'}
-              onPress={() => setSelectedLanguage('FN')}
-            />
+        <View style={LanguageStyles.bottomView}>
+          <FloatingBackgroundCard>
+            <View style={LanguageStyles.textContainer}>
+              <Text style={LanguageStyles.heading}>
+                {t('ChoosePreferredLanguage')}
+              </Text>
+            </View>
+            <View style={LanguageStyles.bottomView}>
+              <LanguageSelectionButton
+                placeholder="English"
+                selectedValue={selectedLanguage === 'EN' ? 'English' : ''}
+                type="english"
+                isSelected={selectedLanguage === 'EN'}
+                onPress={() => setSelectedLanguage('EN')}
+              />
 
-            <LanguageSelectionButton
-              placeholder="لغة"
-              selectedValue={selectedLanguage === 'AR' ? 'لغة' : ''}
-              type="arabic"
-              isSelected={selectedLanguage === 'AR'}
-              onPress={() => setSelectedLanguage('AR')}
-            />
+              <LanguageSelectionButton
+                placeholder="Langue"
+                selectedValue={selectedLanguage === 'FN' ? 'Langue' : ''}
+                type="france"
+                isSelected={selectedLanguage === 'FN'}
+                onPress={() => setSelectedLanguage('FN')}
+              />
 
-            <CustomButton
-              title={t('ChangeLanguage')}
-              onPress={handleLanguage}
-              backgroundColor={Colors.blue}
-              textColor={Colors.white}
-              width="95%"
-              marginVertical="5%"
-            />
-          </View>
-        </FloatingBackgroundCard>
-      </View>
-    </ImageBackground>
+              <LanguageSelectionButton
+                placeholder="لغة"
+                selectedValue={selectedLanguage === 'AR' ? 'لغة' : ''}
+                type="arabic"
+                isSelected={selectedLanguage === 'AR'}
+                onPress={() => setSelectedLanguage('AR')}
+              />
+
+              <CustomButton
+                title={t('ChangeLanguage')}
+                onPress={handleLanguage}
+                backgroundColor={Colors.blue}
+                textColor={Colors.white}
+                width="95%"
+                marginVertical="5%"
+              />
+            </View>
+          </FloatingBackgroundCard>
+        </View>
+      </ImageBackground>
+    </AppWrapper>
   );
 };
 

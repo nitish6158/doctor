@@ -16,12 +16,6 @@ export const RatingStyles = StyleSheet.create({
     bottomView: {
         flex: 8.5,
     },
-    tabName: {
-        fontFamily: Fonts.Medium,
-        fontSize: ResponsiveFont(22),
-        lineHeight: ResponsiveFont(50),
-        color: Colors.white,
-    },
     tabNameContainer: {
         width: '65%',
         alignItems: 'center',
@@ -37,12 +31,6 @@ export const RatingStyles = StyleSheet.create({
         width: '35%',
         alignItems: 'center',
         alignItems: 'flex-start'
-    },
-    backIcon: {
-        resizeMode: 'contain',
-        width: wp * 5 / 100,
-        height: wp * 5 / 100,
-        marginLeft: '10%',
     },
     listItem: {
         flexDirection: 'row',
@@ -89,6 +77,34 @@ export const RatingStyles = StyleSheet.create({
         width: wp * 40 / 100,
         height: wp * 40 / 100,
         resizeMode: 'contain'
-    }
-    
+    },
+    header: {
+        flex: 1,
+    },
+    header5: {
+        position: 'relative',
+        justifyContent: 'center'
+    },
+    backIconContainer: {
+        position: 'absolute',
+        left: 0,
+        paddingHorizontal: 16,
+        justifyContent: 'center',
+        alignItems: 'center',
+        zIndex: 10,
+    },
+    backIcon: {
+        width: wp * 5 / 100,
+        height: wp * 5 / 100,
+        resizeMode: 'contain',
+    },
+    centerContainer: {
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    tabName: {
+        fontFamily: Fonts.Medium,
+        fontSize: ResponsiveFont(22),
+        color: Colors.white,
+    },
 });

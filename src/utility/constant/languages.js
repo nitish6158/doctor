@@ -305,7 +305,16 @@ export const Languages = {
     AR: 'أدخل الاسم الكامل',
     FN: 'Entrez le nom complet',
   },
-
+  AccessPermission: {
+    EN: 'Access Permission',
+    AR: 'إذن الوصول',
+    FN: 'Autorisation d’accès',
+  },
+  NoStaffRoleAssigned: {
+    EN: "You haven't added a role to your staff.",
+    AR: 'لم تقم بإضافة دور لموظفك.',
+    FN: "Vous n'avez pas attribué de rôle à votre personnel.",
+  },
   AccountNumber: {
     EN: 'International Bank Account No.',
     AR: 'رقم الحساب المصرفي الدولي',
@@ -1077,7 +1086,21 @@ export const Languages = {
     AR: 'تم تحديث الصلاحية',
     FN: 'Accès mis à jour',
   },
-
+  UpdateAccess: {
+    EN: 'Update Access',
+    AR: 'تحديث الوصول',
+    FN: 'Mettre à jour l’accès',
+  },
+  SaveAccess: {
+    EN: 'Save Access',
+    AR: 'حفظ الوصول',
+    FN: 'Enregistrer l’accès',
+  },
+  AddAccess: {
+    EN: 'Add Access',
+    AR: 'إضافة وصول',
+    FN: 'Ajouter un accès',
+  },
   LocationUpdated: {
     EN: 'Location Updated',
     AR: 'تم تحديث الموقع',

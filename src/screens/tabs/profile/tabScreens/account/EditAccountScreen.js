@@ -421,27 +421,35 @@ const EditAccountScreen = (props) => {
         resizeMode="cover"
       >
         <View style={AccountStyle.header}>
-          {/* <View style={{ flex: 2, }}>
-          </View> */}
+          {/* Wrapper to hold both elements without conflict */}
           <View style={AccountStyle.header5}>
+
+            {/* Absolutely positioned back button on the left */}
             <TouchableOpacity
               style={AccountStyle.backIconContainer}
               onPress={() => {
-                props.navigation.goBack()
+                props.navigation.goBack();
               }}>
               <Image
                 source={Images.back_Icon}
-                style={[AccountStyle.backIcon, {
-                  transform: [
-                    {
-                      scaleX: I18nManager.isRTL ? -1 : 1
-                    }]
-                }]}
+                style={[
+                  AccountStyle.backIcon,
+                  {
+                    transform: [
+                      {
+                        scaleX: I18nManager.isRTL ? -1 : 1
+                      }
+                    ]
+                  }
+                ]}
               />
             </TouchableOpacity>
-            <Text style={AccountStyle.tabName}>{t('MyProfile')}</Text>
-          </View>
 
+            {/* Centered title */}
+            <View style={AccountStyle.centerContainer}>
+              <Text style={AccountStyle.tabName}>{t('MyProfile')}</Text>
+            </View>
+          </View>
         </View>
 
 

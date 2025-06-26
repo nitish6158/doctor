@@ -31,6 +31,7 @@ import { connect } from 'react-redux';
 import { MobileNumberInput } from '../../../../../components/input';
 import { END_POINT } from '../../../../../Redux/config';
 import { getRequest } from '../../../../../Redux/config';
+import AppWrapper from '../../../../../components/AppWrapper';
 const AccessScreen = props => {
   const t = useTranslation();
   const [countryArr, setCountryArr] = useState([])
@@ -319,11 +320,13 @@ const AccessScreen = props => {
 
 
   return (
-    <ImageBackground
-      source={Images.backgroundImage}
-      style={AccessStyles.background}
-      resizeMode="cover">
-      <View style={AccessStyles.topView}>
+    <AppWrapper>
+      <ImageBackground
+        source={Images.backgroundImage}
+        style={AccessStyles.background}
+        resizeMode="cover">
+
+        {/* <View style={AccessStyles.topView}>
         <TouchableOpacity
           style={AccessStyles.tabNameContainer1}
           onPress={() => {
@@ -341,134 +344,159 @@ const AccessScreen = props => {
           }]} />
         </TouchableOpacity>
         <View style={AccessStyles.tabNameContainer}>
-          <Text style={AccessStyles.tabName}>Access</Text>
+          <Text style={AccessStyles.tabName}>{t('access')}</Text>
         </View>
-      </View>
+      </View> */}
 
-      <View style={AccessStyles.bottomView}>
-        <FloatingBackgroundCard>
-          {isEditing ? (
-            <View style={{ width: '95%', paddingVertical: '5%', }}>
-              <CustomTextInput
-                heading={'Full Name'}
-                placeholder={'Enter Full Name'}
-                value={fullName}
-                onChangeText={setFullName}
-                type="text"
-                width="100%"
+        <View style={AccessStyles.header}>
+          <View style={AccessStyles.header5}>
+            <TouchableOpacity
+              style={AccessStyles.backIconContainer}
+              onPress={() => {
+                props.navigation.goBack();
+              }}>
+              <Image
+                source={Images.back_Icon}
+                style={[
+                  AccessStyles.backIcon,
+                  {
+                    transform: [
+                      {
+                        scaleX: I18nManager.isRTL ? -1 : 1
+                      }
+                    ]
+                  }
+                ]}
               />
-              <CustomTextInput
-                heading={t('email')}
-                placeholder={t('enterEmail')}
-                value={email}
-                onChangeText={setEmail}
-                type="email"
-                width="100%"
-              />
-              <MobileNumberInput
-                heading={t('mobileNo')}
-                value={phone}
-                onChangePhone={setPhone}
-                selectedCode={selectedCode}
-                onChangeCode={setSelectedCode}
-                countries={countryArr}
-                // editable={false}
-                codeDisable={false}
-                dropdown={true}
-              />
-              {editingStaffId === 0 && (
+            </TouchableOpacity>
+            <View style={AccessStyles.centerContainer}>
+              <Text style={AccessStyles.tabName}>{t('access')}</Text>
+            </View>
+          </View>
+        </View>
+
+
+        <View style={AccessStyles.bottomView}>
+          <FloatingBackgroundCard>
+            {isEditing ? (
+              <View style={{ width: '95%', paddingVertical: '5%', }}>
                 <CustomTextInput
-                  heading={t('password')}
-                  placeholder={t('enterPassword')}
-                  value={password}
-                  onChangeText={setPassword}
-                  type="password"
+                  heading={t('FullName')}
+                  placeholder={t('EnterFullName')}
+                  value={fullName}
+                  onChangeText={setFullName}
+                  type="text"
                   width="100%"
                 />
-              )}
-              <View style={{ width: '95%' }}>
-                <Text style={AccessStyles.permissionHeading}>
-                  Access Permission
-                </Text>
+                <CustomTextInput
+                  heading={t('email')}
+                  placeholder={t('enterEmail')}
+                  value={email}
+                  onChangeText={setEmail}
+                  type="email"
+                  width="100%"
+                />
+                <MobileNumberInput
+                  heading={t('mobileNo')}
+                  value={phone}
+                  onChangePhone={setPhone}
+                  selectedCode={selectedCode}
+                  onChangeCode={setSelectedCode}
+                  countries={countryArr}
+                  // editable={false}
+                  codeDisable={false}
+                  dropdown={true}
+                />
+                {editingStaffId === 0 && (
+                  <CustomTextInput
+                    heading={t('password')}
+                    placeholder={t('enterPassword')}
+                    value={password}
+                    onChangeText={setPassword}
+                    type="password"
+                    width="100%"
+                  />
+                )}
+                <View style={{ width: '95%' }}>
+                  <Text style={AccessStyles.permissionHeading}>{t('AccessPermission')}</Text>
+                </View>
+                <FlatList
+                  data={permissionKeys}
+                  keyExtractor={(item) => item}
+                  contentContainerStyle={{ paddingBottom: WindowHeight * 60 / 100, }}
+                  showsVerticalScrollIndicator={false}
+                  renderItem={({ item }) => (
+                    <View style={AccessStyles.permissionItem}>
+                      <Text style={AccessStyles.permissionLabel}>
+                        {/* {item.charAt(0).toUpperCase() + item.slice(1)} */}
+                        {permissionLabels(item).charAt(0).toUpperCase() + permissionLabels(item).slice(1)}
+                      </Text>
+                      <Switch
+                        value={staffData[item]}
+                        onValueChange={(newValue) => togglePermission(item, newValue)}
+                        trackColor={{ false: Colors.grey, true: Colors.blue }}
+                        thumbColor={staffData[item] ? Colors.white : Colors.light_gray}
+                      />
+                    </View>
+                  )}
+                />
+
+
               </View>
-              <FlatList
-                data={permissionKeys}
-                keyExtractor={(item) => item}
-                contentContainerStyle={{ paddingBottom: WindowHeight * 60 / 100, }}
-                showsVerticalScrollIndicator={false}
-                renderItem={({ item }) => (
-                  <View style={AccessStyles.permissionItem}>
-                    <Text style={AccessStyles.permissionLabel}>
-                      {/* {item.charAt(0).toUpperCase() + item.slice(1)} */}
-                      {permissionLabels(item).charAt(0).toUpperCase() + permissionLabels(item).slice(1)}
-                    </Text>
-                    <Switch
-                      value={staffData[item]}
-                      onValueChange={(newValue) => togglePermission(item, newValue)}
-                      trackColor={{ false: Colors.grey, true: Colors.blue }}
-                      thumbColor={staffData[item] ? Colors.white : Colors.light_gray}
+            ) : (
+              <>
+                {props.getStaffData?.length > 0 ? (
+                  <FlatList
+                    data={props?.getStaffData}
+                    keyExtractor={item => item.id.toString()}
+                    renderItem={renderUsers}
+                    contentContainerStyle={{
+                      paddingBottom: 80,
+                      marginTop: '5%',
+                    }}
+                  />
+                ) : (
+                  <View style={AccessStyles.NoAccessContainer}>
+                    <Image
+                      source={Images.access_Icon}
+                      style={AccessStyles.accessIcon}
                     />
+                    <Text style={AccessStyles.NoAddedAccess}>{t('NoStaffRoleAssigned')}</Text>
                   </View>
                 )}
+              </>
+            )}
+            <View style={AccessStyles.buttonContainer}>
+              <CustomButton
+                title={isEditing ? (editingStaffId ? t('UpdateAccess') : t('SaveAccess')) : t('AddAccess')}
+                onPress={() => {
+                  if (isEditing) {
+                    handleRole();
+                  } else {
+                    setIsEditing(true);
+                  }
+                }}
+                backgroundColor={Colors.blue}
+                textColor={Colors.white}
+                width="95%"
               />
-
-
             </View>
-          ) : (
-            <>
-              {props.getStaffData?.length > 0 ? (
-                <FlatList
-                  data={props?.getStaffData}
-                  keyExtractor={item => item.id.toString()}
-                  renderItem={renderUsers}
-                  contentContainerStyle={{
-                    paddingBottom: 80,
-                    marginTop: '5%',
-                  }}
-                />
-              ) : (
-                <View style={AccessStyles.NoAccessContainer}>
-                  <Image
-                    source={Images.access_Icon}
-                    style={AccessStyles.accessIcon}
-                  />
-                  <Text style={AccessStyles.NoAddedAccess}>
-                    You haven't added a role to your employee
-                  </Text>
-                </View>
-              )}
-            </>
-          )}
-          <View style={AccessStyles.buttonContainer}>
-            <CustomButton
-              title={isEditing ? (editingStaffId ? 'Update Access' : 'Save Access') : 'Add Access'}
-              onPress={() => {
-                if (isEditing) {
-                  handleRole();
-                } else {
-                  setIsEditing(true);
-                }
-              }}
-              backgroundColor={Colors.blue}
-              textColor={Colors.white}
-              width="95%"
-            />
-          </View>
 
-        </FloatingBackgroundCard>
-      </View>
-      <AvailabilityModal
-        heading={modalMassage}
-        isModalOpen={isAccessModalVisible}
-        onClose={() => {
-          setIsAccessModalVisible(false)
-        }}
-        type={'accessAdded'}
-      />
-      <Loader
-        visible={props.loading}
-      />
-    </ImageBackground>
+          </FloatingBackgroundCard>
+        </View>
+        <AvailabilityModal
+          heading={modalMassage}
+          isModalOpen={isAccessModalVisible}
+          onClose={() => {
+            setIsAccessModalVisible(false)
+          }}
+          type={'accessAdded'}
+        />
+        <Loader
+          visible={props.loading}
+        />
+      </ImageBackground>
+    </AppWrapper>
   );
 };
 

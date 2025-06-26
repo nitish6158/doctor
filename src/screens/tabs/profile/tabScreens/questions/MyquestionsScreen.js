@@ -35,6 +35,7 @@ import {
   ClearStatusQuestion
 } from '../../../../../Redux/actions';
 import { connect } from 'react-redux';
+import AppWrapper from '../../../../../components/AppWrapper';
 
 const sampleQuestions = [
   {
@@ -207,11 +208,11 @@ const MyquestionsScreen = props => {
 
   const updateUserData = useCallback(async () => {
 
- const req = {
-                    doctorId: props?.userId,
-                    doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
-                }
-                await props.UpdateUserInfo(req);
+    const req = {
+      doctorId: props?.userId,
+      doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+    }
+    await props.UpdateUserInfo(req);
 
   }, [props.userId, props.UpdateUserInfo]);
 
@@ -234,104 +235,134 @@ const MyquestionsScreen = props => {
   }, [props?.addQuestionerResponseCode]);
 
   return (
-    <ImageBackground
-      source={Images.backgroundImage}
-      style={MyquestionsStyles.background}
-      resizeMode="cover">
-      <View style={MyquestionsStyles.topView}>
-        <TouchableOpacity
-          style={MyquestionsStyles.tabNameContainer1}
-          onPress={() => props.navigation.goBack()}>
-          <Image source={Images.back_Icon} style={[MyquestionsStyles.backIcon, {
-            transform: [
-              {
-                scaleX: I18nManager.isRTL ? -1 : 1
-              }]
-          }]} />
-        </TouchableOpacity>
-        <View style={MyquestionsStyles.tabNameContainer}>
-          <Text style={MyquestionsStyles.tabName}>{t('MyQuestions')}</Text>
-        </View>
-      </View>
+    <AppWrapper>
+      <ImageBackground
+        source={Images.backgroundImage}
+        style={MyquestionsStyles.background}
+        resizeMode="cover">
 
-      <View style={MyquestionsStyles.bottomView}>
-        <FloatingBackgroundCard>
-          {
-            props.userData?.isQuestionAdded == 0
-              || props?.userData?.doctorPreAppointment?.questionList?.length == 0
-              ?
-              <Image
-                source={Images.nodatafound}
-                style={MyquestionsStyles.matchingIcon}
-              />
-              :
-              <View style={MyquestionsStyles.cardWrapper}>
-                <Text style={MyquestionsStyles.sectionTitle}>
-                  {t('MyQuestions')}({props?.userData?.doctorPreAppointment?.questionList?.length}/4)
-                </Text>
-                <FlatList
-                  data={props?.userData?.doctorPreAppointment?.questionList}
-                  keyExtractor={item => item.id}
-                  renderItem={renderQuestionItem}
-                  showsVerticalScrollIndicator={false}
-                  contentContainerStyle={{ paddingBottom: (wp * 40) / 100, }}
-                />
-              </View>
-          }
-          {(props?.userData?.doctorPreAppointment?.questionList?.length < 4 || props?.userData?.isQuestionAdded == 0)
-            &&
+        {/* <View style={MyquestionsStyles.topView}>
+          <TouchableOpacity
+            style={MyquestionsStyles.tabNameContainer1}
+            onPress={() => props.navigation.goBack()}>
+            <Image source={Images.back_Icon} style={[MyquestionsStyles.backIcon, {
+              transform: [
+                {
+                  scaleX: I18nManager.isRTL ? -1 : 1
+                }]
+            }]} />
+          </TouchableOpacity>
+          <View style={MyquestionsStyles.tabNameContainer}>
+            <Text style={MyquestionsStyles.tabName}>{t('MyQuestions')}</Text>
+          </View>
+        </View> */}
+
+        <View style={MyquestionsStyles.header}>
+          <View style={MyquestionsStyles.header5}>
             <TouchableOpacity
-              style={MyquestionsStyles.addButton}
+              style={MyquestionsStyles.backIconContainer}
               onPress={() => {
-                setIsEditMode(false);
-                setEditingQuestionId(null);
-                setIsModalOpen(true);
-                setQuestion('');
-                setOptions(['', '']);
+                props.navigation.goBack();
               }}>
-              <Text style={MyquestionsStyles.addButtonText}>
-                {t('AddNewQuestion')}
-              </Text>
+              <Image
+                source={Images.back_Icon}
+                style={[
+                  MyquestionsStyles.backIcon,
+                  {
+                    transform: [
+                      {
+                        scaleX: I18nManager.isRTL ? -1 : 1
+                      }
+                    ]
+                  }
+                ]}
+              />
             </TouchableOpacity>
+            <View style={MyquestionsStyles.centerContainer}>
+              <Text style={MyquestionsStyles.tabName}>{t('MyQuestions')}</Text>
+            </View>
+          </View>
+        </View>
+
+        <View style={MyquestionsStyles.bottomView}>
+          <FloatingBackgroundCard>
+            {
+              props.userData?.isQuestionAdded == 0
+                || props?.userData?.doctorPreAppointment?.questionList?.length == 0
+                ?
+                <Image
+                  source={Images.nodatafound}
+                  style={MyquestionsStyles.matchingIcon}
+                />
+                :
+                <View style={MyquestionsStyles.cardWrapper}>
+                  <Text style={MyquestionsStyles.sectionTitle}>
+                    {t('MyQuestions')}({props?.userData?.doctorPreAppointment?.questionList?.length}/4)
+                  </Text>
+                  <FlatList
+                    data={props?.userData?.doctorPreAppointment?.questionList}
+                    keyExtractor={item => item.id}
+                    renderItem={renderQuestionItem}
+                    showsVerticalScrollIndicator={false}
+                    contentContainerStyle={{ paddingBottom: (wp * 40) / 100, }}
+                  />
+                </View>
+            }
+            {(props?.userData?.doctorPreAppointment?.questionList?.length < 4 || props?.userData?.isQuestionAdded == 0)
+              &&
+              <TouchableOpacity
+                style={MyquestionsStyles.addButton}
+                onPress={() => {
+                  setIsEditMode(false);
+                  setEditingQuestionId(null);
+                  setIsModalOpen(true);
+                  setQuestion('');
+                  setOptions(['', '']);
+                }}>
+                <Text style={MyquestionsStyles.addButtonText}>
+                  {t('AddNewQuestion')}
+                </Text>
+              </TouchableOpacity>
+            }
+          </FloatingBackgroundCard>
+        </View>
+
+        <AddQuestionModal
+          visible={isModalOpen}
+          onClose={() => {
+            setIsModalOpen(false)
+            setIsEditMode(false);
+            setEditingQuestionId(null);
+            setQuestion('');
+            setOptions(['', '']);
+          }}
+          question={question}
+          setQuestion={setQuestion}
+          options={options}
+          setOptions={setOptions}
+          onAddQuestion={handleAddNewQuestion}
+          loading={props.loading}
+          isEditMode={isEditMode}
+        />
+        <AvailabilityModal
+          heading={
+            modalType === "questionerUpdated"
+              ? t('QuestionUpdated')
+              : modalType === "questionerDelete"
+                ? t('QuestionDeleted')
+                : t('QuestionAdded')
           }
-        </FloatingBackgroundCard>
-      </View>
+          isModalOpen={isSuccessModalVisible}
+          onClose={() => setIsSuccessModalVisible(false)}
+          type={modalType}
+        />
 
-      <AddQuestionModal
-        visible={isModalOpen}
-        onClose={() =>{ 
-          setIsModalOpen(false)
-          setIsEditMode(false);
-          setEditingQuestionId(null);
-          setQuestion('');
-          setOptions(['', '']);
-        }}
-        question={question}
-        setQuestion={setQuestion}
-        options={options}
-        setOptions={setOptions}
-        onAddQuestion={handleAddNewQuestion}
-        loading={props.loading}
-        isEditMode={isEditMode}
-      />
-      <AvailabilityModal
-        heading={
-          modalType === "questionerUpdated"
-            ? t('QuestionUpdated')
-            : modalType === "questionerDelete"
-              ? t('QuestionDeleted')
-              : t('QuestionAdded')
-        }
-        isModalOpen={isSuccessModalVisible}
-        onClose={() => setIsSuccessModalVisible(false)}
-        type={modalType}
-      />
+        <Loader
+          visible={props.loading}
+        />
 
-      <Loader
-        visible={props.loading}
-      />
-
-    </ImageBackground>
+      </ImageBackground>
+    </AppWrapper>
   );
 };
 

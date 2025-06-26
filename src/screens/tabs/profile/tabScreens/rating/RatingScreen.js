@@ -22,6 +22,7 @@ import { useTranslation } from '../../../../../components/customhooks';
 import { GetAllRatingAction } from '../../../../../Redux/actions';
 import { connect } from 'react-redux';
 import { Loader } from '../../../../../components/modal';
+import AppWrapper from '../../../../../components/AppWrapper';
 
 const RatingScreen = props => {
   const t = useTranslation();
@@ -90,7 +91,7 @@ const RatingScreen = props => {
       filterByFieldName: "",
       clinicId: 0,
       doctorId: props.userId,
-      laguageType:props?.appLanguage?.toLowerCase()
+      laguageType: props?.appLanguage?.toLowerCase()
     };
     await props.GetAllRatingAction(reqParam);
   };
@@ -100,11 +101,12 @@ const RatingScreen = props => {
   }, []);
 
   return (
-    <ImageBackground
-      source={Images.backgroundImage}
-      style={RatingStyles.background}
-      resizeMode="cover">
-      <View style={RatingStyles.topView}>
+    <AppWrapper>
+      <ImageBackground
+        source={Images.backgroundImage}
+        style={RatingStyles.background}
+        resizeMode="cover">
+        {/* <View style={RatingStyles.topView}>
         <TouchableOpacity
           style={RatingStyles.tabNameContainer1}
           onPress={() => props.navigation.goBack()}>
@@ -118,35 +120,62 @@ const RatingScreen = props => {
         <View style={RatingStyles.tabNameContainer}>
           <Text style={RatingStyles.tabName}>{t('MyRating')}</Text>
         </View>
-      </View>
+      </View> */}
+        <View style={RatingStyles.header}>
+          <View style={RatingStyles.header5}>
+            <TouchableOpacity
+              style={RatingStyles.backIconContainer}
+              onPress={() => {
+                props.navigation.goBack();
+              }}>
+              <Image
+                source={Images.back_Icon}
+                style={[
+                  RatingStyles.backIcon,
+                  {
+                    transform: [
+                      {
+                        scaleX: I18nManager.isRTL ? -1 : 1
+                      }
+                    ]
+                  }
+                ]}
+              />
+            </TouchableOpacity>
+            <View style={RatingStyles.centerContainer}>
+              <Text style={RatingStyles.tabName}>{t('MyRating')}</Text>
+            </View>
+          </View>
+        </View>
 
-      <View style={RatingStyles.bottomView}>
-        <FloatingBackgroundCard>
-          {props?.loading ? (
-            <Loader visible={props.loading} />
-          ) : (
-            <>
-              {props?.getRatingData?.length > 0 ? (
-                <FlatList
-                  data={props?.getRatingData}
-                  renderItem={renderRatingItem}
-                  keyExtractor={item => item.id}
-                  contentContainerStyle={RatingStyles.listContainer}
-                  showsVerticalScrollIndicator={false}
-                />
-              ) : (
-                <View style={RatingStyles.NoDataFoundContainer}>
-                  <Image
-                    source={Images.nodatafound}
-                    style={RatingStyles.NoDataFound}
+        <View style={RatingStyles.bottomView}>
+          <FloatingBackgroundCard>
+            {props?.loading ? (
+              <Loader visible={props.loading} />
+            ) : (
+              <>
+                {props?.getRatingData?.length > 0 ? (
+                  <FlatList
+                    data={props?.getRatingData}
+                    renderItem={renderRatingItem}
+                    keyExtractor={item => item.id}
+                    contentContainerStyle={RatingStyles.listContainer}
+                    showsVerticalScrollIndicator={false}
                   />
-                </View>
-              )}
-            </>
-          )}
-        </FloatingBackgroundCard>
-      </View>
-    </ImageBackground>
+                ) : (
+                  <View style={RatingStyles.NoDataFoundContainer}>
+                    <Image
+                      source={Images.nodatafound}
+                      style={RatingStyles.NoDataFound}
+                    />
+                  </View>
+                )}
+              </>
+            )}
+          </FloatingBackgroundCard>
+        </View>
+      </ImageBackground>
+    </AppWrapper>
   );
 };
 
@@ -157,7 +186,7 @@ const mapStateToProps = state => ({
   getRatingResponseCode: state.getAllRatingReducer.getRatingResponseCode,
   userData: state.authReducer.userData,
   userId: state.authReducer.userId,
-      appLanguage: state.authReducer.appLanguage,
+  appLanguage: state.authReducer.appLanguage,
 
 });
 

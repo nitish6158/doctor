@@ -22,6 +22,7 @@ import { ChangePassowordAction, ClearStatusChangePassword } from '../../../../..
 import { ToastMsg } from '../../../../../components/Toast';
 import { connect } from 'react-redux';
 import { SuccessModal } from '../../../../../components/modal';
+import AppWrapper from '../../../../../components/AppWrapper';
 
 const ChangePasswordScreen = (props) => {
     const t = useTranslation();
@@ -90,12 +91,13 @@ const ChangePasswordScreen = (props) => {
     }, [props.changePasswordResponseCode]);
 
     return (
-        <ImageBackground
-            source={Images.backgroundImage}
-            style={ChangePasswordStyles.background}
-            resizeMode="cover"
-        >
-            <View style={ChangePasswordStyles.topView}>
+        <AppWrapper>
+            <ImageBackground
+                source={Images.backgroundImage}
+                style={ChangePasswordStyles.background}
+                resizeMode="cover"
+            >
+                {/* <View style={ChangePasswordStyles.topView}>
                 <TouchableOpacity
                     style={ChangePasswordStyles.tabNameContainer1}
                     onPress={() => props.navigation.goBack()}
@@ -110,74 +112,102 @@ const ChangePasswordScreen = (props) => {
                 <View style={ChangePasswordStyles.tabNameContainer}>
                     <Text style={ChangePasswordStyles.tabName}>{t('ChangePassword')}</Text>
                 </View>
-            </View>
+            </View> */}
 
-            <View style={ChangePasswordStyles.bottomView}>
-                <FloatingBackgroundCard>
-                    <View style={{ width: '100%' }}>
-                        <View style={ChangePasswordStyles.innerContent}>
+                <View style={ChangePasswordStyles.header}>
+                    <View style={ChangePasswordStyles.header5}>
+                        <TouchableOpacity
+                            style={ChangePasswordStyles.backIconContainer}
+                            onPress={() => {
+                                props.navigation.goBack();
+                            }}>
                             <Image
-                                source={Images.changePasswordIcon}
-                                style={ChangePasswordStyles.lockImage}
+                                source={Images.back_Icon}
+                                style={[
+                                    ChangePasswordStyles.backIcon,
+                                    {
+                                        transform: [
+                                            {
+                                                scaleX: I18nManager.isRTL ? -1 : 1
+                                            }
+                                        ]
+                                    }
+                                ]}
                             />
-                            <Text style={ChangePasswordStyles.changePasswordText}>{t('ChangePassword')}</Text>
-
-                            <View style={ChangePasswordStyles.inputWrapper}>
-                                <CustomTextInput
-                                    heading={t('CurrentPassword')}
-                                    placeholder={t('EnterCurrentPassword')}
-                                    value={currentPassword}
-                                    onChangeText={setCurrentPassword}
-                                    type="password"
-                                    width="100%"
-                                />
-                            </View>
-
-                            <View style={ChangePasswordStyles.inputWrapper}>
-                                <CustomTextInput
-                                    heading={t('NewPassword')}
-                                    placeholder={t('EnterNewPassword')}
-                                    value={newPassword}
-                                    onChangeText={setNewPassword}
-                                    type="password"
-                                    width="100%"
-                                />
-                            </View>
-
-                            <View style={ChangePasswordStyles.inputWrapper}>
-                                <CustomTextInput
-                                    heading={t('ConfirmNewPassword')}
-                                    placeholder={t('EnterNewPassword')}
-                                    value={confirmPassword}
-                                    onChangeText={setConfirmPassword}
-                                    type="password"
-                                    width="100%"
-                                />
-                            </View>
-
-                            <CustomButton
-                                title={t('ChangePassword')}
-                                onPress={() => { handleChangePassword() }}
-                                backgroundColor={Colors.blue}
-                                textColor={Colors.white}
-                                width="100%"
-                                marginVertical="5%"
-                            />
-
-                            <SuccessModal
-                                heading={t('ChangePassword')}
-                                subHeading={t('PasswordChangedSuccessfully')}
-                                isModalOpen={isModal}
-                                onClose={() => {
-                                    setIsmodal(false)
-                                }}
-                            />
-
+                        </TouchableOpacity>
+                        <View style={ChangePasswordStyles.centerContainer}>
+                            <Text style={ChangePasswordStyles.tabName}>{t('ChangePassword')}</Text>
                         </View>
                     </View>
-                </FloatingBackgroundCard>
-            </View>
-        </ImageBackground>
+                </View>
+
+                <View style={ChangePasswordStyles.bottomView}>
+                    <FloatingBackgroundCard>
+                        <View style={{ width: '100%' }}>
+                            <View style={ChangePasswordStyles.innerContent}>
+                                <Image
+                                    source={Images.changePasswordIcon}
+                                    style={ChangePasswordStyles.lockImage}
+                                />
+                                <Text style={ChangePasswordStyles.changePasswordText}>{t('ChangePassword')}</Text>
+
+                                <View style={ChangePasswordStyles.inputWrapper}>
+                                    <CustomTextInput
+                                        heading={t('CurrentPassword')}
+                                        placeholder={t('EnterCurrentPassword')}
+                                        value={currentPassword}
+                                        onChangeText={setCurrentPassword}
+                                        type="password"
+                                        width="100%"
+                                    />
+                                </View>
+
+                                <View style={ChangePasswordStyles.inputWrapper}>
+                                    <CustomTextInput
+                                        heading={t('NewPassword')}
+                                        placeholder={t('EnterNewPassword')}
+                                        value={newPassword}
+                                        onChangeText={setNewPassword}
+                                        type="password"
+                                        width="100%"
+                                    />
+                                </View>
+
+                                <View style={ChangePasswordStyles.inputWrapper}>
+                                    <CustomTextInput
+                                        heading={t('ConfirmNewPassword')}
+                                        placeholder={t('EnterNewPassword')}
+                                        value={confirmPassword}
+                                        onChangeText={setConfirmPassword}
+                                        type="password"
+                                        width="100%"
+                                    />
+                                </View>
+
+                                <CustomButton
+                                    title={t('ChangePassword')}
+                                    onPress={() => { handleChangePassword() }}
+                                    backgroundColor={Colors.blue}
+                                    textColor={Colors.white}
+                                    width="100%"
+                                    marginVertical="5%"
+                                />
+
+                                <SuccessModal
+                                    heading={t('ChangePassword')}
+                                    subHeading={t('PasswordChangedSuccessfully')}
+                                    isModalOpen={isModal}
+                                    onClose={() => {
+                                        setIsmodal(false)
+                                    }}
+                                />
+
+                            </View>
+                        </View>
+                    </FloatingBackgroundCard>
+                </View>
+            </ImageBackground>
+        </AppWrapper>
     );
 };
 

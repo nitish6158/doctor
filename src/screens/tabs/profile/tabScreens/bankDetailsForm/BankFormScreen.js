@@ -54,6 +54,7 @@ import { connect } from 'react-redux';
 import { END_POINT } from '../../../../../Redux/config';
 import { getRequest } from '../../../../../Redux/config';
 import { CustomDropdown } from '../../../../../components/dropdown';
+import AppWrapper from '../../../../../components/AppWrapper';
 const NexttextStyle = {
     fontSize: ResponsiveFont(18),
     lineHeight: ResponsiveFont(49),
@@ -197,11 +198,11 @@ const BankFormScreen = (props) => {
 
     const handleSuccessCase = async () => {
 
-          const req = {
-                    doctorId: props?.userId,
-                    doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
-                }
-                await props.UpdateUserInfo(req);
+        const req = {
+            doctorId: props?.userId,
+            doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+        }
+        await props.UpdateUserInfo(req);
 
         props.navigation.navigate('DrawerNavigator');
     }
@@ -236,186 +237,214 @@ const BankFormScreen = (props) => {
 
 
     return (
-        <ImageBackground
-            source={Images.backgroundImage}
-            style={LoginStyles.background}
-            resizeMode="cover"
-        >
-            {/* <View style={BankFormStyles.topView}>
+        <AppWrapper>
+            <ImageBackground
+                source={Images.backgroundImage}
+                style={LoginStyles.background}
+                resizeMode="cover"
+            >
+                {/* <View style={BankFormStyles.topView}>
                 <Text style={BankFormStyles.tabName}>{t('AddBankDetails')}</Text>
             </View> */}
 
-            <View style={BankFormStyles.topView}>
-                <TouchableOpacity
-                    style={BankFormStyles.tabNameContainer1}
-                    onPress={() => props.navigation.goBack()}
-                >
-                    <Image
-                        source={Images.back_Icon}
-                        style={[BankFormStyles.backIcon, {
-                            transform: [
-                                {
-                                    scaleX: I18nManager.isRTL ? -1 : 1
-                                }]
-                        }]}
-                    />
-                </TouchableOpacity>
-                <View style={BankFormStyles.tabNameContainer}>
-                    <Text style={BankFormStyles.tabName}>{t('AddBankDetails')}</Text>
-                </View>
-            </View>
-
-            <FloatingBackgroundCard customStyles={BankFormStyles.bottomView} >
-                <KeyboardAvoidingView
-                    style={[LoginStyles.container, {
-                        width: '100%'
-                    }]}
-                    behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                >
-                    <ScrollView
-                        keyboardShouldPersistTaps="handled"
-                        contentContainerStyle={LoginStyles.scrollContainer}
-                        showsVerticalScrollIndicator={false}
+                {/* <View style={BankFormStyles.topView}>
+                    <TouchableOpacity
+                        style={BankFormStyles.tabNameContainer1}
+                        onPress={() => props.navigation.goBack()}
                     >
-                        <View style={SignupStyles.bottomView}>
-                            <CustomTextInput
-                                heading={t('FullName')}
-                                placeholder={t('EnterFullName')}
-                                value={fullName}
-                                onChangeText={setFullName}
-                                type="text"
-                                width='100%'
-                                borderColor={Colors.borderColor2}
-                            // editable={false}
-                            />
-                            <CustomTextInput
-                                heading={t('AccountNumber')}
-                                placeholder={t('EnterAccountNumber')}
-                                value={bankAccountNumber}
-                                onChangeText={setBankAccountNumber}
-                                type="phone"
-                                width='100%'
-                            // editable={false}
-                            />
-                            <CustomTextInput
-                                heading={t('BankName')}
-                                placeholder={t('EnterBankName')}
-                                value={bankName}
-                                onChangeText={setBankName}
-                                type="text"
-                                width='100%'
-                            // editable={false}
-                            />
+                        <Image
+                            source={Images.back_Icon}
+                            style={[BankFormStyles.backIcon, {
+                                transform: [
+                                    {
+                                        scaleX: I18nManager.isRTL ? -1 : 1
+                                    }]
+                            }]}
+                        />
+                    </TouchableOpacity>
+                    <View style={BankFormStyles.tabNameContainer}>
+                        <Text style={BankFormStyles.tabName}>{t('AddBankDetails')}</Text>
+                    </View>
+                </View> */}
 
-                            <CustomTextInput
-                                heading={t('AccountType')}
-                                placeholder={t('EnterAccountType')}
-                                value={bankAccountType}
-                                onChangeText={setBankAccountType}
-                                type="text"
-                                width='100%'
-                            // editable={false}
+                <View style={BankFormStyles.header}>
+                    <View style={BankFormStyles.header5}>
+                        <TouchableOpacity
+                            style={BankFormStyles.backIconContainer}
+                            onPress={() => {
+                                props.navigation.goBack();
+                            }}>
+                            <Image
+                                source={Images.back_Icon}
+                                style={[
+                                    BankFormStyles.backIcon,
+                                    {
+                                        transform: [
+                                            {
+                                                scaleX: I18nManager.isRTL ? -1 : 1
+                                            }
+                                        ]
+                                    }
+                                ]}
                             />
+                        </TouchableOpacity>
+                        <View style={BankFormStyles.centerContainer}>
+                            <Text style={BankFormStyles.tabName}>{t('AddBankDetails')}</Text>
+                        </View>
+                    </View>
+                </View>
 
-                            {showNationalId && <CustomTextInput
-                                heading={t('NationalID')}
-                                placeholder={t('EnterNationalIDNumber')}
-                                value={nationalId}
-                                onChangeText={setNationalId}
-                                type="phone"
-                                width='100%'
-                            // editable={false}
-                            />}
-                            <AddressInput
-                                heading={t('Address')}
-                                placeholder={t('EnterAddress')}
-                                value={address}
-                                onChangeText={setAddress}
-                                width='100%'
-                                // editable={false}
-                                editIcon={false}
-                            />
-
-                            <CustomTextInput
-                                heading={t('email')}
-                                placeholder={t('enterEmail')}
-                                value={email}
-                                onChangeText={setEmail}
-                                type="email"
-                                width='100%'
-                            // editable={false}
-                            />
-                            <CustomDropdown
-                                heading={t('SelectCountry')}
-                                placeholder={t('Select')}
-                                selectedValue={country}
-                                onValueChange={setCountry}
-                                options={countryArr}
-                                width='100%'
-                                type="country"
-                                required={true}
-                            />
-                            <MobileNumberInput
-                                heading={t('mobileNo')}
-                                value={phone}
-                                onChangePhone={setPhone}
-                                selectedCode={selectedCode}
-                                onChangeCode={setSelectedCode}
-                                countries={countryArr}
-                                // editable={false}
-                                codeDisable={false}
-                                dropdown={true}
-                            />
-                            <CustomTextInput
-                                heading={t('BranchName')}
-                                placeholder={t('EnterBranchName')}
-                                value={branchName}
-                                onChangeText={setBranchName}
-                                type="text"
-                                width='100%'
-                            // editable={false}
-                            />
-                            {showBankCode && <CustomTextInput
-                                heading={t('BankCode')}
-                                placeholder={t('EnterBankCode')}
-                                value={bankCode}
-                                onChangeText={setBankCode}
-                                type="phone"
-                                width='100%'
-                            // editable={false}
-                            />}
-                            {showIban && (
+                <FloatingBackgroundCard customStyles={BankFormStyles.bottomView} >
+                    <KeyboardAvoidingView
+                        style={[LoginStyles.container, {
+                            width: '100%'
+                        }]}
+                        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                    >
+                        <ScrollView
+                            keyboardShouldPersistTaps="handled"
+                            contentContainerStyle={LoginStyles.scrollContainer}
+                            showsVerticalScrollIndicator={false}
+                        >
+                            <View style={SignupStyles.bottomView}>
                                 <CustomTextInput
-                                    heading={t('IBAN')}
-                                    placeholder={t('EnterIBAN')}
-                                    value={iban}
-                                    onChangeText={setIban}
+                                    heading={t('FullName')}
+                                    placeholder={t('EnterFullName')}
+                                    value={fullName}
+                                    onChangeText={setFullName}
+                                    type="text"
+                                    width='100%'
+                                    borderColor={Colors.borderColor2}
+                                // editable={false}
+                                />
+                                <CustomTextInput
+                                    heading={t('AccountNumber')}
+                                    placeholder={t('EnterAccountNumber')}
+                                    value={bankAccountNumber}
+                                    onChangeText={setBankAccountNumber}
+                                    type="phone"
+                                    width='100%'
+                                // editable={false}
+                                />
+                                <CustomTextInput
+                                    heading={t('BankName')}
+                                    placeholder={t('EnterBankName')}
+                                    value={bankName}
+                                    onChangeText={setBankName}
                                     type="text"
                                     width='100%'
                                 // editable={false}
                                 />
-                            )}
 
-                            {showSirenNo && (
                                 <CustomTextInput
-                                    heading={t('SirenNo')}
-                                    placeholder={t('EnterSirenNo')}
-                                    value={sirenNo}
-                                    onChangeText={setSirenNo}
+                                    heading={t('AccountType')}
+                                    placeholder={t('EnterAccountType')}
+                                    value={bankAccountType}
+                                    onChangeText={setBankAccountType}
                                     type="text"
                                     width='100%'
                                 // editable={false}
                                 />
-                            )}
-                            <CustomButton
-                                title={t('FinishSetup')}
-                                onPress={handleVerifyDetails}
-                                backgroundColor={Colors.blue}
-                                textColor={Colors.white}
-                                textStyle={NexttextStyle}
-                                width='100%'
-                            />
-                            {/* <CustomButton
+
+                                {showNationalId && <CustomTextInput
+                                    heading={t('NationalID')}
+                                    placeholder={t('EnterNationalIDNumber')}
+                                    value={nationalId}
+                                    onChangeText={setNationalId}
+                                    type="phone"
+                                    width='100%'
+                                // editable={false}
+                                />}
+                                <AddressInput
+                                    heading={t('Address')}
+                                    placeholder={t('EnterAddress')}
+                                    value={address}
+                                    onChangeText={setAddress}
+                                    width='100%'
+                                    // editable={false}
+                                    editIcon={false}
+                                />
+
+                                <CustomTextInput
+                                    heading={t('email')}
+                                    placeholder={t('enterEmail')}
+                                    value={email}
+                                    onChangeText={setEmail}
+                                    type="email"
+                                    width='100%'
+                                // editable={false}
+                                />
+                                <CustomDropdown
+                                    heading={t('SelectCountry')}
+                                    placeholder={t('Select')}
+                                    selectedValue={country}
+                                    onValueChange={setCountry}
+                                    options={countryArr}
+                                    width='100%'
+                                    type="country"
+                                    required={true}
+                                />
+                                <MobileNumberInput
+                                    heading={t('mobileNo')}
+                                    value={phone}
+                                    onChangePhone={setPhone}
+                                    selectedCode={selectedCode}
+                                    onChangeCode={setSelectedCode}
+                                    countries={countryArr}
+                                    // editable={false}
+                                    codeDisable={false}
+                                    dropdown={true}
+                                />
+                                <CustomTextInput
+                                    heading={t('BranchName')}
+                                    placeholder={t('EnterBranchName')}
+                                    value={branchName}
+                                    onChangeText={setBranchName}
+                                    type="text"
+                                    width='100%'
+                                // editable={false}
+                                />
+                                {showBankCode && <CustomTextInput
+                                    heading={t('BankCode')}
+                                    placeholder={t('EnterBankCode')}
+                                    value={bankCode}
+                                    onChangeText={setBankCode}
+                                    type="phone"
+                                    width='100%'
+                                // editable={false}
+                                />}
+                                {showIban && (
+                                    <CustomTextInput
+                                        heading={t('IBAN')}
+                                        placeholder={t('EnterIBAN')}
+                                        value={iban}
+                                        onChangeText={setIban}
+                                        type="text"
+                                        width='100%'
+                                    // editable={false}
+                                    />
+                                )}
+
+                                {showSirenNo && (
+                                    <CustomTextInput
+                                        heading={t('SirenNo')}
+                                        placeholder={t('EnterSirenNo')}
+                                        value={sirenNo}
+                                        onChangeText={setSirenNo}
+                                        type="text"
+                                        width='100%'
+                                    // editable={false}
+                                    />
+                                )}
+                                <CustomButton
+                                    title={t('FinishSetup')}
+                                    onPress={handleVerifyDetails}
+                                    backgroundColor={Colors.blue}
+                                    textColor={Colors.white}
+                                    textStyle={NexttextStyle}
+                                    width='100%'
+                                />
+                                {/* <CustomButton
                                 title={t('FinishSetup')}
                                 onPress={handleVerifyDetails}
                                 backgroundColor={Colors.blue}
@@ -426,26 +455,27 @@ const BankFormScreen = (props) => {
 
                             /> */}
 
-                            <SuccessModal
-                                heading={t('SignUpSuccessful')}
-                                subHeading={t('welcomeToMedicineApp')}
-                                isModalOpen={isModal}
-                                onClose={() => {
-                                    setIsmodal(false)
-                                }}
-                            />
-                        </View>
-                    </ScrollView>
-                </KeyboardAvoidingView>
-            </FloatingBackgroundCard>
+                                <SuccessModal
+                                    heading={t('SignUpSuccessful')}
+                                    subHeading={t('welcomeToMedicineApp')}
+                                    isModalOpen={isModal}
+                                    onClose={() => {
+                                        setIsmodal(false)
+                                    }}
+                                />
+                            </View>
+                        </ScrollView>
+                    </KeyboardAvoidingView>
+                </FloatingBackgroundCard>
 
-            <Loader
-                visible={
-                    props.loading ||
-                    props.updateLoading
-                }
-            />
-        </ImageBackground>
+                <Loader
+                    visible={
+                        props.loading ||
+                        props.updateLoading
+                    }
+                />
+            </ImageBackground>
+        </AppWrapper>
     )
 };
 

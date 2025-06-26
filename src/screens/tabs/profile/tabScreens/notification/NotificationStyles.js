@@ -26,12 +26,6 @@ export const NotificationStyles = StyleSheet.create({
         height: wp * 40 / 100,
         resizeMode: 'contain'
     },
-    tabName: {
-        fontFamily: Fonts.Medium,
-        fontSize: ResponsiveFont(22),
-        lineHeight: ResponsiveFont(50),
-        color: Colors.white,
-    },
     tabNameContainer: {
         width: '65%',
         alignItems: 'center',
@@ -47,12 +41,6 @@ export const NotificationStyles = StyleSheet.create({
         alignItems: 'center',
         alignItems: 'flex-start'
     },
-    backIcon: {
-        resizeMode: 'contain',
-        width: wp * 5 / 100,
-        height: wp * 5 / 100,
-        marginLeft: '10%',
-    },
     listItem: {
         flexDirection: 'row',
         // alignItems: 'center',
@@ -61,7 +49,7 @@ export const NotificationStyles = StyleSheet.create({
     avatar: {
         width: wp * 10 / 100,
         height: wp * 10 / 100,
-        borderRadius: wp * 2/ 100,
+        borderRadius: wp * 2 / 100,
         resizeMode: 'contain',
         marginRight: '4%',
     },
@@ -75,7 +63,7 @@ export const NotificationStyles = StyleSheet.create({
     },
     starRow: {
         flexDirection: 'row',
-        marginTop: wp*2/100,
+        marginTop: wp * 2 / 100,
     },
     starIcon: {
         width: wp * 4 / 100,
@@ -87,13 +75,13 @@ export const NotificationStyles = StyleSheet.create({
         flexDirection: 'row',
         // alignItems: 'flex-start',
         // justifyContent: 'flex-start',
-        width: wp*90/100,
+        width: wp * 90 / 100,
     },
     sectionHeader: {
         fontSize: ResponsiveFont(14),
         fontFamily: Fonts.SemiBold,
         color: Colors.black,
-        marginVertical:'1.5%',
+        marginVertical: '1.5%',
         marginLeft: wp * 1 / 100,
     },
     subText: {
@@ -102,5 +90,33 @@ export const NotificationStyles = StyleSheet.create({
         color: Colors.gray,
         marginTop: wp * 1 / 100,
     },
-
+    header: {
+        flex: 1,
+    },
+    header5: {
+        position: 'relative',
+        justifyContent: 'center'
+    },
+    backIconContainer: {
+        position: 'absolute',
+        left: 0,
+        paddingHorizontal: 16,
+        justifyContent: 'center',
+        alignItems: 'center',
+        zIndex: 10,
+    },
+    backIcon: {
+        width: wp * 5 / 100,
+        height: wp * 5 / 100,
+        resizeMode: 'contain',
+    },
+    centerContainer: {
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    tabName: {
+        fontFamily: Fonts.Medium,
+        fontSize: ResponsiveFont(22),
+        color: Colors.white,
+    },
 });

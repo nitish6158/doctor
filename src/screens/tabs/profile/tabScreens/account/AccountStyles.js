@@ -8,7 +8,7 @@ export const AccountStyle = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
-  keyboardContainer:{
+  keyboardContainer: {
     flex: 1,
   },
   MobileNumberInput: {
@@ -25,26 +25,29 @@ export const AccountStyle = StyleSheet.create({
     flex: 1.5,
   },
   header5: {
-    flex: 1,
-    flexDirection: 'row',
-    width: '100%'
+    position: 'relative',
   },
   backIconContainer: {
-    width: wp * 10 / 100,
-    height: wp * 10 / 100,
-    alignSelf: "flex-start"
+    position: 'absolute',
+    left: 0,
+    paddingHorizontal: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 10,
   },
   backIcon: {
     width: wp * 5 / 100,
     height: wp * 5 / 100,
     resizeMode: 'contain',
-    alignSelf: 'flex-end'
+  },
+  centerContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   tabName: {
     fontFamily: Fonts.Medium,
     fontSize: ResponsiveFont(22),
     color: Colors.white,
-    marginLeft: '25%'
   },
   header1: {
     alignItems: 'center',

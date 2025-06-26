@@ -29,12 +29,6 @@ export const PaymentStyles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
   },
-  tabName: {
-    fontFamily: Fonts.Medium,
-    fontSize: ResponsiveFont(22),
-    lineHeight: ResponsiveFont(50),
-    color: Colors.white,
-  },
   tabNameContainer: {
     width: '65%',
     alignItems: 'flex-start',
@@ -42,12 +36,6 @@ export const PaymentStyles = StyleSheet.create({
   tabNameContainer1: {
     width: '35%',
     alignItems: 'flex-start',
-  },
-  backIcon: {
-    resizeMode: 'contain',
-    width: (wp * 5) / 100,
-    height: (wp * 5) / 100,
-    marginLeft: '10%',
   },
   bottomView: {
     flex: 8.5,
@@ -216,12 +204,12 @@ export const PaymentStyles = StyleSheet.create({
   },
   transactionItem3: {
     width: '85%',
-    marginLeft:'2%',
+    marginLeft: '2%',
   },
   transactionLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    width:'90%'
+    width: '90%'
   },
   icon_dropdown: {
     width: wp * 4 / 100,
@@ -267,5 +255,34 @@ export const PaymentStyles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 999,
+  },
+  header: {
+    flex: 1,
+  },
+  header5: {
+    position: 'relative',
+    justifyContent: 'center'
+  },
+  backIconContainer: {
+    position: 'absolute',
+    left: 0,
+    paddingHorizontal: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 10,
+  },
+  backIcon: {
+    width: wp * 5 / 100,
+    height: wp * 5 / 100,
+    resizeMode: 'contain',
+  },
+  centerContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tabName: {
+    fontFamily: Fonts.Medium,
+    fontSize: ResponsiveFont(22),
+    color: Colors.white,
   },
 });
