@@ -6,41 +6,49 @@ import { Images } from '../../../../assets';
 import { I18nManager } from 'react-native';
 const TopBar = ({ onBack, onDiscard, showBack = true }) => {
   const t = useTranslation();
-
   return (
-    <View style={AgendaStyles.topView}>
+    <View style={[AgendaStyles.header,{justifyContent: !showBack ? "flex-end" : 'flex-start'}]}>
       {showBack ? (
         <>
-          <TouchableOpacity
-            style={AgendaStyles.tabNameContainer1}
-            onPress={onBack}
-          >
-            <Image
-              source={Images.back_Icon}
-              style={[AgendaStyles.backIcon, {
-                transform: [
+          <View style={AgendaStyles.header5}>
+            <TouchableOpacity
+              style={AgendaStyles.backIconContainer}
+              onPress={onBack}
+            >
+              <Image
+                source={Images.back_Icon}
+                style={[
+                  AgendaStyles.backIcon,
                   {
-                    scaleX: I18nManager.isRTL ? -1 : 1
-                  }]
-              }
-              ]}
-            />
-          </TouchableOpacity>
-          <View style={AgendaStyles.tabNameContainer}>
-            <Text style={AgendaStyles.tabName}>{t('MyAgenda')}</Text>
+                    transform: [
+                      {
+                        scaleX: I18nManager.isRTL ? -1 : 1
+                      }
+                    ]
+                  }
+                ]}
+              />
+            </TouchableOpacity>
+            <View style={AgendaStyles.centerContainer}>
+              <Text style={AgendaStyles.tabName}>{t('MyAgenda')}</Text>
+            </View>
           </View>
         </>
-      ) : (
-        <TouchableOpacity
-          style={AgendaStyles.crossButtonContainer}
-          onPress={onDiscard}
-        >
-          <Image
-            source={Images.icon_cross}
-            style={AgendaStyles.iconStyle}
-          />
-        </TouchableOpacity>
-      )}
+      )
+        : (
+          <View style={AgendaStyles.centerContainer2}>
+            <TouchableOpacity
+              style={AgendaStyles.crossButtonContainer}
+              onPress={onDiscard}
+            >
+              <Image
+                source={Images.icon_cross}
+                style={AgendaStyles.iconStyle}
+              />
+            </TouchableOpacity>
+          </View>
+
+        )}
     </View>
   );
 };
