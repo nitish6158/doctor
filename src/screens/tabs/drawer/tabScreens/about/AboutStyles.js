@@ -4,7 +4,7 @@ import {
   ResponsiveFont,
   Fonts,
 } from '../../../../../assets';
-import {StyleSheet} from 'react-native';
+import { StyleSheet } from 'react-native';
 
 export const AboutStyles = StyleSheet.create({
   background: {
@@ -23,12 +23,6 @@ export const AboutStyles = StyleSheet.create({
     width: '100%',
     alignItems: 'center',
   },
-  tabName: {
-    fontFamily: Fonts.Medium,
-    fontSize: ResponsiveFont(22),
-    lineHeight: ResponsiveFont(50),
-    color: Colors.white,
-  },
   tabNameContainer: {
     width: '53%',
     alignItems: 'center',
@@ -39,13 +33,6 @@ export const AboutStyles = StyleSheet.create({
     alignItems: 'center',
     alignItems: 'flex-start',
   },
-  backIcon: {
-    resizeMode: 'contain',
-    width: (wp * 5) / 100,
-    height: (wp * 5) / 100,
-    marginLeft: '10%',
-  },
-
   infoIconContainer: {
     marginTop: '5%',
   },
@@ -87,7 +74,6 @@ export const AboutStyles = StyleSheet.create({
   },
   part1: {
     alignItems: 'center',
-    flex: 2.5,
   },
   faqTitle: {
     width: '90%',
@@ -99,9 +85,15 @@ export const AboutStyles = StyleSheet.create({
   },
   faqQuestion: {
     fontFamily: Fonts.Bold,
+    fontSize: ResponsiveFont(18),
+    color: Colors.black,
+    marginHorizontal: wp * 4 / 100,
+  },
+  content: {
+    fontFamily: Fonts.Bold,
     fontSize: ResponsiveFont(14),
     color: Colors.black,
-    marginBottom: '1%',
+    marginHorizontal: wp * 4 / 100,
   },
   faqAnswer: {
     fontSize: ResponsiveFont(12),
@@ -129,4 +121,42 @@ export const AboutStyles = StyleSheet.create({
     height: (wp * 40) / 100,
     resizeMode: 'contain',
   },
+
+  header: {
+    flex: 1,
+  },
+  header5: {
+    position: 'relative',
+    justifyContent: 'center'
+  },
+  backIconContainer: {
+    position: 'absolute',
+    left: 0,
+    paddingHorizontal: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 10,
+  },
+  backIcon: {
+    width: wp * 5 / 100,
+    height: wp * 5 / 100,
+    resizeMode: 'contain',
+  },
+  centerContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tabName: {
+    fontFamily: Fonts.Medium,
+    fontSize: ResponsiveFont(22),
+    color: Colors.white,
+  },
+  whiteCard: {
+    flex: 1,
+    width: '100%',
+    borderTopRightRadius: 30,
+    borderTopLeftRadius: 30,
+    backgroundColor: "#fff",
+  },
+
 });

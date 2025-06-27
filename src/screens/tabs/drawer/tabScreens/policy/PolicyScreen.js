@@ -16,8 +16,9 @@ import { useTranslation } from '../../../../../components/customhooks';
 import { AboutUsAction } from '../../../../../Redux/actions';
 import { htmlparse } from '../../../../../utility/Validator';
 import { Loader } from '../../../../../components/modal';
+import { FlatList } from 'react-native-gesture-handler';
+import AppWrapper from '../../../../../components/AppWrapper';
 
-// API types
 const types = [
   'Terms and Condition',
   'Privacy and Policy',
@@ -26,7 +27,6 @@ const types = [
   'Contact Us',
 ];
 
-// Translation key mapping
 const typeKeyMap = {
   'Terms and Condition': 'TermsAndConditions',
   'Privacy and Policy': 'PrivacyPolicy',
@@ -38,103 +38,136 @@ const typeKeyMap = {
 const PolicyScreen = (props) => {
   const t = useTranslation();
   const [allContent, setAllContent] = useState({});
+  const [expandedCard, setExpandedCard] = useState(types[0]);
 
-  // Fetch all content types from API
+  const renderContact = ({ item }) => {
+    return (
+      <Text style={PolicyStyles.content}>{t('Email')} : {item.email} {t('mobileNo')} : {item.mobileNo}</Text>
+    )
+  }
+
+  const RenderCards = ({ item }) => {
+    const rawContent =
+      props?.appLanguage?.toLowerCase() == 'en' ?
+        props?.data?.[item]?.englishContent
+        :
+        props?.appLanguage?.toLowerCase() == 'fn'
+          ?
+          props?.data?.[item]?.franchContent
+          :
+          props?.data?.[item]?.arabicContent;
+
+    const content = typeof rawContent === 'string' ? rawContent : '';
+    let cleanedContent = content.replace(htmlparse, '');
+    cleanedContent = !cleanedContent ? t('NoDataFound') : cleanedContent;
+
+    return (
+      <View style={PolicyStyles.card}>
+        <View style={PolicyStyles.cardHeader}>
+          <TouchableOpacity
+            onPress={() => {
+              setExpandedCard(prev => (prev === item ? null : item));
+            }}
+            disabled={item === expandedCard}
+          >
+            <Text style={PolicyStyles.faqQuestion}>{t(typeKeyMap[item])}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => {
+              setExpandedCard(prev => (prev === item ? null : item));
+            }}
+            disabled={item === expandedCard}
+          >
+            <Image
+              source={Images.icon_dropdown}
+              style={[
+                PolicyStyles.dropIcon,
+                { transform: [{ scaleY: item === expandedCard ? -1 : 1 }] },
+              ]}
+            />
+          </TouchableOpacity>
+        </View>
+        {item === expandedCard &&
+          <>
+            {item === 'Contact Us' ?
+              <>
+                {
+                  <FlatList
+                    data={props?.data[item]}
+                    keyExtractor={(item) => item?.id?.toString()}
+                    renderItem={renderContact}
+                  />
+                }
+              </>
+              :
+              <>
+                {item === expandedCard && !props.loading && (
+                  <Text style={PolicyStyles.content}>{cleanedContent}</Text>
+                )}
+              </>
+            }
+          </>}
+
+      </View>
+    );
+  };
+
   useEffect(() => {
     const fetchAll = async () => {
-      for (const type of types) {
-        await props.AboutUsAction(type);
-      }
+      await props.AboutUsAction(expandedCard);
     };
     fetchAll();
-  }, []);
-
-  // Store and localize content by language
-  useEffect(() => {
-    const newContent = {};
-    types.forEach((type) => {
-      const content = props.data?.[type];
-      if (content) {
-        newContent[type] =
-          props.appLanguage === 'EN'
-            ? content.englishContent
-            : props.appLanguage === 'FN'
-            ? content.franchContent
-            : content.arabicContent;
-      }
-    });
-    setAllContent(newContent);
-  }, [props.data, props.appLanguage]);
+  }, [expandedCard]);
 
   return (
-    <ImageBackground
-      source={Images.backgroundImage}
-      style={PolicyStyles.background}
-      resizeMode="cover"
-    >
-      {/* Header */}
-      <View style={PolicyStyles.topView}>
-        <TouchableOpacity
-          style={PolicyStyles.tabNameContainer1}
-          onPress={() => props.navigation.goBack()}
-        >
-          <Image
-            source={Images.back_Icon}
-            style={[
-              PolicyStyles.backIcon,
-              { transform: [{ scaleX: I18nManager.isRTL ? -1 : 1 }] },
-            ]}
-          />
-        </TouchableOpacity>
-        <View style={PolicyStyles.tabNameContainer}>
-          <Text style={PolicyStyles.tabName}>{t('About')}</Text>
-        </View>
-      </View>
-
-      {/* Main Content */}
-      <View style={PolicyStyles.bottomView}>
-        <FloatingBackgroundCard>
-          {/* App Title */}
-          <View style={PolicyStyles.part1}>
-            <View style={PolicyStyles.infoIconContainer}>
+    <AppWrapper>
+      <ImageBackground
+        source={Images.backgroundImage}
+        style={PolicyStyles.background}
+        resizeMode="cover"
+      >
+        <View style={PolicyStyles.header}>
+          <View style={PolicyStyles.header5}>
+            <TouchableOpacity
+              style={PolicyStyles.backIconContainer}
+              onPress={() => {
+                props.navigation.goBack();
+              }}>
               <Image
-                source={Images.aboutIcon}
-                style={PolicyStyles.aboutIcon}
-                resizeMode="contain"
+                source={Images.back_Icon}
+                style={[
+                  PolicyStyles.backIcon,
+                  {
+                    transform: [
+                      {
+                        scaleX: I18nManager.isRTL ? -1 : 1
+                      }
+                    ]
+                  }
+                ]}
               />
-            </View>
-            <View>
-              <Text style={PolicyStyles.appTitle}>
-                {t('Medicine')}
-                <Text style={PolicyStyles.appTitleDot}>.</Text>
-              </Text>
-              <Text style={PolicyStyles.appSubTitle}>{t('Doctor')}</Text>
+            </TouchableOpacity>
+            <View style={PolicyStyles.centerContainer}>
+              <Text style={PolicyStyles.tabName}>{t('Policy')}</Text>
             </View>
           </View>
+        </View>
 
-          {/* Content Sections */}
-          <View style={PolicyStyles.part2}>
-            <ScrollView
+        <View style={PolicyStyles.bottomView}>
+          <FloatingBackgroundCard>
+            <FlatList
+              data={types}
+              renderItem={RenderCards}
+              keyExtractor={(item) => item}
+              contentContainerStyle={PolicyStyles.contentContainerStyle}
               showsVerticalScrollIndicator={false}
-              contentContainerStyle={{ paddingBottom: 30 }}
-            >
-              {types.map((type) => (
-                <View key={type} style={{ marginBottom: 20 }}>
-                  <Text style={PolicyStyles.faqQuestion}>
-                    {t(typeKeyMap[type])}
-                  </Text>
-                  <Text style={PolicyStyles.descriptionText}>
-                    {(allContent[type] || '').replace(htmlparse, '')}
-                  </Text>
-                </View>
-              ))}
-            </ScrollView>
-          </View>
-        </FloatingBackgroundCard>
-      </View>
+            />
+          </FloatingBackgroundCard>
+        </View>
 
-      <Loader visible={props.loading} />
-    </ImageBackground>
+        <Loader visible={props.loading} />
+      </ImageBackground>
+    </AppWrapper>
   );
 };
 

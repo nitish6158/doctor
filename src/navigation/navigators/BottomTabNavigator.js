@@ -132,7 +132,6 @@ const BottomTabNavigator = ({ navigation }) => {
         <Tab.Screen name="MatchingScreen" component={MatchingScreen} />
         <Tab.Screen
           name="DrawerScreen"
-          component={() => <View />}
           options={{
             tabBarButton: (props) => (
               <TouchableOpacity
@@ -145,7 +144,10 @@ const BottomTabNavigator = ({ navigation }) => {
               />
             ),
           }}
-        />
+        >
+          {() => <View />}
+        </Tab.Screen>
+
       </Tab.Navigator>
     </>
   );

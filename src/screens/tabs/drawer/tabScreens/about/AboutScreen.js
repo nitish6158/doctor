@@ -16,8 +16,8 @@ import { useTranslation } from '../../../../../components/customhooks';
 import { AboutUsAction } from '../../../../../Redux/actions';
 import { htmlparse } from '../../../../../utility/Validator';
 import { Loader } from '../../../../../components/modal';
+import AppWrapper from '../../../../../components/AppWrapper';
 
-// API types
 const types = [
   'Terms and Condition',
   'Privacy and Policy',
@@ -27,7 +27,6 @@ const types = [
   'Contact Us',
 ];
 
-// Translation key mapping
 const typeKeyMap = {
   'Terms and Condition': 'TermsAndConditions',
   'Privacy and Policy': 'PrivacyPolicy',
@@ -39,104 +38,94 @@ const typeKeyMap = {
 
 const AboutScreen = (props) => {
   const t = useTranslation();
-  const [allContent, setAllContent] = useState({});
+  const [cleanedContent, setCleanedContent] = useState(t('NoDataFound'))
 
-  // Fetch all content types from API
   useEffect(() => {
     const fetchAll = async () => {
-      for (const type of types) {
-        await props.AboutUsAction(type);
-      }
+      await props.AboutUsAction('About Us');
     };
     fetchAll();
   }, []);
 
-  // Store and localize content by language
   useEffect(() => {
-    const newContent = {};
-    types.forEach((type) => {
-      const content = props.data?.[type];
-      if (content) {
-        newContent[type] =
-          props.appLanguage === 'EN'
-            ? content.englishContent
-            : props.appLanguage === 'FN'
-            ? content.franchContent
-            : content.arabicContent;
-      }
-    });
-    setAllContent(newContent);
-  }, [props.data, props.appLanguage]);
+    if (props.responseCode === 200) {
+      let rawContent =
+        props?.appLanguage?.toLowerCase() == 'en' ?
+          props?.data?.[types[2]]?.englishContent
+          :
+          props?.appLanguage?.toLowerCase() == 'fn'
+            ?
+            props?.data?.[types[2]]?.franchContent
+            :
+            props?.data?.[types[2]]?.arabicContent;
+      rawContent = typeof rawContent === 'string' ? rawContent : '';
+      rawContent = rawContent.replace(htmlparse, '');
+      setCleanedContent(!rawContent ? t('NoDataFound') : rawContent)
+    }
+  }, [props.responseCode, props.data])
 
   return (
-    <ImageBackground
-      source={Images.backgroundImage}
-      style={AboutStyles.background}
-      resizeMode="cover"
-    >
-      {/* Header */}
-      <View style={AboutStyles.topView}>
-        <TouchableOpacity
-          style={AboutStyles.tabNameContainer1}
-          onPress={() => props.navigation.goBack()}
-        >
-          <Image
-            source={Images.back_Icon}
-            style={[
-              AboutStyles.backIcon,
-              { transform: [{ scaleX: I18nManager.isRTL ? -1 : 1 }] },
-            ]}
-          />
-        </TouchableOpacity>
-        <View style={AboutStyles.tabNameContainer}>
-          <Text style={AboutStyles.tabName}>{t('About')}</Text>
-        </View>
-      </View>
-
-      {/* Main Content */}
-      <View style={AboutStyles.bottomView}>
-        <FloatingBackgroundCard>
-          {/* App Title */}
-          <View style={AboutStyles.part1}>
-            <View style={AboutStyles.infoIconContainer}>
+    <AppWrapper>
+      <ImageBackground
+        source={Images.backgroundImage}
+        style={AboutStyles.background}
+        resizeMode="cover"
+      >
+        <View style={AboutStyles.header}>
+          <View style={AboutStyles.header5}>
+            <TouchableOpacity
+              style={AboutStyles.backIconContainer}
+              onPress={() => {
+                props.navigation.goBack();
+              }}>
               <Image
-                source={Images.aboutIcon}
-                style={AboutStyles.aboutIcon}
-                resizeMode="contain"
+                source={Images.back_Icon}
+                style={[
+                  AboutStyles.backIcon,
+                  {
+                    transform: [
+                      {
+                        scaleX: I18nManager.isRTL ? -1 : 1
+                      }
+                    ]
+                  }
+                ]}
               />
-            </View>
-            <View>
-              <Text style={AboutStyles.appTitle}>
-                {t('Medicine')}
-                <Text style={AboutStyles.appTitleDot}>.</Text>
-              </Text>
-              <Text style={AboutStyles.appSubTitle}>{t('Doctor')}</Text>
+            </TouchableOpacity>
+            <View style={AboutStyles.centerContainer}>
+              <Text style={AboutStyles.tabName}>{t('About')}</Text>
             </View>
           </View>
+        </View>
 
-          {/* Content Sections */}
-          <View style={AboutStyles.part2}>
-            <ScrollView
-              showsVerticalScrollIndicator={false}
-              contentContainerStyle={{ paddingBottom: 30 }}
-            >
-              {types.map((type) => (
-                <View key={type} style={{ marginBottom: 20 }}>
-                  <Text style={AboutStyles.faqQuestion}>
-                    {t(typeKeyMap[type])}
-                  </Text>
-                  <Text style={AboutStyles.descriptionText}>
-                    {(allContent[type] || '').replace(htmlparse, '')}
-                  </Text>
-                </View>
-              ))}
-            </ScrollView>
+        <View style={AboutStyles.bottomView}>
+          <View style={AboutStyles.whiteCard}>
+            <View style={AboutStyles.part1}>
+              <View style={AboutStyles.infoIconContainer}>
+                <Image
+                  source={Images.aboutIcon}
+                  style={AboutStyles.aboutIcon}
+                  resizeMode="contain"
+                />
+              </View>
+              <View>
+                <Text style={AboutStyles.appTitle}>
+                  {t('Medicine')}
+                  <Text style={AboutStyles.appTitleDot}>.</Text>
+                </Text>
+                <Text style={AboutStyles.appSubTitle}>{t('Doctor')}</Text>
+              </View>
+            </View>
+            <Text style={AboutStyles.faqQuestion}>{t('About')} {props.appName} {t('App')}</Text>
+            {!props.loading &&
+              <Text style={AboutStyles.content}>{cleanedContent}</Text>
+            }
           </View>
-        </FloatingBackgroundCard>
-      </View>
+        </View>
 
-      <Loader visible={props.loading} />
-    </ImageBackground>
+        <Loader visible={props.loading} />
+      </ImageBackground>
+    </AppWrapper>
   );
 };
 

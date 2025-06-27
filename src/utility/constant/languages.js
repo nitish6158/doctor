@@ -1005,6 +1005,11 @@ export const Languages = {
     AR: 'المبلغ',
     FN: 'Montant',
   },
+  Policy: {
+    EN: 'Policy',
+    AR: 'سياسة',
+    FN: 'Politique',
+  },
   EnterAmount: {
     EN: 'Enter Amount',
     AR: 'أدخل المبلغ',
@@ -1024,6 +1029,11 @@ export const Languages = {
     EN: 'This will take',
     AR: 'سيتم خصم',
     FN: 'Cela déduira',
+  },
+  NoDataFound: {
+    EN: 'No Data Found',
+    AR: 'لم يتم العثور على بيانات',
+    FN: 'Aucune donnée trouvée',
   },
   PaymentSuccess: {
     EN: 'Payment Success',

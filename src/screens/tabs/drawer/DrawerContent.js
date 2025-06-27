@@ -76,7 +76,7 @@ const DrawerContent = (props) => {
       icon: Images.icon_language,
       label: t('Language'),
       screenName: 'LanguageScreen',
-      isProtected: true,
+      isProtected: false,
     },
     {
       icon: Images.icon_question,
@@ -94,13 +94,19 @@ const DrawerContent = (props) => {
       icon: Images.icon_lock,
       label: t('Security'),
       screenName: 'ChangePasswordScreen',
-      isProtected: true,
+      isProtected: false,
+    },
+    {
+      icon: Images.aboutIcon,
+      label: t('About'),
+      screenName: 'AboutScreen',
+      isProtected: false,
     },
     {
       icon: Images.icon_about,
-      label: t('About'),
-      screenName: 'AboutScreen',
-      isProtected: true,
+      label: t('Policy'),
+      screenName: 'PolicyScreen',
+      isProtected: false,
     },
     {
       icon: Images.icon_logout,
@@ -201,7 +207,7 @@ const DrawerContent = (props) => {
             <TouchableOpacity
               onPress={() => {
                 if (
-                  // item?.isProtected &&
+                  item?.isProtected &&
                   !allowAccess(item?.screenName)
                 ) {
                   // ToastMsg(t('AccessDeniedFeature'), 'bottom')
@@ -265,6 +271,7 @@ const DrawerContent = (props) => {
             keyExtractor={item => item.label}
             renderItem={renderItem}
             contentContainerStyle={DrawerContentStyles.listContainer}
+            showsVerticalScrollIndicator={false}
           />
         </View>
 

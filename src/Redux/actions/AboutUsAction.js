@@ -11,7 +11,9 @@ export const AboutUsAction = (type) => {
     dispatch({ type: ABOUTUS.ABOUT_US_REQUEST });
 
     const method = API_METHODS.GET;
-    const endPoint = BASE_URL + END_POINT.aboutUs(type);
+    const endPoint = type === 'Contact Us' ? 
+    BASE_URL + END_POINT.contactUs:
+    BASE_URL + END_POINT.aboutUs(type);
 
     try {
       const response = await ApiHandler({ endPoint, method });
@@ -19,7 +21,13 @@ export const AboutUsAction = (type) => {
       if (response?.data?.status === 200 && response?.data?.data) {
         dispatch({
           type: ABOUTUS.ABOUT_US__SUCCESS,
-          payload: {
+          payload: type === 'Contact Us' ?
+          {
+            type,
+            status: response.data.status,
+            message: response.data.message,
+            data: [...response.data.data],
+          }:{
             type,
             status: response.data.status,
             message: response.data.message,

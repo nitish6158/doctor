@@ -4,7 +4,7 @@ import {
   ResponsiveFont,
   Fonts,
 } from '../../../../../assets';
-import {StyleSheet} from 'react-native';
+import { StyleSheet } from 'react-native';
 
 export const PolicyStyles = StyleSheet.create({
   background: {
@@ -12,121 +12,66 @@ export const PolicyStyles = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
-  topView: {
-    flex: 1.5,
-    justifyContent: 'space-around',
-    alignItems: 'center',
-    flexDirection: 'row',
-  },
   bottomView: {
     flex: 8.5,
     width: '100%',
     alignItems: 'center',
   },
-  tabName: {
-    fontFamily: Fonts.Medium,
-    fontSize: ResponsiveFont(22),
-    lineHeight: ResponsiveFont(50),
-    color: Colors.white,
-  },
-  tabNameContainer: {
-    width: '53%',
-    alignItems: 'center',
-    alignItems: 'flex-start',
-  },
-  tabNameContainer1: {
-    width: '35%',
-    alignItems: 'center',
-    alignItems: 'flex-start',
-  },
-  backIcon: {
-    resizeMode: 'contain',
-    width: (wp * 5) / 100,
-    height: (wp * 5) / 100,
-    marginLeft: '10%',
-  },
-
-  infoIconContainer: {
-    marginTop: '5%',
-  },
-  aboutIcon: {
-    width: (wp * 15) / 100,
-    height: (wp * 15) / 100,
-  },
-  infoIconText: {
-    color: Colors.white,
-    fontSize: ResponsiveFont(28),
+  faqQuestion: {
     fontFamily: Fonts.Bold,
-  },
-  appTitle: {
-    fontSize: ResponsiveFont(28),
-    fontFamily: Fonts.Bold,
-    color: Colors.primary,
-    marginTop: '2%',
-  },
-  appTitleDot: {
-    color: Colors.red,
-  },
-  appSubTitle: {
-    // fontStyle: 'italic',
-    fontFamily: 'cursive',
-    color: Colors.blue,
-    fontSize: ResponsiveFont(26),
-    marginBottom: '5%',
-    textAlign: 'right',
-    width: (wp * 30) / 100,
-  },
-  descriptionText: {
-    fontSize: ResponsiveFont(13),
-    color: Colors.gray,
-    marginBottom: '5%',
-  },
-  part2: {
-    width: '90%',
-    flex: 7.5,
-  },
-  part1: {
-    alignItems: 'center',
-    flex: 2.5,
-  },
-  faqTitle: {
-    width: '90%',
-    marginTop: '5%',
-    marginBottom: '3%',
-    fontFamily: Fonts.Bold,
-    fontSize: ResponsiveFont(16),
+    fontSize: ResponsiveFont(18),
     color: Colors.black,
   },
-  faqQuestion: {
+  content: {
     fontFamily: Fonts.Bold,
     fontSize: ResponsiveFont(14),
     color: Colors.black,
-    marginBottom: '1%',
   },
-  faqAnswer: {
-    fontSize: ResponsiveFont(12),
-    color: Colors.gray,
-    marginTop: '1%',
+  card: {
+    width: wp * 90 / 100,
+    marginVertical: '2%',
   },
-  questionMarkIcon: {
-    width: (wp * 6) / 100,
-    height: (wp * 6) / 100,
-    marginRight: (wp * 3) / 100,
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  header: {
+    flex: 1,
+  },
+  header5: {
+    position: 'relative',
+    justifyContent: 'center',
+  },
+  backIconContainer: {
+    position: 'absolute',
+    left: 0,
+    paddingHorizontal: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 10,
+  },
+  backIcon: {
+    width: wp * 5 / 100,
+    height: wp * 5 / 100,
     resizeMode: 'contain',
   },
-  plusminusIconStyle: {
-    width: (wp * 4.5) / 100,
-    height: (wp * 4.5) / 100,
+  dropIcon: {
+    width: wp * 3.5 / 100,
+    height: wp * 3.5 / 100,
     resizeMode: 'contain',
   },
-  NoDataFoundContainer: {
-    paddingVertical: '45%',
+  centerContainer: {
     alignItems: 'center',
     justifyContent: 'center',
   },
-  NoDataFound: {
-    width: (wp * 40) / 100,
-    height: (wp * 40) / 100,
-    resizeMode: 'contain',
+  tabName: {
+    fontFamily: Fonts.Medium,
+    fontSize: ResponsiveFont(22),
+    color: Colors.white,
+  },
+  contentContainerStyle: {
+    width: '100%',
+    paddingBottom: 100,
+    marginVertical: 25,
   },
 });

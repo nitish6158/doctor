@@ -17,7 +17,7 @@ export const DrawerContentStyles = StyleSheet.create({
         paddingBottom: wp * 20 / 100,
     },
     buttonContainer: {
-        width: "100%",
+        // width: "100%",
         // backgroundColor: 'red',
         marginVertical: '2%',
 
@@ -28,7 +28,7 @@ export const DrawerContentStyles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: Colors.red,
-        width: '35%',
+        width: '50%',
         paddingVertical: '3%'
     },
     logoutText: {
