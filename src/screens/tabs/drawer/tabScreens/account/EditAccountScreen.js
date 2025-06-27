@@ -9,6 +9,8 @@ import {
   Image,
   ScrollView,
   Alert,
+  ActivityIndicator
+
 } from 'react-native';
 import { I18nManager } from 'react-native';
 import { Images } from '../../../../../assets';
@@ -26,6 +28,7 @@ import {
   AddressInput,
   DateOfBirth
 } from '../../../../../components/input';
+import { WindowHeight as hp,WindowWidth as wp } from '../../../../../assets';
 import { CustomDropdown, MultiSelectDropdown } from '../../../../../components/dropdown';
 import { useTranslation } from '../../../../../components/customhooks';
 import { END_POINT } from '../../../../../Redux/config';
@@ -54,11 +57,12 @@ import { useFileUpload } from '../../../../../components/customhooks';
 import AppWrapper from '../../../../../components/AppWrapper';
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
-  lineHeight: ResponsiveFont(49),
+  // lineHeight: ResponsiveFont(49),
 }
 const EditAccountScreen = (props) => {
   const t = useTranslation();
   const scrollRef = useRef(null);
+  const [imageInProgress, setImageInProgress] = useState(false);
 
   const [successModalVisible, setSuccessModalVisible] = useState(false)
   const genderOptions = [
@@ -111,7 +115,7 @@ const EditAccountScreen = (props) => {
     },
     () => { }
   );
-    const {
+  const {
     downloadFile,
     loading: downloadLoading,
     error: downloadError,
@@ -315,7 +319,7 @@ const EditAccountScreen = (props) => {
     }
     await props.UpdateUserInfo(req);
   }
-    const handleNextPage = () => {
+  const handleNextPage = () => {
     if (selectedStep == 0) {
       if (!firstName) {
         ToastMsg(t('PleaseFirstName'), 'bottom');
@@ -558,45 +562,6 @@ const EditAccountScreen = (props) => {
                   {
                     selectedStep == 1 &&
                     <>
-                      <View style={AccountStyle.profilePicEditArea}>
-
-                        <View style={AccountStyle.editImageContainer}>
-                          <Image
-                            source={Images.Thumbnail}
-                            style={AccountStyle.thumbnailIMG}
-                            resizeMode='contain'
-                          />
-                        </View>
-
-                        <View style={AccountStyle.editImageDetail}>
-
-                          <Text style={AccountStyle.thumbnail}>{t('ThumbnailImage')}</Text>
-
-                          <View style={AccountStyle.pointsCover}>
-                            <View style={AccountStyle.markCover}>
-                              <Image
-                                source={Images.exclamation}
-                                style={AccountStyle.exclamation}
-                                resizeMode='contain'
-                              />
-                            </View>
-                            <Text style={AccountStyle.shortThumbnail}>{t('ImageShouldBeIn')}</Text>
-                            <Text style={AccountStyle.shortThumbnail2}>{t('ImageDimensions')}</Text>
-                          </View>
-                          <View style={AccountStyle.pointsCover}>
-                            <View style={AccountStyle.markCover}>
-                              <Image
-                                source={Images.exclamation}
-                                style={AccountStyle.exclamation}
-                                resizeMode='contain'
-                              />
-                            </View>
-                            <Text style={AccountStyle.shortThumbnail}>{t('ImageWithTransparentBackground')}</Text>
-                          </View>
-
-                        </View>
-                      </View>
-
                       <CustomDropdown
                         heading={t('SelectProfile')}
                         placeholder={t('Select')}
@@ -606,6 +571,9 @@ const EditAccountScreen = (props) => {
                         options={[...(profileArr || []), t('other')]}
                         width='100%'
                         type="profile"
+                        containerstyle={{
+                          marginTop: wp * 2 / 100
+                        }}
                       />
                       {(
                         profile === 'Other'
@@ -733,7 +701,7 @@ const EditAccountScreen = (props) => {
             </View>
 
             <View style={AccountStyle.header1}>
-              <View style={{ position: 'relative' }}>
+              <View style={{ position: 'relative', }}>
                 <Image
                   source={
                     profileImage && profileImage != "" ?
@@ -743,11 +711,30 @@ const EditAccountScreen = (props) => {
                       :
                       Images.Thumbnail
                   }
+                  onLoadStart={() => setImageInProgress(true)}
+                  onLoadEnd={() => setImageInProgress(false)}
                   style={AccountStyle.profilePic}
                 />
+                {imageInProgress && <ActivityIndicator
+                  size="large"
+                  color={Colors.blue}
+                  style={[
+                    AccountStyle.profilePic,
+                    {
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                    },
+                  ]}
+                />}
                 <TouchableOpacity
-                  onPress={handleUploadPicture}
+                  onPress={() => { handleUploadPicture(false) }}
                   style={AccountStyle.editImageIcon}
+
                 >
                   <Image source={Images.editProfile} style={AccountStyle.inputIcon} />
                 </TouchableOpacity>
@@ -756,7 +743,6 @@ const EditAccountScreen = (props) => {
                 {`${props?.userData?.firstName?.charAt(0).toUpperCase() + props?.userData?.firstName?.slice(1).toLowerCase()} ${props?.userData?.lastName?.charAt(0).toUpperCase() + props?.userData?.lastName?.slice(1).toLowerCase()}`}
               </Text>
             </View>
-
           </View>
         </FloatingBackgroundCard>
 

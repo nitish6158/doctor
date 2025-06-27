@@ -9,6 +9,7 @@ import {
   Image,
   ScrollView,
   Alert,
+  ActivityIndicator
 } from 'react-native';
 import { I18nManager } from 'react-native';
 import { Images } from '../../../../../assets';
@@ -67,7 +68,7 @@ import { validateSiren } from '../../../../../utility/Validator';
 import { validateNationalIDOrIqama } from '../../../../../utility/Validator';
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
-  lineHeight: ResponsiveFont(49),
+  // lineHeight: ResponsiveFont(49),
 }
 
 
@@ -76,6 +77,7 @@ const AccountScreen = (props) => {
   const [successModalVisible, setSuccessModalVisible] = useState(false)
   const t = useTranslation();
   const scrollRef = useRef(null);
+  const [imageInProgress, setImageInProgress] = useState(false);
 
   const genderOptions = [
     { label: t('Male'), icon: Images.male },
@@ -103,7 +105,6 @@ const AccountScreen = (props) => {
 
 
   const [selectedStep, setSelectedStep] = useState(0);
-
   const lang = props?.appLanguage?.toLowerCase()
   const [specializationArr, setSpecializationArr] = useState(null)
   const [profileArr, setProfileArr] = useState(null)
@@ -804,7 +805,6 @@ const AccountScreen = (props) => {
               >
                 <ScrollView
                   ref={scrollRef}
-
                   contentContainerStyle={AccountStyle.scroolContainer}
                   showsVerticalScrollIndicator={false}
                 >
@@ -907,45 +907,6 @@ const AccountScreen = (props) => {
                   {
                     selectedStep == 1 &&
                     <>
-                      <View style={AccountStyle.profilePicEditArea}>
-
-                        <View style={AccountStyle.editImageContainer}>
-                          <Image
-                            source={Images.Thumbnail}
-                            style={AccountStyle.thumbnailIMG}
-                            resizeMode='contain'
-                          />
-                        </View>
-
-                        <View style={AccountStyle.editImageDetail}>
-
-                          <Text style={AccountStyle.thumbnail}>{t('ThumbnailImage')}</Text>
-
-                          <View style={AccountStyle.pointsCover}>
-                            <View style={AccountStyle.markCover}>
-                              <Image
-                                source={Images.exclamation}
-                                style={AccountStyle.exclamation}
-                                resizeMode='contain'
-                              />
-                            </View>
-                            <Text style={AccountStyle.shortThumbnail}>{t('ImageShouldBeIn')}</Text>
-                            <Text style={AccountStyle.shortThumbnail2}>{t('ImageDimensions')}</Text>
-                          </View>
-                          <View style={AccountStyle.pointsCover}>
-                            <View style={AccountStyle.markCover}>
-                              <Image
-                                source={Images.exclamation}
-                                style={AccountStyle.exclamation}
-                                resizeMode='contain'
-                              />
-                            </View>
-                            <Text style={AccountStyle.shortThumbnail}>{t('ImageWithTransparentBackground')}</Text>
-                          </View>
-
-                        </View>
-                      </View>
-
                       <CustomDropdown
                         heading={t('SelectProfile')}
                         placeholder={t('Select')}
@@ -955,6 +916,9 @@ const AccountScreen = (props) => {
                         options={[...(profileArr || []), t('other')]}
                         width='100%'
                         type="profile"
+                        containerstyle={{
+                          marginTop: wp * 2 / 100
+                        }}
                       />
                       {(
                         profile === 'Other'
@@ -1182,6 +1146,9 @@ const AccountScreen = (props) => {
                           type="text"
                           width='90%'
                           maxLength={34}
+                          keyboardType="default"
+                          autoCapitalize="characters"
+                          autoCorrect={false}
                         />
                       )}
                       {showSirenNo && (
@@ -1192,7 +1159,10 @@ const AccountScreen = (props) => {
                           onChangeText={setSirenNo}
                           type="text"
                           width='90%'
-                          maxLength={12}
+                          keyboardType="number-pad"
+                          maxLength={9}
+                          autoCorrect={false}
+                          autoCapitalize="none"
                         />
                       )}
 
@@ -1236,7 +1206,7 @@ const AccountScreen = (props) => {
             </View>
 
             <View style={AccountStyle.header1}>
-              <View style={{ position: 'relative' }}>
+              <View style={{ position: 'relative', }}>
                 <Image
                   source={
                     profileImage && profileImage != "" ?
@@ -1246,8 +1216,26 @@ const AccountScreen = (props) => {
                       :
                       Images.Thumbnail
                   }
+                  onLoadStart={() => setImageInProgress(true)}
+                  onLoadEnd={() => setImageInProgress(false)}
                   style={AccountStyle.profilePic}
                 />
+                {imageInProgress && <ActivityIndicator
+                  size="large"
+                  color={Colors.blue}
+                  style={[
+                    AccountStyle.profilePic,
+                    {
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                    },
+                  ]}
+                />}
                 <TouchableOpacity
                   onPress={() => { handleUploadPicture(false) }}
                   style={AccountStyle.editImageIcon}

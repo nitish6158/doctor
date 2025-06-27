@@ -27,7 +27,6 @@ export const BankFormStyles = StyleSheet.create({
     textStyle: {
         fontFamily: Fonts.Bold,
         fontSize: ResponsiveFont(14),
-        lineHeight: ResponsiveFont(50),
         color: Colors.black,
     },
     tabNameContainer1: {

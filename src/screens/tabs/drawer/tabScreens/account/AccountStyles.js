@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Fonts, ResponsiveFont, Colors, WindowWidth as wp } from '../../../../../assets';
+import { Fonts, ResponsiveFont, Colors, WindowWidth as wp, WindowWidth as hp } from '../../../../../assets';
 import { clamp } from 'react-native-reanimated';
 
 export const AccountStyle = StyleSheet.create({
@@ -16,6 +16,7 @@ export const AccountStyle = StyleSheet.create({
   },
   bankContainer: {
     width: wp * 100 / 100,
+    marginVertical:wp*2/100,
   },
   container: {
     backgroundColor: '#fff',
@@ -26,6 +27,7 @@ export const AccountStyle = StyleSheet.create({
   },
   header5: {
     position: 'relative',
+    justifyContent:'center'
   },
   backIconContainer: {
     position: 'absolute',
@@ -53,7 +55,8 @@ export const AccountStyle = StyleSheet.create({
     alignItems: 'center',
     position: 'absolute',
     top: 0,
-    transform: [{ translateY: '-35%', }],
+    transform: [{ translateY: '-40%', }],
+    // backgroundColor:'red',
   },
   blankSpace: {
     width: '100%',
@@ -68,6 +71,7 @@ export const AccountStyle = StyleSheet.create({
   scroolContainer: {
     flexGrow: 1,
     paddingHorizontal: wp * 5 / 100,
+    paddingBottom: hp * 70 / 100,
   },
   buttonContainer: {
     width: wp * 100 / 100,
@@ -77,9 +81,10 @@ export const AccountStyle = StyleSheet.create({
   profilePic: {
     width: wp * 35 / 100,
     height: wp * 35 / 100,
-    borderRadius: wp * 25 / 100,
-    borderWidth: 4,
-    borderColor: Colors.blue,
+    borderRadius: wp * 8 / 100,
+    borderWidth: 2,
+    borderColor: Colors.white,
+    backgroundColor:Colors.white
   },
 
   editImageIcon: {
@@ -87,8 +92,8 @@ export const AccountStyle = StyleSheet.create({
     right: 3,
     bottom: 2,
     backgroundColor: Colors.blue,
-    borderRadius: 50,
-    padding: 10,
+    borderRadius: 8,
+    padding: 6,
     // paddingVertical:7,
     alignItems: 'center',
     justifyContent: 'center'
@@ -107,7 +112,7 @@ export const AccountStyle = StyleSheet.create({
   profileName: {
     fontFamily: Fonts.Medium,
     fontSize: ResponsiveFont(22),
-    lineHeight: ResponsiveFont(50),
+    // lineHeight: ResponsiveFont(50),
     color: Colors.black,
   },
   tabContainer: {
@@ -148,8 +153,8 @@ export const AccountStyle = StyleSheet.create({
     paddingVertical: 5,
   },
   inputIcon: {
-    width: 20,
-    height: 20,
+    width: 15,
+    height: 15,
     resizeMode: 'contain',
     // marginRight: 10,
   },
