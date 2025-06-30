@@ -6,7 +6,7 @@ import {
   Modal,
   Platform,
   StyleSheet,
-  Image
+  Image,
 } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import {
@@ -15,14 +15,15 @@ import {
   ResponsiveFont,
   WindowHeight as hp,
   WindowWidth as wp,
-  Images
+  Images,
 } from '../../assets'; // Adjust path as needed
 
 const parseDateFromString = (dateStr) => {
   if (!dateStr || typeof dateStr !== 'string') return null;
   const [dd, mm, yyyy] = dateStr.split('-').map(Number);
   if (!dd || !mm || !yyyy) return null;
-  return new Date(yyyy, mm - 1, dd);
+  const date = new Date(yyyy, mm - 1, dd);
+  return isNaN(date.getTime()) ? null : date;
 };
 
 const formatDateParts = (date) => {
@@ -39,17 +40,18 @@ const DateOfBirthPicker = ({ value, onDateSelected }) => {
   const maxDate = new Date(today.getFullYear() - 21, today.getMonth(), today.getDate());
   const minDate = new Date(today.getFullYear() - 100, today.getMonth(), today.getDate());
 
-  const initialParsedDate = parseDateFromString(value) || maxDate;
-
+  const parsedInitialDate = parseDateFromString(value);
   const [showPicker, setShowPicker] = useState(false);
-  const [tempDate, setTempDate] = useState(initialParsedDate);
-  const [selectedDate, setSelectedDate] = useState(initialParsedDate);
+  const [tempDate, setTempDate] = useState(parsedInitialDate || maxDate);
+  const [selectedDate, setSelectedDate] = useState(parsedInitialDate);
 
   useEffect(() => {
     const parsed = parseDateFromString(value);
     if (parsed) {
       setSelectedDate(parsed);
       setTempDate(parsed);
+    } else {
+      setSelectedDate(null);
     }
   }, [value]);
 
@@ -74,7 +76,10 @@ const DateOfBirthPicker = ({ value, onDateSelected }) => {
     }
   };
 
-  const parts = selectedDate ? formatDateParts(selectedDate) : { d: 'Day', m: 'Month', y: 'Year' };
+  const isValidDate = selectedDate instanceof Date && !isNaN(selectedDate);
+  const parts = isValidDate
+    ? formatDateParts(selectedDate)
+    : { d: 'Day', m: 'Month', y: 'Year' };
 
   return (
     <View style={styles.wrapper}>
