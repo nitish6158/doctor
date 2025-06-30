@@ -1,5 +1,5 @@
 //import liraries
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, ImageBackground, Image, KeyboardAvoidingView, ScrollView, Platform, Button, TouchableOpacity } from 'react-native';
 import { LoginStyles } from './LoginStyles';
 import { Images, Colors, ResponsiveFont } from '../../../assets';
@@ -25,6 +25,7 @@ const LogintextStyle = {
 }
 const LoginScreen = (props) => {
     const t = useTranslation();
+    const autoDismissTimer = useRef(null);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [isModal, setIsmodal] = useState(false);
@@ -132,6 +133,13 @@ const LoginScreen = (props) => {
         props.navigation.navigate(target)
     }
 
+    const handleSuccessNavigation = () => {
+        props.navigation.reset({
+            index: 0,
+            routes: [{ name: 'DrawerNavigator' }],
+        });
+    }
+
     const ClearReducer = async () => {
         await props.ClearErrorStatus()
     }
@@ -140,17 +148,10 @@ const LoginScreen = (props) => {
     }
     useEffect(() => {
         if (props.responseCode === 200) {
-            setIsmodal(true)
             if (props?.userData?.clinicResponseList?.length > 0) {
-                setGlobalClinicId(
-                    props?.userData?.clinicResponseList?.[0]
-                )
+                setGlobalClinicId(props?.userData?.clinicResponseList?.[0])
             }
-            setTimeout(() => {
-                setIsmodal(false)
-            }, 1500)
-            handleNavigation('DrawerNavigator');
-            ClearReducer();
+            handleLoginSuccess();
         }
         else if (props.errMsg !== null) {
             ToastMsg(props.errMsg, 'bottom'),
@@ -164,6 +165,21 @@ const LoginScreen = (props) => {
             setIsInvalidCredentails(true);
         }
     }, [props.responseCode])
+
+
+    const handleLoginSuccess = () => {
+        setIsmodal(true);
+        autoDismissTimer.current = setTimeout(() => {
+            handleLoginModalClose();
+        }, 2000);
+    };
+
+    const handleLoginModalClose = () => {
+        setIsmodal(false);
+        clearTimeout(autoDismissTimer.current);
+        handleSuccessNavigation();
+        ClearReducer();
+    };
 
     return (
         <ImageBackground
@@ -271,9 +287,7 @@ const LoginScreen = (props) => {
                         heading={t('loginSuccessful')}
                         subHeading={t('welcomeToMedicineApp')}
                         isModalOpen={isModal}
-                        onClose={() => {
-                            setIsmodal(false)
-                        }}
+                        onClose={handleLoginModalClose}
                     />
                     <Loader
                         visible={props.loading}

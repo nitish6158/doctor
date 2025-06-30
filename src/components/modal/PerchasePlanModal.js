@@ -5,7 +5,7 @@ import { ToastMsg } from '../Toast';
 import { AddressInput, CustomAmountInput, } from '../input';
 import { CustomButton } from '../button';
 import { useTranslation } from '../customhooks';
-import ButtonComp from '../../screens/tabs/profile/tabScreens/payment/ButtonComp';
+import ButtonComp from '../../screens/tabs/drawer/tabScreens/payment/ButtonComp';
 export const PerchasePlanModal = ({
     visible,
     onClose,

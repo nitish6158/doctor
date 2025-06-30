@@ -29,12 +29,6 @@ export const AgendaStyles = StyleSheet.create({
         alignItems: 'center',
         alignItems: 'flex-start'
     },
-    backIcon: {
-        resizeMode: 'contain',
-        width: wp * 5 / 100,
-        height: wp * 5 / 100,
-        marginLeft: '10%',
-    },
     topView2: {
         flex: 4,
         justifyContent: 'flex-end',
@@ -48,7 +42,6 @@ export const AgendaStyles = StyleSheet.create({
         borderTopLeftRadius: 30,
         backgroundColor: "#fff",
         paddingTop: '2%'
-        // backgroundColor: 'green',
     },
     componentContainer: {
         width: '100%',
@@ -58,12 +51,6 @@ export const AgendaStyles = StyleSheet.create({
         flex: 8,
         width: '100%',
         paddingVertical: "5%",
-    },
-    tabName: {
-        fontFamily: Fonts.Medium,
-        fontSize: ResponsiveFont(22),
-        lineHeight: ResponsiveFont(50),
-        color: Colors.white,
     },
     container: {
         flex: 1,
@@ -166,8 +153,6 @@ export const AgendaStyles = StyleSheet.create({
         paddingHorizontal: '2%'
     },
     addressContainer4: {
-        // flexDirection: 'row',
-        // backgroundColor:'red'
         marginVertical: '2%'
     },
     address: {
@@ -351,13 +336,13 @@ export const AgendaStyles = StyleSheet.create({
     },
     crossButtonContainer: {
         backgroundColor: Colors.white,
-        // width: '12%',
+        width: '12%',
         justifyContent: 'center',
         alignItems: 'center',
         borderRadius: (wp * 12) / 100,
-        padding: '3.5%',
+        padding: '4%',
         margin: '1.5%',
-        alignSelf:'flex-end'
+        alignSelf:'center'
 
     },
     crossButtonContainer2: {
@@ -423,7 +408,6 @@ export const AgendaStyles = StyleSheet.create({
         padding: '3%',
         position: 'absolute',
         bottom: 0,
-        // backgroundColor: 'red',
         // paddingBottom: '3%'
     },
     buttonText: {
@@ -457,7 +441,6 @@ export const AgendaStyles = StyleSheet.create({
         marginLeft: '2%',
         width: '90%',
         padding: '2%',
-        // backgroundColor:'red'
     },
     address3: {
         fontFamily: Fonts.Bold,
@@ -466,7 +449,6 @@ export const AgendaStyles = StyleSheet.create({
         color: Colors.black,
         marginLeft: '2%',
         width: '90%',
-        // backgroundColor:'red'
     },
     availabilityStyle: {
         fontFamily: Fonts.SemiBold,
@@ -711,5 +693,37 @@ export const AgendaStyles = StyleSheet.create({
         height: wp * 40 / 100,
         resizeMode: 'contain'
     },
- 
+    header: {
+        flex: 1,
+    },
+    header5: {
+        position: 'relative',
+        justifyContent: 'center',
+    },
+    backIconContainer: {
+        position: 'absolute',
+        left: 0,
+        paddingHorizontal: 16,
+        justifyContent: 'center',
+        alignItems: 'center',
+        zIndex: 10,
+    },
+    backIcon: {
+        width: wp * 5 / 100,
+        height: wp * 5 / 100,
+        resizeMode: 'contain',
+    },
+    centerContainer: {
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    centerContainer2: {
+        alignItems: 'center',
+        justifyContent: 'flex-end',
+    },
+    tabName: {
+        fontFamily: Fonts.Medium,
+        fontSize: ResponsiveFont(22),
+        color: Colors.white,
+    },
 });

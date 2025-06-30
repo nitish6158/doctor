@@ -305,7 +305,16 @@ export const Languages = {
     AR: 'أدخل الاسم الكامل',
     FN: 'Entrez le nom complet',
   },
-
+  AccessPermission: {
+    EN: 'Access Permission',
+    AR: 'إذن الوصول',
+    FN: 'Autorisation d’accès',
+  },
+  NoStaffRoleAssigned: {
+    EN: "You haven't added a role to your staff.",
+    AR: 'لم تقم بإضافة دور لموظفك.',
+    FN: "Vous n'avez pas attribué de rôle à votre personnel.",
+  },
   AccountNumber: {
     EN: 'International Bank Account No.',
     AR: 'رقم الحساب المصرفي الدولي',
@@ -343,14 +352,18 @@ export const Languages = {
 
   NationalID: {
     EN: 'National ID / Iqama Number',
-    AR: 'الهوية الوطنية / رقم الإقامة',
-    FN: 'Identité nationale / Numéro de résidence',
+    AR: 'رقم الهوية الوطنية / رقم الإقامة',
+    FN: 'Numéro d’identification nationale / Numéro Iqama',
   },
-
   EnterNationalIDNumber: {
-    EN: 'Enter National ID Number',
-    AR: 'أدخل رقم الهوية الوطنية',
-    FN: 'Entrez le numéro d’identité nationale',
+    EN: 'Enter National ID or Iqama Number',
+    AR: 'أدخل رقم الهوية الوطنية أو رقم الإقامة',
+    FN: 'Entrez le numéro d’identification ou le numéro Iqama',
+  },
+  InvalidNationalID: {
+    EN: 'Invalid National ID or Iqama number.',
+    AR: 'رقم الهوية الوطنية أو رقم الإقامة غير صالح.',
+    FN: 'Numéro d’identification ou numéro Iqama invalide.',
   },
 
   SignDownloadContract: {
@@ -402,9 +415,9 @@ export const Languages = {
   },
 
   HopeYoureFeelingWellToday: {
-    EN: "Hope You're Feeling Well Today!",
-    AR: 'نأمل أن تكون بخير اليوم!',
-    FN: 'Nous espérons que vous vous sentez bien aujourd’hui !',
+    EN: "Hope You're\nFeeling Well Today!",
+    AR: 'نأمل أن تكون\nبخير اليوم!',
+    FN: 'Nous espérons que vous vous\nsentez bien aujourd’hui !',
   },
 
   DrWilliamJhonon: {
@@ -493,6 +506,11 @@ export const Languages = {
     EN: "You Don't Have an Individual Account",
     AR: 'ليس لديك حساب فردي',
     FN: "Vous n'avez pas de compte individuel",
+  },
+  CannotSelectPastTime: {
+    EN: 'You cannot select a past time.',
+    AR: 'لا يمكنك اختيار وقت سابق.',
+    FN: 'Vous ne pouvez pas sélectionner une heure passée.',
   },
 
   SendRequestForIndividualAccount: {
@@ -770,6 +788,11 @@ export const Languages = {
     AR: 'ملفك الفردي قيد المراجعة',
     FN: 'Votre profil individuel est en cours de vérification',
   },
+  ProfileUnderReview: {
+    EN: 'Your profile is currently under review.',
+    AR: 'ملفك الشخصي قيد المراجعة حالياً.',
+    FN: 'Votre profil est actuellement en cours d’examen.',
+  },
   ChooseYourSector: {
     EN: 'Please choose your sector',
     AR: 'يرجى اختيار القطاع الخاص بك',
@@ -862,11 +885,6 @@ export const Languages = {
     AR: 'تم رفض ملفك الشخصي من قبل المسؤول',
     FN: "Votre profil a été rejeté par l'administrateur",
   },
-  ProfileUnderReview: {
-    EN: 'Your profile is currently under review',
-    AR: 'ملفك الشخصي قيد المراجعة حاليًا',
-    FN: "Votre profil est actuellement en cours d'examen",
-  },
   ContractNotVerified: {
     EN: 'Your contract has yet to be verified',
     AR: 'لم يتم التحقق من عقدك بعد',
@@ -882,6 +900,12 @@ export const Languages = {
     AR: 'تم رفض طلبك',
     FN: 'Votre demande a été rejetée',
   },
+  ApplicationRejectedNote: {
+    EN: 'You can find admin contact details under the "Contact Us" section.',
+    AR: 'يمكنك العثور على تفاصيل الاتصال بالإدارة ضمن قسم "اتصل بنا".',
+    FN: 'Vous trouverez les coordonnées de l’administration dans la section "Contactez-nous".',
+  },
+
   ApplicationRejectionReason: {
     EN: 'Reason for Application Rejection',
     AR: 'سبب رفض الطلب',
@@ -987,6 +1011,11 @@ export const Languages = {
     AR: 'المبلغ',
     FN: 'Montant',
   },
+  Policy: {
+    EN: 'Policy',
+    AR: 'سياسة',
+    FN: 'Politique',
+  },
   EnterAmount: {
     EN: 'Enter Amount',
     AR: 'أدخل المبلغ',
@@ -1006,6 +1035,11 @@ export const Languages = {
     EN: 'This will take',
     AR: 'سيتم خصم',
     FN: 'Cela déduira',
+  },
+  NoDataFound: {
+    EN: 'No Data Found',
+    AR: 'لم يتم العثور على بيانات',
+    FN: 'Aucune donnée trouvée',
   },
   PaymentSuccess: {
     EN: 'Payment Success',
@@ -1056,7 +1090,11 @@ export const Languages = {
     AR: 'لديك',
     FN: 'Vous Avez',
   },
-
+  SlotOverlapping: {
+    EN: 'Slot is overlapping with another.',
+    AR: 'الفترة الزمنية تتداخل مع فترة أخرى.',
+    FN: 'Le créneau chevauche un autre.',
+  },
   JobPreferenceMatchesFull_Part2: {
     EN: 'to Your Job Preference. Please Make Payment to Access Your Matchings!',
     AR: 'مع تفضيلاتك الوظيفية. يرجى إجراء الدفع للوصول إلى تطابقاتك!',
@@ -1068,7 +1106,21 @@ export const Languages = {
     AR: 'تم تحديث الصلاحية',
     FN: 'Accès mis à jour',
   },
-
+  UpdateAccess: {
+    EN: 'Update Access',
+    AR: 'تحديث الوصول',
+    FN: 'Mettre à jour l’accès',
+  },
+  SaveAccess: {
+    EN: 'Save Access',
+    AR: 'حفظ الوصول',
+    FN: 'Enregistrer l’accès',
+  },
+  AddAccess: {
+    EN: 'Add Access',
+    AR: 'إضافة وصول',
+    FN: 'Ajouter un accès',
+  },
   LocationUpdated: {
     EN: 'Location Updated',
     AR: 'تم تحديث الموقع',
@@ -1316,6 +1368,11 @@ export const Languages = {
     EN: 'Select',
     AR: 'اختر',
     FN: 'Sélectionner',
+  },
+  Code: {
+    EN: 'Code',
+    AR: 'رمز',
+    FN: 'Code',
   },
   Filter: {
     EN: 'Filter',
@@ -1654,6 +1711,11 @@ export const Languages = {
     AR: 'تم النسخ إلى الحافظة',
     FN: 'Copié dans le presse-papiers',
   },
+  EndTimeAfterStartTime: {
+    EN: 'End time must be after start time.',
+    AR: 'يجب أن يكون وقت الانتهاء بعد وقت البدء.',
+    FN: 'L’heure de fin doit être après l’heure de début.',
+  },
 
   MatchingDetail: {
     EN: 'Matching Detail',
@@ -1768,7 +1830,16 @@ export const Languages = {
     AR: 'تحميل صورة لوثيقة رقم السجل الطبي',
     FN: 'Télécharger une photo pour le document MRN',
   },
-
+  PleaseUploadMRNDocument: {
+    EN: 'Please upload a picture of the MRN document',
+    AR: 'يرجى تحميل صورة من مستند MRN',
+    FN: 'Veuillez télécharger une photo du document MRN',
+  },
+  InvalidIBAN: {
+    EN: 'Invalid IBAN number.',
+    AR: 'رقم IBAN غير صالح.',
+    FN: 'Numéro IBAN invalide.',
+  },
   uploadPicture: {
     EN: 'Upload Picture',
     AR: 'تحميل صورة',
@@ -1980,9 +2051,9 @@ export const Languages = {
     FN: "Entrez l'IBAN",
   },
   SirenNo: {
-    EN: 'Siren No',
-    AR: 'رقم سيرين',
-    FN: 'Numéro Siren',
+    EN: 'SIREN Number',
+    AR: 'رقم SIREN',
+    FN: 'Numéro SIREN',
   },
   EnterQuestionAndOptions: {
     EN: 'Please enter a question and at least 2 options.',
@@ -2026,9 +2097,14 @@ export const Languages = {
     FN: 'Question ajoutée',
   },
   EnterSirenNo: {
-    EN: 'Enter Siren No',
-    AR: 'أدخل رقم سيرين',
-    FN: 'Entrez le numéro Siren',
+    EN: 'Enter your SIREN number',
+    AR: 'أدخل رقم SIREN الخاص بك',
+    FN: 'Entrez votre numéro SIREN',
+  },
+  InvalidSirenNo: {
+    EN: 'Invalid SIREN number. It must be 9 digits.',
+    AR: 'رقم SIREN غير صالح. يجب أن يتكون من 9 أرقام.',
+    FN: 'Numéro SIREN invalide. Il doit comporter 9 chiffres.',
   },
   Male: {
     EN: 'Male',
@@ -2052,6 +2128,18 @@ export const Languages = {
     AR: 'أضف تفاصيل البنك',
     FN: 'Ajouter les coordonnées bancaires',
   },
+  BankAddress: {
+    EN: 'Bank Address',
+    AR: 'عنوان البنك',
+    FN: 'Adresse de la banque',
+  },
+  EnterBankAddress: {
+    EN: 'Enter Bank Address',
+    AR: 'أدخل عنوان البنك',
+    FN: 'Entrez l’adresse de la banque',
+  },
+
+
   EnterCurrentPassword: {
     EN: 'Please enter current password',
     AR: 'يرجى إدخال كلمة المرور الحالية',
@@ -2472,13 +2560,13 @@ export const Languages = {
     FN: "Vous ne pouvez pas rejoindre votre session avant l'heure de début.",
   },
   AbleToJoinBefore15Min: {
-  EN: 'You can join the session 15 minutes before it starts.',
-  AR: 'يمكنك الانضمام إلى الجلسة قبل 15 دقيقة من بدايتها.',
-  FN: 'Vous pouvez rejoindre la session 15 minutes avant le début.',
-},
-ExpirationTime: {
-  EN: 'Expiration Time',
-  AR: 'وقت الانتهاء',
-  FN: "Heure d'expiration",
-},
+    EN: 'You can join the session 15 minutes before it starts.',
+    AR: 'يمكنك الانضمام إلى الجلسة قبل 15 دقيقة من بدايتها.',
+    FN: 'Vous pouvez rejoindre la session 15 minutes avant le début.',
+  },
+  ExpirationTime: {
+    EN: 'Expiration Time',
+    AR: 'وقت الانتهاء',
+    FN: "Heure d'expiration",
+  },
 };

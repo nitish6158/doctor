@@ -400,6 +400,7 @@ const MyAgenda = (props) => {
                   }}
                   add15Minutes={add15Minutes}
                   handleAddAvailability={handleAddAvailability}
+                  userData={props.userData}
                 />
               ) : (
                 <MyAvailability

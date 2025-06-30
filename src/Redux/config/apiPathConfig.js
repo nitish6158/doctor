@@ -55,7 +55,7 @@ export const END_POINT = {
 
   addQuestions: '/doctor/add_pre_appointment_questionNew',
   aboutUs: type => `/doctor/getTermAndCondAndPrivacyAndPolicy?type=${type}`,
-
+  contactUs: '/admin/getContactUs',
   addStaff: '/admin/addDoctorStaff',
   getStaff: '/admin/getAllDoctorStaff',
   deleteStaff: '',

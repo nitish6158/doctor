@@ -21,16 +21,16 @@ export const HomeStyles = StyleSheet.create({
         borderRadius: 10,
     },
     header: {
-        flex: 1,
+        flex: 3.5,
     },
     textHeader: {
         flex: 1,
         paddingHorizontal: '3%',
-        justifyContent:"flex-end"
+        justifyContent: "flex-end"
     },
     textHeaderContent: {
         fontFamily: Fonts.SemiBold,
-        fontSize: ResponsiveFont(30),
+        fontSize: ResponsiveFont(40),
         color: Colors.white,
     },
     buttonHeader: {
@@ -50,10 +50,10 @@ export const HomeStyles = StyleSheet.create({
         width: "100%",
     },
     dropdownWrapper: {
-        width: (wp * 55) / 100, // same as dropdownContainer width
+        width: (wp * 55) / 100,
     },
     details: {
-        flex: 1,
+        flex: 6.5,
         flexDirection: 'row',
         justifyContent: 'space-between',
     },
@@ -61,6 +61,12 @@ export const HomeStyles = StyleSheet.create({
         width: (wp * 60) / 100,
         height: (wp * 70) / 100,
         resizeMode: 'contain'
+    },
+    doctorImageNew: {
+        width: '100%',
+        height: '100%',
+        borderRadius: 30,
+
     },
     iconStyle: {
         width: wp * 6 / 100,
@@ -75,16 +81,16 @@ export const HomeStyles = StyleSheet.create({
 
     },
     textContainer: {
-        width: (wp * 40) / 100,
+        width: '50%',
         justifyContent: 'center',
-        paddingHorizontal: '3%'
+        paddingHorizontal: '3%',
     },
     doctorName: {
         fontFamily: Fonts.Bold,
-        fontSize: ResponsiveFont(28),
+        fontSize: ResponsiveFont(32),
         lineHeight: ResponsiveFont(34),
         color: Colors.white,
-        width: (wp * 37) / 100,
+        width: '95%',
         marginBottom: (wp * 2) / 100,
     },
     dropdownContainer: {
@@ -126,11 +132,10 @@ export const HomeStyles = StyleSheet.create({
         paddingVertical: '3%',
     },
     speciality: {
-        fontFamily: Fonts.Bold,
+        fontFamily: Fonts.Regular,
         fontSize: ResponsiveFont(14),
         lineHeight: ResponsiveFont(16),
         color: Colors.white,
-
     },
     speciality5: {
         fontFamily: Fonts.Bold,
@@ -206,12 +211,12 @@ export const HomeStyles = StyleSheet.create({
     dashboardBox: {
         backgroundColor: Colors.white,
         width: (wp * 45) / 100,
-        height: (wp * 55) / 100,
+        height: (wp * 50) / 100,
         justifyContent: 'space-between',
         alignItems: 'center',
         padding: (wp * 2.5) / 100,
         borderWidth: wp * 0.1 / 100,
-        borderRadius: wp * 4 / 100,
+        borderRadius: wp * 6 / 100,
         borderColor: Colors.blue,
     },
     dashboardBoxTitleContainer: {
@@ -293,6 +298,12 @@ export const HomeStyles = StyleSheet.create({
         resizeMode: 'contain',
         alignSelf: 'center'
     },
+    cardImage3: {
+        width: wp * 25 / 100,
+        height: wp * 27 / 100,
+        resizeMode: 'contain',
+        alignSelf: 'center'
+    },
     text: {
         fontFamily: Fonts.SemiBold,
         fontSize: ResponsiveFont(22),
@@ -344,6 +355,11 @@ export const HomeStyles = StyleSheet.create({
         marginVertical: wp * 2 / 100,
         // width: wp * 90 / 100,
     },
+    resiontextContainer3: {
+        backgroundColor: Colors.shadowBlue,
+        borderRadius: 10,
+        padding: wp * 2 / 100,
+    },
     resion: {
         fontFamily: Fonts.Bold,
         fontSize: ResponsiveFont(17),
@@ -372,5 +388,26 @@ export const HomeStyles = StyleSheet.create({
         height: (wp * 6) / 100,
         resizeMode: 'contain'
     },
-
+    imageCurve: {
+        width: '90%',
+        height: '90%',
+        // padding: 2,
+        borderRadius: 40,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    curverHolder: {
+        width: '90%',
+        height: '60%',
+        borderRadius: 35,
+        borderWidth: 2,
+        borderColor: Colors.white,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    imageArea: {
+        width: '50%',
+        alignItems: 'flex-end',
+        justifyContent: 'center',
+    }
 });

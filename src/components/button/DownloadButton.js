@@ -20,7 +20,7 @@ export const DownloadButton = ({
   heading = ''
 }) => {
   return (
-    <View  style={{marginVertical:'2%'}}>
+    <View  style={{}}>
       <Text style={styles.heading}>{heading}</Text>
       <TouchableOpacity
         style={[

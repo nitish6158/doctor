@@ -1,4 +1,4 @@
-import React,{useEffect} from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
@@ -37,6 +37,7 @@ const AddAvailabilitySection = ({
   updateSlot,
   add15Minutes,
   handleAddAvailability,
+  userData,
 }) => {
   const t = useTranslation();
   const locale = appLanguage === 'AR' ? 'ar-EG' : appLanguage === 'FN' ? 'fr-FR' : 'en-US';
@@ -48,7 +49,7 @@ const AddAvailabilitySection = ({
       </Text>
     );
   };
-  
+
   const renderArrow = (direction) => {
     const isRTL = appLanguage === 'AR';
     const symbol = direction === 'left' ? '<' : '>';
@@ -62,11 +63,11 @@ const AddAvailabilitySection = ({
     };
     return <Text style={[AgendaStyles.arrow, alignStyle]}>{visual}</Text>;
   };
-  
+
   useEffect(() => {
     LocaleConfig.defaultLocale = appLanguage;
   }, [appLanguage]);
-  
+
   return (
     <>
       <View style={{ width: '100%', direction: appLanguage === 'AR' ? 'rtl' : 'ltr' }}>
@@ -146,14 +147,14 @@ const AddAvailabilitySection = ({
         />
 
       </View>
-
-      <View style={AgendaStyles.dropdownButton}>
-        <View style={AgendaStyles.dropsownTextContainer}>
-          <Image source={Images.icon_select_contry_deactive} style={AgendaStyles.icon} />
-          <Text style={AgendaStyles.dropdownText}>{clinicName}</Text>
+      {userData?.clinicResponseList?.length > 0 &&
+        <View style={AgendaStyles.dropdownButton}>
+          <View style={AgendaStyles.dropsownTextContainer}>
+            <Image source={Images.icon_select_contry_deactive} style={AgendaStyles.icon} />
+            <Text style={AgendaStyles.dropdownText}>{clinicName}</Text>
+          </View>
         </View>
-      </View>
-
+      }
       <View style={AgendaStyles.heading3}>
         <Text style={AgendaStyles.slotText2}>{t('SelectRepeat')}</Text>
         <View style={AgendaStyles.modeContainer}>
@@ -279,6 +280,7 @@ const AddAvailabilitySection = ({
                     updateSlot(index, 'toTime', calculatedToTime);
                   }}
                   label={t('FromTime')}
+                  disablePastTime={true}
                 />
 
                 <TimePicker
@@ -286,6 +288,7 @@ const AddAvailabilitySection = ({
                   onChange={(time) => updateSlot(index, 'toTime', time)}
                   label={t('ToTime')}
                   minTime={slot.fromTime}
+                  disablePastTime={true}
                 />
               </View>
 

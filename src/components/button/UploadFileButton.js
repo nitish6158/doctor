@@ -42,7 +42,7 @@ export const UploadFileButton = ({
             paddingHorizontal,
             width,
             height,
-            borderWidth: fileurl ? 0 : 2,
+            borderWidth: fileurl ? 0 : 1,
             borderStyle: fileurl ? 'solid' : 'dashed'
           },
           disabled && styles.disabledButton,

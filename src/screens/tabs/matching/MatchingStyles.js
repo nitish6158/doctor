@@ -11,11 +11,14 @@ export const MatchingStyles = StyleSheet.create({
         justifyContent: 'space-around',
         alignItems: 'center',
         flexDirection: 'row',
+                backgroundColor:'red'
     },
+
     topView3: {
         flex: 1.5,
         alignItems:'center',
-        flexDirection:'row'
+        flexDirection:'row',
+        backgroundColor:'red'
     },
     planCard:{
         width:wp*95/100,
@@ -29,11 +32,6 @@ export const MatchingStyles = StyleSheet.create({
     bottomView: {
         flex: 8.5,
         paddingVertical: '3%',
-    },
-    backIcon: {
-        width: wp * 5 / 100,
-        resizeMode: 'contain',
-        marginLeft: '10%',
     },
     backIcon3: {
         width: wp * 5 / 100,
@@ -55,12 +53,6 @@ export const MatchingStyles = StyleSheet.create({
     },
     tabNameContainer5: {
         width: wp*10/100,
-    },
-    tabName: {
-        fontFamily: Fonts.Medium,
-        fontSize: ResponsiveFont(22),
-        lineHeight: ResponsiveFont(50),
-        color: Colors.white,
     },
     detailContainer: {
         flexDirection: 'row',
@@ -418,5 +410,34 @@ export const MatchingStyles = StyleSheet.create({
     planContainer:{
         flex:1,
         width:'100%'
+    },
+    header: {
+        flex: 1,
+    },
+    header5: {
+        position: 'relative',
+        justifyContent: 'center'
+    },
+    backIconContainer: {
+        position: 'absolute',
+        left: 0,
+        paddingHorizontal: 16,
+        justifyContent: 'center',
+        alignItems: 'center',
+        zIndex: 10,
+    },
+    backIcon: {
+        width: wp * 5 / 100,
+        height: wp * 5 / 100,
+        resizeMode: 'contain',
+    },
+    centerContainer: {
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    tabName: {
+        fontFamily: Fonts.Medium,
+        fontSize: ResponsiveFont(22),
+        color: Colors.white,
     },
 });

@@ -2,7 +2,7 @@
 import React from 'react';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import BottomTabNavigator from './BottomTabNavigator';
-import DrawerContent from '../../screens/tabs/profile/DrawerContent';
+import DrawerContent from '../../screens/tabs/drawer/DrawerContent';
 import { Colors, WindowWidth as wp } from '../../assets';
 const Drawer = createDrawerNavigator();
 

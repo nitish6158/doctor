@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Modal, Image, KeyboardAvoidingView } from 'react-native';
 import { Images, Colors, WindowWidth as wp, WindowHeight as hp, Fonts, ResponsiveFont } from '../../assets';
 import { useTranslation } from '../customhooks';
-import ButtonComp from '../../screens/tabs/profile/tabScreens/payment/ButtonComp';
+import ButtonComp from '../../screens/tabs/drawer/tabScreens/payment/ButtonComp';
 import { CustomDateInput } from '../input';
 import moment from 'moment';
 import { formatDateDDMMYYYY, formatDateYYYYMMDD } from '../../screens/tabs/agenda/components/calendarHelpers';
