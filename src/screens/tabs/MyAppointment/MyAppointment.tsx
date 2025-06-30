@@ -356,10 +356,18 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                     </TouchableOpacity>
                   )} */}
                   <TouchableOpacity
-                    onPress={() => {
-                      Alert.alert(t('AbleToJoinBefore15Min'));
-                    }}
-                   
+                    // onPress={() => {
+                    //   Alert.alert(t('AbleToJoinBefore15Min'));
+                    // }}
+                       onPress={() => {
+                        props.navigation.navigate('ChatScreen', {
+                          appointmentId: item?.id,
+                          currentUserId:item?.doctorResponse?.id, 
+                          currentUserName: item?.doctorResponse?.firstName,
+                          otherUserId:item?.patientResponse?.id, 
+                          otherUserName:item?.patientResponse?.fullName,
+                        });
+                      }}
                     style={[
                       styles.cancelButton,
                       {
