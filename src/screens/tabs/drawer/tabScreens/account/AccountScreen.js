@@ -28,7 +28,8 @@ import {
   MobileNumberInput,
   AddressInput,
   CustomDateOfBirth,
-  DateOfBirth
+  DateOfBirth,
+  DateOfBirthPicker
 } from '../../../../../components/input';
 import { WindowWidth as wp } from '../../../../../assets';
 import { CustomDropdown, MultiSelectDropdown } from '../../../../../components/dropdown';
@@ -57,7 +58,6 @@ import { handleMediaSelection } from '../../../../../utility/Helperfunction';
 import { useMediaSelectorAndUploader } from '../../../../../components/customhooks';
 import { ToastMsg } from '../../../../../components/Toast';
 import { validatePhoneNumber } from '../../../../../utility/Validator';
-import { DateOfBirthPicker } from '../../../../../components/input/DateOfBirthPicker';
 import {
   validateFirstName,
   validateLastName,
@@ -741,6 +741,12 @@ const AccountScreen = (props) => {
     }
   }
 
+  const handleDateSelected = (dob) => {
+    console.log('Selected DOB:', dob);
+    setDob(dob);
+  };
+
+
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTo({ y: 0, animated: true });
@@ -852,12 +858,17 @@ const AccountScreen = (props) => {
                           dropdown={true}
                         />
                       </View>
-                      <DateOfBirth
+                      {/* <DateOfBirth
                         value={dob}
                         onDateChange={(newDob) => {
                           setDob(newDob);
                         }}
+                      /> */}
+                      <DateOfBirthPicker
+                        value={dob}
+                        onDateSelected={handleDateSelected}
                       />
+
                       {!!!props?.userData?.address &&
                         <View style={{ width: '100%', marginTop: '3%' }}>
                           <AddressInput

@@ -26,9 +26,10 @@ import {
   CustomTextInput,
   MobileNumberInput,
   AddressInput,
-  DateOfBirth
+  DateOfBirth,
+  DateOfBirthPicker
 } from '../../../../../components/input';
-import { WindowHeight as hp,WindowWidth as wp } from '../../../../../assets';
+import { WindowHeight as hp, WindowWidth as wp } from '../../../../../assets';
 import { CustomDropdown, MultiSelectDropdown } from '../../../../../components/dropdown';
 import { useTranslation } from '../../../../../components/customhooks';
 import { END_POINT } from '../../../../../Redux/config';
@@ -404,6 +405,11 @@ const EditAccountScreen = (props) => {
     }
   }, [selectedStep]);
 
+  const handleDateSelected = (dob) => {
+    console.log('Selected DOB:', dob);
+    setDob(dob);
+  };
+
   return (
     <AppWrapper>
       <ImageBackground
@@ -502,13 +508,16 @@ const EditAccountScreen = (props) => {
                           dropdown={true}
                         />
                       </View>
-                      <DateOfBirth
+                      {/* <DateOfBirth
                         value={dob}
                         onDateChange={(newDob) => {
                           setDob(newDob);
                         }}
+                      /> */}
+                      <DateOfBirthPicker
+                        value={dob}
+                        onDateSelected={handleDateSelected}
                       />
-
                       <View style={{ marginVertical: '1%' }}>
                         <View style={{
                           flexDirection: 'row',
