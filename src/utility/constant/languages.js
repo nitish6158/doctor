@@ -507,6 +507,11 @@ export const Languages = {
     AR: 'ليس لديك حساب فردي',
     FN: "Vous n'avez pas de compte individuel",
   },
+  CannotSelectPastTime: {
+    EN: 'You cannot select a past time.',
+    AR: 'لا يمكنك اختيار وقت سابق.',
+    FN: 'Vous ne pouvez pas sélectionner une heure passée.',
+  },
 
   SendRequestForIndividualAccount: {
     EN: 'Send a Request for an Individual Account',
@@ -896,10 +901,11 @@ export const Languages = {
     FN: 'Votre demande a été rejetée',
   },
   ApplicationRejectedNote: {
-    EN: 'For more information, please contact the admin via the "Contact Us" section in the menu.',
-    AR: 'لمزيد من المعلومات، يرجى التواصل مع الإدارة من خلال قسم "اتصل بنا" في القائمة.',
-    FN: 'Pour plus d’informations, veuillez contacter l’administration via la section "Contactez-nous" dans le menu.',
+    EN: 'You can find admin contact details under the "Contact Us" section.',
+    AR: 'يمكنك العثور على تفاصيل الاتصال بالإدارة ضمن قسم "اتصل بنا".',
+    FN: 'Vous trouverez les coordonnées de l’administration dans la section "Contactez-nous".',
   },
+
   ApplicationRejectionReason: {
     EN: 'Reason for Application Rejection',
     AR: 'سبب رفض الطلب',
@@ -1084,7 +1090,11 @@ export const Languages = {
     AR: 'لديك',
     FN: 'Vous Avez',
   },
-
+  SlotOverlapping: {
+    EN: 'Slot is overlapping with another.',
+    AR: 'الفترة الزمنية تتداخل مع فترة أخرى.',
+    FN: 'Le créneau chevauche un autre.',
+  },
   JobPreferenceMatchesFull_Part2: {
     EN: 'to Your Job Preference. Please Make Payment to Access Your Matchings!',
     AR: 'مع تفضيلاتك الوظيفية. يرجى إجراء الدفع للوصول إلى تطابقاتك!',
@@ -1700,6 +1710,11 @@ export const Languages = {
     EN: 'Copied to Clipboard',
     AR: 'تم النسخ إلى الحافظة',
     FN: 'Copié dans le presse-papiers',
+  },
+  EndTimeAfterStartTime: {
+    EN: 'End time must be after start time.',
+    AR: 'يجب أن يكون وقت الانتهاء بعد وقت البدء.',
+    FN: 'L’heure de fin doit être après l’heure de début.',
   },
 
   MatchingDetail: {

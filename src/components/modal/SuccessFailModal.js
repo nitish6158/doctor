@@ -13,7 +13,7 @@ export const SuccessFailModal = ({
     if (visible) {
       const timer = setTimeout(() => {
         onClose();
-      }, 2000);
+      }, 3000);
 
       return () => clearTimeout(timer);
     }

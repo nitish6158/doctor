@@ -12,6 +12,7 @@ export const TimePicker = ({
   width = '48%',
   minTime = null,
   editable = true,
+  disablePastTime = false, // ✅ NEW PROP
 }) => {
   const [show, setShow] = useState(false);
   const [selectedTime, setSelectedTime] = useState(value ? moment(value, 'HH:mm').toDate() : new Date());
@@ -31,15 +32,21 @@ export const TimePicker = ({
 
       if (formattedTime === value) return;
 
-      // Validate: Prevent time equal to minTime
+      // Prevent same start and end time
       if (minTime && formattedTime === minTime) {
         Alert.alert(t('InvalidTime'), `${t('StartTimeAndEndTimeCannotBeSame')}`);
         return;
       }
 
-      // Validate: Prevent time before minTime
+      // Prevent selecting time before minTime
       if (minTime && moment(date).isBefore(moment(minTime, 'HH:mm'))) {
         Alert.alert(t('InvalidTime'), `${t('SelectTimeAfter')} ${minTime}`);
+        return;
+      }
+
+      // ✅ NEW: Prevent selecting past time if flag is true
+      if (disablePastTime && moment(date).isBefore(moment())) {
+        Alert.alert(t('InvalidTime'), t('CannotSelectPastTime'));
         return;
       }
 
