@@ -10,7 +10,8 @@ import {
   RefreshControl,
   FlatList,
   Pressable,
-  Platform
+  Platform,
+  ActivityIndicator,
 } from 'react-native';
 import {
   Colors,
@@ -51,6 +52,7 @@ const HomeScreen = props => {
   const insets = useSafeAreaInsets();
   const statusBarHeight = Platform.OS === 'android' ? insets.top : 0;
   const [refreshing, setRefreshing] = useState(false);
+  const [imageInProgress, setImageInProgress] = useState(false);
 
   const userProfilePicture = FILE_BASE_URL + props?.profileImageUrl;
   const [menuVisible, setMenuVisible] = useState(false);
@@ -312,10 +314,46 @@ const HomeScreen = props => {
                 </View>
               </View>
               <View style={HomeStyles.details}>
+                <View style={HomeStyles.imageArea}>
+                  <View style={HomeStyles.curverHolder}>
+                    <View style={HomeStyles.imageCurve}>
+                      <Image
+                        source={
+                          props?.userData?.image && props?.userData?.image != ''
+                            ?
+                            { uri: userProfilePicture }
+                            :
+                            Images.Thumbnail
+                        }
+                        style={HomeStyles.doctorImageNew}
+                        onLoadStart={() => setImageInProgress(true)}
+                        onLoadEnd={() => setImageInProgress(false)}
+                      />
+                      { imageInProgress &&  <ActivityIndicator
+                        size="large"
+                        color={Colors.white}
+                        style={[
+                          HomeStyles.doctorImageNew,
+                          {
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                          },
+                        ]}
+                      />}
+                    </View>
+                  </View>
+
+                </View>
                 <View style={HomeStyles.textContainer}>
                   {props?.userData &&
                     <Text style={HomeStyles.doctorName}>
-                      {`${props?.userData?.firstName?.charAt(0).toUpperCase() +
+                      {
+                        `${t('DoctorTitle') + " " + props?.userData?.firstName?.charAt(0).toUpperCase() +
                         props?.userData?.firstName?.slice(1).toLowerCase()
                         } ${props?.userData?.lastName?.charAt(0).toUpperCase() +
                         props?.userData?.lastName?.slice(1).toLowerCase()
@@ -329,17 +367,6 @@ const HomeScreen = props => {
                     </Text>
                   </View>
                 </View>
-                {props?.userData?.image && props?.userData?.image != '' ? (
-                  <Image
-                    source={{ uri: userProfilePicture }}
-                    style={HomeStyles.doctorImage}
-                  />
-                ) : (
-                  <Image
-                    source={Images.Thumbnail}
-                    style={HomeStyles.doctorImage}
-                  />
-                )}
               </View>
             </View>
 
@@ -412,3 +439,16 @@ const mapDispatchToProps = {
   ClearStatusOfRequestIndividual,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(HomeScreen);
+
+
+// {props?.userData?.image && props?.userData?.image != '' ? (
+//                   <Image
+//                     source={{ uri: userProfilePicture }}
+//                     style={HomeStyles.doctorImage}
+//                   />
+//                 ) : (
+//                   <Image
+//                     source={Images.Thumbnail}
+//                     style={HomeStyles.doctorImage}
+//                   />
+//                 )}

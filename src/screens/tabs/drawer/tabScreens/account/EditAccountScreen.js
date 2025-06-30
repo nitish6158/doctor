@@ -112,7 +112,7 @@ const EditAccountScreen = (props) => {
   } = useMediaSelectorAndUploader(
     (uploadedUrl) => {
       setProfileImage(uploadedUrl);
-      setProfileImageInReducer(uploadedUrl);
+      // setProfileImageInReducer(uploadedUrl);
     },
     () => { }
   );

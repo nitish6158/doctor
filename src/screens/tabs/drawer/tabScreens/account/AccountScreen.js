@@ -164,7 +164,7 @@ const AccountScreen = (props) => {
         setMrnImage(uploadedUrl)
       } else {
         setProfileImage(uploadedUrl);
-        setProfileImageInReducer(uploadedUrl);
+        // setProfileImageInReducer(uploadedUrl);
       }
     },
     () => setmediamodal(false)

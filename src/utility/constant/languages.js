@@ -415,9 +415,9 @@ export const Languages = {
   },
 
   HopeYoureFeelingWellToday: {
-    EN: "Hope You're Feeling Well Today!",
-    AR: 'نأمل أن تكون بخير اليوم!',
-    FN: 'Nous espérons que vous vous sentez bien aujourd’hui !',
+    EN: "Hope You're\nFeeling Well Today!",
+    AR: 'نأمل أن تكون\nبخير اليوم!',
+    FN: 'Nous espérons que vous vous\nsentez bien aujourd’hui !',
   },
 
   DrWilliamJhonon: {

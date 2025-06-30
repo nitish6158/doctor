@@ -144,7 +144,7 @@ const DrawerContent = (props) => {
   const { handleImageUpload, isUploading } = useMediaSelectorAndUploader(
     uploadedUrl => {
       setProfileImage(uploadedUrl);
-      setProfileImageInReducer(uploadedUrl);
+      // setProfileImageInReducer(uploadedUrl);
     },
     () => setmediamodal(false),
   );
