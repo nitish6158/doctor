@@ -125,7 +125,7 @@ export const VerifyingOtpDoctor = reqParam => {
     }
   };
 };
-export const JoinSubmit = (reqParam, data,navigation) => {
+export const JoinSubmit = (reqParam, data, navigation) => {
   console.log('reqParam ', reqParam);
   return async (dispatch, getState) => {
     dispatch({type: APPOINTMENT.JOIN_APPOINTMENT_REQUEST});
@@ -145,7 +145,19 @@ export const JoinSubmit = (reqParam, data,navigation) => {
           tokBoxTokenPublisher: data?.doctorToken,
           sessionRemainingTime: null,
         };
-        navigation.navigate('VideoCall',session);
+        if (data?.appointmentMode == 'Chat') {
+          navigation.navigate('ChatScreen', {
+            appointmentId: data?.id,
+            currentUserId: data?.doctorResponse?.id,
+            currentUserName: data?.doctorResponse?.firstName,
+            otherUserId: data?.patientResponse?.id,
+            otherUserName: data?.patientResponse?.fullName,
+          });
+          return;
+        } else {
+          navigation.navigate('VideoCall', session);
+        }
+      
       } else {
         dispatch({
           type: APPOINTMENT.JOIN_APPOINTMENT_FAIL,

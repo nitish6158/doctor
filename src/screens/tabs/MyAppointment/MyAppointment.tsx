@@ -324,7 +324,18 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                             sessionRemainingTime: null,
                             apiKey: appId,
                           };
-                          props.navigation.navigate('VideoCall', session);
+                          if (item?.appointmentMode == 'Chat') {
+                            props.navigation.navigate('ChatScreen', {
+                              appointmentId: item?.id,
+                              currentUserId: item?.doctorResponse?.id,
+                              currentUserName: item?.doctorResponse?.firstName,
+                              otherUserId: item?.patientResponse?.id,
+                              otherUserName: item?.patientResponse?.fullName,
+                            });
+                            return;
+                          } else {
+                            props.navigation.navigate('VideoCall', session);
+                          }
                         }}
                         style={styles.join}>
                         <Text style={styles.rescheduleText}>{t('rejoin')}</Text>
@@ -359,15 +370,15 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                     // onPress={() => {
                     //   Alert.alert(t('AbleToJoinBefore15Min'));
                     // }}
-                       onPress={() => {
-                        props.navigation.navigate('ChatScreen', {
-                          appointmentId: item?.id,
-                          currentUserId:item?.doctorResponse?.id, 
-                          currentUserName: item?.doctorResponse?.firstName,
-                          otherUserId:item?.patientResponse?.id, 
-                          otherUserName:item?.patientResponse?.fullName,
-                        });
-                      }}
+                    onPress={() => {
+                      props.navigation.navigate('ChatScreen', {
+                        appointmentId: item?.id,
+                        currentUserId: item?.doctorResponse?.id,
+                        currentUserName: item?.doctorResponse?.firstName,
+                        otherUserId: item?.patientResponse?.id,
+                        otherUserName: item?.patientResponse?.fullName,
+                      });
+                    }}
                     style={[
                       styles.cancelButton,
                       {
