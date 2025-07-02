@@ -35,6 +35,7 @@ import ChatScreen from '../screens/tabs/MyAppointment/ChatScreen';
 const Stack = createStackNavigator();
 const AppNavigator = () => {
   const loginStatus = useSelector(state => state.authReducer.loginStatus);
+  const userStatus = useSelector(state => state.authReducer.status);
   const [initialRoute, setInitialRoute] = useState(null);
   const navigationRef = useNavigationContainerRef();
   const isNavigationReady = useRef(false);
@@ -60,13 +61,13 @@ const AppNavigator = () => {
   }, [loginStatus]);
   
   useEffect(() => {
-    if (isNavigationReady.current && loginStatus === false) {
+    if ((isNavigationReady.current && loginStatus === false) || userStatus === 0 ) {
       navigationRef.reset({
         index: 0,
         routes: [{ name: 'OnboardingScreen' }],
       });
     }
-  }, [loginStatus]);
+  }, [loginStatus,userStatus]);
   
 
   if (!initialRoute) return null;
