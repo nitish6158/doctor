@@ -22,6 +22,8 @@ export const GetTransactionAction = data => {
             "userType": "DOCTOR",
             "fromDate": data.fromDate,
             "toDate": data.toDate,
+              "languageType": data.appLanguage,
+
         }
         const method = API_METHODS.POST;
         const endPoint = BASE_URL + END_POINT.transactionHistory;

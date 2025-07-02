@@ -18,6 +18,8 @@ export const AddLocationAction = data => {
       "buildingName": data.buildingName,
       "address": data.address,
       "fees": data.fees,
+        "languageType": data.appLanguage,
+
     }
 
     const method = API_METHODS.POST;

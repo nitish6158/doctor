@@ -21,7 +21,7 @@ import { FloatingBackgroundCard, ListingCard } from '../../../../../components/c
 import { CustomButton } from '../../../../../components/button';
 import { useTransition } from 'react';
 import { AddLocationModal, AvailabilityModal, DeleteLocationModal, Loader } from '../../../../../components/modal';
-import { AddLocationAction,  GetLocationAction, UpdateUserInfo } from '../../../../../Redux/actions';
+import { AddLocationAction, GetLocationAction, UpdateUserInfo } from '../../../../../Redux/actions';
 import { connect } from 'react-redux';
 import { ToastMsg } from '../../../../../components/Toast';
 import { ClearLocationStatus, DeleteLocationAction } from '../../../../../Redux/actions/LocationAction';
@@ -148,7 +148,8 @@ const LocationScreen = (props) => {
             "locationName": locationName,
             "buildingName": buildingDetail,
             "address": address,
-            "fees": fees
+            "fees": fees,
+            "appLanguage":props.appLanguage?.toLowerCase()
         }
         onAddNewLocation(reqParam);
     }
@@ -178,11 +179,13 @@ const LocationScreen = (props) => {
     }
     const updateUserData = useCallback(async () => {
 
-          const req = {
-                    doctorId: props?.userId,
-                    doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
-                }
-                await props.UpdateUserInfo(req);
+        const req = {
+            doctorId: props?.userId,
+            doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0,
+            appLanguage: props.appLanguage?.toLowerCase()
+
+        }
+        await props.UpdateUserInfo(req);
 
     }, [props.userId,]);
 
@@ -246,106 +249,106 @@ const LocationScreen = (props) => {
             style={LocationStyles.background}
             resizeMode="cover"
         >
-          
-                <View style={LocationStyles.topView}>
-                    <TouchableOpacity
-                        style={LocationStyles.tabNameContainer1}
-                        onPress={() => props.navigation.goBack()}>
-                        <Image
-                            source={Images.back_Icon}
-                            style={[LocationStyles.backIcon, {
-                                transform: [
-                                    {
-                                        scaleX: I18nManager.isRTL ? -1 : 1
-                                    }]
-                            }]}
+
+            <View style={LocationStyles.topView}>
+                <TouchableOpacity
+                    style={LocationStyles.tabNameContainer1}
+                    onPress={() => props.navigation.goBack()}>
+                    <Image
+                        source={Images.back_Icon}
+                        style={[LocationStyles.backIcon, {
+                            transform: [
+                                {
+                                    scaleX: I18nManager.isRTL ? -1 : 1
+                                }]
+                        }]}
+                    />
+                </TouchableOpacity>
+                <View style={LocationStyles.tabNameContainer}>
+                    <Text style={LocationStyles.tabName}>{t('MyLocations')}</Text>
+                </View>
+            </View>
+
+
+            <View style={LocationStyles.bottomView}>
+                <FloatingBackgroundCard customLocationStyles={LocationStyles.bottomView} >
+                    {props?.getLocationData && props?.getLocationData?.length != 0 ?
+                        <FlatList
+                            data={props.getLocationData}
+                            keyExtractor={(item) => item.id}
+                            renderItem={renderItem}
+                            contentContainerStyle={{ alignItems: 'center', marginVertical: '2%', paddingBottom: '20%' }}
+                            showsVerticalScrollIndicator={false}
                         />
+                        :
+                        <View style={LocationStyles.NoDataFoundContainer}>
+                            {!props.loading &&
+                                <Image
+                                    source={Images.nodatafound}
+                                    style={LocationStyles.NoDataFound}
+                                />
+                            }
+                        </View>
+                    }
+                    <TouchableOpacity
+                        onPress={() => {
+                            setIsModalOpen(true)
+                            setLocationName("")
+                            setBuildingDetail("")
+                            setAddress("")
+                            setFees('')
+                            setUpdateLocationId(0)
+                        }}
+                        style={LocationStyles.ButtonStyle}
+                    >
+                        <Text style={LocationStyles.buttonText}>{t('AddNewLocation')}</Text>
                     </TouchableOpacity>
-                    <View style={LocationStyles.tabNameContainer}>
-                        <Text style={LocationStyles.tabName}>{t('MyLocations')}</Text>
-                    </View>
-                </View>
-
-
-                <View style={LocationStyles.bottomView}>
-                    <FloatingBackgroundCard customLocationStyles={LocationStyles.bottomView} >
-                        {props?.getLocationData && props?.getLocationData?.length != 0 ?
-                            <FlatList
-                                data={props.getLocationData}
-                                keyExtractor={(item) => item.id}
-                                renderItem={renderItem}
-                                contentContainerStyle={{ alignItems: 'center', marginVertical: '2%', paddingBottom: '20%' }}
-                                showsVerticalScrollIndicator={false}
-                            />
-                            :
-                            <View style={LocationStyles.NoDataFoundContainer}>
-                                {!props.loading &&
-                                    <Image
-                                        source={Images.nodatafound}
-                                        style={LocationStyles.NoDataFound}
-                                    />
-                                }
-                            </View>
-                        }
-                        <TouchableOpacity
-                            onPress={() => {
-                                setIsModalOpen(true)
-                                setLocationName("")
-                                setBuildingDetail("")
-                                setAddress("")
-                                setFees('')
-                                setUpdateLocationId(0)
-                            }}
-                            style={LocationStyles.ButtonStyle}
-                        >
-                            <Text style={LocationStyles.buttonText}>{t('AddNewLocation')}</Text>
-                        </TouchableOpacity>
-                    </FloatingBackgroundCard>
-                </View>
-                <AddLocationModal
-                    visible={isModalOpen}
-                    onClose={() => {
-                        setIsUpdate(false)
-                        setIsModalOpen(false)
-                        setLocationName("")
-                        setBuildingDetail("")
-                        setAddress("")
-                        setUpdateLocationId(0)
-                        setFees('')
-                    }}
-                    onAddNewLocation={AddLocation}
-                    locationName={locationName}
-                    setLocationName={setLocationName}
-                    buildingDetail={buildingDetail}
-                    setBuildingDetail={setBuildingDetail}
-                    address={address}
-                    setAddress={setAddress}
-                    isUpdate={isUpdate}
-                    fees={fees}
-                    setFees={setFees}
-                />
-                <DeleteLocationModal
-                    isModalOpen={isDeleteModalVisible}
-                    onClose={() => {
-                        setIsDeleteModalVisible(false)
-                    }}
-                    onConfirmDelete={onConfirmDelete}
-                />
-                <Loader
-                    visible={props.loading}
-                />
-                {/* <AvailabilityModal
+                </FloatingBackgroundCard>
+            </View>
+            <AddLocationModal
+                visible={isModalOpen}
+                onClose={() => {
+                    setIsUpdate(false)
+                    setIsModalOpen(false)
+                    setLocationName("")
+                    setBuildingDetail("")
+                    setAddress("")
+                    setUpdateLocationId(0)
+                    setFees('')
+                }}
+                onAddNewLocation={AddLocation}
+                locationName={locationName}
+                setLocationName={setLocationName}
+                buildingDetail={buildingDetail}
+                setBuildingDetail={setBuildingDetail}
+                address={address}
+                setAddress={setAddress}
+                isUpdate={isUpdate}
+                fees={fees}
+                setFees={setFees}
+            />
+            <DeleteLocationModal
+                isModalOpen={isDeleteModalVisible}
+                onClose={() => {
+                    setIsDeleteModalVisible(false)
+                }}
+                onConfirmDelete={onConfirmDelete}
+            />
+            <Loader
+                visible={props.loading}
+            />
+            {/* <AvailabilityModal
                 isModalOpen={isLocationAddModalOpen}
                 onClose={() => (setIsLocationAddModalOpen(false))}
                 type={!isUpdate ? "locationUpdate" : "locationAdd"}
                 heading={!isUpdate ? t('LocationUpdated') : t('LocationAdded')}
             /> */}
-                <AvailabilityModal
-                    isModalOpen={isLocationAddModalOpen}
-                    onClose={() => (setIsLocationAddModalOpen(false))}
-                    type={!isUpdate ? "locationAdd" : "locationUpdate"}
-                    heading={!isUpdate ? t('LocationAdded') : t('LocationUpdated')}
-                />
+            <AvailabilityModal
+                isModalOpen={isLocationAddModalOpen}
+                onClose={() => (setIsLocationAddModalOpen(false))}
+                type={!isUpdate ? "locationAdd" : "locationUpdate"}
+                heading={!isUpdate ? t('LocationAdded') : t('LocationUpdated')}
+            />
         </ImageBackground>
     );
 };
@@ -363,6 +366,7 @@ const mapStateToProps = state => {
         // getLocationData: state.locationReducer.getLocationData,
         getLocationData: state.authReducer.userData?.locationResponseList,
         deleteLocationData: state.locationReducer.deleteLocationData,
+        appLanguage: state.authReducer.appLanguage,
     };
 };
 

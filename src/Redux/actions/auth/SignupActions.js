@@ -36,12 +36,14 @@ export const SignupAction = data => {
       "clinicFees": "",
       "dateOfBirth": "",
       "knowLanguages": [],
+      "languageType": data.appLanguage,
+      "doctorClinicProfileCompleted": true
+
     };
 
-    {
 
 
-    }
+
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.signup;
     try {
@@ -113,7 +115,8 @@ export const UpdateUserProfileAction = data => {
       "mrnDoc": data.mrnDoc,
       "mrnImage": data.mrnImage,
       "language": data.language,
-
+      "languageType": data.appLanguage,
+      "doctorClinicProfileCompleted": true
     };
 
     const method = API_METHODS.POST;

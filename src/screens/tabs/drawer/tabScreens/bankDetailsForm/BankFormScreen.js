@@ -183,12 +183,13 @@ const BankFormScreen = (props) => {
             "countryName": country,
             "branchName": branchName,
             "bankCode": bankCode,
-            "languageType": props.appLanguage?.toLowerCase(),
             "doctorId": props.userId,
             "iban": iban,
             "swiftBicCode": swiftBicCode,
             "sirenNo": sirenNo,
-            "id": bankId
+            "id": bankId,
+            "appLanguage": props.appLanguage?.toLowerCase(),
+
         }
         // console.log(reqParam)
         await props.BankFormAction(reqParam);
@@ -200,7 +201,9 @@ const BankFormScreen = (props) => {
 
         const req = {
             doctorId: props?.userId,
-            doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+            doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0,
+            appLanguage: props.appLanguage?.toLowerCase()
+
         }
         await props.UpdateUserInfo(req);
 

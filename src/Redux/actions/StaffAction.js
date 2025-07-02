@@ -32,6 +32,8 @@ export const AddStaffAction = data => {
             "security": data.security,
             "chat": data.chat,
             "call": data.call,
+            "languageType": data.appLanguage,
+
         }
 
         const method = API_METHODS.POST;

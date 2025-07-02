@@ -493,6 +493,8 @@ const AccountScreen = (props) => {
       "clinicFees": "",
       "mrnDoc": mrnDoc,
       "mrnImage": mrnImage,
+      "appLanguage": props.appLanguage?.toLowerCase(),
+
     }
     // console.log(reqParams)
     await props.UpdateUserProfileAction(reqParams);
@@ -521,12 +523,12 @@ const AccountScreen = (props) => {
       "countryName": country,
       "branchName": branchName,
       "bankCode": bankCode,
-      "languageType": props.appLanguage?.toLowerCase(),
       "doctorId": props.userId,
       "iban": iban,
       "swiftBicCode": swiftBicCode,
       "sirenNo": sirenNo,
-      "id": bankId
+      "id": bankId,
+      "appLanguage": props.appLanguage?.toLowerCase()
     }
     // console.log(reqParam)
     await props.BankFormAction(reqParam);
@@ -646,7 +648,8 @@ const AccountScreen = (props) => {
 
     const req = {
       doctorId: props?.userId,
-      doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+      doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0,
+      appLanguage: props.appLanguage?.toLowerCase()
     }
     await props.UpdateUserInfo(req);
   }
@@ -1015,30 +1018,34 @@ const AccountScreen = (props) => {
                         ))}
                       </View>
 
-                      <UploadFileButton
-                        heading={t('CVMustIncludePhoto')}
-                        title={t('UploadCV')}
-                        onPress={handleUploadCV}
-                        width="100%"
-                        fileurl={cv}
-                        required={true}
-                      />
-                      <UploadFileButton
-                        heading={t('MRNDocument')}
-                        title={t('UploadMRNDocument')}
-                        onPress={handleMRNUpload}
-                        width="100%"
-                        fileurl={mrnDoc}
-                        required={true}
-                      />
-                      <UploadFileButton
-                        heading={t('uploadPicture')}
-                        title={t('uploadPictureForMRN')}
-                        onPress={() => handleUploadPicture(true)}
-                        width="100%"
-                        fileurl={mrnImage}
-                        required={true}
-                      />
+                      {!props.userData?.doctorClinicProfileCompleted &&
+                        <>
+                          <UploadFileButton
+                            heading={t('CVMustIncludePhoto')}
+                            title={t('UploadCV')}
+                            onPress={handleUploadCV}
+                            width="100%"
+                            fileurl={cv}
+                            required={true}
+                          />
+                          <UploadFileButton
+                            heading={t('MRNDocument')}
+                            title={t('UploadMRNDocument')}
+                            onPress={handleMRNUpload}
+                            width="100%"
+                            fileurl={mrnDoc}
+                            required={true}
+                          />
+                          <UploadFileButton
+                            heading={t('uploadPicture')}
+                            title={t('uploadPictureForMRN')}
+                            onPress={() => handleUploadPicture(true)}
+                            width="100%"
+                            fileurl={mrnImage}
+                            required={true}
+                          />
+                        </>
+                      }
                     </>
                   }
 

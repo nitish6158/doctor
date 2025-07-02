@@ -1,5 +1,5 @@
-import React, {useState, useRef, useEffect, useCallback} from 'react';
-import {useFocusEffect} from '@react-navigation/native';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 
 import {
   Image,
@@ -18,17 +18,17 @@ import {
   MyAppointmentInterface,
   renderItemInterface,
 } from './MyAppointmentInterface';
-import {Images} from '../../../assets';
+import { Images } from '../../../assets';
 import styles from './MyAppointmentStyle';
 
-import {Colors, Fonts} from '../../../assets';
+import { Colors, Fonts } from '../../../assets';
 import {
   fontScale,
   horizontalScale,
   radiusScale,
   verticalScale,
 } from '../../../utility/DimensionConstant';
-import {format} from 'date-fns';
+import { format } from 'date-fns';
 import CustomTextInput from '../../../components/CustomTextinput';
 import AppButton from '../../../components/CustomButton';
 
@@ -36,16 +36,16 @@ import {
   useMediaSelectorAndUploader,
   useTranslation,
 } from '../../../components/customhooks';
-import {Cameragallery, Loader} from '../../../components/modal';
+import { Cameragallery, Loader } from '../../../components/modal';
 import moment from 'moment';
-import {connect} from 'react-redux';
-import {AppointmentData} from '../../../Redux/actions';
+import { connect } from 'react-redux';
+import { AppointmentData } from '../../../Redux/actions';
 import {
   AppointmentStatusChange,
   JoinSubmit,
 } from '../../../Redux/actions/AppointmentAction';
-import {AddPrescription} from '../../../Redux/actions/AppointmentAction';
-import {FILE_BASE_URL} from '../../../Redux/config';
+import { AddPrescription } from '../../../Redux/actions/AppointmentAction';
+import { FILE_BASE_URL } from '../../../Redux/config';
 
 const SESSION_ID =
   '1_MX5hYjMyN2YyZS1hODZlLTRhMDQtYmZjZC0wYWM0MWM0MzFhZDJ-fjE3MjI5NDQ2Mjk4MDB-VDllWVdGOGRtUnZ2emlRcnhZMHhqcENWfn5-';
@@ -55,7 +55,7 @@ const TOKEN =
 const MyAppointment: React.FC<MyAppointmentInterface> = props => {
   var appId = '9d62dbe3-5323-457c-b36c-3eb32d53b86a';
   const t = useTranslation();
-  const {handleImageUpload, isUploading} = useMediaSelectorAndUploader(
+  const { handleImageUpload, isUploading } = useMediaSelectorAndUploader(
     (uploadedUrl: React.SetStateAction<null>) => {
       setUploadPicMRN(uploadedUrl);
     },
@@ -178,8 +178,8 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
       );
     }
   };
-  const renderAppointment = ({item}: renderItemInterface) => {
-    const {bookingDate, slotStartFrom} = item;
+  const renderAppointment = ({ item }: renderItemInterface) => {
+    const { bookingDate, slotStartFrom } = item;
     const bookingDateTime = bookingDate?.split('T')[0];
     const hasAppointmentData =
       item?.appointmentDate && item?.appointmentStartingTime;
@@ -212,7 +212,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
               source={
                 imageError
                   ? Images.doctor2
-                  : {uri: FILE_BASE_URL + item?.patientResponse?.image}
+                  : { uri: FILE_BASE_URL + item?.patientResponse?.image }
               }
               onError={() => setImageError(true)}
               style={styles.image}
@@ -232,7 +232,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
               </View>
             )}
             <View style={styles.flexdrctnRow}>
-              <Text style={[styles.time, {marginRight: 5}]}>
+              <Text style={[styles.time, { marginRight: 5 }]}>
                 {format(Date.now(), 'yyyy-MM-dd') == item.appointmentDate
                   ? 'Today'
                   : item.appointmentDate}
@@ -252,7 +252,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                   resizeMode="contain"
                   style={styles.adress}
                 />
-                <Text style={[styles.doctor, {fontSize: fontScale(14)}]}>
+                <Text style={[styles.doctor, { fontSize: fontScale(14) }]}>
                   {item.doctorResponse?.address}
                 </Text>
               </View>
@@ -386,7 +386,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                         backgroundColor: Colors.light_gray,
                       },
                     ]}>
-                    <Text style={[styles.cancelText, {color: Colors.white}]}>
+                    <Text style={[styles.cancelText, { color: Colors.white }]}>
                       {t('join')}
                     </Text>
                   </TouchableOpacity>
@@ -415,7 +415,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                   height: verticalScale(50),
                   borderRadius: radiusScale(10),
                 }}>
-                <View style={{alignItems: 'center'}}>
+                <View style={{ alignItems: 'center' }}>
                   <Text
                     style={{
                       fontFamily: Fonts.Regular,
@@ -442,7 +442,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                     marginHorizontal: horizontalScale(10),
                   }}
                 />
-                <View style={{alignItems: 'center'}}>
+                <View style={{ alignItems: 'center' }}>
                   <Text
                     style={{
                       fontFamily: Fonts.Regular,
@@ -505,7 +505,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                 height: verticalScale(50),
                 borderRadius: radiusScale(10),
               }}>
-              <View style={{alignItems: 'center'}}>
+              <View style={{ alignItems: 'center' }}>
                 <Text
                   style={{
                     fontFamily: Fonts.Regular,
@@ -541,7 +541,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                   width: '65%',
                 }}
               />
-              <View style={{alignItems: 'center'}}>
+              <View style={{ alignItems: 'center' }}>
                 <Text
                   style={{
                     fontFamily: Fonts.Regular,
@@ -577,7 +577,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                 height: verticalScale(50),
                 borderRadius: radiusScale(10),
               }}>
-              <View style={{alignItems: 'center'}}>
+              <View style={{ alignItems: 'center' }}>
                 <Text
                   style={{
                     fontFamily: Fonts.Regular,
@@ -613,7 +613,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                   width: '65%',
                 }}
               />
-              <View style={{alignItems: 'center'}}>
+              <View style={{ alignItems: 'center' }}>
                 <Text
                   style={{
                     fontFamily: Fonts.Regular,
@@ -674,6 +674,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
       patientId: 0,
       clinicId: 0,
       type: '',
+      languageType: props?.appLanguage?.toLowerCase(),
     };
 
     props.AppointmentData(data);
@@ -691,6 +692,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
       patientId: 0,
       clinicId: 0,
       type: '',
+            languageType: props?.appLanguage?.toLowerCase(),
     };
 
     props.AppointmentData(data);
@@ -787,7 +789,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
     <ImageBackground source={Images.backgroundImage} style={styles.bg}>
       <View style={styles.mainContainer}>
         <View
-          style={[styles.header, {justifyContent: 'center', width: '100%'}]}>
+          style={[styles.header, { justifyContent: 'center', width: '100%' }]}>
           <Text style={styles.headerTxt}>{t('MyAppointments')}</Text>
         </View>
         <View
@@ -823,7 +825,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
             renderItem={renderAppointment}
             nestedScrollEnabled={true}
             showsVerticalScrollIndicator={false}
-            style={{marginBottom: verticalScale(50)}}
+            style={{ marginBottom: verticalScale(50) }}
             refreshControl={
               <RefreshControl
                 refreshing={refreshing}
@@ -842,10 +844,10 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
                   {selectedStatus == 1
                     ? t('noUpcomingAppointments')
                     : selectedStatus == 2
-                    ? t('noCompletedAppointments')
-                    : selectedStatus == 3
-                    ? t('noExpiredAppointments')
-                    : t('noCancelledAppointments')}
+                      ? t('noCompletedAppointments')
+                      : selectedStatus == 3
+                        ? t('noExpiredAppointments')
+                        : t('noCancelledAppointments')}
                 </Text>
               </View>
             }
@@ -916,7 +918,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
               countrycodeicon={undefined}
             />
             <AppButton
-              style={{marginTop: verticalScale(70)}}
+              style={{ marginTop: verticalScale(70) }}
               title={t('CancelAppointments')}
               onPress={() => AppointmentStatus(itemid, 5)}
             />
@@ -978,7 +980,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
               eyeicon={false}
             /> */}
             <AppButton
-              style={{marginTop: verticalScale(70)}}
+              style={{ marginTop: verticalScale(70) }}
               title={t('CancelAppointments')}
               onPress={() => ''}
             />
@@ -1005,7 +1007,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
 
 const mapStateToProps = (state: {
   appointmentReducer: any;
-  authReducer: {userId: any};
+  authReducer: { userId: any, appLanguage: any };
 }) => {
   return {
     userId: state.authReducer?.userId,
@@ -1013,6 +1015,7 @@ const mapStateToProps = (state: {
     appointmentStatusData: state.appointmentReducer?.appointmentStatusData,
     joinSubmitData: state.appointmentReducer?.joinSubmitData,
     loading: state.appointmentReducer?.loading,
+    appLanguage: state.authReducer.appLanguage,
   };
 };
 

@@ -118,6 +118,8 @@ const HomeScreen = props => {
       doctorStaffId: props?.userData?.doctorStaff
         ? props?.userData?.doctorStaffResponse?.id
         : 0,
+      appLanguage: props.appLanguage?.toLowerCase()
+
     };
     await props.UpdateUserInfo(req);
   }, [props.userId, props.UpdateUserInfo, props.individualRequestStatus]);
@@ -235,19 +237,22 @@ const HomeScreen = props => {
         source={Images.backgroundImage}
         style={HomeStyles.background}
         resizeMode="cover">
-        <ScrollView
-          contentContainerStyle={{ flex: 1 }}
-          nestedScrollEnabled={true}
-          refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-          }>
-          <Pressable
-            onPress={() => {
-              if (menuVisible) setMenuVisible(false);
-              // Keyboard.dismiss();
-            }}
-            style={{ flex: 1, height: '100%', width: '100%' }}>
-            <View style={HomeStyles.topView}>
+        <Pressable
+          onPress={() => {
+            if (menuVisible) setMenuVisible(false);
+            // Keyboard.dismiss();
+          }}
+          style={{ flex: 1, height: '100%', width: '100%' }}>
+          <View
+            style={HomeStyles.topView}
+          >
+            <ScrollView
+              contentContainerStyle={{ flex: 1 }}
+              nestedScrollEnabled={true}
+              refreshControl={
+                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+              }
+            >
               <View style={HomeStyles.header}>
                 <View style={HomeStyles.buttonHeader}>
                   <View
@@ -329,7 +334,7 @@ const HomeScreen = props => {
                         onLoadStart={() => setImageInProgress(true)}
                         onLoadEnd={() => setImageInProgress(false)}
                       />
-                      { imageInProgress &&  <ActivityIndicator
+                      {imageInProgress && <ActivityIndicator
                         size="large"
                         color={Colors.white}
                         style={[
@@ -368,44 +373,44 @@ const HomeScreen = props => {
                   </View>
                 </View>
               </View>
-            </View>
+            </ScrollView>
+          </View>
 
-            <View style={HomeStyles.bottomView}>
-              <FloatingBackgroundCard customStyles={HomeStyles.customStyles}>
+          <View style={HomeStyles.bottomView}>
+            <FloatingBackgroundCard customStyles={HomeStyles.customStyles}>
                 {renderBottomContent()}
-              </FloatingBackgroundCard>
-              <Loader
-                visible={
-                  props.individualRequestLoading ||
-                  props.updateLoading ||
-                  props.countLoading
-                }
-              />
-              <BankModal
-                isModalOpen={isBankModalOpen}
-                onClose={handleCloseBankModal}
-                buttonOnpress={handleBankDetails}
+            </FloatingBackgroundCard>
+            <Loader
+              visible={
+                props.individualRequestLoading ||
+                props.updateLoading ||
+                props.countLoading
+              }
+            />
+            <BankModal
+              isModalOpen={isBankModalOpen}
+              onClose={handleCloseBankModal}
+              buttonOnpress={handleBankDetails}
+            />
+          </View>
+          {props.userData?.clinicResponseList?.length > 0 && menuVisible && (
+            <View style={[HomeStyles.cardView, { top: statusBarHeight }]}>
+              <FlatList
+                data={[
+                  { id: 0, clinicName: t('Self') },
+                  ...(props.userData?.clinicResponseList?.filter(
+                    item => item?.id !== selectedClinicId,
+                  ) || []),
+                ]}
+                keyExtractor={item => item?.id.toString()}
+                renderItem={renderClinicName}
+                showsVerticalScrollIndicator={false}
+                scrollEnabled={false}
+                nestedScrollEnabled={true}
               />
             </View>
-            {props.userData?.clinicResponseList?.length > 0 && menuVisible && (
-              <View style={[HomeStyles.cardView, { top: statusBarHeight }]}>
-                <FlatList
-                  data={[
-                    { id: 0, clinicName: t('Self') },
-                    ...(props.userData?.clinicResponseList?.filter(
-                      item => item?.id !== selectedClinicId,
-                    ) || []),
-                  ]}
-                  keyExtractor={item => item?.id.toString()}
-                  renderItem={renderClinicName}
-                  showsVerticalScrollIndicator={false}
-                  scrollEnabled={false}
-                  nestedScrollEnabled={true}
-                />
-              </View>
-            )}
-          </Pressable>
-        </ScrollView>
+          )}
+        </Pressable>
       </ImageBackground>
     </AppWrapper>
   );
@@ -423,6 +428,7 @@ const mapStateToProps = state => {
     individual: state.authReducer.individual,
     allClinics: state.getAllClinicReducer.data,
     profileImageUrl: state.authReducer.profileImageUrl,
+    appLanguage: state.authReducer.appLanguage,
 
     individualRequestLoading: state.authReducer.individualRequestLoading,
     individualRequestStatus: state.authReducer.individualRequestStatus,
@@ -439,16 +445,3 @@ const mapDispatchToProps = {
   ClearStatusOfRequestIndividual,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(HomeScreen);
-
-
-// {props?.userData?.image && props?.userData?.image != '' ? (
-//                   <Image
-//                     source={{ uri: userProfilePicture }}
-//                     style={HomeStyles.doctorImage}
-//                   />
-//                 ) : (
-//                   <Image
-//                     source={Images.Thumbnail}
-//                     style={HomeStyles.doctorImage}
-//                   />
-//                 )}

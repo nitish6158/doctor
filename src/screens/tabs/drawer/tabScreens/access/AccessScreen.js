@@ -114,6 +114,7 @@ const AccessScreen = props => {
       password: editingStaffId === 0 ? password : "Test@123",
       doctorId: props?.userId,
       mobileNo: phone,
+      appLanguage: props.appLanguage?.toLowerCase(),
       ...staffData,
     };
 
@@ -138,7 +139,8 @@ const AccessScreen = props => {
       "status": 0,
       "direction": "",
       "filterByFieldName": "",
-      "doctorId": props?.userId
+      "doctorId": props?.userId,
+      "languageType": props.appLanguage?.toLowerCase()
     })
   }
   const fetchDoctorCountry = async () => {
@@ -217,6 +219,7 @@ const AccessScreen = props => {
         password: 'Test@123',
         doctorId: props?.userId,
         mobileNo: item.mobileNo || '',
+        appLanguage: props.appLanguage?.toLowerCase(),
       };
 
       // Set all permissions to true or false based on the switch value
