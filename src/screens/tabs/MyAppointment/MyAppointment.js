@@ -52,11 +52,11 @@ const SESSION_ID =
 const TOKEN =
   'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBsaWNhdGlvbl9pZCI6ImFiMzI3ZjJlLWE4NmUtNGEwNC1iZmNkLTBhYzQxYzQzMWFkMiIsImV4cCI6MTcyMzAzMTAzMiwicm9sZSI6InB1Ymxpc2hlciIsInNlc3Npb25faWQiOiIxX01YNWhZak15TjJZeVpTMWhPRFpsTFRSaE1EUXRZbVpqWkMwd1lXTTBNV00wTXpGaFpESi1makUzTWpJNU5EUTJNams0TURCLVZEbGxXVmRHT0dSdFVuWjJlbWxSY25oWk1IaHFjRU5XZm41LSIsInNjb3BlIjoic2Vzc2lvbi5jb25uZWN0IiwiaWF0IjoxNzIyOTQ0NjMyLCJqdGkiOiJmZDFmM2Y3ZC00NDZhLTQ4ZDItOGI0YS1hODI5NmU5ZjMwNjcifQ.sOmLd6htQW5s2EvBB59XQ55OB4gI2lAB4_StBu4t7SxIK2_YQ5v4dv6WQYrC0nTkxeQeS51QnCsKcoVjBF6n1gXgS9uFg3Im2vQf-MoNyAGHouf-XWC5cgwsw-M1z_S1Nnxt-PsbaYkbV2rj1DnqkSlZvWheUYJYldkvu0zJkP8j_9p7P3WQ1JwfLfmRrjyGJiTHaO3wCVWOxOIpj6WFEdIvdyN16aH6UMqozHfzjvUCsfeW-TwbmbCmsddVO6kVkaZ82R6Fb7jx7U6e-P3JBPULsnoZj17qRq-9piUnYHBpRB5gd68eKqJPk1TB-OV5psi3YWW1ra3pW8pa7vtb9g';
 
-const MyAppointment: React.FC<MyAppointmentInterface> = props => {
+const MyAppointment = props => {
   var appId = '9d62dbe3-5323-457c-b36c-3eb32d53b86a';
   const t = useTranslation();
   const {handleImageUpload, isUploading} = useMediaSelectorAndUploader(
-    (uploadedUrl: React.SetStateAction<null>) => {
+    (uploadedUrl) => {
       setUploadPicMRN(uploadedUrl);
     },
     () => setmediamodal(false),
@@ -85,7 +85,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
     },
   ];
 
-  type AppointmentTabs = 'Upcoming' | 'Completed' | 'Cancelled';
+  // type AppointmentTabs = 'Upcoming' | 'Completed' | 'Cancelled';
 
   const [selectedTab, setSelectedTab] = useState<string>(tabs[0].label);
   const [refreshing, setRefreshing] = useState(false);
@@ -109,7 +109,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
   const [isAboutDoctorModalVisible, setIsAboutDoctorModalVisible] =
     useState(false);
   const [reasion, setReasion] = useState('');
-  const isButtonVisible = (bookingDate: string, slotStartFrom: string) => {
+  const isButtonVisible = (bookingDate, slotStartFrom) => {
     const sessionDateTime = moment(
       `${bookingDate} ${slotStartFrom}`,
       'YYYY-MM-DD HH:mm:ss',
@@ -119,7 +119,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
 
     return currentTime.isBefore(sixHoursBeforeSession);
   };
-  const shouldShowButton = (bookingDate: string, bookingTime: string) => {
+  const shouldShowButton = (bookingDate, bookingTime) => {
     // Combine booking date and time into a single moment object
     const bookingDateTime = moment(
       `${bookingDate} ${bookingTime}`,
@@ -135,7 +135,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
     // Return true if current time is after or equal to 15 minutes before booking time
     return now.isSameOrAfter(timeBeforeBooking);
   };
-  const shouldDisableButton = (bookingDate: string, bookingTime: string) => {
+  const shouldDisableButton = (bookingDate, bookingTime) => {
     // Combine booking date and time into a single Date object
     const bookingDateTime = new Date(`${bookingDate}T${bookingTime}`);
 
@@ -151,8 +151,8 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
     return now > fifteenMinutesAfterBooking;
   };
   const handleJoinPress = (
-    appointmentDate: string,
-    appointmentTime: string,
+    appointmentDate,
+    appointmentTime,
   ) => {
     // Combine date and time into one moment object
     const bookingDateTime = moment(
@@ -178,7 +178,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
       );
     }
   };
-  const renderAppointment = ({item}: renderItemInterface) => {
+  const renderAppointment = ({item}) => {
     const {bookingDate, slotStartFrom} = item;
     const bookingDateTime = bookingDate?.split('T')[0];
     const hasAppointmentData =
@@ -679,7 +679,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
     props.AppointmentData(data);
     setRefreshing(false);
   };
-  const RefreshControldetail = (status: any) => {
+  const RefreshControldetail = (status) => {
     const data = {
       pageIndex: 0,
       pageSize: 100,
@@ -696,7 +696,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
     props.AppointmentData(data);
     setRefreshing(false);
   };
-  const AppointmentStatus = (item: any, status: any) => {
+  const AppointmentStatus = (item, status) => {
     if (status == 5 && reasion == '') {
       Alert.alert('Please enter reason for cancellation');
       return false;
@@ -728,7 +728,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
   useEffect(() => {
     getAllAppointment();
   }, [props.appointmentStatusData]);
-  const handleUploadPicture = async (value: boolean | undefined) => {
+  const handleUploadPicture = async (value) => {
     setmediamodal(true);
     handleImageUpload(value);
   };
@@ -751,11 +751,11 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
       props.AddPrescription(requiredata);
     }
   };
-  const onRefresh = useCallback((status: any) => {
+  const onRefresh = useCallback((status) => {
     setRefreshing(true);
     RefreshControldetail(status);
   }, []);
-  const JoinPatient = (userdata: any) => {
+  const JoinPatient = (userdata) => {
     const data = {
       appointmentId: userdata.id,
       fromTime: userdata.appointmentStartingTime,
@@ -817,7 +817,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
             ))}
           </View>
 
-          <FlatList<any>
+          <FlatList
             data={props.appointmentListData || []}
             keyExtractor={item => item.id}
             renderItem={renderAppointment}
@@ -908,7 +908,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
             <CustomTextInput
               placeholder={t('EnterReason')}
               keyboardType="email-address"
-              onChangeText={(text: React.SetStateAction<string>) =>
+              onChangeText={(text) =>
                 setReasion(text)
               }
               eyeicon={false}
@@ -1003,10 +1003,7 @@ const MyAppointment: React.FC<MyAppointmentInterface> = props => {
   );
 };
 
-const mapStateToProps = (state: {
-  appointmentReducer: any;
-  authReducer: {userId: any};
-}) => {
+const mapStateToProps = (state) => {
   return {
     userId: state.authReducer?.userId,
     appointmentListData: state.appointmentReducer?.appointmentListData,

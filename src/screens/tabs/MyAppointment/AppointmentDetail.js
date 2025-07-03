@@ -52,7 +52,7 @@ const SESSION_ID =
 const TOKEN =
   'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBsaWNhdGlvbl9pZCI6ImFiMzI3ZjJlLWE4NmUtNGEwNC1iZmNkLTBhYzQxYzQzMWFkMiIsImV4cCI6MTcyMzAzMTAzMiwicm9sZSI6InB1Ymxpc2hlciIsInNlc3Npb25faWQiOiIxX01YNWhZak15TjJZeVpTMWhPRFpsTFRSaE1EUXRZbVpqWkMwd1lXTTBNV00wTXpGaFpESi1makUzTWpJNU5EUTJNams0TURCLVZEbGxXVmRHT0dSdFVuWjJlbWxSY25oWk1IaHFjRU5XZm41LSIsInNjb3BlIjoic2Vzc2lvbi5jb25uZWN0IiwiaWF0IjoxNzIyOTQ0NjMyLCJqdGkiOiJmZDFmM2Y3ZC00NDZhLTQ4ZDItOGI0YS1hODI5NmU5ZjMwNjcifQ.sOmLd6htQW5s2EvBB59XQ55OB4gI2lAB4_StBu4t7SxIK2_YQ5v4dv6WQYrC0nTkxeQeS51QnCsKcoVjBF6n1gXgS9uFg3Im2vQf-MoNyAGHouf-XWC5cgwsw-M1z_S1Nnxt-PsbaYkbV2rj1DnqkSlZvWheUYJYldkvu0zJkP8j_9p7P3WQ1JwfLfmRrjyGJiTHaO3wCVWOxOIpj6WFEdIvdyN16aH6UMqozHfzjvUCsfeW-TwbmbCmsddVO6kVkaZ82R6Fb7jx7U6e-P3JBPULsnoZj17qRq-9piUnYHBpRB5gd68eKqJPk1TB-OV5psi3YWW1ra3pW8pa7vtb9g';
 
-const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
+const AppointmentDetail = props => {
   const dispatch = useDispatch();
   const t = useTranslation();
   const item = props?.route?.params?.item;
@@ -97,7 +97,7 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
   const [isAboutDoctorModalVisible, setIsAboutDoctorModalVisible] =
     useState(false);
   const [reasion, setReasion] = useState('');
-  const openInBrowser = async (fileUrl: string) => {
+  const openInBrowser = async (fileUrl) => {
     const supported = await Linking.canOpenURL(FILE_BASE_URL + fileUrl);
 
     // if (supported) {
@@ -106,8 +106,8 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
     //   Alert.alert("Error", "Can't open this file in browser");
     // }
   };
-  const inputs = useRef<(TextInput | null)[]>([]);
-  const handleChange = (text: string, index: number) => {
+const inputs = useRef([]);
+  const handleChange = (text, index) => {
     const newOtp = [...otp];
     newOtp[index] = text;
     setOtp(newOtp);
@@ -118,8 +118,8 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
     }
   };
   const handleKeyPress = (
-    e: NativeSyntheticEvent<TextInputKeyPressEventData>,
-    index: number,
+    e,
+    index
   ) => {
     if (e.nativeEvent.key === 'Backspace' && otp[index] === '') {
       if (index > 0) {
@@ -193,7 +193,7 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
       }, 10);
     }
   };
-  const AppointmentStatus = (id: string, status: any) => {
+  const AppointmentStatus = (id, status) => {
     if (status == 5 && reasion == '') {
       Alert.alert('Please enter reason for cancellation');
       return false;
@@ -224,7 +224,7 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
       setTimerShow(true);
     }
   }, [props.OtpVerify]);
-  const shouldShowButton = (bookingDate: string, bookingTime: string) => {
+  const shouldShowButton = (bookingDate, bookingTime) => {
     // Combine booking date and time into a single moment object
     const bookingDateTime = moment(
       `${bookingDate} ${bookingTime}`,
@@ -370,7 +370,7 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
           </View>
           {questionModalVisible && (
             <>
-              {item.questionOptionResponseList.map((item: any, index: any) => (
+              {item.questionOptionResponseList.map((item, index) => (
                 <View style={styles.questioncard} key={index}>
                   <View style={{flexDirection: 'row', alignItems: 'center'}}>
                     <View style={styles.indexview}>
@@ -597,7 +597,7 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
             <CustomTextInput
               placeholder={t('EnterReason')}
               keyboardType="email-address"
-              onChangeText={(text: React.SetStateAction<string>) =>
+              onChangeText={(text) =>
                 setReasion(text)
               }
               eyeicon={false}
@@ -701,20 +701,20 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
               {t('Enter4DigitCode')}
             </Text>
             <View style={styles.otpContainer}>
-              {otp.map((digit: any, index: string | number) => (
+              {otp.map((digit, index ) => (
                 <TextInput
                   key={index}
-                  ref={(ref: TextInput | null) =>
-                    (inputs.current[index as number] = ref)
+                  ref={(ref) =>
+                    (inputs.current[index ] = ref)
                   }
                   style={styles.otpInput}
                   keyboardType="number-pad"
                   maxLength={1}
                   value={digit}
-                  onChangeText={(text: any) =>
-                    handleChange(text, index as number)
+                  onChangeText={(text) =>
+                    handleChange(text, index )
                   }
-                  onKeyPress={(e: any) => handleKeyPress(e, index as number)}
+                  onKeyPress={(e) => handleKeyPress(e, index )}
                 />
               ))}
             </View>
@@ -736,10 +736,7 @@ const AppointmentDetail: React.FC<MyAppointmentInterface> = props => {
   );
 };
 
-const mapStateToProps = (state: {
-  appointmentReducer: any;
-  authReducer: {userId: any};
-}) => {
+const mapStateToProps = (state) => {
   return {
     userId: state.authReducer?.userId,
     appointmentListData: state.appointmentReducer?.appointmentListData,
