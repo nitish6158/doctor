@@ -20,7 +20,9 @@ export const TransactionItem = ({ item, showFullDetail, shouldShowDetail }) => {
               ]}>
               {item?.credit ? `$ ${item?.walletAmountAdd}` : `- $ ${item?.walletAmountUsed}`}
             </Text>
-            <Text style={PaymentStyles.transactionDate}>{item?.transactionDate}</Text>
+            <Text style={PaymentStyles.transactionDate}>
+              {item?.transactionDate?.slice(0, 16)}
+            </Text>
           </View>
         </View>
         <Pressable

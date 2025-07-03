@@ -66,6 +66,7 @@ import {
 import AppWrapper from '../../../../../components/AppWrapper';
 import { validateSiren } from '../../../../../utility/Validator';
 import { validateNationalIDOrIqama } from '../../../../../utility/Validator';
+import KeyboardAwareWrapper from './KeyboardAwareWrapper';
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
   // lineHeight: ResponsiveFont(49),
@@ -808,387 +809,382 @@ const AccountScreen = (props) => {
                 steps={["Personnal", "Professional", "Contract", "Bank"]}
                 width='91%'
               />
-              <KeyboardAvoidingView
-                style={AccountStyle.keyboardContainer}
-                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-              >
-                <ScrollView
-                  ref={scrollRef}
-                  contentContainerStyle={AccountStyle.scroolContainer}
-                  showsVerticalScrollIndicator={false}
-                >
+              <KeyboardAwareWrapper >
 
-                  {
-                    selectedStep == 0 &&
-                    <>
-                      <CustomTextInput
-                        heading={t('firstName')}
-                        placeholder={t('EnterFirstName')}
-                        value={firstName}
-                        onChangeText={setFirstName}
-                        type="text"
-                        width='100%'
-                        editIcon={true}
+                {
+                  selectedStep == 0 &&
+                  <>
+                    <CustomTextInput
+                      heading={t('firstName')}
+                      placeholder={t('EnterFirstName')}
+                      value={firstName}
+                      onChangeText={setFirstName}
+                      type="text"
+                      width='100%'
+                      editIcon={true}
+                    />
+                    <CustomTextInput
+                      heading={t('lastName')}
+                      placeholder={t('EnterlastName')}
+                      value={lastName}
+                      onChangeText={setLastName}
+                      type="text"
+                      width='100%'
+                      editIcon={true}
+                    />
+                    <CustomTextInput
+                      heading={t('Email')}
+                      placeholder={t('enterEmail')}
+                      value={email}
+                      onChangeText={setEmail}
+                      type="email"
+                      width='100%'
+                      editable={false}
+                    />
+                    <View style={{ width: '100%', marginVertical: '1%' }}>
+                      <MobileNumberInput
+                        heading={t('mobileNo')}
+                        value={phone}
+                        onChangePhone={setPhone}
+                        selectedCode={selectedCode}
+                        onChangeCode={setSelectedCode}
+                        countries={countryArr}
+                        // editable={false}
+                        codeDisable={false}
+                        dropdown={true}
                       />
-                      <CustomTextInput
-                        heading={t('lastName')}
-                        placeholder={t('EnterlastName')}
-                        value={lastName}
-                        onChangeText={setLastName}
-                        type="text"
-                        width='100%'
-                        editIcon={true}
-                      />
-                      <CustomTextInput
-                        heading={t('Email')}
-                        placeholder={t('enterEmail')}
-                        value={email}
-                        onChangeText={setEmail}
-                        type="email"
-                        width='100%'
-                        editable={false}
-                      />
-                      <View style={{ width: '100%', marginVertical: '1%' }}>
-                        <MobileNumberInput
-                          heading={t('mobileNo')}
-                          value={phone}
-                          onChangePhone={setPhone}
-                          selectedCode={selectedCode}
-                          onChangeCode={setSelectedCode}
-                          countries={countryArr}
-                          // editable={false}
-                          codeDisable={false}
-                          dropdown={true}
-                        />
-                      </View>
-                      {/* <DateOfBirth
+                    </View>
+                    {/* <DateOfBirth
                         value={dob}
                         onDateChange={(newDob) => {
                           setDob(newDob);
                         }}
                       /> */}
-                      <DateOfBirthPicker
-                        value={dob}
-                        onDateSelected={handleDateSelected}
-                      />
+                    <DateOfBirthPicker
+                      value={dob}
+                      onDateSelected={handleDateSelected}
+                    />
 
-                      {!!!props?.userData?.address &&
-                        <View style={{ width: '100%', marginTop: '3%' }}>
-                          <AddressInput
-                            heading={t('Address')}
-                            placeholder={t('EnterAddress')}
-                            value={permanenetAddress}
-                            onChangeText={setPermanentAddress}
-                            width='100%'
-                            autocapitalize="sentence"
-                          />
-                        </View>
-                      }
-
-                      <View style={{ marginVertical: '1%' }}>
-                        <View style={{
-                          flexDirection: 'row',
-                          alignItems: 'center',
-                          justifyContent: 'space-between'
-                        }}>
-                          <Text style={SignupStyles.label}>
-                            {t('SelectGender')}
-                          </Text>
-                          <Image
-                            source={Images.editBlack}
-                            style={AccountStyle.editIcon}
-                            resizeMode='contain'
-                          />
-                        </View>
-
-                        <View style={SignupStyles.genderContainer}>
-                          {genderOptions.map((option, index) => (
-                            <TouchableOpacity
-                              key={index}
-                              style={[
-                                SignupStyles.selectGender,
-                                selectedGender === option.label && SignupStyles.selectedGender,
-                              ]}
-                              onPress={() => setSelectedGender(option.label)}>
-                              <Image source={option.icon} style={SignupStyles.icon} />
-                              <Text style={SignupStyles.genderText}>{option.label}</Text>
-                            </TouchableOpacity>
-                          ))}
-                        </View>
-                      </View>
-                    </>
-                  }
-                  {
-                    selectedStep == 1 &&
-                    <>
-                      <CustomDropdown
-                        heading={t('SelectProfile')}
-                        placeholder={t('Select')}
-                        selectedValue={profile}
-                        onValueChange={setProfile}
-                        // options={profileArr}
-                        options={[...(profileArr || []), t('other')]}
-                        width='100%'
-                        type="profile"
-                        containerstyle={{
-                          marginTop: wp * 2 / 100
-                        }}
-                      />
-                      {(
-                        profile === 'Other'
-                        ||
-                        profile === 'أخرى'
-                        ||
-                        profile === 'Autre'
-                      ) && (
-                          <CustomTextInput
-                            heading={t('ProfileName')}
-                            placeholder={t('EnterProfileName')}
-                            value={otherProfile}
-                            onChangeText={setOtherProfile}
-                            type="text"
-                            width="100%"
-                            required={true}
-                          />
-                        )}
-                      <CustomDropdown
-                        heading={t('specialization')}
-                        placeholder={t('Select')}
-                        selectedValue={specialization}
-                        onValueChange={setSpecialization}
-                        options={specializationArr}
-                        width='100%'
-                        type="specialization"
-                      />
-                      <CustomTextInput
-                        heading={t('Fees')}
-                        placeholder={t('EnterFees')}
-                        value={fees}
-                        onChangeText={setFees}
-                        type="fees"
-                        width='100%'
-                        editIcon={true}
-                        isEditable={false}
-                      />
-                      <CustomTextInput
-                        heading={t('YearsOfExperience')}
-                        placeholder={t('EnterExperience')}
-                        value={experience}
-                        onChangeText={setExperience}
-                        type="experience"
-                        width='100%'
-                        editIcon={true}
-                        isEditable={false}
-                        maxLength={5}
-                      />
-                      <View style={{ width: '100%', marginVertical: '1%' }}>
-
-                        <MultiSelectDropdown
-                          heading="Languages"
-                          placeholder="Choose languages"
-                          options={languageArr}
-                          selectedItems={language}
-                          onSelectionChange={(selectedArray) => {
-                            setLanguage(selectedArray);
-                          }}
-                        />
-                      </View>
-                      <View style={{ width: '100%', marginVertical: '1%' }}>
+                    {!!!props?.userData?.address &&
+                      <View style={{ width: '100%', marginTop: '3%' }}>
                         <AddressInput
-                          heading={t('ProfileDescription')}
-                          placeholder={t('EnterDescription')}
-                          value={description}
-                          onChangeText={setDescription}
+                          heading={t('Address')}
+                          placeholder={t('EnterAddress')}
+                          value={permanenetAddress}
+                          onChangeText={setPermanentAddress}
                           width='100%'
                           autocapitalize="sentence"
                         />
                       </View>
+                    }
+
+                    <View style={{ marginVertical: '1%' }}>
+                      <View style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        justifyContent: 'space-between'
+                      }}>
+                        <Text style={SignupStyles.label}>
+                          {t('SelectGender')}
+                        </Text>
+                        <Image
+                          source={Images.editBlack}
+                          style={AccountStyle.editIcon}
+                          resizeMode='contain'
+                        />
+                      </View>
+
                       <View style={SignupStyles.genderContainer}>
-                        {sectorOptions.map((option, index) => (
+                        {genderOptions.map((option, index) => (
                           <TouchableOpacity
                             key={index}
                             style={[
                               SignupStyles.selectGender,
-                              selectedSector === option.label && SignupStyles.selectedGender,
+                              selectedGender === option.label && SignupStyles.selectedGender,
                             ]}
-                            onPress={() => setSelectedSector(option.label)}>
+                            onPress={() => setSelectedGender(option.label)}>
                             <Image source={option.icon} style={SignupStyles.icon} />
                             <Text style={SignupStyles.genderText}>{option.label}</Text>
                           </TouchableOpacity>
                         ))}
                       </View>
+                    </View>
+                  </>
+                }
+                {
+                  selectedStep == 1 &&
+                  <>
+                    <CustomDropdown
+                      heading={t('SelectProfile')}
+                      placeholder={t('Select')}
+                      selectedValue={profile}
+                      onValueChange={setProfile}
+                      // options={profileArr}
+                      options={[...(profileArr || []), t('other')]}
+                      width='100%'
+                      type="profile"
+                      containerstyle={{
+                        marginTop: wp * 2 / 100
+                      }}
+                    />
+                    {(
+                      profile === 'Other'
+                      ||
+                      profile === 'أخرى'
+                      ||
+                      profile === 'Autre'
+                    ) && (
+                        <CustomTextInput
+                          heading={t('ProfileName')}
+                          placeholder={t('EnterProfileName')}
+                          value={otherProfile}
+                          onChangeText={setOtherProfile}
+                          type="text"
+                          width="100%"
+                          required={true}
+                        />
+                      )}
+                    <CustomDropdown
+                      heading={t('specialization')}
+                      placeholder={t('Select')}
+                      selectedValue={specialization}
+                      onValueChange={setSpecialization}
+                      options={specializationArr}
+                      width='100%'
+                      type="specialization"
+                    />
+                    <CustomTextInput
+                      heading={t('Fees')}
+                      placeholder={t('EnterFees')}
+                      value={fees}
+                      onChangeText={setFees}
+                      type="fees"
+                      width='100%'
+                      editIcon={true}
+                      isEditable={false}
+                    />
+                    <CustomTextInput
+                      heading={t('YearsOfExperience')}
+                      placeholder={t('EnterExperience')}
+                      value={experience}
+                      onChangeText={setExperience}
+                      type="experience"
+                      width='100%'
+                      editIcon={true}
+                      isEditable={false}
+                      maxLength={5}
+                    />
+                    <View style={{ width: '100%', marginVertical: '1%' }}>
 
-                      {!props.userData?.doctorClinicProfileCompleted &&
-                        <>
-                          <UploadFileButton
-                            heading={t('CVMustIncludePhoto')}
-                            title={t('UploadCV')}
-                            onPress={handleUploadCV}
-                            width="100%"
-                            fileurl={cv}
-                            required={true}
-                          />
-                          <UploadFileButton
-                            heading={t('MRNDocument')}
-                            title={t('UploadMRNDocument')}
-                            onPress={handleMRNUpload}
-                            width="100%"
-                            fileurl={mrnDoc}
-                            required={true}
-                          />
-                          <UploadFileButton
-                            heading={t('uploadPicture')}
-                            title={t('uploadPictureForMRN')}
-                            onPress={() => handleUploadPicture(true)}
-                            width="100%"
-                            fileurl={mrnImage}
-                            required={true}
-                          />
-                        </>
-                      }
-                    </>
-                  }
-
-                  {
-                    selectedStep == 2 &&
-                    <>
-                      <DownloadButton
-                        heading={t('SignDownloadContract')}
-                        title={t('DownloadContract')}
-                        onPress={() => downloadFile(FILE_BASE_URL + "" + pdfUrl)}
-                        width='100%'
-                        textStyle={BankFormStyles.textStyle}
-                        disabled={downloadLoading || pdfUrl == null}
-                      />
-                      <UploadFileButton
-                        heading={t('UploadSignedContract')}
-                        title={t('UploadContract')}
-                        onPress={() => {
-                          handleFileUpload()
+                      <MultiSelectDropdown
+                        heading="Languages"
+                        placeholder="Choose languages"
+                        options={languageArr}
+                        selectedItems={language}
+                        onSelectionChange={(selectedArray) => {
+                          setLanguage(selectedArray);
                         }}
+                      />
+                    </View>
+                    <View style={{ width: '100%', marginVertical: '1%' }}>
+                      <AddressInput
+                        heading={t('ProfileDescription')}
+                        placeholder={t('EnterDescription')}
+                        value={description}
+                        onChangeText={setDescription}
                         width='100%'
-                        fileurl={uploadedFile}
-                        disabled={pdfUrl == null}
+                        autocapitalize="sentence"
                       />
-                    </>
-                  }
+                    </View>
+                    <View style={SignupStyles.genderContainer}>
+                      {sectorOptions.map((option, index) => (
+                        <TouchableOpacity
+                          key={index}
+                          style={[
+                            SignupStyles.selectGender,
+                            selectedSector === option.label && SignupStyles.selectedGender,
+                          ]}
+                          onPress={() => setSelectedSector(option.label)}>
+                          <Image source={option.icon} style={SignupStyles.icon} />
+                          <Text style={SignupStyles.genderText}>{option.label}</Text>
+                        </TouchableOpacity>
+                      ))}
+                    </View>
 
-                  {selectedStep == 3 &&
-                    <View style={AccountStyle.bankContainer}>
-                      <CustomDropdown
-                        heading={t('SelectCountry')}
-                        placeholder={t('Select')}
-                        selectedValue={country}
-                        onValueChange={setCountry}
-                        options={countryArr}
-                        width='90%'
-                        type="country"
-                        required={true}
-                      />
+                    {!props.userData?.doctorClinicProfileCompleted &&
+                      <>
+                        <UploadFileButton
+                          heading={t('CVMustIncludePhoto')}
+                          title={t('UploadCV')}
+                          onPress={handleUploadCV}
+                          width="100%"
+                          fileurl={cv}
+                          required={true}
+                        />
+                        <UploadFileButton
+                          heading={t('MRNDocument')}
+                          title={t('UploadMRNDocument')}
+                          onPress={handleMRNUpload}
+                          width="100%"
+                          fileurl={mrnDoc}
+                          required={true}
+                        />
+                        <UploadFileButton
+                          heading={t('uploadPicture')}
+                          title={t('uploadPictureForMRN')}
+                          onPress={() => handleUploadPicture(true)}
+                          width="100%"
+                          fileurl={mrnImage}
+                          required={true}
+                        />
+                      </>
+                    }
+                  </>
+                }
+
+                {
+                  selectedStep == 2 &&
+                  <>
+                    <DownloadButton
+                      heading={t('SignDownloadContract')}
+                      title={t('DownloadContract')}
+                      onPress={() => downloadFile(FILE_BASE_URL + "" + pdfUrl)}
+                      width='100%'
+                      textStyle={BankFormStyles.textStyle}
+                      disabled={downloadLoading || pdfUrl == null}
+                    />
+                    <UploadFileButton
+                      heading={t('UploadSignedContract')}
+                      title={t('UploadContract')}
+                      onPress={() => {
+                        handleFileUpload()
+                      }}
+                      width='100%'
+                      fileurl={uploadedFile}
+                      disabled={pdfUrl == null}
+                    />
+                  </>
+                }
+
+                {selectedStep == 3 &&
+                  <View style={AccountStyle.bankContainer}>
+                    <CustomDropdown
+                      heading={t('SelectCountry')}
+                      placeholder={t('Select')}
+                      selectedValue={country}
+                      onValueChange={setCountry}
+                      options={countryArr}
+                      width='90%'
+                      type="country"
+                      required={true}
+                    />
+                    <CustomTextInput
+                      heading={t('AccountHolderName')}
+                      placeholder={t('EnterAccountHolderName')}
+                      value={fullName}
+                      onChangeText={setFullName}
+                      type="text"
+                      width='90%'
+                      borderColor={Colors.borderColor2}
+                    />
+                    <CustomTextInput
+                      heading={t('AccountNumber')}
+                      placeholder={t('EnterAccountNumber')}
+                      value={bankAccountNumber}
+                      onChangeText={setBankAccountNumber}
+                      type="phone"
+                      width='90%'
+                    />
+                    <CustomTextInput
+                      heading={t('BankName')}
+                      placeholder={t('EnterBankName')}
+                      value={bankName}
+                      onChangeText={setBankName}
+                      type="text"
+                      width='90%'
+                    />
+                    <CustomTextInput
+                      heading={t('AccountType')}
+                      placeholder={t('EnterAccountType')}
+                      value={bankAccountType}
+                      onChangeText={setBankAccountType}
+                      type="text"
+                      width='90%'
+                    />
+
+                    <AddressInput
+                      heading={t('BankAddress')}
+                      placeholder={t('EnterBankAddress')}
+                      value={address}
+                      onChangeText={setAddress}
+                      width='90%'
+                    />
+
+                    <CustomTextInput
+                      heading={t('BranchName')}
+                      placeholder={t('EnterBranchName')}
+                      value={branchName}
+                      onChangeText={setBranchName}
+                      type="text"
+                      width='90%'
+                    />
+
+                    {showBankCode &&
                       <CustomTextInput
-                        heading={t('AccountHolderName')}
-                        placeholder={t('EnterAccountHolderName')}
-                        value={fullName}
-                        onChangeText={setFullName}
+                        heading={t('BankCode')}
+                        placeholder={t('EnterBankCode')}
+                        value={bankCode}
+                        onChangeText={setBankCode}
                         type="text"
                         width='90%'
-                        borderColor={Colors.borderColor2}
-                      />
+                      />}
+                    {showNationalId &&
                       <CustomTextInput
-                        heading={t('AccountNumber')}
-                        placeholder={t('EnterAccountNumber')}
-                        value={bankAccountNumber}
-                        onChangeText={setBankAccountNumber}
+                        heading={t('NationalID')}
+                        placeholder={t('EnterNationalIDNumber')}
+                        value={nationalId}
+                        onChangeText={setNationalId}
                         type="phone"
                         width='90%'
                       />
+                    }
+                    {showIban && (
                       <CustomTextInput
-                        heading={t('BankName')}
-                        placeholder={t('EnterBankName')}
-                        value={bankName}
-                        onChangeText={setBankName}
+                        heading={t('IBAN')}
+                        placeholder={t('EnterIBAN')}
+                        value={iban}
+                        onChangeText={setIban}
                         type="text"
                         width='90%'
+                        maxLength={34}
+                        keyboardType="default"
+                        autoCapitalize="characters"
+                        autoCorrect={false}
+                        onFocus={() => {
+                          setTimeout(() => {
+                            scrollRef.current?.scrollToEnd({ animated: true });
+                          }, 100);
+                        }}
                       />
+                    )}
+                    {showSirenNo && (
                       <CustomTextInput
-                        heading={t('AccountType')}
-                        placeholder={t('EnterAccountType')}
-                        value={bankAccountType}
-                        onChangeText={setBankAccountType}
+                        heading={t('SirenNo')}
+                        placeholder={t('EnterSirenNo')}
+                        value={sirenNo}
+                        onChangeText={setSirenNo}
                         type="text"
                         width='90%'
+                        keyboardType="number-pad"
+                        maxLength={9}
+                        autoCorrect={false}
+                        autoCapitalize="none"
                       />
+                    )}
 
-                      <AddressInput
-                        heading={t('BankAddress')}
-                        placeholder={t('EnterBankAddress')}
-                        value={address}
-                        onChangeText={setAddress}
-                        width='90%'
-                      />
-
-                      <CustomTextInput
-                        heading={t('BranchName')}
-                        placeholder={t('EnterBranchName')}
-                        value={branchName}
-                        onChangeText={setBranchName}
-                        type="text"
-                        width='90%'
-                      />
-
-                      {showBankCode &&
-                        <CustomTextInput
-                          heading={t('BankCode')}
-                          placeholder={t('EnterBankCode')}
-                          value={bankCode}
-                          onChangeText={setBankCode}
-                          type="text"
-                          width='90%'
-                        />}
-                      {showNationalId &&
-                        <CustomTextInput
-                          heading={t('NationalID')}
-                          placeholder={t('EnterNationalIDNumber')}
-                          value={nationalId}
-                          onChangeText={setNationalId}
-                          type="phone"
-                          width='90%'
-                        />
-                      }
-                      {showIban && (
-                        <CustomTextInput
-                          heading={t('IBAN')}
-                          placeholder={t('EnterIBAN')}
-                          value={iban}
-                          onChangeText={setIban}
-                          type="text"
-                          width='90%'
-                          maxLength={34}
-                          keyboardType="default"
-                          autoCapitalize="characters"
-                          autoCorrect={false}
-                        />
-                      )}
-                      {showSirenNo && (
-                        <CustomTextInput
-                          heading={t('SirenNo')}
-                          placeholder={t('EnterSirenNo')}
-                          value={sirenNo}
-                          onChangeText={setSirenNo}
-                          type="text"
-                          width='90%'
-                          keyboardType="number-pad"
-                          maxLength={9}
-                          autoCorrect={false}
-                          autoCapitalize="none"
-                        />
-                      )}
-
-                    </View>
-                  }
-
-                </ScrollView>
-              </KeyboardAvoidingView>
+                  </View>
+                }
+              </KeyboardAwareWrapper>
               <View style={AccountStyle.buttonContainer}>
                 {
                   (selectedStep <= 2) ?

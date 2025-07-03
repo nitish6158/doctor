@@ -1416,6 +1416,24 @@ export const Languages = {
     AR: 'يرجى إدخال سبب الحظر.',
     FN: 'Veuillez saisir la raison du blocage.',
   },
+  PleaseSelectStartDate: {
+    EN: 'Please select a start date.',
+    AR: 'يرجى تحديد تاريخ البدء.',
+    FN: 'Veuillez sélectionner une date de début.',
+  },
+
+  PleaseSelectEndDate: {
+    EN: 'Please select an end date.',
+    AR: 'يرجى تحديد تاريخ الانتهاء.',
+    FN: 'Veuillez sélectionner une date de fin.',
+  },
+
+  EndDateShouldBeAfterStartDate: {
+    EN: 'End date should be same or after start date.',
+    AR: 'يجب أن يكون تاريخ الانتهاء مساويًا أو بعد تاريخ البدء.',
+    FN: 'La date de fin doit être identique ou postérieure à la date de début.',
+  },
+
   BlockByTime: {
     EN: 'Block By Time',
     AR: 'الحظر حسب الوقت',

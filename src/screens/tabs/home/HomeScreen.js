@@ -229,6 +229,7 @@ const HomeScreen = props => {
     />;
 
   };
+  const capitalize = str => str?.charAt(0).toUpperCase() + str?.slice(1).toLowerCase();
 
 
   return (
@@ -247,11 +248,13 @@ const HomeScreen = props => {
             style={HomeStyles.topView}
           >
             <ScrollView
-              contentContainerStyle={{ flex: 1 }}
-              nestedScrollEnabled={true}
+              contentContainerStyle={{ flexGrow: 1, height: '100%', width: '100%', }}
               refreshControl={
                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
               }
+              keyboardShouldPersistTaps="handled"
+              nestedScrollEnabled={true}
+              bounces={false}
             >
               <View style={HomeStyles.header}>
                 <View style={HomeStyles.buttonHeader}>
@@ -356,15 +359,13 @@ const HomeScreen = props => {
                 </View>
                 <View style={HomeStyles.textContainer}>
                   {props?.userData &&
-                    <Text style={HomeStyles.doctorName}>
-                      {
-                        `${t('DoctorTitle') + " " + props?.userData?.firstName?.charAt(0).toUpperCase() +
-                        props?.userData?.firstName?.slice(1).toLowerCase()
-                        } ${props?.userData?.lastName?.charAt(0).toUpperCase() +
-                        props?.userData?.lastName?.slice(1).toLowerCase()
-                        }`
-                      }
+                    <Text
+                      style={[HomeStyles.doctorName, { flexWrap: 'wrap' }]}
+                      numberOfLines={2}
+                    >
+                      {`${t('DoctorTitle')} ${capitalize(props?.userData?.firstName)} ${capitalize(props?.userData?.lastName)}`}
                     </Text>
+
                   }
                   <View style={HomeStyles.specialityContainer}>
                     <Text style={HomeStyles.speciality}>
@@ -378,7 +379,7 @@ const HomeScreen = props => {
 
           <View style={HomeStyles.bottomView}>
             <FloatingBackgroundCard customStyles={HomeStyles.customStyles}>
-                {renderBottomContent()}
+              {renderBottomContent()}
             </FloatingBackgroundCard>
             <Loader
               visible={

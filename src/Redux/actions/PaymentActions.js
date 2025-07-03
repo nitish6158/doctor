@@ -19,7 +19,7 @@ export const GetTransactionAction = data => {
             "clinicId": data.clinicId,
             "doctorId": data.doctorId,
             "patientId": data.patientId,
-            "userType": "DOCTOR",
+            "userType": "DOCTORSUBSCRIPTION",
             "fromDate": data.fromDate,
             "toDate": data.toDate,
               "languageType": data.appLanguage,
@@ -132,7 +132,7 @@ export const CaptureOrderAction = data => {
         const reqParam = {
             "id": data.id,
             "amount": data.amount,
-            "userType": "DOCTOR",
+            "userType": "DOCTORSUBSCRIPTION",
             "deductAmount": data.deductAmount,
             "orderId": data.orderId,
             "payerEmail": data.payerEmail
