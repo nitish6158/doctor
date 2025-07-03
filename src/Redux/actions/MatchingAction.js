@@ -19,7 +19,9 @@ export const addMatchingAction = data => {
             "experience": data.experience,
             "type": data.type, //online/offline
             "doctorId": data.doctorId,
-            "profile": data.profile
+            "profile": data.profile,
+            "languageType": data.appLanguage
+
         }
 
         const method = API_METHODS.POST;
@@ -53,12 +55,12 @@ export const addMatchingAction = data => {
     };
 };
 
-export const getMyJobData = id => {
+export const getMyJobData = data => {
     return async (dispatch, getState) => {
         dispatch({ type: MATCHING.GET_JOB_DATA_REQUEST });
         const reqParam = {}
         const method = API_METHODS.GET;
-        const endPoint = BASE_URL + END_POINT.myJobData(id);
+        const endPoint = BASE_URL + END_POINT.myJobData(data);
         try {
             const response = await ApiHandler({ endPoint, method, reqParam });
             if (response?.data?.status === 200) {
@@ -168,7 +170,7 @@ export const UpdateIsJobAddedAction = data => {
     };
 };
 
-export const getAllPlans = id => {
+export const getAllPlans = data => {
     return async (dispatch, getState) => {
         dispatch({ type: MATCHING.GET_PLAN_REQUEST });
         const reqParam = {
@@ -178,8 +180,10 @@ export const getAllPlans = id => {
             "direction": "",
             "filterByFieldName": "",
             "status": 1,
-            "doctorId": 0
-          }
+            "doctorId": 0,
+            "languageType": data.appLanguage,
+
+        }
         const method = API_METHODS.POST;
         const endPoint = BASE_URL + END_POINT.getAllSubscription;
         try {

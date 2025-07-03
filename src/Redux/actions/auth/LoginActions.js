@@ -46,6 +46,7 @@ export const LoginAction = data => {
       "userType": 'DOCTOR',
       "deviceToken": data.deviceToken,
       "deviceType": data.deviceType,
+      "languageType": data.appLanguage,
     };
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.login;

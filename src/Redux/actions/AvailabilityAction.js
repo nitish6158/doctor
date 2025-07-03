@@ -55,7 +55,9 @@ export const AddAvailabilityAction = data => {
                 "date": data.dateArray,
                 "timeSlots": data.timeSlots,
             },
-            "createdByClinic": data.createdByClinic
+            "createdByClinic": data.createdByClinic,
+              "languageType": data.appLanguage
+
         }
 
         console.log(reqParam)
@@ -223,6 +225,8 @@ export const TeamAvailabilityListAction = data => {
             "clinicId": data.clinicId,
             "doctorId": data.doctorId,
             "date": data.date,
+              "languageType": data.appLanguage
+
         }
         const method = API_METHODS.POST;
         const endPoint = BASE_URL + END_POINT.teamAvailabilityList;

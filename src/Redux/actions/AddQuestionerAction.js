@@ -7,13 +7,13 @@ import {
 } from '../config';
 
 export const AddQuestionerAction = data => {
-  console.log('action tk to aa ge');
   return async (dispatch, getState) => {
     dispatch({ type: QUESTIONS.ADD_QUESTIONS_REQUEST });
     const reqParam = {
       id: data.id,
       doctorId: data.doctorId,
       clinicId: 0,
+      languageType: data.appLanguage,
       appointmentQuestionList: data.appointmentQuestionList,
     };
     //     {

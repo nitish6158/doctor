@@ -153,6 +153,8 @@ const MatchingScreen = (props) => {
             doctorStaffId: props?.userData?.doctorStaff
                 ? props?.userData?.doctorStaffResponse?.id
                 : 0,
+            appLanguage: props.appLanguage?.toLowerCase()
+
         };
         await props.UpdateUserInfo(req);
     }, [props.userId, props.UpdateUserInfo]);
@@ -239,12 +241,14 @@ const MatchingScreen = (props) => {
             "experience": experience,
             "type": consultationType,
             "doctorId": props.userId,
-            "profile": profile
+            "profile": profile,
+            "appLanguage": props.appLanguage?.toLowerCase(),
 
         };
         const req = {
             doctorId: props?.userId,
-            doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+            doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0,
+            appLanguage: props.appLanguage?.toLowerCase(),
         }
         setModalText(editId ? t('MatchingUpdated') : t('MatchingAdded'));
         await props.addMatchingAction(reqParams);
@@ -260,10 +264,17 @@ const MatchingScreen = (props) => {
     //     }
     // }, [])
     const fetchJobData = async () => {
-        await props.getMyJobData(props.userId)
+        const req = {
+            id: props.userId,
+            appLanguage: props.appLanguage?.toLowerCase()
+        }
+        await props.getMyJobData(req)
     }
     const fetchAllPlans = async () => {
-        await props.getAllPlans()
+        const req ={
+            appLanguage:props.appLanguage?.toLowerCase()
+        }
+        await props.getAllPlans(req)
     }
     const fetchMatchingList = async () => {
         const reqParam =

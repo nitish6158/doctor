@@ -20,9 +20,11 @@ export interface MyAppointmentInterface {
     patientId: any;
     clinicId: number;
     type: string;
+    languageType: string;
   }): unknown;
   userId: any;
   loading: any;
+  appLanguage:any;
   appointmentListData:
     | ArrayLike<{
         appointmentTime: any;

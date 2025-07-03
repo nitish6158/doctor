@@ -197,7 +197,9 @@ const PaymentScreen = props => {
   const updateUserData = useCallback(async () => {
     const req = {
       doctorId: props?.userId,
-      doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+      doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0,
+      appLanguage: props.appLanguage?.toLowerCase()
+
     }
     await props.UpdateUserInfo(req);
   }, [props.userId, props.UpdateUserInfo]);
@@ -233,6 +235,7 @@ const PaymentScreen = props => {
       "userType": "DOCTOR",
       "fromDate": sDate,
       "toDate": eDate,
+      "appLanguage":props.appLanguage?.toLowerCase()
     }
     await props.GetTransactionAction(reqParam)
   }
@@ -558,6 +561,8 @@ const mapStateToProps = state => {
 
     captureOrderResponseCode: state.paymentReducer.captureOrderResponseCode,
     captureOrderData: state.paymentReducer.captureOrderData,
+
+    appLanguage: state.authReducer.appLanguage,
 
   };
 };

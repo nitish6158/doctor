@@ -7,13 +7,13 @@ import {
 } from '../config';
 
 
-export const GetAllClinicAction = doctorId => {
+export const GetAllClinicAction = data => {
   return async (dispatch, getState) => {
     dispatch({ type: CLINIC.GET_CLINIC_REQUEST });
     const reqParam = {
     };
     const method = API_METHODS.GET;
-    const endPoint = BASE_URL + END_POINT.getClinics(doctorId);
+    const endPoint = BASE_URL + END_POINT.getClinics(data);
     try {
       const response = await ApiHandler({ endPoint, method, reqParam });
       console.log(response,'vaishnaviiiiiii')

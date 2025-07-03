@@ -90,6 +90,7 @@ const MyquestionsScreen = props => {
         id: props?.userData?.doctorPreAppointment?.id || 0,
         doctorId: props.userId,
         appointmentQuestionList: newQuestionList,
+        appLanguage: props.appLanguage?.toLowerCase(),
       };
       if (isEditMode) {
         setModalType('questionerUpdated');
@@ -127,6 +128,8 @@ const MyquestionsScreen = props => {
       id: props?.userData?.doctorPreAppointment?.id || 0,
       doctorId: props.userId,
       appointmentQuestionList: filteredQuestions,
+      appLanguage: props.appLanguage?.toLowerCase(),
+
     };
 
     props.AddQuestionerAction(reqParam);
@@ -210,7 +213,9 @@ const MyquestionsScreen = props => {
 
     const req = {
       doctorId: props?.userId,
-      doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+      doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0,
+      appLanguage: props.appLanguage?.toLowerCase()
+
     }
     await props.UpdateUserInfo(req);
 
@@ -374,6 +379,8 @@ const mapStateToProps = state => {
     addQuestionerResponseCode: state.questionerReducer.addQuestionerResponseCode,
     addQuestionerData: state.questionerReducer.addQuestionerData,
     errMsg: state.questionerReducer.errMsg,
+    appLanguage: state.authReducer.appLanguage,
+
   };
 };
 

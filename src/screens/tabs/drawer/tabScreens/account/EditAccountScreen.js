@@ -286,6 +286,8 @@ const EditAccountScreen = (props) => {
       "cv": props?.userData?.cv,
       "language": props.appLanguage?.toLowerCase(),
       "id": props.userId,
+      "appLanguage": props.appLanguage?.toLowerCase(),
+
     }
     // console.log(reqParams)
     await props.UpdateUserProfileAction(reqParams);
@@ -316,7 +318,9 @@ const EditAccountScreen = (props) => {
   const updateUserData = async () => {
     const req = {
       doctorId: props?.userId,
-      doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0
+      doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0,
+      appLanguage: props.appLanguage?.toLowerCase()
+
     }
     await props.UpdateUserInfo(req);
   }

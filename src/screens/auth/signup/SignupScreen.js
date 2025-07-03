@@ -201,6 +201,7 @@ const SignupScreen = props => {
       mrnDoc: uploadMedicalDocument,
       mrnImage: uploadPicMRN,
       sector: selectedSector,
+      appLanguage: props.appLanguage?.toLowerCase(),
     };
     await props.SignupAction(reqParams);
     // console.log(reqParams)

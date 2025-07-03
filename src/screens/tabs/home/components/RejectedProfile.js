@@ -1,11 +1,16 @@
 import React from 'react';
-import { View, Text, Image } from 'react-native';
+import { View, Text, Image, ScrollView } from 'react-native';
 import { Images } from '../../../../assets';
 import { HomeStyles } from '../HomeStyles';
 
-export const RejectedProfile = ({t, userData}) => {
+export const RejectedProfile = ({ t, userData }) => {
   return (
-    <View>
+    <ScrollView
+      style={{ flex: 1 }}
+      contentContainerStyle={{ paddingBottom: 30 }}
+      nestedScrollEnabled={true}
+      showsVerticalScrollIndicator={false}
+    >
       <Image
         source={Images.filenotfound}
         style={HomeStyles.cardImage3}
@@ -28,6 +33,6 @@ export const RejectedProfile = ({t, userData}) => {
           numberOfLines={null}
           ellipsizeMode="tail">{t('ApplicationRejectedNote')}</Text>
       </View>
-    </View>
+    </ScrollView>
   );
 };
