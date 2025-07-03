@@ -50,7 +50,7 @@ export const UploadFileButton = ({
         ]}
         onPress={onPress}
         activeOpacity={opacityOfButton}
-        disabled={fileurl ? true : false}
+        disabled={fileurl || disabled ? true : false}
       >
         <View style={styles.placeHolderContainer}>
           <Image

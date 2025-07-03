@@ -42,6 +42,7 @@ import { usePdfDownloader, useApi } from '../../../../../components/customhooks'
 import { FILE_BASE_URL } from '../../../../../Redux/config';
 import { BankFormStyles } from '../bankDetailsForm/BankFormStyles';
 import {
+  AddLocationAction,
   BankFormAction,
   ClearBankStatus,
   ClearContractStatus,
@@ -67,6 +68,7 @@ import AppWrapper from '../../../../../components/AppWrapper';
 import { validateSiren } from '../../../../../utility/Validator';
 import { validateNationalIDOrIqama } from '../../../../../utility/Validator';
 import KeyboardAwareWrapper from './KeyboardAwareWrapper';
+import { ClearLocationStatus } from '../../../../../Redux/actions/LocationAction';
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
   // lineHeight: ResponsiveFont(49),
@@ -328,7 +330,14 @@ const AccountScreen = (props) => {
       return false;
     }
 
-    if (fees == '' || !fees) {
+    if (
+      !(props.userData?.clinicResponseList?.length > 0
+        ||
+        props.userData?.locationResponseList?.length > 0
+      )
+      &&
+      (fees == '' || !fees)
+    ) {
       ToastMsg(t('EnterYourFees'), 'bottom');
       return false;
     }
@@ -373,7 +382,7 @@ const AccountScreen = (props) => {
       return false;
     }
 
-    if (!uploadedFile) {
+    if (!uploadedFile && props.userData?.doctorClinicProfileCompleted) {
       ToastMsg(t('UploadSignedContract'), 'bottom');
       return false;
     }
@@ -455,7 +464,7 @@ const AccountScreen = (props) => {
     handleUserDetail();
   }
   useEffect(() => {
-    const allParamsReady = uploadedFile && props?.BankResponseCode;
+    const allParamsReady = uploadedFile && props?.BankResponseCode && props.userData?.doctorClinicProfileCompleted;
     if (allParamsReady) {
       sendContractAction();
     }
@@ -550,6 +559,13 @@ const AccountScreen = (props) => {
   const handleSuccess = () => {
     setSuccessModalVisible(true);
     SetIsVerified();
+    const clinicCompleted = props?.userData?.doctorClinicProfileCompleted === true;
+    const noLocation = !props?.userData?.locationResponseList || props?.userData?.locationResponseList.length < 1;
+
+    if (clinicCompleted && noLocation) {
+      AutoAddNewLocation();
+    }
+
     successModalTimer.current = setTimeout(() => {
       handleModalClose();
     }, 2000);
@@ -699,7 +715,13 @@ const AccountScreen = (props) => {
         ToastMsg(t('UploadYourPicture'), 'bottom');
         return false;
       }
-      if (fees == '' || !fees) {
+      if (
+        !(props.userData?.clinicResponseList?.length > 0
+        ||
+        props.userData?.locationResponseList?.length > 0
+      )
+        &&
+        (fees == '' || !fees)) {
         ToastMsg(t('EnterYourFees'), 'bottom');
         return false;
       }
@@ -737,12 +759,26 @@ const AccountScreen = (props) => {
       }
       setSelectedStep(selectedStep + 1);
     } else if (selectedStep == 2) {
-      if (!uploadedFile) {
+      if (!uploadedFile && props.userData?.doctorClinicProfileCompleted) {
         ToastMsg(t('UploadSignedContract'), 'bottom');
         return false;
       }
       setSelectedStep(selectedStep + 1);
     }
+  }
+
+  const AutoAddNewLocation = async () => {
+    let reqParam = {
+      "id": 0,
+      "doctorId": props.userId,
+      "locationName": t('DefaultLocationName'),
+      "buildingName": "",
+      "address": permanenetAddress,
+      "fees": fees,
+      "appLanguage": props.appLanguage?.toLowerCase()
+    }
+    await props.AddLocationAction(reqParam);
+
   }
 
   const handleDateSelected = (dob) => {
@@ -953,16 +989,22 @@ const AccountScreen = (props) => {
                       width='100%'
                       type="specialization"
                     />
-                    <CustomTextInput
-                      heading={t('Fees')}
-                      placeholder={t('EnterFees')}
-                      value={fees}
-                      onChangeText={setFees}
-                      type="fees"
-                      width='100%'
-                      editIcon={true}
-                      isEditable={false}
-                    />
+                    {!(props.userData?.clinicResponseList?.length > 0
+                      ||
+                      props.userData?.locationResponseList?.length > 0
+                    )
+                      &&
+                      <CustomTextInput
+                        heading={t('Fees')}
+                        placeholder={t('EnterFees')}
+                        value={fees}
+                        onChangeText={setFees}
+                        type="fees"
+                        width='100%'
+                        editIcon={true}
+                        isEditable={false}
+                      />
+                    }
                     <CustomTextInput
                       heading={t('YearsOfExperience')}
                       placeholder={t('EnterExperience')}
@@ -1332,6 +1374,11 @@ const mapStateToProps = state => {
     contractStatus: state.ContractReducer.responseCode,
     ContractErrMsg: state.ContractReducer.errMsg,
 
+    LocationLoading: state.locationReducer.loading,
+    addLocationResponseCode: state.locationReducer.addLocationResponseCode,
+    addLocationData: state.locationReducer.addLocationData,
+
+
     profileImageUrl: state.authReducer.profileImageUrl,
   };
 };
@@ -1345,7 +1392,7 @@ const mapDispatchToProps = {
   UpdateIsVerifiedAction,
   ImageAction,
   UpdateUserInfo,
-
+  AddLocationAction,
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(AccountScreen);

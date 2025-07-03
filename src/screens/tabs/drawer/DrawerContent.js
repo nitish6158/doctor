@@ -33,9 +33,9 @@ const DrawerContent = (props) => {
     {
       icon: Images.user_icon_active,
       label: t('MyAccount'),
-      screenName: 'EditAccountScreen',
+      // screenName: 'EditAccountScreen',
       // screenName: 'AccountScreen',
-
+      screenName: props.userData?.doctorClinicProfileCompleted ? 'EditAccountScreen' : 'AccountScreen',
       isProtected: true,
     },
     {

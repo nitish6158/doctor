@@ -228,10 +228,18 @@ const EditAccountScreen = (props) => {
       return false;
     }
 
-    if (fees == '' || !fees) {
+    if (
+      !(props.userData?.clinicResponseList?.length > 0
+        ||
+        props.userData?.locationResponseList?.length > 0
+      )
+      &&
+      (fees == '' || !fees)
+    ) {
       ToastMsg(t('EnterYourFees'), 'bottom');
       return false;
     }
+
     if (experience == '' || !experience) {
       ToastMsg(t('EnterExperience'), 'bottom');
       return false;
@@ -607,16 +615,21 @@ const EditAccountScreen = (props) => {
                       width='100%'
                       type="specialization"
                     />
-                    <CustomTextInput
-                      heading={t('Fees')}
-                      placeholder={t('EnterFees')}
-                      value={fees}
-                      onChangeText={setFees}
-                      type="fees"
-                      width='100%'
-                      editIcon={true}
-                      isEditable={false}
-                    />
+                    {!(props.userData?.clinicResponseList?.length > 0
+                      ||
+                      props.userData?.locationResponseList?.length > 0
+                    ) &&
+                      <CustomTextInput
+                        heading={t('Fees')}
+                        placeholder={t('EnterFees')}
+                        value={fees}
+                        onChangeText={setFees}
+                        type="fees"
+                        width='100%'
+                        editIcon={true}
+                        isEditable={false}
+                      />
+                    }
                     <CustomTextInput
                       heading={t('YearsOfExperience')}
                       placeholder={t('EnterExperience')}

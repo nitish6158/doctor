@@ -1427,6 +1427,11 @@ export const Languages = {
     AR: 'يرجى تحديد تاريخ الانتهاء.',
     FN: 'Veuillez sélectionner une date de fin.',
   },
+  DefaultLocationName: {
+    EN: 'My Location 1',
+    AR: 'موقعي 1',
+    FN: 'Mon emplacement 1',
+  },
 
   EndDateShouldBeAfterStartDate: {
     EN: 'End date should be same or after start date.',

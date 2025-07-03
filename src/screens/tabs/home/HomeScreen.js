@@ -74,7 +74,6 @@ const HomeScreen = props => {
     props.navigation.navigate('BankFormScreen');
   };
   const handleContractDetails = () => {
-    //props.navigation.navigate('ContractScreen');
     props.navigation.navigate('AccountScreen');
   };
 
@@ -379,7 +378,12 @@ const HomeScreen = props => {
 
           <View style={HomeStyles.bottomView}>
             <FloatingBackgroundCard customStyles={HomeStyles.customStyles}>
-              {renderBottomContent()}
+              {
+                props.userData?.doctorClinicProfileCompleted ?
+              renderBottomContent()
+              :
+              <CompleteProfileView t={t} onPress={handleContractDetails} />
+              }
             </FloatingBackgroundCard>
             <Loader
               visible={
