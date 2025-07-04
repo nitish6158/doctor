@@ -107,7 +107,7 @@ const AccountScreen = (props) => {
   });
 
 
-  const [selectedStep, setSelectedStep] = useState(0);
+  const [selectedStep, setSelectedStep] = useState('Personnal');
   const lang = props?.appLanguage?.toLowerCase()
   const [specializationArr, setSpecializationArr] = useState(null)
   const [profileArr, setProfileArr] = useState(null)
@@ -382,7 +382,7 @@ const AccountScreen = (props) => {
       return false;
     }
 
-    if (!uploadedFile && props.userData?.doctorClinicProfileCompleted) {
+    if (!uploadedFile && props.userData?.doctorClinicProfileCompleted && props.userData?.isContractSend == 1) {
       ToastMsg(t('UploadSignedContract'), 'bottom');
       return false;
     }
@@ -464,7 +464,11 @@ const AccountScreen = (props) => {
     handleUserDetail();
   }
   useEffect(() => {
-    const allParamsReady = uploadedFile && props?.BankResponseCode && props.userData?.doctorClinicProfileCompleted;
+    const allParamsReady =
+      uploadedFile &&
+      props?.BankResponseCode &&
+      props.userData?.doctorClinicProfileCompleted &&
+      props.userData?.isContractSend == 1;
     if (allParamsReady) {
       sendContractAction();
     }
@@ -558,8 +562,11 @@ const AccountScreen = (props) => {
 
   const handleSuccess = () => {
     setSuccessModalVisible(true);
-    SetIsVerified();
-    const clinicCompleted = props?.userData?.doctorClinicProfileCompleted === true;
+    if (props.userData?.doctorClinicProfileCompleted && props.userData?.isContractSend == 1) {
+      SetIsVerified();
+    }
+
+    const clinicCompleted = props?.userData?.doctorClinicProfileCompleted === true && props.userData?.isContractSend == 1;
     const noLocation = !props?.userData?.locationResponseList || props?.userData?.locationResponseList.length < 1;
 
     if (clinicCompleted && noLocation) {
@@ -622,9 +629,16 @@ const AccountScreen = (props) => {
 
   useEffect(() => {
     const { user, bank, contract } = apiStatus;
-    const allLoaded = [user, bank, contract].every(status => status !== null);
-    const allSuccessful = user === 200 && bank === 200 && contract === 200;
-
+    const allLoaded = (props.userData?.doctorClinicProfileCompleted && props.userData?.isContractSend == 1) ?
+      [user, bank, contract].every(status => status !== null)
+      :
+      [user, bank,].every(status => status !== null);
+    const allSuccessful =
+      (props.userData?.doctorClinicProfileCompleted && props.userData?.isContractSend == 1)
+        ?
+        (user === 200 && bank === 200 && contract === 200)
+        :
+        (user === 200 && bank === 200)
     if (allLoaded) {
       if (allSuccessful) {
         handleSuccess();
@@ -633,6 +647,7 @@ const AccountScreen = (props) => {
       }
     }
   }, [apiStatus]);
+
   useEffect(() => {
     setApiStatus({
       user: props.updateUseResponseCode,
@@ -662,7 +677,6 @@ const AccountScreen = (props) => {
   }, [props.updateUseResponseCode])
 
   const updateUserData = async () => {
-
     const req = {
       doctorId: props?.userId,
       doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0,
@@ -671,18 +685,26 @@ const AccountScreen = (props) => {
     await props.UpdateUserInfo(req);
   }
 
-  useEffect(() => {
-    updateUserData()
-  }, [props.updateUseResponseCode])
+  // useEffect(() => {
+  //   updateUserData()
+  // }, [props.updateUseResponseCode])
 
   const handleNextPage = () => {
-    if (selectedStep == 0) {
+    if (selectedStep == "Personnal") {
       if (!firstName) {
         ToastMsg(t('PleaseFirstName'), 'bottom');
         return false;
       }
+      if (!validateFirstName(firstName)) {
+        ToastMsg(t('ValidFirstName'), 'bottom');
+        return false;
+      }
       if (!lastName) {
         ToastMsg(t('PleaseLastName'), 'bottom');
+        return false;
+      }
+      if (!validateLastName(lastName)) {
+        ToastMsg(t('ValidLastName'), 'bottom');
         return false;
       }
       if (!email) {
@@ -709,17 +731,17 @@ const AccountScreen = (props) => {
         ToastMsg(t('PleaseSelectGender'), 'bottom');
         return false;
       }
-      setSelectedStep(selectedStep + 1);
-    } else if (selectedStep == 1) {
+      setSelectedStep("Professional");
+    } else if (selectedStep == 'Professional') {
       if (profileImage == '' || !profileImage) {
         ToastMsg(t('UploadYourPicture'), 'bottom');
         return false;
       }
       if (
         !(props.userData?.clinicResponseList?.length > 0
-        ||
-        props.userData?.locationResponseList?.length > 0
-      )
+          ||
+          props.userData?.locationResponseList?.length > 0
+        )
         &&
         (fees == '' || !fees)) {
         ToastMsg(t('EnterYourFees'), 'bottom');
@@ -757,13 +779,17 @@ const AccountScreen = (props) => {
         ToastMsg(t('SelectSector'), 'bottom');
         return false;
       }
-      setSelectedStep(selectedStep + 1);
-    } else if (selectedStep == 2) {
-      if (!uploadedFile && props.userData?.doctorClinicProfileCompleted) {
+      if (props.userData?.doctorClinicProfileCompleted && props.userData?.isContractSend == 1) {
+        setSelectedStep("Contract");
+      } else {
+        setSelectedStep("Bank");
+      }
+    } else if (selectedStep == "Contract") {
+      if (!uploadedFile && props.userData?.doctorClinicProfileCompleted && props.userData?.isContractSend == 1) {
         ToastMsg(t('UploadSignedContract'), 'bottom');
         return false;
       }
-      setSelectedStep(selectedStep + 1);
+      setSelectedStep("Bank");
     }
   }
 
@@ -789,7 +815,7 @@ const AccountScreen = (props) => {
 
   useEffect(() => {
     if (scrollRef.current) {
-      scrollRef.current.scrollTo({ y: 0, animated: true });
+      scrollRef.current.scrollTo({ y: 0, animated: false });
     }
   }, [selectedStep]);
 
@@ -842,13 +868,18 @@ const AccountScreen = (props) => {
               <MultiStepToggle
                 currentStep={selectedStep}
                 onToggle={(index) => setSelectedStep(index)}
-                steps={["Personnal", "Professional", "Contract", "Bank"]}
+                steps={
+                  (props.userData?.doctorClinicProfileCompleted && props.userData?.isContractSend == 1) ?
+                    ["Personnal", "Professional", "Contract", "Bank"]
+                    :
+                    ["Personnal", "Professional", "Bank"]
+                }
                 width='91%'
               />
-              <KeyboardAwareWrapper >
+              <KeyboardAwareWrapper scrollRef={scrollRef}>
 
                 {
-                  selectedStep == 0 &&
+                  selectedStep == "Personnal" &&
                   <>
                     <CustomTextInput
                       heading={t('firstName')}
@@ -948,7 +979,7 @@ const AccountScreen = (props) => {
                   </>
                 }
                 {
-                  selectedStep == 1 &&
+                  selectedStep == "Professional" &&
                   <>
                     <CustomDropdown
                       heading={t('SelectProfile')}
@@ -1053,7 +1084,7 @@ const AccountScreen = (props) => {
                       ))}
                     </View>
 
-                    {!props.userData?.doctorClinicProfileCompleted &&
+                    {(!props.userData?.doctorClinicProfileCompleted) &&
                       <>
                         <UploadFileButton
                           heading={t('CVMustIncludePhoto')}
@@ -1085,7 +1116,7 @@ const AccountScreen = (props) => {
                 }
 
                 {
-                  selectedStep == 2 &&
+                  selectedStep == "Contract" &&
                   <>
                     <DownloadButton
                       heading={t('SignDownloadContract')}
@@ -1108,7 +1139,7 @@ const AccountScreen = (props) => {
                   </>
                 }
 
-                {selectedStep == 3 &&
+                {selectedStep == "Bank" &&
                   <View style={AccountStyle.bankContainer}>
                     <CustomDropdown
                       heading={t('SelectCountry')}
@@ -1229,14 +1260,9 @@ const AccountScreen = (props) => {
               </KeyboardAwareWrapper>
               <View style={AccountStyle.buttonContainer}>
                 {
-                  (selectedStep <= 2) ?
+                  (selectedStep == "Personnal" || selectedStep == "Professional" || selectedStep == "Contract") ?
                     <CustomButton
                       title={t('Next')}
-                      // onPress={() => {
-                      //   if (selectedStep < 3) {
-                      //     setSelectedStep(prev => prev + 1);
-                      //   }
-                      // }}
                       onPress={() =>
                         handleNextPage()
                       }
@@ -1247,7 +1273,7 @@ const AccountScreen = (props) => {
                       paddingVertical='0%'
                     />
                     :
-                    selectedStep === 3 &&
+                    selectedStep === "Bank" &&
                     <CustomButton
                       title={t('FinishSetup')}
                       onPress={handleFinishSetup}

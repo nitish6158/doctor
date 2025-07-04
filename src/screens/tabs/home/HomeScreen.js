@@ -379,10 +379,11 @@ const HomeScreen = props => {
           <View style={HomeStyles.bottomView}>
             <FloatingBackgroundCard customStyles={HomeStyles.customStyles}>
               {
-                props.userData?.doctorClinicProfileCompleted ?
-              renderBottomContent()
-              :
-              <CompleteProfileView t={t} onPress={handleContractDetails} />
+                !props.userData?.doctorClinicProfileCompleted && props.GlobalSelectedClinicId !== 0
+                  ?
+                  <CompleteProfileView t={t} onPress={handleContractDetails} />
+                  :
+                  renderBottomContent()
               }
             </FloatingBackgroundCard>
             <Loader

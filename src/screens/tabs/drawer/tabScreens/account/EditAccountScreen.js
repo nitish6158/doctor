@@ -80,7 +80,7 @@ const EditAccountScreen = (props) => {
   const [apiStatus, setApiStatus] = useState({
     user: null
   });
-  const [selectedStep, setSelectedStep] = useState(0);
+  const [selectedStep, setSelectedStep] = useState('Personnal');
   const lang = props?.appLanguage?.toLowerCase()
   const [specializationArr, setSpecializationArr] = useState(null)
   const [profileArr, setProfileArr] = useState(null)
@@ -334,23 +334,23 @@ const EditAccountScreen = (props) => {
     await props.UpdateUserInfo(req);
   }
   const handleNextPage = () => {
-    if (selectedStep == 0) {
+    if (selectedStep == 'Personnal') {
       if (!firstName) {
         ToastMsg(t('PleaseFirstName'), 'bottom');
         return false;
       }
-      // if (!validateFirstName(firstName)) {
-      //   ToastMsg(t('ValidFirstName'), 'bottom');
-      //   return false;
-      // }
+      if (!validateFirstName(firstName)) {
+        ToastMsg(t('ValidFirstName'), 'bottom');
+        return false;
+      }
       if (!lastName) {
         ToastMsg(t('PleaseLastName'), 'bottom');
         return false;
       }
-      // if (!validateLastName(lastName)) {
-      //   ToastMsg(t('ValidLastName'), 'bottom');
-      //   return false;
-      // }
+      if (!validateLastName(lastName)) {
+        ToastMsg(t('ValidLastName'), 'bottom');
+        return false;
+      }
       if (!email) {
         ToastMsg(t('PleaseEmailId'), 'bottom');
         return false;
@@ -375,7 +375,7 @@ const EditAccountScreen = (props) => {
         ToastMsg(t('EnterAddress'), 'bottom');
         return false;
       }
-      setSelectedStep(selectedStep + 1);
+      setSelectedStep("Professional");
     }
   }
 
@@ -414,7 +414,7 @@ const EditAccountScreen = (props) => {
 
   useEffect(() => {
     if (scrollRef.current) {
-      scrollRef.current.scrollTo({ y: 0, animated: true });
+      scrollRef.current.scrollTo({ y: 0, animated: false });
     }
   }, [selectedStep]);
 
@@ -467,10 +467,10 @@ const EditAccountScreen = (props) => {
                 steps={["Personnal", "Professional"]}
                 width='91%'
               />
-              <KeyboardAwareWrapper >
+              <KeyboardAwareWrapper scrollRef={scrollRef}>
 
                 {
-                  selectedStep == 0 &&
+                  selectedStep == 'Personnal' &&
                   <>
                     <CustomTextInput
                       heading={t('firstName')}
@@ -574,7 +574,7 @@ const EditAccountScreen = (props) => {
                   </>
                 }
                 {
-                  selectedStep == 1 &&
+                  selectedStep == 'Professional' &&
                   <>
                     <CustomDropdown
                       heading={t('SelectProfile')}
@@ -691,7 +691,7 @@ const EditAccountScreen = (props) => {
               </KeyboardAwareWrapper>
               <View style={AccountStyle.buttonContainer}>
                 {
-                  (selectedStep < 1) ?
+                  (selectedStep == "Personnal") ?
                     <CustomButton
                       title={t('Next')}
                       onPress={() =>

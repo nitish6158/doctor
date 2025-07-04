@@ -175,6 +175,8 @@ const DrawerContent = (props) => {
       }
       return true;
     } else {
+      if(!props.userData?.doctorClinicProfileCompleted)
+        return false
       if (props.GlobalSelectedClinicId && props.GlobalSelectedClinicId !== 0)
         return true;
       if (props.GlobalSelectedClinicId == 0 && props.isVerified !== 1)

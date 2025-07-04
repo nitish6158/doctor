@@ -100,12 +100,17 @@ const BottomTabNavigator = ({ navigation }) => {
                 {...props}
                 activeOpacity={0.8}
                 onPress={() => {
-                  if (isProtected && !allowAccess(route.name)) {
-                    if (userData?.doctorStaff) {
-                      Alert.alert(t('tabAccessRestricted'));
-                    } else {
-                      Alert.alert(t('accessDeniedProfileUnderReview'));
+                  if (userData?.doctorClinicProfileCompleted) {
+                    if (isProtected && !allowAccess(route.name)) {
+                      if (userData?.doctorStaff) {
+                        Alert.alert(t('tabAccessRestricted'));
+                      } else {
+                        Alert.alert(t('accessDeniedProfileUnderReview'));
+                      }
+                      return;
                     }
+                  } else {
+                    Alert.alert(t('tabAccessRestricted'));
                     return;
                   }
                   props.onPress();
