@@ -34,10 +34,8 @@ export const HomeStyles = StyleSheet.create({
         color: Colors.white,
     },
     buttonHeader: {
-        // flex: 1,
         justifyContent: 'center',
         paddingHorizontal: '3%',
-
     },
     buttonContainer: {
         flexDirection: 'row',
@@ -103,8 +101,7 @@ export const HomeStyles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         justifyContent: 'space-between',
-        borderRadius: 10
-
+        borderRadius: 10,
     },
     dropdownIMGText: {
         width: '85%',
