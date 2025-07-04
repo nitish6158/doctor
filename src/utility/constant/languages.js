@@ -1162,6 +1162,16 @@ export const Languages = {
     AR: 'أدخل ملفك الشخصي',
     FN: 'Entrez votre profil',
   },
+  ClinicName: {
+    EN: 'Clinic Name',
+    AR: 'اسم العيادة',
+    FN: 'Nom de la clinique',
+  },
+  ClinicAddress: {
+    EN: 'Clinic Address',
+    AR: 'عنوان العيادة',
+    FN: 'Adresse de la clinique',
+  },
   Specialization: {
     EN: 'Specialization',
     AR: 'التخصص',
