@@ -84,7 +84,7 @@ const AppointmentDetail = props => {
   const tabWidths = useRef([]);
   const tabPositions = useRef([]);
   // const duration = 10; // total duration in seconds
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const intervalRef = useRef(null);
   const [secondsPassed, setSecondsPassed] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
   const [timerShow, setTimerShow] = useState(false);
@@ -97,7 +97,7 @@ const AppointmentDetail = props => {
   const [isAboutDoctorModalVisible, setIsAboutDoctorModalVisible] =
     useState(false);
   const [reasion, setReasion] = useState('');
-  const openInBrowser = async (fileUrl) => {
+  const openInBrowser = async fileUrl => {
     const supported = await Linking.canOpenURL(FILE_BASE_URL + fileUrl);
 
     // if (supported) {
@@ -106,7 +106,7 @@ const AppointmentDetail = props => {
     //   Alert.alert("Error", "Can't open this file in browser");
     // }
   };
-const inputs = useRef([]);
+  const inputs = useRef([]);
   const handleChange = (text, index) => {
     const newOtp = [...otp];
     newOtp[index] = text;
@@ -117,10 +117,7 @@ const inputs = useRef([]);
       inputs.current[index + 1]?.focus();
     }
   };
-  const handleKeyPress = (
-    e,
-    index
-  ) => {
+  const handleKeyPress = (e, index) => {
     if (e.nativeEvent.key === 'Backspace' && otp[index] === '') {
       if (index > 0) {
         inputs.current[index - 1]?.focus();
@@ -172,10 +169,12 @@ const inputs = useRef([]);
 
   const fill = (secondsPassed / 900) * 100;
   const AppointmentDone = () => {
-    if (props.appointmentStatusData == 'Completed') {
+    console.log("appointmentStatusData",props.appointmentStatusData)
+    if (props.appointmentStatusData?.status == 200) {
       setPrescriptionModalVisible(false);
+      setTimerShow(false)
       setTimeout(() => {
-        Alert.alert('Success', props.appointmentStatusData);
+        Alert.alert('Success', props.appointmentStatusData?.message);
         props.navigation.goBack();
         dispatch({
           type: APPOINTMENT.STATUS_CLEAR,
@@ -198,11 +197,20 @@ const inputs = useRef([]);
       Alert.alert('Please enter reason for cancellation');
       return false;
     }
+    const share = item?.fees ? item.fees / 2 : 0;
     const data = {
-      id: id,
+      bookingId: id,
       status: status,
       reason: status == 5 ? reasion : '',
+
+      doctorId:item?.doctorResponse?.id,
+      // doctorId: item?.clinicResponse == null ? item?.doctorResponse?.id : 0,
+      clinicId: props.GlobalSelectedClinicId,
+      doctorShare: item?.clinicResponse == null ? share : 0,
+      clinicShare: item?.clinicResponse != null ? share : 0,
+      adminShare: share,
     };
+    
 
     props.AppointmentStatusChange(data);
   };
@@ -354,20 +362,26 @@ const inputs = useRef([]);
               </View>
             </View>
           </View>
-          <View style={styles.qustionopenclose}>
-            <Text style={styles.questiontext}>{t('Questions')}</Text>
-            <TouchableOpacity
-              onPress={() => setQuestionModalVisible(!questionModalVisible)}>
-              <Image
-                source={Images.icon_dropdown}
-                resizeMode="contain"
-                style={[
-                  styles.dropDownIcon,
-                  {transform: questionModalVisible ? [{rotate: '180deg'}] : ''},
-                ]}
-              />
-            </TouchableOpacity>
-          </View>
+          {item?.questionOptionResponseList && (
+            <View style={styles.qustionopenclose}>
+              <Text style={styles.questiontext}>{t('Questions')}</Text>
+              <TouchableOpacity
+                onPress={() => setQuestionModalVisible(!questionModalVisible)}>
+                <Image
+                  source={Images.icon_dropdown}
+                  resizeMode="contain"
+                  style={[
+                    styles.dropDownIcon,
+                    {
+                      transform: questionModalVisible
+                        ? [{rotate: '180deg'}]
+                        : '',
+                    },
+                  ]}
+                />
+              </TouchableOpacity>
+            </View>
+          )}
           {questionModalVisible && (
             <>
               {item.questionOptionResponseList.map((item, index) => (
@@ -438,6 +452,7 @@ const inputs = useRef([]);
                 {item?.appointmentType == 'Offline' ? (
                   <>
                     <TouchableOpacity
+                     
                       onPress={() => setIsFilterModalVisible(true)}
                       style={[styles.cancelButton, styles.cancelButton1]}>
                       <Text style={styles.cancelText}>{t('Cancel')}</Text>
@@ -597,9 +612,7 @@ const inputs = useRef([]);
             <CustomTextInput
               placeholder={t('EnterReason')}
               keyboardType="email-address"
-              onChangeText={(text) =>
-                setReasion(text)
-              }
+              onChangeText={text => setReasion(text)}
               eyeicon={false}
               countrycode={undefined}
               countrycodeicon={undefined}
@@ -701,20 +714,16 @@ const inputs = useRef([]);
               {t('Enter4DigitCode')}
             </Text>
             <View style={styles.otpContainer}>
-              {otp.map((digit, index ) => (
+              {otp.map((digit, index) => (
                 <TextInput
                   key={index}
-                  ref={(ref) =>
-                    (inputs.current[index ] = ref)
-                  }
+                  ref={ref => (inputs.current[index] = ref)}
                   style={styles.otpInput}
                   keyboardType="number-pad"
                   maxLength={1}
                   value={digit}
-                  onChangeText={(text) =>
-                    handleChange(text, index )
-                  }
-                  onKeyPress={(e) => handleKeyPress(e, index )}
+                  onChangeText={text => handleChange(text, index)}
+                  onKeyPress={e => handleKeyPress(e, index)}
                 />
               ))}
             </View>
@@ -736,7 +745,7 @@ const inputs = useRef([]);
   );
 };
 
-const mapStateToProps = (state) => {
+const mapStateToProps = state => {
   return {
     userId: state.authReducer?.userId,
     appointmentListData: state.appointmentReducer?.appointmentListData,
@@ -744,6 +753,7 @@ const mapStateToProps = (state) => {
     joinSubmitData: state.appointmentReducer?.joinSubmitData,
     OtpVerify: state.appointmentReducer?.OtpVerify,
     loading: state.appointmentReducer?.loading,
+    GlobalSelectedClinicId: state.authReducer.selectedClinicId,
   };
 };
 

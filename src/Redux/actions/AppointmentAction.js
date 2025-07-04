@@ -193,7 +193,7 @@ export const AppointmentStatusChange = reqParam => {
         console.log('check11 ', response);
         dispatch({
           type: APPOINTMENT.STATUS_APPOINTMENT_SUCCESS,
-          payload: response.data?.message,
+          payload: response,
         });
       } else {
         dispatch({

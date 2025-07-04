@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
+import React, {useState, useRef, useEffect, useCallback} from 'react';
+import {useFocusEffect} from '@react-navigation/native';
 
 import {
   Image,
@@ -18,17 +18,17 @@ import {
   MyAppointmentInterface,
   renderItemInterface,
 } from './MyAppointmentInterface';
-import { Images } from '../../../assets';
+import {Images} from '../../../assets';
 import styles from './MyAppointmentStyle';
 
-import { Colors, Fonts } from '../../../assets';
+import {Colors, Fonts} from '../../../assets';
 import {
   fontScale,
   horizontalScale,
   radiusScale,
   verticalScale,
 } from '../../../utility/DimensionConstant';
-import { format } from 'date-fns';
+import {format} from 'date-fns';
 import CustomTextInput from '../../../components/CustomTextinput';
 import AppButton from '../../../components/CustomButton';
 
@@ -36,16 +36,16 @@ import {
   useMediaSelectorAndUploader,
   useTranslation,
 } from '../../../components/customhooks';
-import { Cameragallery, Loader } from '../../../components/modal';
+import {Cameragallery, Loader} from '../../../components/modal';
 import moment from 'moment';
-import { connect } from 'react-redux';
-import { AppointmentData } from '../../../Redux/actions';
+import {connect} from 'react-redux';
+import {AppointmentData} from '../../../Redux/actions';
 import {
   AppointmentStatusChange,
   JoinSubmit,
 } from '../../../Redux/actions/AppointmentAction';
-import { AddPrescription } from '../../../Redux/actions/AppointmentAction';
-import { FILE_BASE_URL } from '../../../Redux/config';
+import {AddPrescription} from '../../../Redux/actions/AppointmentAction';
+import {FILE_BASE_URL} from '../../../Redux/config';
 
 const SESSION_ID =
   '1_MX5hYjMyN2YyZS1hODZlLTRhMDQtYmZjZC0wYWM0MWM0MzFhZDJ-fjE3MjI5NDQ2Mjk4MDB-VDllWVdGOGRtUnZ2emlRcnhZMHhqcENWfn5-';
@@ -56,7 +56,7 @@ const MyAppointment = props => {
   var appId = '9d62dbe3-5323-457c-b36c-3eb32d53b86a';
   const t = useTranslation();
   const {handleImageUpload, isUploading} = useMediaSelectorAndUploader(
-    (uploadedUrl) => {
+    uploadedUrl => {
       setUploadPicMRN(uploadedUrl);
     },
     () => setmediamodal(false),
@@ -150,10 +150,7 @@ const MyAppointment = props => {
     // Disable button if current time is AFTER 15 minutes past booking time
     return now > fifteenMinutesAfterBooking;
   };
-  const handleJoinPress = (
-    appointmentDate,
-    appointmentTime,
-  ) => {
+  const handleJoinPress = (appointmentDate, appointmentTime) => {
     // Combine date and time into one moment object
     const bookingDateTime = moment(
       `${appointmentDate} ${appointmentTime}`,
@@ -212,7 +209,7 @@ const MyAppointment = props => {
               source={
                 imageError
                   ? Images.doctor2
-                  : { uri: FILE_BASE_URL + item?.patientResponse?.image }
+                  : {uri: FILE_BASE_URL + item?.patientResponse?.image}
               }
               onError={() => setImageError(true)}
               style={styles.image}
@@ -232,7 +229,7 @@ const MyAppointment = props => {
               </View>
             )}
             <View style={styles.flexdrctnRow}>
-              <Text style={[styles.time, { marginRight: 5 }]}>
+              <Text style={[styles.time, {marginRight: 5}]}>
                 {format(Date.now(), 'yyyy-MM-dd') == item.appointmentDate
                   ? 'Today'
                   : item.appointmentDate}
@@ -252,7 +249,7 @@ const MyAppointment = props => {
                   resizeMode="contain"
                   style={styles.adress}
                 />
-                <Text style={[styles.doctor, { fontSize: fontScale(14) }]}>
+                <Text style={[styles.doctor, {fontSize: fontScale(14)}]}>
                   {item.doctorResponse?.address}
                 </Text>
               </View>
@@ -367,18 +364,10 @@ const MyAppointment = props => {
                     </TouchableOpacity>
                   )} */}
                   <TouchableOpacity
-                    // onPress={() => {
-                    //   Alert.alert(t('AbleToJoinBefore15Min'));
-                    // }}
                     onPress={() => {
-                      props.navigation.navigate('ChatScreen', {
-                        appointmentId: item?.id,
-                        currentUserId: item?.doctorResponse?.id,
-                        currentUserName: item?.doctorResponse?.firstName,
-                        otherUserId: item?.patientResponse?.id,
-                        otherUserName: item?.patientResponse?.fullName,
-                      });
+                      Alert.alert(t('AbleToJoinBefore15Min'));
                     }}
+                  
                     style={[
                       styles.cancelButton,
                       {
@@ -386,7 +375,7 @@ const MyAppointment = props => {
                         backgroundColor: Colors.light_gray,
                       },
                     ]}>
-                    <Text style={[styles.cancelText, { color: Colors.white }]}>
+                    <Text style={[styles.cancelText, {color: Colors.white}]}>
                       {t('join')}
                     </Text>
                   </TouchableOpacity>
@@ -415,7 +404,7 @@ const MyAppointment = props => {
                   height: verticalScale(50),
                   borderRadius: radiusScale(10),
                 }}>
-                <View style={{ alignItems: 'center' }}>
+                <View style={{alignItems: 'center'}}>
                   <Text
                     style={{
                       fontFamily: Fonts.Regular,
@@ -442,7 +431,7 @@ const MyAppointment = props => {
                     marginHorizontal: horizontalScale(10),
                   }}
                 />
-                <View style={{ alignItems: 'center' }}>
+                <View style={{alignItems: 'center'}}>
                   <Text
                     style={{
                       fontFamily: Fonts.Regular,
@@ -505,7 +494,7 @@ const MyAppointment = props => {
                 height: verticalScale(50),
                 borderRadius: radiusScale(10),
               }}>
-              <View style={{ alignItems: 'center' }}>
+              <View style={{alignItems: 'center'}}>
                 <Text
                   style={{
                     fontFamily: Fonts.Regular,
@@ -541,7 +530,7 @@ const MyAppointment = props => {
                   width: '65%',
                 }}
               />
-              <View style={{ alignItems: 'center' }}>
+              <View style={{alignItems: 'center'}}>
                 <Text
                   style={{
                     fontFamily: Fonts.Regular,
@@ -577,7 +566,7 @@ const MyAppointment = props => {
                 height: verticalScale(50),
                 borderRadius: radiusScale(10),
               }}>
-              <View style={{ alignItems: 'center' }}>
+              <View style={{alignItems: 'center'}}>
                 <Text
                   style={{
                     fontFamily: Fonts.Regular,
@@ -613,7 +602,7 @@ const MyAppointment = props => {
                   width: '65%',
                 }}
               />
-              <View style={{ alignItems: 'center' }}>
+              <View style={{alignItems: 'center'}}>
                 <Text
                   style={{
                     fontFamily: Fonts.Regular,
@@ -672,7 +661,7 @@ const MyAppointment = props => {
       status: selectedStatus,
       doctorId: props.userId,
       patientId: 0,
-      clinicId: 0,
+      clinicId: props.GlobalSelectedClinicId,
       type: '',
       languageType: props?.appLanguage?.toLowerCase(),
     };
@@ -680,7 +669,7 @@ const MyAppointment = props => {
     props.AppointmentData(data);
     setRefreshing(false);
   };
-  const RefreshControldetail = (status) => {
+  const RefreshControldetail = status => {
     const data = {
       pageIndex: 0,
       pageSize: 100,
@@ -692,7 +681,7 @@ const MyAppointment = props => {
       patientId: 0,
       clinicId: 0,
       type: '',
-            languageType: props?.appLanguage?.toLowerCase(),
+      languageType: props?.appLanguage?.toLowerCase(),
     };
 
     props.AppointmentData(data);
@@ -730,7 +719,7 @@ const MyAppointment = props => {
   useEffect(() => {
     getAllAppointment();
   }, [props.appointmentStatusData]);
-  const handleUploadPicture = async (value) => {
+  const handleUploadPicture = async value => {
     setmediamodal(true);
     handleImageUpload(value);
   };
@@ -753,11 +742,11 @@ const MyAppointment = props => {
       props.AddPrescription(requiredata);
     }
   };
-  const onRefresh = useCallback((status) => {
+  const onRefresh = useCallback(status => {
     setRefreshing(true);
     RefreshControldetail(status);
   }, []);
-  const JoinPatient = (userdata) => {
+  const JoinPatient = userdata => {
     const data = {
       appointmentId: userdata.id,
       fromTime: userdata.appointmentStartingTime,
@@ -789,7 +778,7 @@ const MyAppointment = props => {
     <ImageBackground source={Images.backgroundImage} style={styles.bg}>
       <View style={styles.mainContainer}>
         <View
-          style={[styles.header, { justifyContent: 'center', width: '100%' }]}>
+          style={[styles.header, {justifyContent: 'center', width: '100%'}]}>
           <Text style={styles.headerTxt}>{t('MyAppointments')}</Text>
         </View>
         <View
@@ -825,7 +814,7 @@ const MyAppointment = props => {
             renderItem={renderAppointment}
             nestedScrollEnabled={true}
             showsVerticalScrollIndicator={false}
-            style={{ marginBottom: verticalScale(50) }}
+            style={{marginBottom: verticalScale(50)}}
             refreshControl={
               <RefreshControl
                 refreshing={refreshing}
@@ -844,10 +833,10 @@ const MyAppointment = props => {
                   {selectedStatus == 1
                     ? t('noUpcomingAppointments')
                     : selectedStatus == 2
-                      ? t('noCompletedAppointments')
-                      : selectedStatus == 3
-                        ? t('noExpiredAppointments')
-                        : t('noCancelledAppointments')}
+                    ? t('noCompletedAppointments')
+                    : selectedStatus == 3
+                    ? t('noExpiredAppointments')
+                    : t('noCancelledAppointments')}
                 </Text>
               </View>
             }
@@ -910,15 +899,13 @@ const MyAppointment = props => {
             <CustomTextInput
               placeholder={t('EnterReason')}
               keyboardType="email-address"
-              onChangeText={(text) =>
-                setReasion(text)
-              }
+              onChangeText={text => setReasion(text)}
               eyeicon={false}
               countrycode={undefined}
               countrycodeicon={undefined}
             />
             <AppButton
-              style={{ marginTop: verticalScale(70) }}
+              style={{marginTop: verticalScale(70)}}
               title={t('CancelAppointments')}
               onPress={() => AppointmentStatus(itemid, 5)}
             />
@@ -980,7 +967,7 @@ const MyAppointment = props => {
               eyeicon={false}
             /> */}
             <AppButton
-              style={{ marginTop: verticalScale(70) }}
+              style={{marginTop: verticalScale(70)}}
               title={t('CancelAppointments')}
               onPress={() => ''}
             />
@@ -1005,7 +992,7 @@ const MyAppointment = props => {
   );
 };
 
-const mapStateToProps = (state) => {
+const mapStateToProps = state => {
   return {
     userId: state.authReducer?.userId,
     appointmentListData: state.appointmentReducer?.appointmentListData,
@@ -1013,6 +1000,7 @@ const mapStateToProps = (state) => {
     joinSubmitData: state.appointmentReducer?.joinSubmitData,
     loading: state.appointmentReducer?.loading,
     appLanguage: state.authReducer.appLanguage,
+    GlobalSelectedClinicId: state.authReducer.selectedClinicId,
   };
 };
 
