@@ -25,7 +25,9 @@ export const CustomDateInput = ({
   maximumDate,
 }) => {
   const [show, setShow] = useState(false);
-  const parsedDate = value ? moment(value, "DD-MM-YYYY").toDate() : new Date();
+const parsedDate = value && moment(value, "DD-MM-YYYY").isValid()
+  ? moment(value, "DD-MM-YYYY").toDate()
+  : new Date();
 
   const handleDateSelect = (event, selectedDate) => {
     setShow(false);

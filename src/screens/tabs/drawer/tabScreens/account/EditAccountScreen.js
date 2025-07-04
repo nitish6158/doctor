@@ -56,6 +56,7 @@ import {
 } from '../../../../../utility/Validator';
 import { useFileUpload } from '../../../../../components/customhooks';
 import AppWrapper from '../../../../../components/AppWrapper';
+import KeyboardAwareWrapper from './KeyboardAwareWrapper';
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
   // lineHeight: ResponsiveFont(49),
@@ -79,7 +80,7 @@ const EditAccountScreen = (props) => {
   const [apiStatus, setApiStatus] = useState({
     user: null
   });
-  const [selectedStep, setSelectedStep] = useState(0);
+  const [selectedStep, setSelectedStep] = useState('Personnal');
   const lang = props?.appLanguage?.toLowerCase()
   const [specializationArr, setSpecializationArr] = useState(null)
   const [profileArr, setProfileArr] = useState(null)
@@ -227,10 +228,18 @@ const EditAccountScreen = (props) => {
       return false;
     }
 
-    if (fees == '' || !fees) {
+    if (
+      !(props.userData?.clinicResponseList?.length > 0
+        ||
+        props.userData?.locationResponseList?.length > 0
+      )
+      &&
+      (fees == '' || !fees)
+    ) {
       ToastMsg(t('EnterYourFees'), 'bottom');
       return false;
     }
+
     if (experience == '' || !experience) {
       ToastMsg(t('EnterExperience'), 'bottom');
       return false;
@@ -325,23 +334,23 @@ const EditAccountScreen = (props) => {
     await props.UpdateUserInfo(req);
   }
   const handleNextPage = () => {
-    if (selectedStep == 0) {
+    if (selectedStep == 'Personnal') {
       if (!firstName) {
         ToastMsg(t('PleaseFirstName'), 'bottom');
         return false;
       }
-      // if (!validateFirstName(firstName)) {
-      //   ToastMsg(t('ValidFirstName'), 'bottom');
-      //   return false;
-      // }
+      if (!validateFirstName(firstName)) {
+        ToastMsg(t('ValidFirstName'), 'bottom');
+        return false;
+      }
       if (!lastName) {
         ToastMsg(t('PleaseLastName'), 'bottom');
         return false;
       }
-      // if (!validateLastName(lastName)) {
-      //   ToastMsg(t('ValidLastName'), 'bottom');
-      //   return false;
-      // }
+      if (!validateLastName(lastName)) {
+        ToastMsg(t('ValidLastName'), 'bottom');
+        return false;
+      }
       if (!email) {
         ToastMsg(t('PleaseEmailId'), 'bottom');
         return false;
@@ -366,7 +375,7 @@ const EditAccountScreen = (props) => {
         ToastMsg(t('EnterAddress'), 'bottom');
         return false;
       }
-      setSelectedStep(selectedStep + 1);
+      setSelectedStep("Professional");
     }
   }
 
@@ -405,7 +414,7 @@ const EditAccountScreen = (props) => {
 
   useEffect(() => {
     if (scrollRef.current) {
-      scrollRef.current.scrollTo({ y: 0, animated: true });
+      scrollRef.current.scrollTo({ y: 0, animated: false });
     }
   }, [selectedStep]);
 
@@ -458,162 +467,158 @@ const EditAccountScreen = (props) => {
                 steps={["Personnal", "Professional"]}
                 width='91%'
               />
-              <KeyboardAvoidingView
-                style={AccountStyle.keyboardContainer}
-                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-              >
-                <ScrollView
-                  ref={scrollRef}
-                  contentContainerStyle={AccountStyle.scroolContainer}
-                  showsVerticalScrollIndicator={false}
-                >
+              <KeyboardAwareWrapper scrollRef={scrollRef}>
 
-                  {
-                    selectedStep == 0 &&
-                    <>
-                      <CustomTextInput
-                        heading={t('firstName')}
-                        placeholder={t('EnterFirstName')}
-                        value={firstName}
-                        onChangeText={setFirstName}
-                        type="text"
-                        width='100%'
-                        editIcon={true}
-                      />
-                      <CustomTextInput
-                        heading={t('lastName')}
-                        placeholder={t('EnterlastName')}
-                        value={lastName}
-                        onChangeText={setLastName}
-                        type="text"
-                        width='100%'
-                        editIcon={true}
-                      />
-                      <CustomTextInput
-                        heading={t('Email')}
-                        placeholder={t('enterEmail')}
-                        value={email}
-                        onChangeText={setEmail}
-                        type="email"
-                        width='100%'
-                        editable={false}
+                {
+                  selectedStep == 'Personnal' &&
+                  <>
+                    <CustomTextInput
+                      heading={t('firstName')}
+                      placeholder={t('EnterFirstName')}
+                      value={firstName}
+                      onChangeText={setFirstName}
+                      type="text"
+                      width='100%'
+                      editIcon={true}
+                    />
+                    <CustomTextInput
+                      heading={t('lastName')}
+                      placeholder={t('EnterlastName')}
+                      value={lastName}
+                      onChangeText={setLastName}
+                      type="text"
+                      width='100%'
+                      editIcon={true}
+                    />
+                    <CustomTextInput
+                      heading={t('Email')}
+                      placeholder={t('enterEmail')}
+                      value={email}
+                      onChangeText={setEmail}
+                      type="email"
+                      width='100%'
+                      editable={false}
 
+                    />
+                    <View style={{ width: '100%', marginVertical: '1%' }}>
+                      <MobileNumberInput
+                        heading={t('mobileNo')}
+                        value={phone}
+                        onChangePhone={setPhone}
+                        selectedCode={selectedCode}
+                        onChangeCode={setSelectedCode}
+                        countries={countryArr}
+                        // editable={false}
+                        codeDisable={false}
+                        dropdown={true}
                       />
-                      <View style={{ width: '100%', marginVertical: '1%' }}>
-                        <MobileNumberInput
-                          heading={t('mobileNo')}
-                          value={phone}
-                          onChangePhone={setPhone}
-                          selectedCode={selectedCode}
-                          onChangeCode={setSelectedCode}
-                          countries={countryArr}
-                          // editable={false}
-                          codeDisable={false}
-                          dropdown={true}
-                        />
-                      </View>
-                      {/* <DateOfBirth
+                    </View>
+                    {/* <DateOfBirth
                         value={dob}
                         onDateChange={(newDob) => {
                           setDob(newDob);
                         }}
                       /> */}
-                      <DateOfBirthPicker
-                        value={dob}
-                        onDateSelected={handleDateSelected}
-                      />
-                      <View style={{ marginVertical: '1%' }}>
-                        <View style={{
-                          flexDirection: 'row',
-                          alignItems: 'center',
-                          justifyContent: 'space-between'
-                        }}>
-                          <Text style={SignupStyles.label}>
-                            {t('SelectGender')}
-                          </Text>
-                          <Image
-                            source={Images.editBlack}
-                            style={AccountStyle.editIcon}
-                            resizeMode='contain'
-                          />
-                        </View>
-
-                        <View style={SignupStyles.genderContainer}>
-                          {genderOptions.map((option, index) => (
-                            <TouchableOpacity
-                              key={index}
-                              style={[
-                                SignupStyles.selectGender,
-                                selectedGender === option.label && SignupStyles.selectedGender,
-                              ]}
-                              onPress={() => setSelectedGender(option.label)}>
-                              <Image source={option.icon} style={SignupStyles.icon} />
-                              <Text style={SignupStyles.genderText}>{option.label}</Text>
-                            </TouchableOpacity>
-                          ))}
-                        </View>
+                    <DateOfBirthPicker
+                      value={dob}
+                      onDateSelected={handleDateSelected}
+                    />
+                    <View style={{ marginVertical: '1%' }}>
+                      <View style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        justifyContent: 'space-between'
+                      }}>
+                        <Text style={SignupStyles.label}>
+                          {t('SelectGender')}
+                        </Text>
+                        <Image
+                          source={Images.editBlack}
+                          style={AccountStyle.editIcon}
+                          resizeMode='contain'
+                        />
                       </View>
-                      <CustomDropdown
-                        heading={t('SelectCountry')}
-                        placeholder={t('Select')}
-                        selectedValue={country}
-                        onValueChange={setCountry}
-                        options={countryArr}
-                        width='100%'
-                        type="country"
-                        required={true}
-                      />
-                      <AddressInput
-                        heading={t('Address')}
-                        placeholder={t('EnterAddress')}
-                        value={address}
-                        onChangeText={setAddress}
-                        width='100%'
-                      />
-                    </>
-                  }
-                  {
-                    selectedStep == 1 &&
-                    <>
-                      <CustomDropdown
-                        heading={t('SelectProfile')}
-                        placeholder={t('Select')}
-                        selectedValue={profile}
-                        onValueChange={setProfile}
-                        // options={profileArr}
-                        options={[...(profileArr || []), t('other')]}
-                        width='100%'
-                        type="profile"
-                        containerstyle={{
-                          marginTop: wp * 2 / 100
-                        }}
-                      />
-                      {(
-                        profile === 'Other'
-                        ||
-                        profile === 'أخرى'
-                        ||
-                        profile === 'Autre'
-                      ) && (
-                          <CustomTextInput
-                            heading={t('ProfileName')}
-                            placeholder={t('EnterProfileName')}
-                            value={otherProfile}
-                            onChangeText={setOtherProfile}
-                            type="text"
-                            width="100%"
-                            required={true}
-                          />
-                        )}
-                      <CustomDropdown
-                        heading={t('specialization')}
-                        placeholder={t('Select')}
-                        selectedValue={specialization}
-                        onValueChange={setSpecialization}
-                        options={specializationArr}
-                        width='100%'
-                        type="specialization"
-                      />
+
+                      <View style={SignupStyles.genderContainer}>
+                        {genderOptions.map((option, index) => (
+                          <TouchableOpacity
+                            key={index}
+                            style={[
+                              SignupStyles.selectGender,
+                              selectedGender === option.label && SignupStyles.selectedGender,
+                            ]}
+                            onPress={() => setSelectedGender(option.label)}>
+                            <Image source={option.icon} style={SignupStyles.icon} />
+                            <Text style={SignupStyles.genderText}>{option.label}</Text>
+                          </TouchableOpacity>
+                        ))}
+                      </View>
+                    </View>
+                    <CustomDropdown
+                      heading={t('SelectCountry')}
+                      placeholder={t('Select')}
+                      selectedValue={country}
+                      onValueChange={setCountry}
+                      options={countryArr}
+                      width='100%'
+                      type="country"
+                      required={true}
+                    />
+                    <AddressInput
+                      heading={t('Address')}
+                      placeholder={t('EnterAddress')}
+                      value={address}
+                      onChangeText={setAddress}
+                      width='100%'
+                    />
+                  </>
+                }
+                {
+                  selectedStep == 'Professional' &&
+                  <>
+                    <CustomDropdown
+                      heading={t('SelectProfile')}
+                      placeholder={t('Select')}
+                      selectedValue={profile}
+                      onValueChange={setProfile}
+                      // options={profileArr}
+                      options={[...(profileArr || []), t('other')]}
+                      width='100%'
+                      type="profile"
+                      containerstyle={{
+                        marginTop: wp * 2 / 100
+                      }}
+                    />
+                    {(
+                      profile === 'Other'
+                      ||
+                      profile === 'أخرى'
+                      ||
+                      profile === 'Autre'
+                    ) && (
+                        <CustomTextInput
+                          heading={t('ProfileName')}
+                          placeholder={t('EnterProfileName')}
+                          value={otherProfile}
+                          onChangeText={setOtherProfile}
+                          type="text"
+                          width="100%"
+                          required={true}
+                        />
+                      )}
+                    <CustomDropdown
+                      heading={t('specialization')}
+                      placeholder={t('Select')}
+                      selectedValue={specialization}
+                      onValueChange={setSpecialization}
+                      options={specializationArr}
+                      width='100%'
+                      type="specialization"
+                    />
+                    {!(props.userData?.clinicResponseList?.length > 0
+                      ||
+                      props.userData?.locationResponseList?.length > 0
+                    ) &&
                       <CustomTextInput
                         heading={t('Fees')}
                         placeholder={t('EnterFees')}
@@ -624,70 +629,69 @@ const EditAccountScreen = (props) => {
                         editIcon={true}
                         isEditable={false}
                       />
-                      <CustomTextInput
-                        heading={t('YearsOfExperience')}
-                        placeholder={t('EnterExperience')}
-                        value={experience}
-                        onChangeText={setExperience}
-                        type="experience"
-                        width='100%'
-                        editIcon={true}
-                        isEditable={false}
-                        maxLength={5}
+                    }
+                    <CustomTextInput
+                      heading={t('YearsOfExperience')}
+                      placeholder={t('EnterExperience')}
+                      value={experience}
+                      onChangeText={setExperience}
+                      type="experience"
+                      width='100%'
+                      editIcon={true}
+                      isEditable={false}
+                      maxLength={5}
+                    />
+                    <View style={{ width: '100%', marginVertical: '1%' }}>
+                      <MultiSelectDropdown
+                        heading="Languages"
+                        placeholder="Choose languages"
+                        options={languageArr}
+                        selectedItems={language}
+                        onSelectionChange={(selectedArray) => {
+                          setLanguage(selectedArray);
+                        }}
                       />
-                      <View style={{ width: '100%', marginVertical: '1%' }}>
-                        <MultiSelectDropdown
-                          heading="Languages"
-                          placeholder="Choose languages"
-                          options={languageArr}
-                          selectedItems={language}
-                          onSelectionChange={(selectedArray) => {
-                            setLanguage(selectedArray);
-                          }}
-                        />
-                      </View>
-                      <View style={{ width: '100%', marginVertical: '1%' }}>
-                        <AddressInput
-                          heading={t('ProfileDescription')}
-                          placeholder={t('EnterDescription')}
-                          value={description}
-                          onChangeText={setDescription}
-                          width='100%'
-                          autocapitalize="sentence"
-                        />
-                      </View>
-                      <View style={SignupStyles.genderContainer}>
-                        {sectorOptions.map((option, index) => (
-                          <TouchableOpacity
-                            key={index}
-                            style={[
-                              SignupStyles.selectGender,
-                              selectedSector === option.label && SignupStyles.selectedGender,
-                            ]}
-                            onPress={() => setSelectedSector(option.label)}>
-                            <Image source={option.icon} style={SignupStyles.icon} />
-                            <Text style={SignupStyles.genderText}>{option.label}</Text>
-                          </TouchableOpacity>
-                        ))}
-                      </View>
-                      <DownloadButton
-                        heading={t('CV')}
-                        title={t('CVPDF')}
-                        onPress={() => downloadFile(FILE_BASE_URL + "" + props?.userData?.cv)}
+                    </View>
+                    <View style={{ width: '100%', marginVertical: '1%' }}>
+                      <AddressInput
+                        heading={t('ProfileDescription')}
+                        placeholder={t('EnterDescription')}
+                        value={description}
+                        onChangeText={setDescription}
                         width='100%'
-                        textStyle={AccountStyle.textStyle}
-                        disabled={downloadLoading}
-                        paddingVertical="0%"
+                        autocapitalize="sentence"
                       />
+                    </View>
+                    <View style={SignupStyles.genderContainer}>
+                      {sectorOptions.map((option, index) => (
+                        <TouchableOpacity
+                          key={index}
+                          style={[
+                            SignupStyles.selectGender,
+                            selectedSector === option.label && SignupStyles.selectedGender,
+                          ]}
+                          onPress={() => setSelectedSector(option.label)}>
+                          <Image source={option.icon} style={SignupStyles.icon} />
+                          <Text style={SignupStyles.genderText}>{option.label}</Text>
+                        </TouchableOpacity>
+                      ))}
+                    </View>
+                    <DownloadButton
+                      heading={t('CV')}
+                      title={t('CVPDF')}
+                      onPress={() => downloadFile(FILE_BASE_URL + "" + props?.userData?.cv)}
+                      width='100%'
+                      textStyle={AccountStyle.textStyle}
+                      disabled={downloadLoading}
+                      paddingVertical="0%"
+                    />
 
-                    </>
-                  }
-
-                </ScrollView>
-              </KeyboardAvoidingView>
+                  </>
+                }
+              </KeyboardAwareWrapper>
               <View style={AccountStyle.buttonContainer}>
                 {
-                  (selectedStep < 1) ?
+                  (selectedStep == "Personnal") ?
                     <CustomButton
                       title={t('Next')}
                       onPress={() =>

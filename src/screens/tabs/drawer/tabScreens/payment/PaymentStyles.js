@@ -51,9 +51,11 @@ export const PaymentStyles = StyleSheet.create({
     padding: (wp * 1) / 100,
     borderWidth: 1,
     borderColor: Colors.blue,
+    alignItems: 'center',
+    justifyContent: 'center'
   },
   tabBtn: {
-    width: '48%',
+    width: '33%',
     paddingVertical: (wp * 2.5) / 100,
     alignItems: 'center',
     borderRadius: (wp * 3) / 100,
@@ -125,7 +127,6 @@ export const PaymentStyles = StyleSheet.create({
   balanceText: {
     fontSize: ResponsiveFont(18),
     fontFamily: Fonts.Bold,
-    color: Colors.green,
   },
   balanceLabel: {
     fontSize: ResponsiveFont(12),
@@ -284,5 +285,53 @@ export const PaymentStyles = StyleSheet.create({
     fontFamily: Fonts.Medium,
     fontSize: ResponsiveFont(22),
     color: Colors.white,
+  },
+  clinicCard: {
+    width: wp * 90 / 100,
+    alignSelf: 'center',
+    marginVertical: '2%',
+    borderRadius: wp * 5 / 100,
+    borderWidth: 0.5,
+    borderColor: Colors.blue,
+    backgroundColor: Colors.white,
+    flexDirection:'row',
+    justifyContent:'space-between',
+  },
+  feesArea: {
+    width: '30%',
+    alignItems:'flex-end',
+  },
+  feesHolder: {
+    paddingVertical: '7%',
+    borderBottomLeftRadius: wp * 5 / 100,
+    borderTopRightRadius: wp*3/100,
+    backgroundColor: Colors.lightblue3,
+    width: '60%',
+    alignItems: 'center',
+  },
+  cardContent: {
+    paddingHorizontal: wp * 5 / 100,
+    paddingVertical: wp * 1 / 100,
+    width: '70%'
+  },
+  contentHeader: {
+    fontFamily: Fonts.Bold,
+    fontSize: ResponsiveFont(14),
+    color: Colors.black,
+  },
+  clinicValue: {
+    fontFamily: Fonts.Bold,
+    fontSize: ResponsiveFont(17),
+    color: Colors.black,
+  },
+  contentValue: {
+    fontFamily: Fonts.Bold,
+    fontSize: ResponsiveFont(17),
+    color: Colors.black,
+  },
+  feesValue: {
+    fontFamily: Fonts.Bold,
+    fontSize: ResponsiveFont(17),
+    color: Colors.blue,
   },
 });

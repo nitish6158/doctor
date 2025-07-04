@@ -271,8 +271,8 @@ const MatchingScreen = (props) => {
         await props.getMyJobData(req)
     }
     const fetchAllPlans = async () => {
-        const req ={
-            appLanguage:props.appLanguage?.toLowerCase()
+        const req = {
+            appLanguage: props.appLanguage?.toLowerCase()
         }
         await props.getAllPlans(req)
     }
@@ -329,7 +329,7 @@ const MatchingScreen = (props) => {
             setIsMakePaymentModalVisible(false);
             setIsModalVisible(false);
             fetchJobData();
-
+            setIsPlansShowing(false)
             if (props?.isJobAdded == 1) {
                 fetchMatchingList();
             }
@@ -586,6 +586,8 @@ const MatchingScreen = (props) => {
                                                             containerstyle={{
                                                                 marginVertical: '1%',
                                                             }}
+                                                            editable={false}
+                                                            iconInable={false}
                                                         />
                                                         <CustomTextInput
                                                             heading={t('Experience')}
@@ -799,6 +801,8 @@ const MatchingScreen = (props) => {
                                                     containerstyle={{
                                                         marginVertical: '1%',
                                                     }}
+                                                    editable={false}
+                                                    iconInable={false}
                                                 />
                                                 <CustomTextInput
                                                     heading={t('Experience')}

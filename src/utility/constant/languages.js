@@ -1162,6 +1162,16 @@ export const Languages = {
     AR: 'أدخل ملفك الشخصي',
     FN: 'Entrez votre profil',
   },
+  ClinicName: {
+    EN: 'Clinic Name',
+    AR: 'اسم العيادة',
+    FN: 'Nom de la clinique',
+  },
+  ClinicAddress: {
+    EN: 'Clinic Address',
+    AR: 'عنوان العيادة',
+    FN: 'Adresse de la clinique',
+  },
   Specialization: {
     EN: 'Specialization',
     AR: 'التخصص',
@@ -1416,6 +1426,29 @@ export const Languages = {
     AR: 'يرجى إدخال سبب الحظر.',
     FN: 'Veuillez saisir la raison du blocage.',
   },
+  PleaseSelectStartDate: {
+    EN: 'Please select a start date.',
+    AR: 'يرجى تحديد تاريخ البدء.',
+    FN: 'Veuillez sélectionner une date de début.',
+  },
+
+  PleaseSelectEndDate: {
+    EN: 'Please select an end date.',
+    AR: 'يرجى تحديد تاريخ الانتهاء.',
+    FN: 'Veuillez sélectionner une date de fin.',
+  },
+  DefaultLocationName: {
+    EN: 'My Location 1',
+    AR: 'موقعي 1',
+    FN: 'Mon emplacement 1',
+  },
+
+  EndDateShouldBeAfterStartDate: {
+    EN: 'End date should be same or after start date.',
+    AR: 'يجب أن يكون تاريخ الانتهاء مساويًا أو بعد تاريخ البدء.',
+    FN: 'La date de fin doit être identique ou postérieure à la date de début.',
+  },
+
   BlockByTime: {
     EN: 'Block By Time',
     AR: 'الحظر حسب الوقت',

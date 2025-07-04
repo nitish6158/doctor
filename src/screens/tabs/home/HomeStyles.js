@@ -30,7 +30,7 @@ export const HomeStyles = StyleSheet.create({
     },
     textHeaderContent: {
         fontFamily: Fonts.SemiBold,
-        fontSize: ResponsiveFont(40),
+        fontSize: ResponsiveFont(35),
         color: Colors.white,
     },
     buttonHeader: {
@@ -87,8 +87,8 @@ export const HomeStyles = StyleSheet.create({
     },
     doctorName: {
         fontFamily: Fonts.Bold,
-        fontSize: ResponsiveFont(32),
-        lineHeight: ResponsiveFont(34),
+        fontSize: ResponsiveFont(25),
+        lineHeight: ResponsiveFont(28),
         color: Colors.white,
         width: '95%',
         marginBottom: (wp * 2) / 100,

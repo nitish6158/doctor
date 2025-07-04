@@ -11,14 +11,12 @@ export const MatchingStyles = StyleSheet.create({
         justifyContent: 'space-around',
         alignItems: 'center',
         flexDirection: 'row',
-                backgroundColor:'red'
     },
 
     topView3: {
         flex: 1.5,
         alignItems:'center',
         flexDirection:'row',
-        backgroundColor:'red'
     },
     planCard:{
         width:wp*95/100,
@@ -93,20 +91,21 @@ export const MatchingStyles = StyleSheet.create({
     descriptionContainer: {
         borderBottomWidth: 0.9,
         borderColor: '#E5ECFF',
-        marginVertical: '2%',
+        // marginVertical: '2%',
         alignSelf: 'flex-start',
         width: '100%',
-        paddingHorizontal: '2%'
+        paddingHorizontal: '2%',
     },
     description: {
         fontFamily: Fonts.SemiBold,
         fontSize: ResponsiveFont(14),
-        lineHeight: ResponsiveFont(16),
+        // lineHeight: ResponsiveFont(16),
         color: Colors.gray2,
     },
     addressContainer: {
         flexDirection: 'row',
         width: '100%',
+        marginVertical:wp*1/100,
     },
     locationStyle: {
         fontFamily: Fonts.Bold,
@@ -140,7 +139,8 @@ export const MatchingStyles = StyleSheet.create({
         alignItems: 'center',
         padding: (wp * 2.5) / 100,
         borderRadius: (wp * 3) / 100,
-        marginVertical: '2%'
+        marginVertical: '2%',
+
     },
     jobInfoText: {
         fontFamily: Fonts.Bold,

@@ -71,7 +71,8 @@ export const AccountStyle = StyleSheet.create({
   scroolContainer: {
     flexGrow: 1,
     paddingHorizontal: wp * 5 / 100,
-    paddingBottom: hp * 70 / 100,
+      paddingBottom: hp * 5 / 100,
+
   },
   buttonContainer: {
     width: wp * 100 / 100,

@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Modal, Image,KeyboardAvoidingView } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Modal, Image, KeyboardAvoidingView } from 'react-native';
 import { Images, Colors, WindowWidth as wp, WindowHeight as hp, Fonts, ResponsiveFont } from '../../assets';
 import { ToastMsg } from '../Toast';
 import { ListingCard } from '../card';
 import { CustomTimeInput, AddressInput, TimePicker, CustomDateInput } from '../input';
 import { CustomButton } from '../button';
 import { useTranslation } from '../customhooks';
+import moment from 'moment';
 export const BlockAvailabilityModal = ({
     visible,
     onCloseBlockAvailabilityModal,
@@ -295,23 +296,55 @@ export const BlockAvailabilityModal = ({
                                     title={t('BlockAvailability')}
                                     width='100%'
                                     onPress={() => {
-                                        if (!reason) {
-                                            ToastMsg(t('EnterBlockReason'), 'bottom')
+                                        // if (!reason) {
+                                        //     ToastMsg(t('EnterBlockReason'), 'bottom')
+                                        //     return;
+                                        // }
+                                        // handleBlockDate({
+                                        //     "doctorId": doctorId,
+                                        //     "fromDate": selectedBlockStartDate,
+                                        //     "toDate": selectedBlockEndDate,
+                                        //     "reason": reason,
+                                        //     "clinicId": GlobalSelectedClinicId,
+                                        // })
+
+
+                                        if (!selectedBlockStartDate) {
+                                            ToastMsg(t('PleaseSelectStartDate'), 'bottom');
                                             return;
                                         }
+
+                                        if (!selectedBlockEndDate) {
+                                            ToastMsg(t('PleaseSelectEndDate'), 'bottom');
+                                            return;
+                                        }
+
+                                        const from = moment(selectedBlockStartDate, "DD-MM-YYYY");
+                                        const to = moment(selectedBlockEndDate, "DD-MM-YYYY");
+
+                                        if (to.isBefore(from)) {
+                                            ToastMsg(t('EndDateShouldBeAfterStartDate'), 'bottom');
+                                            return;
+                                        }
+
+                                        if (!reason) {
+                                            ToastMsg(t('EnterBlockReason'), 'bottom');
+                                            return;
+                                        }
+                                        console.log(
+                                            doctorId,
+                                            selectedBlockStartDate,
+                                            selectedBlockEndDate,
+                                            reason,
+                                        )
                                         handleBlockDate({
-                                            "doctorId": doctorId,
-                                            "fromDate": selectedBlockStartDate,
-                                            "toDate": selectedBlockEndDate,
-                                            "reason": reason,
-                                            "clinicId": GlobalSelectedClinicId,
-                                        })
-                                        // console.log(
-                                        //     doctorId,
-                                        //     selectedBlockStartDate,
-                                        //     selectedBlockEndDate,
-                                        //     reason,
-                                        // )
+                                            doctorId,
+                                            fromDate: selectedBlockStartDate,
+                                            toDate: selectedBlockEndDate,
+                                            reason,
+                                            clinicId: GlobalSelectedClinicId,
+                                        });
+
                                     }}
                                 />
                             </View>

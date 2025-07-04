@@ -33,9 +33,9 @@ const DrawerContent = (props) => {
     {
       icon: Images.user_icon_active,
       label: t('MyAccount'),
-      screenName: 'EditAccountScreen',
+      // screenName: 'EditAccountScreen',
       // screenName: 'AccountScreen',
-
+      screenName: props.userData?.doctorClinicProfileCompleted ? 'EditAccountScreen' : 'AccountScreen',
       isProtected: true,
     },
     {
@@ -175,6 +175,8 @@ const DrawerContent = (props) => {
       }
       return true;
     } else {
+      if(!props.userData?.doctorClinicProfileCompleted)
+        return false
       if (props.GlobalSelectedClinicId && props.GlobalSelectedClinicId !== 0)
         return true;
       if (props.GlobalSelectedClinicId == 0 && props.isVerified !== 1)
