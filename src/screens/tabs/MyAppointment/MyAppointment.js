@@ -198,10 +198,10 @@ const MyAppointment = props => {
       <View style={styles.card}>
         <TouchableOpacity
           onPress={() => {
-            //  handleJoinPress(item.appointmentDate, item.appointmentStartingTime)
+            selectedStatus==1 ?
             props.navigation.navigate('AppointmentDetail', {
               item: item,
-            });
+            }):''
           }}
           style={styles.topView}>
           <View>
@@ -367,7 +367,6 @@ const MyAppointment = props => {
                     onPress={() => {
                       Alert.alert(t('AbleToJoinBefore15Min'));
                     }}
-                  
                     style={[
                       styles.cancelButton,
                       {
@@ -707,9 +706,9 @@ const MyAppointment = props => {
       reason: reasion ? reasion : '',
       doctorId: item?.doctorResponse?.id,
       // doctorId: item?.clinicResponse == null ? item?.doctorResponse?.id : 0,
-      clinicId: item?.clinicResponse != null ? item?.clinicResponse?.id : 0,
-      doctorShare: item?.clinicResponse == null ? share : 0,
-      clinicShare: item?.clinicResponse != null ? share : 0,
+      clinicId: item?.clinicResponse?.id != null ? item?.clinicResponse?.id : 0,
+      doctorShare: item?.clinicResponse?.id == null ? share : 0,
+      clinicShare: item?.clinicResponse?.id != null ? share : 0,
       adminShare: share,
     };
     props.AppointmentStatusChange(data);
