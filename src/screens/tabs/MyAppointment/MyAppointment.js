@@ -38,14 +38,14 @@ import {
 } from '../../../components/customhooks';
 import {Cameragallery, Loader} from '../../../components/modal';
 import moment from 'moment';
-import {connect} from 'react-redux';
+import {connect, useDispatch} from 'react-redux';
 import {AppointmentData} from '../../../Redux/actions';
 import {
   AppointmentStatusChange,
   JoinSubmit,
 } from '../../../Redux/actions/AppointmentAction';
 import {AddPrescription} from '../../../Redux/actions/AppointmentAction';
-import {FILE_BASE_URL} from '../../../Redux/config';
+import {APPOINTMENT, FILE_BASE_URL} from '../../../Redux/config';
 
 const SESSION_ID =
   '1_MX5hYjMyN2YyZS1hODZlLTRhMDQtYmZjZC0wYWM0MWM0MzFhZDJ-fjE3MjI5NDQ2Mjk4MDB-VDllWVdGOGRtUnZ2emlRcnhZMHhqcENWfn5-';
@@ -53,6 +53,7 @@ const TOKEN =
   'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBsaWNhdGlvbl9pZCI6ImFiMzI3ZjJlLWE4NmUtNGEwNC1iZmNkLTBhYzQxYzQzMWFkMiIsImV4cCI6MTcyMzAzMTAzMiwicm9sZSI6InB1Ymxpc2hlciIsInNlc3Npb25faWQiOiIxX01YNWhZak15TjJZeVpTMWhPRFpsTFRSaE1EUXRZbVpqWkMwd1lXTTBNV00wTXpGaFpESi1makUzTWpJNU5EUTJNams0TURCLVZEbGxXVmRHT0dSdFVuWjJlbWxSY25oWk1IaHFjRU5XZm41LSIsInNjb3BlIjoic2Vzc2lvbi5jb25uZWN0IiwiaWF0IjoxNzIyOTQ0NjMyLCJqdGkiOiJmZDFmM2Y3ZC00NDZhLTQ4ZDItOGI0YS1hODI5NmU5ZjMwNjcifQ.sOmLd6htQW5s2EvBB59XQ55OB4gI2lAB4_StBu4t7SxIK2_YQ5v4dv6WQYrC0nTkxeQeS51QnCsKcoVjBF6n1gXgS9uFg3Im2vQf-MoNyAGHouf-XWC5cgwsw-M1z_S1Nnxt-PsbaYkbV2rj1DnqkSlZvWheUYJYldkvu0zJkP8j_9p7P3WQ1JwfLfmRrjyGJiTHaO3wCVWOxOIpj6WFEdIvdyN16aH6UMqozHfzjvUCsfeW-TwbmbCmsddVO6kVkaZ82R6Fb7jx7U6e-P3JBPULsnoZj17qRq-9piUnYHBpRB5gd68eKqJPk1TB-OV5psi3YWW1ra3pW8pa7vtb9g';
 
 const MyAppointment = props => {
+  const dispatch = useDispatch();
   var appId = '9d62dbe3-5323-457c-b36c-3eb32d53b86a';
   const t = useTranslation();
   const {handleImageUpload, isUploading} = useMediaSelectorAndUploader(
@@ -198,10 +199,11 @@ const MyAppointment = props => {
       <View style={styles.card}>
         <TouchableOpacity
           onPress={() => {
-            selectedStatus==1 ?
-            props.navigation.navigate('AppointmentDetail', {
-              item: item,
-            }):''
+            selectedStatus == 1 && joinButtonDisable !== true
+              ? props.navigation.navigate('AppointmentDetail', {
+                  item: item,
+                })
+              : '';
           }}
           style={styles.topView}>
           <View>
@@ -773,6 +775,19 @@ const MyAppointment = props => {
   //     setAppointmentdata(null);
   //   }
   // }, [props.joinSubmitData]);
+  const AppointmentDone = () => {
+    if (props.appointmentStatusData?.data?.status == 200) {
+      setTimeout(() => {
+        Alert.alert('Success', props.appointmentStatusData?.data?.message);
+        dispatch({
+          type: APPOINTMENT.STATUS_CLEAR,
+        });
+      }, 10);
+    }
+  };
+  useEffect(() => {
+    AppointmentDone();
+  }, [props.appointmentStatusData]);
   return (
     <ImageBackground source={Images.backgroundImage} style={styles.bg}>
       <View style={styles.mainContainer}>

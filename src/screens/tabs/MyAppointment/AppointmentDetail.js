@@ -169,10 +169,10 @@ const AppointmentDetail = props => {
 
   const fill = (secondsPassed / 900) * 100;
   const AppointmentDone = () => {
-    console.log("appointmentStatusData",props.appointmentStatusData)
+    console.log('appointmentStatusData', props.appointmentStatusData);
     if (props.appointmentStatusData?.status == 200) {
       setPrescriptionModalVisible(false);
-      setTimerShow(false)
+      setTimerShow(false);
       setTimeout(() => {
         Alert.alert('Success', props.appointmentStatusData?.message);
         props.navigation.goBack();
@@ -203,14 +203,13 @@ const AppointmentDetail = props => {
       status: status,
       reason: status == 5 ? reasion : '',
 
-      doctorId:item?.doctorResponse?.id,
+      doctorId: item?.doctorResponse?.id,
       // doctorId: item?.clinicResponse == null ? item?.doctorResponse?.id : 0,
       clinicId: props.GlobalSelectedClinicId,
       doctorShare: item?.clinicResponse == null ? share : 0,
       clinicShare: item?.clinicResponse != null ? share : 0,
       adminShare: share,
     };
-    
 
     props.AppointmentStatusChange(data);
   };
@@ -452,7 +451,6 @@ const AppointmentDetail = props => {
                 {item?.appointmentType == 'Offline' ? (
                   <>
                     <TouchableOpacity
-                     
                       onPress={() => setIsFilterModalVisible(true)}
                       style={[styles.cancelButton, styles.cancelButton1]}>
                       <Text style={styles.cancelText}>{t('Cancel')}</Text>
