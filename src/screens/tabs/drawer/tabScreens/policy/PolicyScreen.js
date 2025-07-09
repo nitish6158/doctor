@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import {
   View,
   Text,
   ImageBackground,
-  TouchableOpacity,
   Image,
-  ScrollView,
   I18nManager,
+  FlatList,
+  Pressable,
 } from 'react-native';
 import { connect } from 'react-redux';
 import { PolicyStyles } from './PolicySyles';
@@ -16,7 +16,6 @@ import { useTranslation } from '../../../../../components/customhooks';
 import { AboutUsAction } from '../../../../../Redux/actions';
 import { htmlparse } from '../../../../../utility/Validator';
 import { Loader } from '../../../../../components/modal';
-import { FlatList } from 'react-native-gesture-handler';
 import AppWrapper from '../../../../../components/AppWrapper';
 
 const types = [
@@ -37,87 +36,101 @@ const typeKeyMap = {
 
 const PolicyScreen = (props) => {
   const t = useTranslation();
-  const [allContent, setAllContent] = useState({});
   const [expandedCard, setExpandedCard] = useState(types[0]);
+  const fetchedCards = useRef(new Set());
 
-  const renderContact = ({ item }) => {
+  const { appLanguage, data, loading } = props;
+
+  const languageKey = useMemo(() => {
+    switch (appLanguage?.toLowerCase()) {
+      case 'en':
+        return 'englishContent';
+      case 'fn':
+        return 'franchContent';
+      default:
+        return 'arabicContent';
+    }
+  }, [appLanguage]);
+
+  // Fetch on mount for initial card
+  useEffect(() => {
+    if (!fetchedCards.current.has(types[0])) {
+      props.AboutUsAction(types[0]);
+      fetchedCards.current.add(types[0]);
+    }
+  }, []);
+
+  // Fetch when expandedCard changes to a new one
+  useEffect(() => {
+    if (expandedCard && !fetchedCards.current.has(expandedCard)) {
+      props.AboutUsAction(expandedCard);
+      fetchedCards.current.add(expandedCard);
+    }
+  }, [expandedCard, props]);
+
+  const handleCardToggle = useCallback((item) => {
+    if (item !== expandedCard) {
+      setExpandedCard(item);
+    }
+  }, [expandedCard]);
+
+  const renderContact = useCallback(({ item }) => (
+    <Text style={PolicyStyles.content}>
+      {`${t('Email')} : ${item.email}   ${t('mobileNo')} : ${item.mobileNo}`}
+    </Text>
+  ), [t]);
+
+  const RenderCards = useCallback(({ item }) => {
+    const rawContent = data?.[item]?.[languageKey] ?? '';
+    const content = typeof rawContent === 'string' ? rawContent.replace(htmlparse, '') : '';
+    const cleanedContent = content.trim();
+    const isExpanded = expandedCard === item;
+
+    const showNoData = !loading && !cleanedContent && item !== 'Contact Us';
+
     return (
-      <Text style={PolicyStyles.content}>{t('Email')} : {item.email} {t('mobileNo')} : {item.mobileNo}</Text>
-    )
-  }
-
-  const RenderCards = ({ item }) => {
-    const rawContent =
-      props?.appLanguage?.toLowerCase() == 'en' ?
-        props?.data?.[item]?.englishContent
-        :
-        props?.appLanguage?.toLowerCase() == 'fn'
-          ?
-          props?.data?.[item]?.franchContent
-          :
-          props?.data?.[item]?.arabicContent;
-
-    const content = typeof rawContent === 'string' ? rawContent : '';
-    let cleanedContent = content.replace(htmlparse, '');
-    cleanedContent = !cleanedContent ? t('NoDataFound') : cleanedContent;
-
-    return (
-      <View style={PolicyStyles.card}>
+      <Pressable
+        style={PolicyStyles.card}
+        onPress={() => handleCardToggle(item)}
+        accessibilityRole="button"
+        accessibilityLabel={t(typeKeyMap[item])}
+      >
         <View style={PolicyStyles.cardHeader}>
-          <TouchableOpacity
-            onPress={() => {
-              setExpandedCard(prev => (prev === item ? null : item));
-            }}
-            disabled={item === expandedCard}
-          >
-            <Text style={PolicyStyles.faqQuestion}>{t(typeKeyMap[item])}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => {
-              setExpandedCard(prev => (prev === item ? null : item));
-            }}
-            disabled={item === expandedCard}
-          >
-            <Image
-              source={Images.icon_dropdown}
-              style={[
-                PolicyStyles.dropIcon,
-                { transform: [{ scaleY: item === expandedCard ? -1 : 1 }] },
-              ]}
-            />
-          </TouchableOpacity>
+          <Text style={PolicyStyles.faqQuestion}>{t(typeKeyMap[item])}</Text>
+          <Image
+            source={Images.icon_dropdown}
+            style={[
+              PolicyStyles.dropIcon,
+              { transform: [{ scaleY: isExpanded ? -1 : 1 }] },
+            ]}
+          />
         </View>
-        {item === expandedCard &&
+
+        {isExpanded && (
           <>
-            {item === 'Contact Us' ?
+            {item === 'Contact Us' ? (
+              <FlatList
+                data={data?.[item] ?? []}
+                keyExtractor={(contactItem) => contactItem?.id?.toString()}
+                renderItem={renderContact}
+                scrollEnabled={false}
+              />
+            ) : (
               <>
-                {
-                  <FlatList
-                    data={props?.data[item]}
-                    keyExtractor={(item) => item?.id?.toString()}
-                    renderItem={renderContact}
-                  />
-                }
-              </>
-              :
-              <>
-                {item === expandedCard && !props.loading && (
-                  <Text style={PolicyStyles.content}>{cleanedContent}</Text>
+                {loading ? null : (
+                  <Text style={PolicyStyles.content}>
+                    {showNoData ? t('NoDataFound') : cleanedContent}
+                  </Text>
                 )}
               </>
-            }
-          </>}
-
-      </View>
+            )}
+          </>
+        )}
+      </Pressable>
     );
-  };
+  }, [expandedCard, data, languageKey, renderContact, loading, t]);
 
-  useEffect(() => {
-    const fetchAll = async () => {
-      await props.AboutUsAction(expandedCard);
-    };
-    fetchAll();
-  }, [expandedCard]);
+  const renderKey = useCallback((item) => item, []);
 
   return (
     <AppWrapper>
@@ -128,25 +141,20 @@ const PolicyScreen = (props) => {
       >
         <View style={PolicyStyles.header}>
           <View style={PolicyStyles.header5}>
-            <TouchableOpacity
+            <Pressable
               style={PolicyStyles.backIconContainer}
-              onPress={() => {
-                props.navigation.goBack();
-              }}>
+              onPress={() => props.navigation.goBack()}
+              accessibilityRole="button"
+              accessibilityLabel={t('GoBack')}
+            >
               <Image
                 source={Images.back_Icon}
                 style={[
                   PolicyStyles.backIcon,
-                  {
-                    transform: [
-                      {
-                        scaleX: I18nManager.isRTL ? -1 : 1
-                      }
-                    ]
-                  }
+                  { transform: [{ scaleX: I18nManager.isRTL ? -1 : 1 }] },
                 ]}
               />
-            </TouchableOpacity>
+            </Pressable>
             <View style={PolicyStyles.centerContainer}>
               <Text style={PolicyStyles.tabName}>{t('Policy')}</Text>
             </View>
@@ -158,14 +166,16 @@ const PolicyScreen = (props) => {
             <FlatList
               data={types}
               renderItem={RenderCards}
-              keyExtractor={(item) => item}
+              keyExtractor={renderKey}
               contentContainerStyle={PolicyStyles.contentContainerStyle}
               showsVerticalScrollIndicator={false}
+              removeClippedSubviews
+              initialNumToRender={2}
             />
           </FloatingBackgroundCard>
         </View>
 
-        <Loader visible={props.loading} />
+        <Loader visible={loading} />
       </ImageBackground>
     </AppWrapper>
   );

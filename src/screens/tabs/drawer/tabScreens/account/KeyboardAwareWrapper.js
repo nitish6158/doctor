@@ -7,8 +7,8 @@ import {
   TouchableWithoutFeedback,
   View
 } from 'react-native';
-import { WindowWidth as wp,WindowHeight as hp } from '../../../../../assets';
-const KeyboardAwareWrapper = ({ children, scrollRef }) => {
+import { WindowWidth as wp, WindowHeight as hp } from '../../../../../assets';
+const KeyboardAwareWrapper = ({ children, scrollRef, paddingHorizontal = wp * 5 / 100 }) => {
   const [keyboardHeight, setKeyboardHeight] = useState(0);
 
   useEffect(() => {
@@ -41,7 +41,7 @@ const KeyboardAwareWrapper = ({ children, scrollRef }) => {
           contentContainerStyle={{
             paddingBottom: keyboardHeight,
             flexGrow: 1,
-            paddingHorizontal: wp * 5 / 100,
+            paddingHorizontal,
           }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}

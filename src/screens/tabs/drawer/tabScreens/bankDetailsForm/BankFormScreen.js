@@ -349,7 +349,8 @@ const BankFormScreen = (props) => {
                                 // editable={false}
                                 />
 
-                                {showNationalId && <CustomTextInput
+                                {showNationalId && nationalId!= null && nationalId &&
+                                 <CustomTextInput
                                     heading={t('NationalID')}
                                     placeholder={t('EnterNationalIDNumber')}
                                     value={nationalId}
@@ -407,16 +408,17 @@ const BankFormScreen = (props) => {
                                     width='100%'
                                 // editable={false}
                                 />
-                                {showBankCode && <CustomTextInput
-                                    heading={t('BankCode')}
-                                    placeholder={t('EnterBankCode')}
-                                    value={bankCode}
-                                    onChangeText={setBankCode}
-                                    type="phone"
-                                    width='100%'
-                                // editable={false}
-                                />}
-                                {showIban && (
+                                {showBankCode && bankCode != null && bankCode &&
+                                    <CustomTextInput
+                                        heading={t('BankCode')}
+                                        placeholder={t('EnterBankCode')}
+                                        value={bankCode}
+                                        onChangeText={setBankCode}
+                                        type="phone"
+                                        width='100%'
+                                    // editable={false}
+                                    />}
+                                {showIban && iban != null && iban && (
                                     <CustomTextInput
                                         heading={t('IBAN')}
                                         placeholder={t('EnterIBAN')}
@@ -428,7 +430,7 @@ const BankFormScreen = (props) => {
                                     />
                                 )}
 
-                                {showSirenNo && (
+                                {showSirenNo && sirenNo != null && sirenNo && (
                                     <CustomTextInput
                                         heading={t('SirenNo')}
                                         placeholder={t('EnterSirenNo')}

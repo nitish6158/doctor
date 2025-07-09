@@ -8,6 +8,7 @@ import {
     TouchableOpacity,
     ScrollView,
     RefreshControl,
+    ActivityIndicator
 } from 'react-native';
 import { I18nManager } from 'react-native';
 import { MatchingStyles } from './MatchingStyles';
@@ -290,7 +291,8 @@ const MatchingScreen = (props) => {
             "specialization": (props?.getJobData?.specialization && props?.getJobData?.specialization != '') ? props?.getJobData?.specialization : specialization,
             "experience": (props?.getJobData?.experience && props?.getJobData?.experience != '') ? props?.getJobData?.experience : experience,
             "type": props?.getJobData?.type ? props?.getJobData?.type : consultationType,
-            "languageType": props?.appLanguage?.toLowerCase()
+            "languageType": props?.appLanguage?.toLowerCase(),
+            "doctorId":props.userId
         }
         await props.getMyMatchingAction(reqParam)
     }
@@ -467,16 +469,42 @@ const MatchingScreen = (props) => {
                                                 style={MatchingStyles.paymentImage}
                                                 resizeMode="contain"
                                             />
-                                            <Text style={MatchingStyles.paymentText}>
-                                                {t('JobPreferenceMatchesFull_Part1')}{' '}
-                                                <Text style={MatchingStyles.paymentHighlight}>
-                                                    {props?.getMyMatchingData?.jobPostingResponseList?.length || 0} {t('Matchings')}
-                                                </Text>{' '}
-                                                {t('JobPreferenceMatchesFull_Part2')}
-                                            </Text>
-                                            <TouchableOpacity style={MatchingStyles.paymentButton} onPress={showPlans}>
-                                                <Text style={MatchingStyles.paymentButtonText}>{t('MakePayment')}</Text>
-                                            </TouchableOpacity>
+
+                                            {!(props?.loading) ?
+                                                <>
+                                                    <Text style={MatchingStyles.paymentText}>
+                                                        {t('JobPreferenceMatchesFull_Part1')}{' '}
+                                                        <Text style={MatchingStyles.paymentHighlight}>
+                                                            {props?.getMyMatchingData?.jobPostingResponseList?.length || 0} {t('Matchings')}
+                                                        </Text>{' '}
+                                                        {t('JobPreferenceMatchesFull_Part2')}{' '}
+                                                        {
+                                                            props?.getMyMatchingData?.jobPostingResponseList?.length > 0 && t('MakePaymentToAccessMatchings')
+                                                        }
+                                                    </Text>
+                                                    {props?.getMyMatchingData?.jobPostingResponseList?.length > 0 &&
+                                                        <TouchableOpacity style={MatchingStyles.paymentButton} onPress={showPlans}>
+                                                            <Text style={MatchingStyles.paymentButtonText}>{t('MakePayment')}</Text>
+                                                        </TouchableOpacity>
+                                                    }
+                                                </>
+                                                :
+                                                <ActivityIndicator
+                                                    size="large"
+                                                    color={Colors.blue}
+                                                    style={[
+                                                        {
+                                                            // position: 'absolute',
+                                                            top: 0,
+                                                            left: 0,
+                                                            right: 0,
+                                                            bottom: 0,
+                                                            justifyContent: 'center',
+                                                            alignItems: 'center',
+                                                        },
+                                                    ]}
+                                                />
+                                            }
                                         </View>
                                     </View>
 
@@ -536,6 +564,8 @@ const MatchingScreen = (props) => {
                                                             containerstyle={{
                                                                 marginVertical: '1%',
                                                             }}
+                                                            iconInable={false}
+                                                            editable={false}
                                                         />
                                                         <AddressInput
                                                             heading={t('Address')}
@@ -751,6 +781,8 @@ const MatchingScreen = (props) => {
                                                     containerstyle={{
                                                         marginVertical: '1%',
                                                     }}
+                                                    iconInable={false}
+                                                    editable={false}
                                                 />
                                                 <AddressInput
                                                     heading={t('Address')}

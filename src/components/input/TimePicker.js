@@ -12,7 +12,9 @@ export const TimePicker = ({
   width = '48%',
   minTime = null,
   editable = true,
-  disablePastTime = false, // ✅ NEW PROP
+  disablePastTime = false,
+  selectedDate = null,
+
 }) => {
   const [show, setShow] = useState(false);
   const [selectedTime, setSelectedTime] = useState(value ? moment(value, 'HH:mm').toDate() : new Date());
@@ -45,10 +47,14 @@ export const TimePicker = ({
       }
 
       // ✅ NEW: Prevent selecting past time if flag is true
-      if (disablePastTime && moment(date).isBefore(moment())) {
-        Alert.alert(t('InvalidTime'), t('CannotSelectPastTime'));
-        return;
+      if (disablePastTime && selectedDate) {
+        const selectedDateTime = moment(`${selectedDate} ${moment(date).format('HH:mm')}`, 'YYYY-MM-DD HH:mm');
+        if (selectedDateTime.isBefore(moment())) {
+          Alert.alert(t('InvalidTime'), t('CannotSelectPastTime'));
+          return;
+        }
       }
+
 
       setSelectedTime(date);
       onChange && onChange(formattedTime);

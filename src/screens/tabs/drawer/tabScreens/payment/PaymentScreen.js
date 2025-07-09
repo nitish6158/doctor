@@ -81,8 +81,8 @@ const PaymentScreen = props => {
   const [expandedItems, setExpandedItems] = useState({});
   const [expandedItemId, setExpandedItemId] = useState(null);
   const [clinicForTeam, setClinicForTeam] = useState({
-    id: props.GlobalSelectedClinicId || 0,
-    clinicName: props.GlobalSelectedClinicName || '',
+    id: props.userData?.clinicResponseList?.length > 0 ? props.userData?.clinicResponseList[0]?.id : 0,
+    clinicName: props.userData?.clinicResponseList?.length > 0 ? props.userData?.clinicResponseList[0]?.clinicName : t('Self'),
   });
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
@@ -526,11 +526,11 @@ const PaymentScreen = props => {
                   <FlatList
                     data={props.userData?.clinicResponseList}
                     // data={json}
-                    keyExtractor={(item) => { item?.id?.toString() }}
+                    keyExtractor={(item) => item?.id?.toString() }
                     showsVerticalScrollIndicator={false}
                     renderItem={renderClinics}
                     contentContainerStyle={{
-                      paddingBottom:wp*30/100,
+                      paddingBottom: wp * 30 / 100,
                     }}
                   />
                 </View>

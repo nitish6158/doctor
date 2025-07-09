@@ -17,6 +17,7 @@ import { Images } from '../../../../../assets';
 import { Loader, SuccessModal } from '../../../../../components/modal';
 import { AccountStyle } from './AccountStyles';
 import { FloatingBackgroundCard } from '../../../../../components/card';
+import { Cameragallery } from '../../../../../components/modal';
 import {
   CustomButton,
   MultiStepToggle,
@@ -108,11 +109,14 @@ const EditAccountScreen = (props) => {
   const [profileImage, setProfileImage] = useState(props?.profileImageUrl);
   const [selectedSector, setSelectedSector] = useState(props?.userData?.sector);
   const [address, setAddress] = useState(props?.userData?.address);
+  const [mediamodal, setmediamodal] = useState(false)
+
   const { handleImageUpload,
     isUploading
   } = useMediaSelectorAndUploader(
     (uploadedUrl) => {
       setProfileImage(uploadedUrl);
+      setmediamodal(false)
       // setProfileImageInReducer(uploadedUrl);
     },
     () => { }
@@ -127,8 +131,8 @@ const EditAccountScreen = (props) => {
     await props.ImageAction(data);
   };
   const handleUploadPicture = async () => {
-    // setmediamodal(true);
-    handleImageUpload(false)
+    setmediamodal(true);
+    // handleImageUpload(false)
   };
   const fetchDoctorProfile = async () => {
     try {
@@ -749,7 +753,7 @@ const EditAccountScreen = (props) => {
                   ]}
                 />}
                 <TouchableOpacity
-                  onPress={() => { handleUploadPicture(false) }}
+                  onPress={() => { handleUploadPicture(true) }}
                   style={AccountStyle.editImageIcon}
 
                 >
@@ -777,6 +781,18 @@ const EditAccountScreen = (props) => {
           isModalOpen={successModalVisible}
           onClose={() => {
             setSuccessModalVisible(false)
+          }}
+        />
+        <Cameragallery
+          mediamodal={mediamodal}
+          Camerapopen={() => {
+            handleImageUpload(true)
+          }}
+          Galleryopen={() => {
+            handleImageUpload(false)
+          }}
+          Canclemedia={() => {
+            setmediamodal(false);
           }}
         />
       </ImageBackground>

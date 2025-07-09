@@ -24,6 +24,13 @@ const AddAvailabilitySection = ({
   GlobalSelectedClinicId,
   GlobalClinic,
   addAvailabilitySelectedDate,
+  autoFillStartTime,
+  setAutoFillStartTime,
+  autoFillEndTime,
+  setAutoFillEndTime,
+  showAutoFillCard,
+  setShowAutoFillCard,
+  makeAutoCreateSlots,
   markedDates,
   isRepeat,
   onRepeatChange,
@@ -158,7 +165,7 @@ const AddAvailabilitySection = ({
       <View style={AgendaStyles.heading3}>
         <Text style={AgendaStyles.slotText2}>{t('SelectRepeat')}</Text>
         <View style={AgendaStyles.modeContainer}>
-          {['NoRepeat', 'Date', 'Week'].map((label, index) => {
+          {['NoRepeat', 'Date', 'Week', 'FillSlots'].map((label, index) => {
             const repeatValue = index + 1;
             return (
               <TouchableOpacity
@@ -167,10 +174,18 @@ const AddAvailabilitySection = ({
                   AgendaStyles.modeButton2,
                   {
                     backgroundColor: isRepeat === repeatValue ? Colors.blue : Colors.white,
-                    marginLeft: index === 0 ? 0 : '2%',
+                    marginLeft: index === 0 || index === 3 ? 0 : '2%',
+                    marginTop: index === 3 ? '2%' : 0,
                   }
                 ]}
-                onPress={() => onRepeatChange(repeatValue)}
+                onPress={() => {
+                  if (label == 'FillSlots') {
+                    onRepeatChange(repeatValue)
+
+                  } else {
+                    onRepeatChange(repeatValue)
+                  }
+                }}
               >
                 <Text
                   style={[
@@ -281,6 +296,7 @@ const AddAvailabilitySection = ({
                   }}
                   label={t('FromTime')}
                   disablePastTime={true}
+                  selectedDate={addAvailabilitySelectedDate}
                 />
 
                 <TimePicker
@@ -289,6 +305,7 @@ const AddAvailabilitySection = ({
                   label={t('ToTime')}
                   minTime={slot.fromTime}
                   disablePastTime={true}
+                  selectedDate={addAvailabilitySelectedDate}
                 />
               </View>
 

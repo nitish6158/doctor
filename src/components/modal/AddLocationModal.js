@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Modal, Image, KeyboardAvoidingView} from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Modal, Image, KeyboardAvoidingView } from 'react-native';
 import { Images, Colors, WindowWidth as wp, WindowHeight as hp, Fonts, ResponsiveFont } from '../../assets';
 import { ToastMsg } from '../Toast';
 import { ListingCard } from '../card';
 import { CustomTimeInput, AddressInput, CustomTextInput } from '../input';
 import { CustomButton } from '../button';
 import { useTranslation } from '../customhooks';
+import KeyboardAwareWrapper from '../../screens/tabs/drawer/tabScreens/account/KeyboardAwareWrapper';
 export const AddLocationModal = ({
   visible,
   onClose,
@@ -31,12 +32,8 @@ export const AddLocationModal = ({
       presentationStyle="overFullScreen"
       statusBarTranslucent={true}
     >
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      >
+      <KeyboardAwareWrapper paddingHorizontal={0}>
         <View style={styles.overlay}>
-
           <TouchableOpacity style={styles.closeButton} onPress={onClose}>
             <Image source={Images.icon_cross} style={styles.iconClose} />
           </TouchableOpacity>
@@ -56,7 +53,7 @@ export const AddLocationModal = ({
               width='100%'
               containerstyle={styles.containerstyle}
             />
-            <AddressInput
+            {/* <AddressInput
               heading={t('BuildingNameFloorNumber')}
               placeholder={t('EnterDetail')}
               value={buildingDetail}
@@ -64,7 +61,7 @@ export const AddLocationModal = ({
               width='100%'
               containerstyle={styles.containerstyle}
 
-            />
+            /> */}
             <AddressInput
               heading={t('Address')}
               placeholder={t('EnterAddress')}
@@ -81,7 +78,7 @@ export const AddLocationModal = ({
               width='100%'
               heading={t('Fees')}
               icon={false}
-              height={hp * 0.063}
+              height={hp * 0.067}
             />
             <TouchableOpacity
               onPress={onAddNewLocation}
@@ -107,7 +104,7 @@ export const AddLocationModal = ({
           /> */}
           </View>
         </View>
-      </KeyboardAvoidingView>
+      </KeyboardAwareWrapper>
     </Modal>
   );
 };

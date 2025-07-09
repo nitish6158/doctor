@@ -145,7 +145,8 @@ const AccountScreen = (props) => {
   const [bankName, setBankName] = useState(props?.userData?.bankDetailsResponse?.bankName);
   const [bankAccountType, setBankAccountType] = useState(props?.userData?.bankDetailsResponse?.accountType);
   const [nationalId, setNationalId] = useState(props?.userData?.bankDetailsResponse?.nationalId);
-  const [permanenetAddress, setPermanentAddress] = useState(props?.userData?.address);
+  const [locationName, setLocationName] = useState('');
+  const [permanenetAddress, setPermanentAddress] = useState(props?.userData?.address || '');
   const [address, setAddress] = useState(props?.userData?.bankDetailsResponse?.bankAddress);
   const [bankCode, setBankCode] = useState(props?.userData?.bankDetailsResponse?.bankCode);
   const [branchName, setBranchName] = useState(props?.userData?.bankDetailsResponse?.branchName);
@@ -320,6 +321,16 @@ const AccountScreen = (props) => {
       return false;
     }
 
+    if ((locationName == '' || !locationName)
+      &&
+      !(props.userData?.locationResponseList?.length > 0)
+      &&
+      (props.GlobalSelectedClinicId == 0)
+    ) {
+      ToastMsg(t('EnterAddressLabel'), 'bottom');
+      return false;
+    }
+
     if (!selectedGender) {
       ToastMsg(t('PleaseSelectGender'), 'bottom');
       return false;
@@ -331,10 +342,9 @@ const AccountScreen = (props) => {
     }
 
     if (
-      !(props.userData?.clinicResponseList?.length > 0
-        ||
-        props.userData?.locationResponseList?.length > 0
-      )
+      !(props.userData?.locationResponseList?.length > 0)
+      &&
+      (props.GlobalSelectedClinicId == 0)
       &&
       (fees == '' || !fees)
     ) {
@@ -454,7 +464,6 @@ const AccountScreen = (props) => {
       ToastMsg(t('InvalidSirenNo'), 'bottom');
       return false;
     }
-
     handleActions()
   };
 
@@ -566,11 +575,12 @@ const AccountScreen = (props) => {
       SetIsVerified();
     }
 
-    const clinicCompleted = props?.userData?.doctorClinicProfileCompleted === true && props.userData?.isContractSend == 1;
+    const clinicCompleted = props?.userData?.doctorClinicProfileCompleted === true && props.userData?.isContractSend == 1 && props.GlobalSelectedClinicId == 0;
     const noLocation = !props?.userData?.locationResponseList || props?.userData?.locationResponseList.length < 1;
 
     if (clinicCompleted && noLocation) {
       AutoAddNewLocation();
+      ClearStatusLocation()
     }
 
     successModalTimer.current = setTimeout(() => {
@@ -578,6 +588,10 @@ const AccountScreen = (props) => {
     }, 2000);
   };
 
+  const ClearStatusLocation = async () => {
+    await props.ClearLocationStatus();
+  }
+  
   const handleModalClose = () => {
     setSuccessModalVisible(false);
     clearTimeout(successModalTimer.current);
@@ -727,6 +741,15 @@ const AccountScreen = (props) => {
         ToastMsg(t('EnterAddress'), 'bottom');
         return false;
       }
+      if ((locationName == '' || !locationName)
+        &&
+        !(props.userData?.locationResponseList?.length > 0)
+        &&
+        (props.GlobalSelectedClinicId == 0)
+      ) {
+        ToastMsg(t('EnterAddressLabel'), 'bottom');
+        return false;
+      }
       if (!selectedGender) {
         ToastMsg(t('PleaseSelectGender'), 'bottom');
         return false;
@@ -738,10 +761,9 @@ const AccountScreen = (props) => {
         return false;
       }
       if (
-        !(props.userData?.clinicResponseList?.length > 0
-          ||
-          props.userData?.locationResponseList?.length > 0
-        )
+        !(props.userData?.locationResponseList?.length > 0)
+        &&
+        (props.GlobalSelectedClinicId == 0)
         &&
         (fees == '' || !fees)) {
         ToastMsg(t('EnterYourFees'), 'bottom');
@@ -797,7 +819,7 @@ const AccountScreen = (props) => {
     let reqParam = {
       "id": 0,
       "doctorId": props.userId,
-      "locationName": t('DefaultLocationName'),
+      "locationName": locationName,
       "buildingName": "",
       "address": permanenetAddress,
       "fees": fees,
@@ -932,18 +954,33 @@ const AccountScreen = (props) => {
                       onDateSelected={handleDateSelected}
                     />
 
-                    {!!!props?.userData?.address &&
-                      <View style={{ width: '100%', marginTop: '3%' }}>
-                        <AddressInput
-                          heading={t('Address')}
-                          placeholder={t('EnterAddress')}
-                          value={permanenetAddress}
-                          onChangeText={setPermanentAddress}
-                          width='100%'
-                          autocapitalize="sentence"
-                        />
-                      </View>
+                    <View style={{ width: '100%', marginTop: '3%' }}>
+                      <AddressInput
+                        heading={t('Address')}
+                        placeholder={t('EnterAddress')}
+                        value={permanenetAddress}
+                        onChangeText={setPermanentAddress}
+                        width='100%'
+                        autocapitalize="sentence"
+                      />
+                    </View>
+                    {/* <View style={{ width: '100%', marginTop: '3%' }}> */}
+                    {/* </View> */}
+
+                    {!(props.userData?.locationResponseList?.length > 0)
+                      &&
+                      (props.GlobalSelectedClinicId == 0)
+                      &&
+                      <AddressInput
+                        heading={t('NameThisLocation')}
+                        placeholder={t('DefaultLocationName')}
+                        value={locationName}
+                        onChangeText={setLocationName}
+                        width='100%'
+                        autocapitalize="sentence"
+                      />
                     }
+
 
                     <View style={{ marginVertical: '1%' }}>
                       <View style={{
@@ -1020,10 +1057,9 @@ const AccountScreen = (props) => {
                       width='100%'
                       type="specialization"
                     />
-                    {!(props.userData?.clinicResponseList?.length > 0
-                      ||
-                      props.userData?.locationResponseList?.length > 0
-                    )
+                    {!(props.userData?.locationResponseList?.length > 0)
+                      &&
+                      (props.GlobalSelectedClinicId == 0)
                       &&
                       <CustomTextInput
                         heading={t('Fees')}
@@ -1319,7 +1355,7 @@ const AccountScreen = (props) => {
                   ]}
                 />}
                 <TouchableOpacity
-                  onPress={() => { handleUploadPicture(false) }}
+                  onPress={() => { handleUploadPicture(true) }}
                   style={AccountStyle.editImageIcon}
 
                 >
@@ -1380,6 +1416,8 @@ const mapStateToProps = state => {
   return {
     loading: state.authReducer.loading,
     errMsg: state.authReducer.errMsg,
+    GlobalSelectedClinicId: state.authReducer.selectedClinicId,
+
     responseCode: state.authReducer.responseCode,
     userData: state.authReducer.userData,
     isVerified: state.authReducer.isVerified,
@@ -1419,6 +1457,7 @@ const mapDispatchToProps = {
   ImageAction,
   UpdateUserInfo,
   AddLocationAction,
+  ClearLocationStatus
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(AccountScreen);

@@ -1096,9 +1096,24 @@ export const Languages = {
     FN: 'Le créneau chevauche un autre.',
   },
   JobPreferenceMatchesFull_Part2: {
-    EN: 'to Your Job Preference. Please Make Payment to Access Your Matchings!',
-    AR: 'مع تفضيلاتك الوظيفية. يرجى إجراء الدفع للوصول إلى تطابقاتك!',
-    FN: 'Avec Vos Préférences d’Emploi. Veuillez Effectuer le Paiement Pour Accéder à Vos Correspondances !',
+    EN: 'to Your Job Preference.',
+    AR: 'مع تفضيلاتك الوظيفية.',
+    FN: 'Avec Vos Préférences d’Emploi.',
+  },
+  MakePaymentToAccessMatchings: {
+    EN: 'Please make payment to access your matchings!',
+    AR: 'يرجى إجراء الدفع للوصول إلى تطابقاتك!',
+    FN: 'Veuillez effectuer le paiement pour accéder à vos correspondances !',
+  },
+  NameThisLocation: {
+    EN: 'Address Label',
+    AR: 'تسمية العنوان',
+    FN: 'Étiquette d’adresse',
+  },
+  EnterAddressLabel: {
+    EN: 'Please enter an address label.',
+    AR: 'يرجى إدخال تسمية للعنوان.',
+    FN: 'Veuillez entrer une étiquette d’adresse.',
   },
 
   AccessUpdated: {
@@ -1171,6 +1186,11 @@ export const Languages = {
     EN: 'Clinic Address',
     AR: 'عنوان العيادة',
     FN: 'Adresse de la clinique',
+  },
+  FillSlots: {
+    EN: 'Fill Slots',
+    AR: 'املأ الفترات الزمنية',
+    FN: 'Remplir les créneaux',
   },
   Specialization: {
     EN: 'Specialization',

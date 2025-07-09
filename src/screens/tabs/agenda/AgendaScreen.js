@@ -63,8 +63,12 @@ import AppWrapper from '../../../components/AppWrapper';
 const MyAgenda = (props) => {
   const t = useTranslation();
   const today = new Date().toISOString().split('T')[0];
-
+  const TIME_DURATION = 15;
   // State Management
+  const [autoFillStartTime, setAutoFillStartTime] = useState('');
+  const [autoFillEndTime, setAutoFillEndTime] = useState('');
+  const [showAutoFillCard, setShowAutoFillCard] = useState(false);
+
   const [isLocationModalVisible, setIsLocationModalVisible] = useState(false)
   const [isMyAvailabilityTabActive, setIsMyAvailabilityTabActive] = useState(true);
   const [addAvailabilityInProgress, setAddAvailabilityInProgress] = useState(false);
@@ -135,6 +139,8 @@ const MyAgenda = (props) => {
   };
 
   const handleAddAvailability = async () => {
+    const now = moment();
+
     const dateArray = selectedDates.map(date => formatDateDDMMYYYY(date));
     const timeSlots = slots.map(slot => ({
       fromTime: slot.fromTime,
@@ -145,11 +151,23 @@ const MyAgenda = (props) => {
     }));
 
     const invalidSlot = timeSlots.find(
-      slot => !slot.fromTime || !slot.toTime || (slot.type === 'OFFLINE' && !slot.location && !slot.locationId)
+      slot => !slot.fromTime || !slot.toTime ||
+        (slot.type === 'OFFLINE' && !slot.location && !slot.locationId)
     );
-
     if (invalidSlot) return showToastModal(t('CompleteTimeSlotsFirst'));
     if (!timeSlots.length) return showToastModal(t('AddTimeSlotsFirst'));
+
+    // ✅ Check for past times
+    for (let date of selectedDates) {
+      for (let slot of slots) {
+        const fromDateTime = moment(`${date} ${slot.fromTime}`, 'YYYY-MM-DD HH:mm');
+        const toDateTime = moment(`${date} ${slot.toTime}`, 'YYYY-MM-DD HH:mm');
+
+        if (fromDateTime.isBefore(now) || toDateTime.isBefore(now)) {
+          return showToastModal(`${t('CannotSelectPastTime')}: ${moment(date).format('DD-MM-YYYY')} ${slot.fromTime}`);
+        }
+      }
+    }
 
     const req = {
       clinicId: props.GlobalSelectedClinicId,
@@ -160,9 +178,11 @@ const MyAgenda = (props) => {
       createdByClinic: clinic.id !== 0 ? 1 : 0,
       appLanguage: props.appLanguage?.toLowerCase()
     };
-    console.log(req)
+
+    console.log(req);
     await props.AddAvailabilityAction(req);
   };
+
 
   const handleDiscard = () => {
     setAddAvailabilityInProgress(false);
@@ -292,6 +312,7 @@ const MyAgenda = (props) => {
     setRemoveSlotModalVisible,
     setBlockSlotModalVisible,
     selectedDateForTeamAvailability,
+    responseCodeOfBlockAvailabilityByDate:props.responseCodeOfBlockAvailabilityByDate
   });
 
   return (
@@ -403,6 +424,13 @@ const MyAgenda = (props) => {
                     add15Minutes={add15Minutes}
                     handleAddAvailability={handleAddAvailability}
                     userData={props.userData}
+                    autoFillStartTime={autoFillStartTime}
+                    setAutoFillStartTime={setAutoFillStartTime}
+                    autoFillEndTime={autoFillEndTime}
+                    setAutoFillEndTime={setAutoFillEndTime}
+                    showAutoFillCard={showAutoFillCard}
+                    setShowAutoFillCard={setShowAutoFillCard}
+                    makeAutoCreateSlots={() => { }}
                   />
                 ) : (
                   <MyAvailability

@@ -19,7 +19,7 @@ export const Plans = ({ item, handlePurchase }) => {
                 </View>
                 <View style={MatchingStyles.cardLowerView}>
                     <View style={MatchingStyles.part3}>
-                        <Text style={MatchingStyles.headingTextValue}>{item?.price}</Text>
+                        <Text style={MatchingStyles.headingTextValue}>${item?.price}</Text>
                     </View>
                 </View>
             </View>

@@ -5,12 +5,16 @@ import { PaymentStyles } from './PaymentStyles';
 
 export const TransactionItem = ({ item, showFullDetail, shouldShowDetail }) => {
   return (
-    <View style={{ width: '100%' }}>
+    <Pressable style={{ width: '100%' }}
+      onPress={() => showFullDetail(item)}
+    >
       <View style={PaymentStyles.transactionItem}>
         <View style={PaymentStyles.transactionLeft}>
           <Image
             source={item?.credit ? Images.arrow_green : Images.arrow_red}
-            style={PaymentStyles.transactionIcon}
+            style={[PaymentStyles.transactionIcon, {
+              transform: [{ rotate: item?.credit ? '180deg' : '0deg' }],
+            }]}
           />
           <View style={PaymentStyles.transactionTextContainer}>
             <Text
@@ -48,6 +52,6 @@ export const TransactionItem = ({ item, showFullDetail, shouldShowDetail }) => {
           </View>
         </View>
       }
-    </View>
+    </Pressable>
   );
 };
