@@ -3,11 +3,11 @@ import React from 'react';
 import { TouchableOpacity, View, Text, Image } from 'react-native';
 import { Colors, Images } from '../../../../assets';
 import { HomeStyles } from '../HomeStyles';
-
+import { WindowWidth as wp } from '../../../../assets';
 const ClinicDropdownItem = ({
   item,
   selectedClinicId,
-  onSelectClinic ,
+  onSelectClinic,
 }) => {
   if (item?.id === selectedClinicId) {
     return null;
@@ -18,14 +18,15 @@ const ClinicDropdownItem = ({
     <TouchableOpacity
       onPress={() => onSelectClinic(item)}
       style={{
-        borderColor: Colors.light_blue,
-        paddingHorizontal: "4.5%",
-        paddingVertical: "5%",
-        width: "100%",
         flexDirection: 'row',
         alignItems: 'center',
-        borderWidth: 1,
         backgroundColor: Colors.lightblue4,
+        borderColor: Colors.lightblue4,
+        paddingHorizontal: '5%',
+        paddingVertical: '7.2%',
+        width: (wp * 55) / 100,
+        justifyContent: 'space-between',
+        borderRadius: 10,
       }}
     >
       <View style={HomeStyles.dropdownIMGText}>

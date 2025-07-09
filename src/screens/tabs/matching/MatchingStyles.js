@@ -15,17 +15,17 @@ export const MatchingStyles = StyleSheet.create({
 
     topView3: {
         flex: 1.5,
-        alignItems:'center',
-        flexDirection:'row',
+        alignItems: 'center',
+        flexDirection: 'row',
     },
-    planCard:{
-        width:wp*95/100,
-        marginVertical:'1%',
-        borderRadius:wp*5/100,
-        padding:wp*5/100,
-        borderWidth:0.5,
-        borderColor:Colors.blue,
-        backgroundColor:Colors.white
+    planCard: {
+        width: wp * 95 / 100,
+        marginVertical: '1%',
+        borderRadius: wp * 5 / 100,
+        padding: wp * 5 / 100,
+        borderWidth: 0.5,
+        borderColor: Colors.blue,
+        backgroundColor: Colors.white
     },
     bottomView: {
         flex: 8.5,
@@ -34,7 +34,7 @@ export const MatchingStyles = StyleSheet.create({
     backIcon3: {
         width: wp * 5 / 100,
         resizeMode: 'contain',
-        marginLeft: wp*5/100,
+        marginLeft: wp * 5 / 100,
     },
     tabNameContainer: {
         width: '65%',
@@ -42,7 +42,7 @@ export const MatchingStyles = StyleSheet.create({
         alignItems: 'flex-start'
     },
     tabNameContainer4: {
-        marginLeft:wp*20/100,
+        marginLeft: wp * 20 / 100,
     },
     tabNameContainer1: {
         width: '35%',
@@ -50,7 +50,7 @@ export const MatchingStyles = StyleSheet.create({
         alignItems: 'flex-start',
     },
     tabNameContainer5: {
-        width: wp*10/100,
+        width: wp * 10 / 100,
     },
     detailContainer: {
         flexDirection: 'row',
@@ -105,7 +105,7 @@ export const MatchingStyles = StyleSheet.create({
     addressContainer: {
         flexDirection: 'row',
         width: '100%',
-        marginVertical:wp*1/100,
+        marginVertical: wp * 1 / 100,
     },
     locationStyle: {
         fontFamily: Fonts.Bold,
@@ -339,7 +339,7 @@ export const MatchingStyles = StyleSheet.create({
         width: '40%',
         alignItems: 'center',
         justifyContent: 'center',
-        alignSelf:'flex-end'
+        alignSelf: 'flex-end'
     },
     modeText1: {
         fontFamily: Fonts.Bold,
@@ -362,11 +362,10 @@ export const MatchingStyles = StyleSheet.create({
         marginTop: 10,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor:Colors.blue,
-        flex:1,
+        backgroundColor: Colors.blue,
+        flex: 1,
     },
     paymentReminderCard: {
-        width: '95%',
         backgroundColor: Colors.white,
         borderRadius: (wp * 8) / 100,
         alignItems: 'center',
@@ -376,6 +375,7 @@ export const MatchingStyles = StyleSheet.create({
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.3,
         shadowRadius: 5,
+        width: wp * 95 / 100,
     },
     paymentImage: {
         width: (wp * 75) / 100,
@@ -407,9 +407,9 @@ export const MatchingStyles = StyleSheet.create({
         color: Colors.blue,
         fontFamily: Fonts.SemiBold,
     },
-    planContainer:{
-        flex:1,
-        width:'100%'
+    planContainer: {
+        flex: 1,
+        width: '100%'
     },
     header: {
         flex: 1,

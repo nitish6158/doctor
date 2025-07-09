@@ -7,6 +7,7 @@ import { CustomTimeInput, AddressInput, TimePicker, CustomDateInput } from '../i
 import { CustomButton } from '../button';
 import { useTranslation } from '../customhooks';
 import moment from 'moment';
+import KeyboardAwareWrapper from '../../screens/tabs/drawer/tabScreens/account/KeyboardAwareWrapper';
 export const BlockAvailabilityModal = ({
     visible,
     onCloseBlockAvailabilityModal,
@@ -43,9 +44,8 @@ export const BlockAvailabilityModal = ({
             presentationStyle="overFullScreen"
             statusBarTranslucent={true}
         >
-            <KeyboardAvoidingView
-                style={{ flex: 1 }}
-                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            <KeyboardAwareWrapper
+                paddingHorizontal={0}
             >
                 <View style={styles.overlay}>
 
@@ -352,7 +352,7 @@ export const BlockAvailabilityModal = ({
                         </View>
                     }
                 </View>
-            </KeyboardAvoidingView>
+            </KeyboardAwareWrapper>
         </Modal>
     );
 };

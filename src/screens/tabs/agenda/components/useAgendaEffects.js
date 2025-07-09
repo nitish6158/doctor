@@ -36,6 +36,7 @@ export const useAgendaEffects = ({
   setEditModalOpen,
   setRemoveSlotModalVisible,
   selectedDateForTeamAvailability,
+  responseCodeOfBlockAvailabilityByDate,
 }) => {
   const today = new Date().toISOString().split("T")[0];
 
@@ -70,7 +71,7 @@ export const useAgendaEffects = ({
 
   useEffect(() => {
     if (isMyAvailabilityTabActive) {
-      console.log("Availability hit hui he auto with clinic id",props.GlobalSelectedClinicId)
+      console.log("Availability hit hui he auto with clinic id", props.GlobalSelectedClinicId)
       fetchMyAvailability();
     }
     if (
@@ -83,10 +84,14 @@ export const useAgendaEffects = ({
     } else if (props.errMsg) {
       showToastModal(props.errMsg);
       props.ClearAgendaStatus();
+      setReason('');
+
     }
 
     if (blockAvailabilityInProgress) {
       setBlockAvailabilityInProgress(false);
+      setReason('');
+
     }
 
     if (selectedSlot) {
@@ -105,7 +110,7 @@ export const useAgendaEffects = ({
     props.responseCodeOfRestoreSlot,
     props.responseCodeOfRestoreDate,
     props.responseCodeOfDeleteSlot,
-    props.responseCodeOfBlockAvailabilityByDate,
+    responseCodeOfBlockAvailabilityByDate,
     props.responseCodeOfBlockAvailabilityByTime,
     props.responseCodeOfEditSlot,
     props.GlobalSelectedClinicId
@@ -129,7 +134,7 @@ export const useAgendaEffects = ({
   useEffect(() => {
     if (
       props.responseCodeOfBlockAvailabilityByTimeSlotId === 200 ||
-      props.responseCodeOfBlockAvailabilityByDate === 200
+      responseCodeOfBlockAvailabilityByDate === 200
     ) {
       setBlockAvailabilityInProgress(false);
       setBlockStartTime('');

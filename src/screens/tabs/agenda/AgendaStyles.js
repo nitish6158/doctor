@@ -201,7 +201,7 @@ export const AgendaStyles = StyleSheet.create({
         fontFamily: Fonts.Bold,
         fontSize: ResponsiveFont(16),
         lineHeight: ResponsiveFont(20),
-        color: Colors.black,    
+        color: Colors.black,
     },
     listContainer: {
         width: '100%',
@@ -296,7 +296,7 @@ export const AgendaStyles = StyleSheet.create({
         flexDirection: 'row',
         width: '100%',
         padding: '2%',
-        justifyContent:'space-between'
+        justifyContent: 'space-between'
     },
     date: {
         fontFamily: Fonts.Bold,
@@ -342,7 +342,7 @@ export const AgendaStyles = StyleSheet.create({
         borderRadius: (wp * 12) / 100,
         padding: '4%',
         margin: '1.5%',
-        alignSelf:'center'
+        alignSelf: 'center'
 
     },
     crossButtonContainer2: {
@@ -467,7 +467,7 @@ export const AgendaStyles = StyleSheet.create({
         alignItems: 'center',
         borderBottomWidth: 1,
         borderColor: Colors.blue,
-        paddingVertical: '2%'
+        paddingVertical: '2%',
     },
     slotText: {
         fontFamily: Fonts.Bold,
@@ -491,6 +491,7 @@ export const AgendaStyles = StyleSheet.create({
         width: '100%',
         flexDirection: 'row',
         justifyContent: 'flex-start',
+        flexWrap: 'wrap',
         paddingVertical: '3%',
     },
     modeContainer3: {

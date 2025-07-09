@@ -94,33 +94,22 @@ export const getMyMatchingAction = data => {
             "pageIndex": data.pageIndex,
             "pageSize": data.pageSize,
             "searchText": data.searchText,
-            "direction": data.direction,
-            "filterByFieldName": data.filterByFieldName,
+            "direction": 'desc',
+            "filterByFieldName": 'id',
             "clinicId": 0,
             "status": 1,
             "country": data.country,
-            "address": data.address,
+            "address": "",
             "specialization": data.specialization,
             "experience": data.experience,
             "type": data.type,
             "profie": data.profile,
             "languageType": data?.languageType,
-        }
-        // {
-        //     "pageIndex": 0,
-        //     "pageSize": 0,
-        //     "searchText": "",
-        //     "direction": "",
-        //     "filterByFieldName": "",
-        //     "clinicId": 0,
-        //     "status": 1,
-        //     "country": "EMIRATES",
-        //     "address": "Dewas",
-        //     "specialization": "Dermatologisttt",
-        //     "experience": "8",
-        //     "type": "offline"
-        //   }
+              "doctorId": data.doctorId
 
+        }
+       {
+}
 
         const method = API_METHODS.POST;
         const endPoint = BASE_URL + END_POINT.myMatchings;

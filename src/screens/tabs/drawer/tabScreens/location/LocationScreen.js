@@ -89,9 +89,11 @@ const LocationScreen = (props) => {
             </View>
             <View style={LocationStyles.locationText}>
                 <Text style={LocationStyles.title}>{item.locationName}</Text>
-                <Text style={LocationStyles.buildingName}>{item.buildingName}</Text>
+                {item.buildingName &&
+                    <Text style={LocationStyles.buildingName}>{item.buildingName}</Text>
+                }
                 <Text style={LocationStyles.buildingName}>{item.address}</Text>
-                <Text style={LocationStyles.buildingName}>{item.fees}</Text>
+                <Text style={LocationStyles.buildingName}>{t('Fees')}{': '}{item.fees}</Text>
             </View>
             <View style={LocationStyles.ButtonParent}>
                 <TouchableOpacity
@@ -136,7 +138,6 @@ const LocationScreen = (props) => {
             return false;
         }
 
-
         if (!fees) {
             ToastMsg(t('EnterFeesForLocation'), 'bottom');
             return false;
@@ -149,7 +150,7 @@ const LocationScreen = (props) => {
             "buildingName": buildingDetail,
             "address": address,
             "fees": fees,
-            "appLanguage":props.appLanguage?.toLowerCase()
+            "appLanguage": props.appLanguage?.toLowerCase()
         }
         onAddNewLocation(reqParam);
     }
