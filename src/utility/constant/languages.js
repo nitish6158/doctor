@@ -1105,6 +1105,12 @@ export const Languages = {
     AR: 'يرجى إجراء الدفع للوصول إلى تطابقاتك!',
     FN: 'Veuillez effectuer le paiement pour accéder à vos correspondances !',
   },
+  UpdateInfo: {
+    EN: 'Update Info',
+    AR: 'تحديث المعلومات',
+    FN: 'Mettre à jour les infos',
+  },
+
   NameThisLocation: {
     EN: 'Address Label',
     AR: 'تسمية العنوان',

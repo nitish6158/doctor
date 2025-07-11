@@ -156,7 +156,7 @@ const AccountScreen = (props) => {
   const [mrnDoc, setMrnDoc] = useState(props?.userData?.mrnDoc);
   const [mrnImage, setMrnImage] = useState(props?.userData?.mrnImage);
   const [mediamodal, setmediamodal] = useState(false)
-
+  const [openModalForProfile, setOpenModalForProfile] = useState(false)
   const setProfileImageInReducer = async (data) => {
     await props.ImageAction(data);
   };
@@ -165,7 +165,12 @@ const AccountScreen = (props) => {
   } = useMediaSelectorAndUploader(
     (uploadedUrl) => {
       if (mediamodal) {
-        setMrnImage(uploadedUrl)
+        if (openModalForProfile) {
+          setProfileImage(uploadedUrl);
+          setOpenModalForProfile(false)
+        } else {
+          setMrnImage(uploadedUrl)
+        }
       } else {
         setProfileImage(uploadedUrl);
         // setProfileImageInReducer(uploadedUrl);
@@ -591,7 +596,7 @@ const AccountScreen = (props) => {
   const ClearStatusLocation = async () => {
     await props.ClearLocationStatus();
   }
-  
+
   const handleModalClose = () => {
     setSuccessModalVisible(false);
     clearTimeout(successModalTimer.current);
@@ -1355,7 +1360,10 @@ const AccountScreen = (props) => {
                   ]}
                 />}
                 <TouchableOpacity
-                  onPress={() => { handleUploadPicture(true) }}
+                  onPress={() => {
+                    setOpenModalForProfile(true)
+                    handleUploadPicture(true)
+                  }}
                   style={AccountStyle.editImageIcon}
 
                 >

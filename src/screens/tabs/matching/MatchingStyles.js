@@ -369,17 +369,41 @@ export const MatchingStyles = StyleSheet.create({
         backgroundColor: Colors.white,
         borderRadius: (wp * 8) / 100,
         alignItems: 'center',
-        paddingVertical: wp * 4 / 100,
+        // paddingVertical: wp * 4 / 100,
         elevation: 4,
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.3,
         shadowRadius: 5,
         width: wp * 95 / 100,
+        // backgroundColor: 'red'
+    },
+    editbuttonarea: {
+        width: '100%',
+        flexDirection: 'row',
+        justifyContent:'flex-end',
+        // backgroundColor:'green'
+    },
+    buttonHolder: {
+        paddingVertical: '2%',
+        paddingHorizontal:'3%',
+        borderBottomLeftRadius: wp * 5 / 100,
+        borderTopRightRadius: wp * 8 / 100,
+        backgroundColor: Colors.lightblue3,
+        // width: '30%',
+        alignItems: 'center',
+    },
+    buttonTextContent: {
+        fontFamily: Fonts.Bold,
+        fontSize: ResponsiveFont(17),
+        color: Colors.blue,
     },
     paymentImage: {
         width: (wp * 75) / 100,
         height: (wp * 55) / 100,
+    },
+    detailContainerforValue: {
+        paddingVertical: wp * 10 / 100,
     },
     paymentText: {
         fontSize: ResponsiveFont(16),
@@ -401,6 +425,7 @@ export const MatchingStyles = StyleSheet.create({
         borderRadius: 25,
         paddingVertical: wp * 2 / 100,
         marginTop: wp * 3 / 100,
+        alignSelf:'center'
     },
     paymentButtonText: {
         fontSize: ResponsiveFont(18),
