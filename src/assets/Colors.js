@@ -3,7 +3,7 @@ export const Colors = {
   light_black: '#323232',
   light_black2: '#090909',
   light_black3: '#262626',
-
+  drawerFont:'#434343',
   white: '#FFFFFF',
   gray: '#9E9E9F',
   gray2: '#474747',

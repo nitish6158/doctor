@@ -30,6 +30,12 @@ const AddAvailabilitySection = ({
   setAutoFillEndTime,
   showAutoFillCard,
   setShowAutoFillCard,
+  autoFillType,
+  setAutoFillType,
+  autoFillLocation,
+  setAutoFillLocation,
+  autoFillLocationId,
+  setAutoFillLocationId,
   makeAutoCreateSlots,
   markedDates,
   isRepeat,
@@ -165,7 +171,7 @@ const AddAvailabilitySection = ({
       <View style={AgendaStyles.heading3}>
         <Text style={AgendaStyles.slotText2}>{t('SelectRepeat')}</Text>
         <View style={AgendaStyles.modeContainer}>
-          {['NoRepeat', 'Date', 'Week', 'FillSlots'].map((label, index) => {
+          {['NoRepeat', 'Date', 'Week',].map((label, index) => {
             const repeatValue = index + 1;
             return (
               <TouchableOpacity
@@ -174,18 +180,13 @@ const AddAvailabilitySection = ({
                   AgendaStyles.modeButton2,
                   {
                     backgroundColor: isRepeat === repeatValue ? Colors.blue : Colors.white,
-                    marginLeft: index === 0 || index === 3 ? 0 : '2%',
-                    marginTop: index === 3 ? '2%' : 0,
+                    marginLeft: index === 0 ? 0 : '2%',
                   }
                 ]}
                 onPress={() => {
-                  if (label == 'FillSlots') {
-                    onRepeatChange(repeatValue)
-
-                  } else {
-                    onRepeatChange(repeatValue)
-                  }
-                }}
+                  onRepeatChange(repeatValue)
+                }
+                }
               >
                 <Text
                   style={[
@@ -200,41 +201,39 @@ const AddAvailabilitySection = ({
               </TouchableOpacity>
             );
           })}
+          <TouchableOpacity
+            style={[
+              AgendaStyles.modeButton2,
+              {
+                backgroundColor: showAutoFillCard ? Colors.blue : Colors.white,
+                marginTop: '2%'
+              }
+            ]}
+            onPress={() => {
+              setShowAutoFillCard(!showAutoFillCard)
+            }
+            }
+          >
+            <Text
+              style={[
+                AgendaStyles.modeText2,
+                {
+                  color: showAutoFillCard ? Colors.white : Colors.blue
+                }
+              ]}
+            >
+              {t('FillSlots')}
+            </Text>
+          </TouchableOpacity>
         </View>
       </View>
-
-      <View style={AgendaStyles.heading2}>
-        <Text style={AgendaStyles.slotText2}>{t('TimeSlot')}</Text>
-        <TouchableOpacity
-          onPress={() => {
-            setSlots([...slots, {
-              fromTime: '',
-              toTime: '',
-              type: 'online',
-              location: '',
-              locationId: 0,
-            }]);
-          }}
-        >
-          <Image source={Images.icon_plus} style={AgendaStyles.iconStyle} />
-        </TouchableOpacity>
-      </View>
-
-      <View style={{ width: '100%', alignItems: 'center' }}>
-        {slots.map((slot, index) => (
-          <ListingCard key={index} customStyles={{ width: '95%' }}>
+      {showAutoFillCard ?
+        <>
+          <View style={AgendaStyles.heading2}>
+            <Text style={AgendaStyles.slotText2}>{t('SelectTimeRange')}</Text>
+          </View>
+          <ListingCard customStyles={{ width: '95%', alignSelf: "center" }}>
             <View style={AgendaStyles.cardContainer}>
-              <View style={AgendaStyles.heading}>
-                <Text style={AgendaStyles.slotText}>{`${t('TimeSlot')} ${index + 1}`}</Text>
-                <TouchableOpacity onPress={() => {
-                  const updated = [...slots];
-                  updated.splice(index, 1);
-                  setSlots(updated);
-                }}>
-                  <Image source={Images.icon_delete} style={AgendaStyles.iconStyle} />
-                </TouchableOpacity>
-              </View>
-
               <View style={AgendaStyles.modeContainer}>
                 {['online', 'offline'].map((type) => (
                   <TouchableOpacity
@@ -242,7 +241,7 @@ const AddAvailabilitySection = ({
                     style={[
                       AgendaStyles.modeButton,
                       {
-                        backgroundColor: slot.type === type ? Colors.blue : Colors.white
+                        backgroundColor: autoFillType === type ? Colors.blue : Colors.white
                       }
                     ]}
                     onPress={() => {
@@ -260,23 +259,21 @@ const AddAvailabilitySection = ({
                         &&
                         GlobalSelectedClinicId !== 0
                       ) {
-                        updateSlot(index, 'type', type)
-                        updateSlot(index, 'location', {
-                          id: 0,
-                          locationName: "",
-                          buildingName: "",
-                          address: GlobalClinic?.address,
-                        })
+                        setAutoFillType(type)
+                        setAutoFillLocation(GlobalClinic?.address)
+                        setAutoFillLocationId(0)
                         return;
                       }
-                      updateSlot(index, 'type', type)
+                      setAutoFillType(type)
+                      setAutoFillLocation("")
+                      setAutoFillLocationId(0)
                     }}
                   >
                     <Text
                       style={[
                         AgendaStyles.modeText,
                         {
-                          color: slot.type === type ? Colors.white : Colors.blue
+                          color: autoFillType === type ? Colors.white : Colors.blue
                         }
                       ]}
                     >
@@ -288,53 +285,201 @@ const AddAvailabilitySection = ({
 
               <View style={AgendaStyles.slotContainer}>
                 <TimePicker
-                  value={slot.fromTime}
+                  value={autoFillStartTime}
                   onChange={(time) => {
-                    updateSlot(index, 'fromTime', time);
-                    const calculatedToTime = add15Minutes(time);
-                    updateSlot(index, 'toTime', calculatedToTime);
+                    setAutoFillStartTime(time)
                   }}
-                  label={t('FromTime')}
+                  label={t('StartTime')}
                   disablePastTime={true}
                   selectedDate={addAvailabilitySelectedDate}
                 />
 
                 <TimePicker
-                  value={slot.toTime}
-                  onChange={(time) => updateSlot(index, 'toTime', time)}
-                  label={t('ToTime')}
-                  minTime={slot.fromTime}
+                  value={autoFillEndTime}
+                  onChange={(time) => {
+                    setAutoFillEndTime(time)
+                  }}
+                  label={t('EndTime')}
+                  minTime={autoFillStartTime}
                   disablePastTime={true}
                   selectedDate={addAvailabilitySelectedDate}
                 />
               </View>
 
-              {(slot.type === 'offline' && GlobalSelectedClinicId == 0) && (
+              {(autoFillType === 'offline' && GlobalSelectedClinicId == 0) && (
                 <View style={AgendaStyles.addressContainer4}>
                   <CustomDropdown
                     heading={t('Address')}
                     placeholder={t('Select')}
-                    selectedValue={slot.location}
-                    onValueChange={(item) => updateSlot(index, 'location', item)}
+                    selectedValue={autoFillLocation}
+                    onValueChange={(item) => {
+                      setAutoFillLocation(item?.address)
+                      setAutoFillLocationId(item.id)
+                    }}
                     options={locationArr}
                     width='100%'
                     type="location"
                     required={true}
+                    iconInable={GlobalSelectedClinicId == 0}
+                    editable={GlobalSelectedClinicId == 0}
                   />
                 </View>
               )}
             </View>
           </ListingCard>
-        ))}
-      </View >
 
-      <View style={AgendaStyles.availabilityButton2}>
-        <CustomButton
-          title={t('AddAvailability')}
-          width="95%"
-          onPress={handleAddAvailability}
-        />
-      </View>
+          <View style={AgendaStyles.availabilityButton2}>
+            <CustomButton
+              title={t('CreateSlots')}
+              width="95%"
+              onPress={makeAutoCreateSlots}
+            />
+          </View>
+        </>
+        :
+        <>
+          <View style={AgendaStyles.heading2}>
+            <Text style={AgendaStyles.slotText2}>{t('TimeSlot')}</Text>
+            <TouchableOpacity
+              onPress={() => {
+                setSlots([...slots, {
+                  fromTime: '',
+                  toTime: '',
+                  type: 'online',
+                  location: '',
+                  locationId: 0,
+                }]);
+              }}
+            >
+              <Image source={Images.icon_plus} style={AgendaStyles.iconStyle} />
+            </TouchableOpacity>
+          </View>
+
+          <View style={{ width: '100%', alignItems: 'center' }}>
+            {slots.map((slot, index) => (
+              <ListingCard key={index} customStyles={{ width: '95%' }}>
+                <View style={AgendaStyles.cardContainer}>
+                  <View style={AgendaStyles.heading}>
+                    <Text style={AgendaStyles.slotText}>{`${t('TimeSlot')} ${index + 1}`}</Text>
+                    <TouchableOpacity onPress={() => {
+                      const updated = [...slots];
+                      updated.splice(index, 1);
+                      setSlots(updated);
+                    }}>
+                      <Image source={Images.icon_delete} style={AgendaStyles.iconStyle} />
+                    </TouchableOpacity>
+                  </View>
+
+                  <View style={AgendaStyles.modeContainer}>
+                    {['online', 'offline'].map((type) => (
+                      <TouchableOpacity
+                        key={type}
+                        style={[
+                          AgendaStyles.modeButton,
+                          {
+                            backgroundColor: slot.type === type ? Colors.blue : Colors.white
+                          }
+                        ]}
+                        onPress={() => {
+                          if (
+                            type == 'offline'
+                            &&
+                            GlobalSelectedClinicId == 0
+                            &&
+                            (!locationArr || locationArr?.length == 0)
+                          ) {
+                            setIsLocationModalVisible(true)
+                            return;
+                          } else if (
+                            type == 'offline'
+                            &&
+                            GlobalSelectedClinicId !== 0
+                          ) {
+                            updateSlot(index, 'type', type)
+                            updateSlot(index, 'location', {
+                              id: 0,
+                              locationName: "",
+                              buildingName: "",
+                              address: GlobalClinic?.address,
+                            })
+                            return;
+                          }
+                          updateSlot(index, 'type', type)
+                          updateSlot(index, 'location', {
+                            id: 0,
+                            locationName: "",
+                            buildingName: "",
+                            address: "",
+                          })
+                        }}
+                      >
+                        <Text
+                          style={[
+                            AgendaStyles.modeText,
+                            {
+                              color: slot.type === type ? Colors.white : Colors.blue
+                            }
+                          ]}
+                        >
+                          {t(type.charAt(0).toUpperCase() + type.slice(1))}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+
+                  <View style={AgendaStyles.slotContainer}>
+                    <TimePicker
+                      value={slot.fromTime}
+                      onChange={(time) => {
+                        updateSlot(index, 'fromTime', time);
+                        const calculatedToTime = add15Minutes(time);
+                        updateSlot(index, 'toTime', calculatedToTime);
+                      }}
+                      label={t('FromTime')}
+                      disablePastTime={true}
+                      selectedDate={addAvailabilitySelectedDate}
+                    />
+
+                    <TimePicker
+                      value={slot.toTime}
+                      onChange={(time) => updateSlot(index, 'toTime', time)}
+                      label={t('ToTime')}
+                      minTime={slot.fromTime}
+                      disablePastTime={true}
+                      selectedDate={addAvailabilitySelectedDate}
+                    />
+                  </View>
+
+                  {(slot.type === 'offline') && (
+                    <View style={AgendaStyles.addressContainer4}>
+                      <CustomDropdown
+                        heading={t('Address')}
+                        placeholder={t('Select')}
+                        selectedValue={slot.location}
+                        onValueChange={(item) => updateSlot(index, 'location', item)}
+                        options={locationArr}
+                        width='100%'
+                        type="location"
+                        required={true}
+                        iconInable={GlobalSelectedClinicId == 0}
+                        editable={GlobalSelectedClinicId == 0}
+                      />
+                    </View>
+                  )}
+                </View>
+              </ListingCard>
+            ))}
+          </View >
+
+          <View style={AgendaStyles.availabilityButton2}>
+            <CustomButton
+              title={t('AddAvailability')}
+              width="95%"
+              onPress={handleAddAvailability}
+            />
+          </View>
+        </>
+      }
     </>
   );
 };

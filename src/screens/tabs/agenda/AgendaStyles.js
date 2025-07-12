@@ -248,6 +248,7 @@ export const AgendaStyles = StyleSheet.create({
         borderRadius: (wp * 2) / 100,
         backgroundColor: Colors.shadowBlue,
         margin: '1%',
+        width:wp*27/100,
     },
     tabButton5: {
         paddingVertical: '3%',

@@ -54,7 +54,7 @@ export const DrawerContentStyles = StyleSheet.create({
         fontFamily: Fonts.Bold,
         fontSize: ResponsiveFont(16),
         lineHeight: ResponsiveFont(20),
-        color: Colors.black,
+        color: Colors.drawerFont,
         marginHorizontal: '5%'
 
     },
@@ -131,11 +131,11 @@ export const DrawerContentStyles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         padding: '5%',
-        borderRadius: (wp * 3) / 100,
+        borderRadius: (wp * 1.5) / 100,
     },
     iconstyle: {
-        width: wp * 5 / 100,
-        height: wp * 5 / 100
+        width: wp * 4 / 100,
+        height: wp * 4 / 100
     },
     logoutIconstyle: {
         width: wp * 5 / 100,

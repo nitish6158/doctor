@@ -67,6 +67,9 @@ const MyAgenda = (props) => {
   // State Management
   const [autoFillStartTime, setAutoFillStartTime] = useState('');
   const [autoFillEndTime, setAutoFillEndTime] = useState('');
+  const [autoFillType, setAutoFillType] = useState('online')
+  const [autoFillLocation, setAutoFillLocation] = useState('')
+  const [autoFillLocationId, setAutoFillLocationId] = useState('')
   const [showAutoFillCard, setShowAutoFillCard] = useState(false);
 
   const [isLocationModalVisible, setIsLocationModalVisible] = useState(false)
@@ -312,7 +315,7 @@ const MyAgenda = (props) => {
     setRemoveSlotModalVisible,
     setBlockSlotModalVisible,
     selectedDateForTeamAvailability,
-    responseCodeOfBlockAvailabilityByDate:props.responseCodeOfBlockAvailabilityByDate
+    responseCodeOfBlockAvailabilityByDate: props.responseCodeOfBlockAvailabilityByDate
   });
 
   return (
@@ -375,12 +378,21 @@ const MyAgenda = (props) => {
                     onRepeatChange={(value) => {
                       setIsRepeat(value);
                       if (value === 3) {
+                        setShowAutoFillCard(false)
                         const weekDates = generateWeekDates(addAvailabilitySelectedDate);
                         setSelectedDates(weekDates);
                         setMarkedDates(updateMarkedDates(weekDates));
                       } else if (value === 1) {
+                        setShowAutoFillCard(false)
                         setSelectedDates([addAvailabilitySelectedDate]);
                         setMarkedDates(updateMarkedDates([addAvailabilitySelectedDate]));
+                      }
+                      else if (value === 4) {
+                        setShowAutoFillCard(true)
+                      }
+                      else if (value == 1) {
+                        setShowAutoFillCard(false)
+
                       }
                     }}
 
@@ -414,7 +426,7 @@ const MyAgenda = (props) => {
                     updateSlot={(index, key, value) => {
                       const updated = [...slots];
                       if (key === 'location') {
-                        updated[index]['location'] = value?.buildingName + " " + value?.address;
+                        updated[index]['location'] = value?.address;
                         updated[index]['locationId'] = value?.id;
                       } else {
                         updated[index][key] = value;
@@ -428,9 +440,45 @@ const MyAgenda = (props) => {
                     setAutoFillStartTime={setAutoFillStartTime}
                     autoFillEndTime={autoFillEndTime}
                     setAutoFillEndTime={setAutoFillEndTime}
+                    autoFillType={autoFillType}
+                    setAutoFillType={setAutoFillType}
+                    autoFillLocation={autoFillLocation}
+                    setAutoFillLocation={setAutoFillLocation}
+                    autoFillLocationId={autoFillLocationId}
+                    setAutoFillLocationId={setAutoFillLocationId}
                     showAutoFillCard={showAutoFillCard}
                     setShowAutoFillCard={setShowAutoFillCard}
-                    makeAutoCreateSlots={() => { }}
+                    makeAutoCreateSlots={() => {
+                      if (!autoFillStartTime || !autoFillEndTime) {
+                        return showToastModal(t('PleaseSelectStartAndEndTime'));
+                      }
+                      const start = moment(autoFillStartTime, 'HH:mm');
+                      const end = moment(autoFillEndTime, 'HH:mm');
+                      if (!start.isBefore(end)) {
+                        return showToastModal(t('StartTimeMustBeBeforeEndTime'));
+                      }
+                      const generatedSlots = [];
+                      let current = start.clone();
+                      while (current.isBefore(end)) {
+                        const fromTime = current.format('HH:mm');
+                        const toTime = current.clone().add(15, 'minutes');
+                        if (toTime.isAfter(end)) break;
+                        generatedSlots.push({
+                          fromTime,
+                          toTime: toTime.format('HH:mm'),
+                          type: autoFillType,
+                          location: autoFillType === 'offline' ? autoFillLocation : '',
+                          locationId: autoFillType === 'offline' ? autoFillLocationId : 0
+                        });
+                        current = toTime;
+                      }
+                      if (generatedSlots.length === 0) {
+                        return showToastModal(t('InvalidTimeRange'));
+                      }
+                      setSlots(generatedSlots);
+                      showToastModal(t('SlotsCreatedSuccessfully'));
+                      setShowAutoFillCard(false)
+                    }}
                   />
                 ) : (
                   <MyAvailability

@@ -1110,7 +1110,36 @@ export const Languages = {
     AR: 'تحديث المعلومات',
     FN: 'Mettre à jour les infos',
   },
-
+  SelectTimeRange: {
+    EN: 'Select Time Range',
+    AR: 'حدد النطاق الزمني',
+    FN: 'Sélectionnez la plage horaire',
+  },
+  CreateSlots: {
+    EN: 'Create Slots',
+    AR: 'إنشاء الفترات الزمنية',
+    FN: 'Créer des créneaux',
+  },
+  PleaseSelectStartAndEndTime: {
+    EN: 'Please select start and end time.',
+    AR: 'يرجى تحديد وقت البدء والانتهاء.',
+    FN: 'Veuillez sélectionner l’heure de début et de fin.',
+  },
+  StartTimeMustBeBeforeEndTime: {
+    EN: 'Start time must be before end time.',
+    AR: 'يجب أن يكون وقت البدء قبل وقت الانتهاء.',
+    FN: "L'heure de début doit être avant l'heure de fin.",
+  },
+  InvalidTimeRange: {
+    EN: 'Invalid time range.',
+    AR: 'نطاق زمني غير صالح.',
+    FN: 'Plage horaire non valide.',
+  },
+  SlotsCreatedSuccessfully: {
+    EN: 'Slots created successfully.',
+    AR: 'تم إنشاء الفترات الزمنية بنجاح.',
+    FN: 'Créneaux créés avec succès.',
+  },
   NameThisLocation: {
     EN: 'Address Label',
     AR: 'تسمية العنوان',
