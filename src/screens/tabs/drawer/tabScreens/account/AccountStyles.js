@@ -17,6 +17,8 @@ export const AccountStyle = StyleSheet.create({
   bankContainer: {
     width: wp * 100 / 100,
     marginVertical:wp*2/100,
+        backgroundColor:'red'
+
   },
   container: {
     backgroundColor: '#fff',
@@ -229,7 +231,8 @@ export const AccountStyle = StyleSheet.create({
   },
   editIcon: {
     width: wp * 5 / 100,
-    height: wp * 5 / 100
+    height: wp * 5 / 100,
+    //  marginRight:wp*5/100,
   },
   profilePicEditArea: {
     width: "100%",

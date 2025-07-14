@@ -24,7 +24,7 @@ export const UploadFileButton = ({
 }) => {
   const t = useTranslation()
   return (
-    <View style={{ marginVertical: '2%' }}>
+    <View style={{ marginVertical: '2%',width }}>
       <View style={{ flexDirection: "row", alignItems: 'center' }}>
         <Text style={styles.heading}>{heading}</Text>
         {required &&
@@ -40,7 +40,7 @@ export const UploadFileButton = ({
             borderColor,
             paddingVertical,
             paddingHorizontal,
-            width,
+            width:"100%",
             height,
             borderWidth: fileurl ? 0 : 1,
             borderStyle: fileurl ? 'solid' : 'dashed'

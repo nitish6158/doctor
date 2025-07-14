@@ -17,6 +17,7 @@ import {
   WindowWidth as wp,
   Images,
 } from '../../assets'; // Adjust path as needed
+import { useTranslation } from '../customhooks';
 
 const parseDateFromString = (dateStr) => {
   if (!dateStr || typeof dateStr !== 'string') return null;
@@ -35,7 +36,8 @@ const formatDateParts = (date) => {
 
 const formatDate = ({ d, m, y }) => `${d}-${m}-${y}`;
 
-const DateOfBirthPicker = ({ value, onDateSelected }) => {
+const DateOfBirthPicker = ({ value, onDateSelected, required = false ,width='100%'}) => {
+  const t = useTranslation();
   const today = new Date();
   const maxDate = new Date(today.getFullYear() - 21, today.getMonth(), today.getDate());
   const minDate = new Date(today.getFullYear() - 100, today.getMonth(), today.getDate());
@@ -82,9 +84,9 @@ const DateOfBirthPicker = ({ value, onDateSelected }) => {
     : { d: 'Day', m: 'Month', y: 'Year' };
 
   return (
-    <View style={styles.wrapper}>
+    <View style={[styles.wrapper,{width}]}>
       <View style={styles.header}>
-        <Text style={styles.label}>Date of Birth</Text>
+        <Text style={styles.label}>{t('DateOfBirth')}{require && <Text style={styles.heading2}>*</Text>}</Text>
         <TouchableOpacity onPress={openPicker}>
           <Image
             source={Images.editBlack}
@@ -122,10 +124,10 @@ const DateOfBirthPicker = ({ value, onDateSelected }) => {
                 minimumDate={minDate}
               />
               <TouchableOpacity onPress={handleConfirm} style={styles.doneButton}>
-                <Text style={styles.doneButtonText}>Done</Text>
+                <Text style={styles.doneButtonText}>{t('Done')}</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={closePicker} style={styles.cancelButton}>
-                <Text style={styles.cancelButtonText}>Cancel</Text>
+                <Text style={styles.cancelButtonText}>{t('Cancel')}</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -160,6 +162,12 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.Bold,
     fontSize: ResponsiveFont(13),
     color: Colors.black,
+  },
+  heading2: {
+    fontFamily: Fonts.Bold,
+    fontSize: ResponsiveFont(20),
+    lineHeight: ResponsiveFont(17.5),
+    color: Colors.red2
   },
   editIcon: {
     width: wp * 5 / 100,

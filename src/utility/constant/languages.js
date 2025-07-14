@@ -512,6 +512,11 @@ export const Languages = {
     AR: 'لا يمكنك اختيار وقت سابق.',
     FN: 'Vous ne pouvez pas sélectionner une heure passée.',
   },
+  Done: {
+    EN: 'Done',
+    AR: 'تم',
+    FN: 'Terminé',
+  },
 
   SendRequestForIndividualAccount: {
     EN: 'Send a Request for an Individual Account',

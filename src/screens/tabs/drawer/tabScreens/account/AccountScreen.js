@@ -2,13 +2,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
-  TextInput,
   ImageBackground,
   TouchableOpacity,
-  KeyboardAvoidingView,
   Image,
-  ScrollView,
-  Alert,
   ActivityIndicator
 } from 'react-native';
 import { I18nManager } from 'react-native';
@@ -55,7 +51,7 @@ import {
 } from '../../../../../Redux/actions';
 import { connect } from 'react-redux';
 import { getRequest } from '../../../../../Redux/config';
-import { handleMediaSelection } from '../../../../../utility/Helperfunction';
+import { handleMediaSelection, scrollToInput } from '../../../../../utility/Helperfunction';
 import { useMediaSelectorAndUploader } from '../../../../../components/customhooks';
 import { ToastMsg } from '../../../../../components/Toast';
 import { validatePhoneNumber } from '../../../../../utility/Validator';
@@ -69,14 +65,13 @@ import { validateSiren } from '../../../../../utility/Validator';
 import { validateNationalIDOrIqama } from '../../../../../utility/Validator';
 import KeyboardAwareWrapper from './KeyboardAwareWrapper';
 import { ClearLocationStatus } from '../../../../../Redux/actions/LocationAction';
+
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
-  // lineHeight: ResponsiveFont(49),
 }
-
-
 const AccountScreen = (props) => {
   const successModalTimer = useRef(null);
+  const ibanRef = useRef(null);
   const [successModalVisible, setSuccessModalVisible] = useState(false)
   const t = useTranslation();
   const scrollRef = useRef(null);
@@ -445,30 +440,30 @@ const AccountScreen = (props) => {
       ToastMsg(t('EnterNationalIDNumber'), 'bottom');
       return false;
     }
-    if (showNationalId && !validateNationalIDOrIqama(nationalId)) {
-      ToastMsg(t('InvalidNationalID'), 'bottom');
-      return false;
-    }
+    // if (showNationalId && !validateNationalIDOrIqama(nationalId)) {
+    //   ToastMsg(t('InvalidNationalID'), 'bottom');
+    //   return false;
+    // }
 
     if (showIban && !iban) {
       ToastMsg(t('EnterIBAN'), 'bottom');
       return false;
     }
 
-    if (showIban && !IBAN.isValid(iban)) {
-      ToastMsg(t('InvalidIBAN'), 'bottom');
-      return false;
-    }
+    // if (showIban && !IBAN.isValid(iban)) {
+    //   ToastMsg(t('InvalidIBAN'), 'bottom');
+    //   return false;
+    // }
 
     if (showSirenNo && !sirenNo) {
       ToastMsg(t('EnterSirenNo'), 'bottom');
       return false;
     }
 
-    if (showSirenNo && !validateSiren(sirenNo)) {
-      ToastMsg(t('InvalidSirenNo'), 'bottom');
-      return false;
-    }
+    // if (showSirenNo && !validateSiren(sirenNo)) {
+    //   ToastMsg(t('InvalidSirenNo'), 'bottom');
+    //   return false;
+    // }
     handleActions()
   };
 
@@ -854,10 +849,7 @@ const AccountScreen = (props) => {
         resizeMode="cover"
       >
         <View style={AccountStyle.header}>
-          {/* Wrapper to hold both elements without conflict */}
           <View style={AccountStyle.header5}>
-
-            {/* Absolutely positioned back button on the left */}
             <TouchableOpacity
               style={AccountStyle.backIconContainer}
               onPress={() => {
@@ -877,8 +869,6 @@ const AccountScreen = (props) => {
                 ]}
               />
             </TouchableOpacity>
-
-            {/* Centered title */}
             <View style={AccountStyle.centerContainer}>
               <Text style={AccountStyle.tabName}>{t('MyProfile')}</Text>
             </View>
@@ -890,7 +880,6 @@ const AccountScreen = (props) => {
 
           <View style={{ flex: 1, width: "100%", alignItems: 'center' }}>
             <View style={AccountStyle.blankSpace}></View>
-
             <View style={AccountStyle.workingSpace}>
               <MultiStepToggle
                 currentStep={selectedStep}
@@ -904,7 +893,6 @@ const AccountScreen = (props) => {
                 width='91%'
               />
               <KeyboardAwareWrapper scrollRef={scrollRef}>
-
                 {
                   selectedStep == "Personnal" &&
                   <>
@@ -914,8 +902,10 @@ const AccountScreen = (props) => {
                       value={firstName}
                       onChangeText={setFirstName}
                       type="text"
-                      width='100%'
+                      width='95%'
                       editIcon={true}
+                      required={true}
+                      scrollRef={scrollRef}
                     />
                     <CustomTextInput
                       heading={t('lastName')}
@@ -923,8 +913,10 @@ const AccountScreen = (props) => {
                       value={lastName}
                       onChangeText={setLastName}
                       type="text"
-                      width='100%'
+                      width='95%'
                       editIcon={true}
+                      required={true}
+                      scrollRef={scrollRef}
                     />
                     <CustomTextInput
                       heading={t('Email')}
@@ -932,46 +924,41 @@ const AccountScreen = (props) => {
                       value={email}
                       onChangeText={setEmail}
                       type="email"
-                      width='100%'
+                      width='95%'
                       editable={false}
+                      required={true}
+                      scrollRef={scrollRef}
                     />
-                    <View style={{ width: '100%', marginVertical: '1%' }}>
-                      <MobileNumberInput
-                        heading={t('mobileNo')}
-                        value={phone}
-                        onChangePhone={setPhone}
-                        selectedCode={selectedCode}
-                        onChangeCode={setSelectedCode}
-                        countries={countryArr}
-                        // editable={false}
-                        codeDisable={false}
-                        dropdown={true}
-                      />
-                    </View>
-                    {/* <DateOfBirth
-                        value={dob}
-                        onDateChange={(newDob) => {
-                          setDob(newDob);
-                        }}
-                      /> */}
+                    <MobileNumberInput
+                      heading={t('mobileNo')}
+                      value={phone}
+                      onChangePhone={setPhone}
+                      selectedCode={selectedCode}
+                      onChangeCode={setSelectedCode}
+                      countries={countryArr}
+                      // editable={false}
+                      codeDisable={false}
+                      dropdown={true}
+                      required={true}
+                      width='95%'
+                      scrollRef={scrollRef}
+                    />
                     <DateOfBirthPicker
                       value={dob}
                       onDateSelected={handleDateSelected}
+                      required={true}
+                      width='95%'
                     />
-
-                    <View style={{ width: '100%', marginTop: '3%' }}>
-                      <AddressInput
-                        heading={t('Address')}
-                        placeholder={t('EnterAddress')}
-                        value={permanenetAddress}
-                        onChangeText={setPermanentAddress}
-                        width='100%'
-                        autocapitalize="sentence"
-                      />
-                    </View>
-                    {/* <View style={{ width: '100%', marginTop: '3%' }}> */}
-                    {/* </View> */}
-
+                    <AddressInput
+                      heading={t('Address')}
+                      placeholder={t('EnterAddress')}
+                      value={permanenetAddress}
+                      onChangeText={setPermanentAddress}
+                      width='95%'
+                      autocapitalize="sentence"
+                      required={true}
+                      scrollRef={scrollRef}
+                    />
                     {!(props.userData?.locationResponseList?.length > 0)
                       &&
                       (props.GlobalSelectedClinicId == 0)
@@ -981,28 +968,25 @@ const AccountScreen = (props) => {
                         placeholder={t('DefaultLocationName')}
                         value={locationName}
                         onChangeText={setLocationName}
-                        width='100%'
+                        width='95%'
                         autocapitalize="sentence"
+                        required={true}
+                        scrollRef={scrollRef}
                       />
                     }
-
-
                     <View style={{ marginVertical: '1%' }}>
                       <View style={{
                         flexDirection: 'row',
                         alignItems: 'center',
                         justifyContent: 'space-between'
                       }}>
-                        <Text style={SignupStyles.label}>
-                          {t('SelectGender')}
-                        </Text>
+                        <Text style={SignupStyles.label}>{t('SelectGender')}<Text style={SignupStyles.heading2}>*</Text></Text>
                         <Image
                           source={Images.editBlack}
                           style={AccountStyle.editIcon}
                           resizeMode='contain'
                         />
                       </View>
-
                       <View style={SignupStyles.genderContainer}>
                         {genderOptions.map((option, index) => (
                           <TouchableOpacity
@@ -1028,13 +1012,14 @@ const AccountScreen = (props) => {
                       placeholder={t('Select')}
                       selectedValue={profile}
                       onValueChange={setProfile}
-                      // options={profileArr}
                       options={[...(profileArr || []), t('other')]}
-                      width='100%'
+                      width='95%'
                       type="profile"
                       containerstyle={{
                         marginTop: wp * 2 / 100
                       }}
+                      required={true}
+                      scrollRef={scrollRef}
                     />
                     {(
                       profile === 'Other'
@@ -1049,8 +1034,9 @@ const AccountScreen = (props) => {
                           value={otherProfile}
                           onChangeText={setOtherProfile}
                           type="text"
-                          width="100%"
+                          width="95%"
                           required={true}
+                          scrollRef={scrollRef}
                         />
                       )}
                     <CustomDropdown
@@ -1059,8 +1045,10 @@ const AccountScreen = (props) => {
                       selectedValue={specialization}
                       onValueChange={setSpecialization}
                       options={specializationArr}
-                      width='100%'
+                      width='95%'
                       type="specialization"
+                      required={true}
+                      scrollRef={scrollRef}
                     />
                     {!(props.userData?.locationResponseList?.length > 0)
                       &&
@@ -1072,9 +1060,11 @@ const AccountScreen = (props) => {
                         value={fees}
                         onChangeText={setFees}
                         type="fees"
-                        width='100%'
+                        width='95%'
                         editIcon={true}
                         isEditable={false}
+                        required={true}
+                        scrollRef={scrollRef}
                       />
                     }
                     <CustomTextInput
@@ -1083,33 +1073,34 @@ const AccountScreen = (props) => {
                       value={experience}
                       onChangeText={setExperience}
                       type="experience"
-                      width='100%'
+                      width='95%'
                       editIcon={true}
                       isEditable={false}
                       maxLength={5}
+                      required={true}
+                      scrollRef={scrollRef}
                     />
-                    <View style={{ width: '100%', marginVertical: '1%' }}>
-
-                      <MultiSelectDropdown
-                        heading="Languages"
-                        placeholder="Choose languages"
-                        options={languageArr}
-                        selectedItems={language}
-                        onSelectionChange={(selectedArray) => {
-                          setLanguage(selectedArray);
-                        }}
-                      />
-                    </View>
-                    <View style={{ width: '100%', marginVertical: '1%' }}>
+                    <MultiSelectDropdown
+                      heading="Languages"
+                      placeholder="Choose languages"
+                      options={languageArr}
+                      selectedItems={language}
+                      onSelectionChange={(selectedArray) => {
+                        setLanguage(selectedArray);
+                      }}
+                      required={true}
+                      width='95%'
+                    />
                       <AddressInput
                         heading={t('ProfileDescription')}
                         placeholder={t('EnterDescription')}
                         value={description}
                         onChangeText={setDescription}
-                        width='100%'
+                        width='95%'
                         autocapitalize="sentence"
+                        required={true}
+                        scrollRef={scrollRef}
                       />
-                    </View>
                     <View style={SignupStyles.genderContainer}>
                       {sectorOptions.map((option, index) => (
                         <TouchableOpacity
@@ -1131,7 +1122,7 @@ const AccountScreen = (props) => {
                           heading={t('CVMustIncludePhoto')}
                           title={t('UploadCV')}
                           onPress={handleUploadCV}
-                          width="100%"
+                          width='95%'
                           fileurl={cv}
                           required={true}
                         />
@@ -1139,7 +1130,7 @@ const AccountScreen = (props) => {
                           heading={t('MRNDocument')}
                           title={t('UploadMRNDocument')}
                           onPress={handleMRNUpload}
-                          width="100%"
+                          width='95%'
                           fileurl={mrnDoc}
                           required={true}
                         />
@@ -1147,7 +1138,7 @@ const AccountScreen = (props) => {
                           heading={t('uploadPicture')}
                           title={t('uploadPictureForMRN')}
                           onPress={() => handleUploadPicture(true)}
-                          width="100%"
+                          width='95%'
                           fileurl={mrnImage}
                           required={true}
                         />
@@ -1163,7 +1154,7 @@ const AccountScreen = (props) => {
                       heading={t('SignDownloadContract')}
                       title={t('DownloadContract')}
                       onPress={() => downloadFile(FILE_BASE_URL + "" + pdfUrl)}
-                      width='100%'
+                      width='95%'
                       textStyle={BankFormStyles.textStyle}
                       disabled={downloadLoading || pdfUrl == null}
                     />
@@ -1173,22 +1164,23 @@ const AccountScreen = (props) => {
                       onPress={() => {
                         handleFileUpload()
                       }}
-                      width='100%'
+                      width='95%'
                       fileurl={uploadedFile}
                       disabled={pdfUrl == null}
+                      required={true}
                     />
                   </>
                 }
 
                 {selectedStep == "Bank" &&
-                  <View style={AccountStyle.bankContainer}>
+                  <>
                     <CustomDropdown
                       heading={t('SelectCountry')}
                       placeholder={t('Select')}
                       selectedValue={country}
                       onValueChange={setCountry}
                       options={countryArr}
-                      width='90%'
+                      width='95%'
                       type="country"
                       required={true}
                     />
@@ -1198,8 +1190,10 @@ const AccountScreen = (props) => {
                       value={fullName}
                       onChangeText={setFullName}
                       type="text"
-                      width='90%'
+                      width='95%'
                       borderColor={Colors.borderColor2}
+                      required={true}
+                      scrollRef={scrollRef}
                     />
                     <CustomTextInput
                       heading={t('AccountNumber')}
@@ -1207,7 +1201,9 @@ const AccountScreen = (props) => {
                       value={bankAccountNumber}
                       onChangeText={setBankAccountNumber}
                       type="phone"
-                      width='90%'
+                      width='95%'
+                      required={true}
+                      scrollRef={scrollRef}
                     />
                     <CustomTextInput
                       heading={t('BankName')}
@@ -1215,7 +1211,9 @@ const AccountScreen = (props) => {
                       value={bankName}
                       onChangeText={setBankName}
                       type="text"
-                      width='90%'
+                      width='95%'
+                      required={true}
+                      scrollRef={scrollRef}
                     />
                     <CustomTextInput
                       heading={t('AccountType')}
@@ -1223,82 +1221,90 @@ const AccountScreen = (props) => {
                       value={bankAccountType}
                       onChangeText={setBankAccountType}
                       type="text"
-                      width='90%'
+                      width='95%'
+                      required={true}
+                      scrollRef={scrollRef}
                     />
-
                     <AddressInput
                       heading={t('BankAddress')}
                       placeholder={t('EnterBankAddress')}
                       value={address}
                       onChangeText={setAddress}
-                      width='90%'
+                      width='95%'
+                      required={true}
+                      scrollRef={scrollRef}
                     />
-
                     <CustomTextInput
                       heading={t('BranchName')}
                       placeholder={t('EnterBranchName')}
                       value={branchName}
                       onChangeText={setBranchName}
                       type="text"
-                      width='90%'
+                      width='95%'
+                      required={true}
+                      scrollRef={scrollRef}
                     />
-
-                    {showBankCode &&
-                      <CustomTextInput
-                        heading={t('BankCode')}
-                        placeholder={t('EnterBankCode')}
-                        value={bankCode}
-                        onChangeText={setBankCode}
-                        type="text"
-                        width='90%'
-                      />}
-                    {showNationalId &&
-                      <CustomTextInput
-                        heading={t('NationalID')}
-                        placeholder={t('EnterNationalIDNumber')}
-                        value={nationalId}
-                        onChangeText={setNationalId}
-                        type="phone"
-                        width='90%'
-                      />
-                    }
-                    {showIban && (
-                      <CustomTextInput
-                        heading={t('IBAN')}
-                        placeholder={t('EnterIBAN')}
-                        value={iban}
-                        onChangeText={setIban}
-                        type="text"
-                        width='90%'
-                        maxLength={34}
-                        keyboardType="default"
-                        autoCapitalize="characters"
-                        autoCorrect={false}
-                        onFocus={() => {
-                          setTimeout(() => {
-                            scrollRef.current?.scrollToEnd({ animated: true });
-                          }, 100);
-                        }}
-                      />
-                    )}
-                    {showSirenNo && (
-                      <CustomTextInput
-                        heading={t('SirenNo')}
-                        placeholder={t('EnterSirenNo')}
-                        value={sirenNo}
-                        onChangeText={setSirenNo}
-                        type="text"
-                        width='90%'
-                        keyboardType="number-pad"
-                        maxLength={9}
-                        autoCorrect={false}
-                        autoCapitalize="none"
-                      />
-                    )}
-
-                  </View>
+                    <>
+                      {showBankCode &&
+                        <CustomTextInput
+                          heading={t('BankCode')}
+                          placeholder={t('EnterBankCode')}
+                          value={bankCode}
+                          onChangeText={setBankCode}
+                          type="text"
+                          width='95%'
+                          required={true}
+                          scrollRef={scrollRef}
+                        />}
+                      {showNationalId &&
+                        <CustomTextInput
+                          heading={t('NationalID')}
+                          placeholder={t('EnterNationalIDNumber')}
+                          value={nationalId}
+                          onChangeText={setNationalId}
+                          type="phone"
+                          width='95%'
+                          required={true}
+                          scrollRef={scrollRef}
+                        />
+                      }
+                      {showIban && (
+                        <CustomTextInput
+                          heading={t('IBAN')}
+                          placeholder={t('EnterIBAN')}
+                          value={iban}
+                          onChangeText={setIban}
+                          type="text"
+                          width='95%'
+                          maxLength={34}
+                          keyboardType="default"
+                          autoCapitalize="characters"
+                          autoCorrect={false}
+                          required={true}
+                          scrollRef={scrollRef}
+                        />
+                      )}
+                      {showSirenNo && (
+                        <CustomTextInput
+                          heading={t('SirenNo')}
+                          placeholder={t('EnterSirenNo')}
+                          value={sirenNo}
+                          onChangeText={setSirenNo}
+                          type="text"
+                          width='95%'
+                          keyboardType="number-pad"
+                          maxLength={9}
+                          autoCorrect={false}
+                          autoCapitalize="none"
+                          required={true}
+                          scrollRef={scrollRef}
+                        />
+                      )}
+                    </>
+                  </>
                 }
               </KeyboardAwareWrapper>
+
               <View style={AccountStyle.buttonContainer}>
                 {
                   (selectedStep == "Personnal" || selectedStep == "Professional" || selectedStep == "Contract") ?
@@ -1325,9 +1331,7 @@ const AccountScreen = (props) => {
                     />
                 }
               </View>
-
             </View>
-
             <View style={AccountStyle.header1}>
               <View style={{ position: 'relative', }}>
                 <Image
@@ -1365,7 +1369,6 @@ const AccountScreen = (props) => {
                     handleUploadPicture(true)
                   }}
                   style={AccountStyle.editImageIcon}
-
                 >
                   <Image source={Images.editProfile} style={AccountStyle.inputIcon} />
                 </TouchableOpacity>
@@ -1399,27 +1402,16 @@ const AccountScreen = (props) => {
             || downloadLoading
           }
         />
-        {/* <SuccessModal
-          heading={t('Success')}
-          subHeading={t('ProfileUpdatedSuccessfully')}
-          isModalOpen={successModalVisible}
-          onClose={() => {
-            setSuccessModalVisible(false)
-          }}
-        /> */}
         <SuccessModal
           heading={t('Success')}
           subHeading={t('ProfileUpdatedSuccessfully')}
           isModalOpen={successModalVisible}
           onClose={handleModalClose}
         />
-
       </ImageBackground>
     </AppWrapper>
   );
 };
-
-
 const mapStateToProps = state => {
   return {
     loading: state.authReducer.loading,

@@ -1,5 +1,15 @@
-import React, { useState } from 'react';
-import { View, TextInput, StyleSheet, Image, Text, TouchableOpacity } from 'react-native';
+import React, { useState, useRef } from 'react';
+import {
+  View,
+  TextInput,
+  StyleSheet,
+  Image,
+  Text,
+  TouchableOpacity,
+  UIManager,
+  findNodeHandle,
+  Platform,
+} from 'react-native';
 import { Colors, Fonts, ResponsiveFont, WindowHeight as hp, WindowWidth as wp } from '../../assets';
 import { Images } from '../../assets/Images';
 import { I18nManager } from 'react-native';
@@ -24,10 +34,12 @@ export const CustomTextInput = ({
   onPressEditIcon,
   icon = true,
   marginVertical = '2%',
+  scrollRef,
   ...rest
 }) => {
+  const inputWrapperRef = useRef(null);
   const [isFocused, setIsFocused] = useState(false);
-  const [secureText, setSecureText] = useState(type === 'password' ? true : false); // Default: true for password
+  const [secureText, setSecureText] = useState(type === 'password' ? true : false); 
 
   const getIcons = () => {
     switch (type) {
@@ -49,9 +61,22 @@ export const CustomTextInput = ({
         return isFocused ? Images.user_icon_active : Images.user_icon_deactive;
     }
   };
+  const handleFocus = () => {
+    setIsFocused(true);
+
+    if (inputWrapperRef.current && scrollRef?.current?.scrollToPosition) {
+      const handle = findNodeHandle(inputWrapperRef.current);
+      if (handle) {
+        UIManager.measureInWindow(handle, (x, y, width, height) => {
+          scrollRef.current.scrollToPosition(0, y - 100, true); 
+        });
+      }
+    }
+  };
+
 
   return (
-    <View style={{ marginVertical }}>
+    <View ref={inputWrapperRef} style={{ marginVertical }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
         <View style={{ flexDirection: "row", alignItems: 'center' }}>
           {heading && <Text style={[styles.heading, { textStyles }]}>{heading}</Text>}
@@ -60,18 +85,15 @@ export const CustomTextInput = ({
           }
         </View>
         {editIcon &&
-          // <TouchableOpacity onPress={onPressEditIcon}>
           <Image
             source={Images.editBlack}
             style={styles.editIcon}
             resizeMode='contain'
           />
-          // </TouchableOpacity>
         }
       </View>
       <View style={[styles.container,
       {
-        // borderColor: isFocused ? Colors.blue : borderColor,
         borderColor: isInvalidCredentails ? Colors.red2 : isFocused ? Colors.blue : borderColor,
         borderTopWidth: isFocused ? 1 : 1,
         width,
@@ -80,17 +102,16 @@ export const CustomTextInput = ({
       }]}>
         {icon && <Image source={getIcons()} style={styles.icon} />}
         <TextInput
-          // style={styles.input}
           style={[
             styles.input,
             {
               textAlign: I18nManager.isRTL ? 'right' : 'left',
-              writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr', // 👈 This is the key!
+              writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr', 
             }
           ]}
           placeholder={placeholder}
           value={value}
-          secureTextEntry={secureText} // Toggling based on state
+          secureTextEntry={secureText} 
           onChangeText={onChangeText}
           editable={editable}
           keyboardType={
@@ -104,13 +125,13 @@ export const CustomTextInput = ({
                 :
                 'default'
           }
-          onFocus={() => setIsFocused(true)}
+          onFocus={handleFocus}
           onBlur={() => setIsFocused(false)}
           placeholderTextColor={Colors.placeholder_color}
           autoCapitalize={
             type === 'email' || type === 'userName' ? 'none' : 'sentences'
           }
-        {...rest}
+          {...rest}
         />
         {type === 'password' && (
           <TouchableOpacity onPress={() => setSecureText(!secureText)}>
@@ -173,16 +194,15 @@ const styles = StyleSheet.create({
   subBoldText: {
     fontFamily: Fonts.Bold,
     fontSize: ResponsiveFont(14),
-    // lineHeight: ResponsiveFont(20),
     color: Colors.font_blue
   },
   forgotText: {
     alignItems: 'flex-end',
-    // paddingVertical: (wp * 1) / 100,
   },
   editIcon: {
     width: wp * 5 / 100,
-    height: wp * 5 / 100
+    height: wp * 5 / 100,
+    // marginRight: wp * 5 / 100,
   }
 });
 

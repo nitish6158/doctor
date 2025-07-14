@@ -1,4 +1,4 @@
-import {Alert, Platform} from 'react-native';
+import {Alert, Platform,  findNodeHandle, UIManager} from 'react-native';
 import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
 import {request, PERMISSIONS} from 'react-native-permissions';
 import {PermissionsAndroid,Linking} from 'react-native';
@@ -120,4 +120,15 @@ export const handleMediaSelection = async (fromCamera, type) => {
 
   // If nothing is returned
   return null;
+};
+
+export const scrollToInput = (ref) => {
+  setTimeout(() => {
+    const nodeHandle = findNodeHandle(ref.current);
+    if (nodeHandle) {
+      UIManager.measure(nodeHandle, (x, y, width, height, pageX, pageY) => {
+        scrollRef.current?.scrollTo({ y: pageY - 100, animated: true }); 
+      });
+    }
+  }, 100);
 };

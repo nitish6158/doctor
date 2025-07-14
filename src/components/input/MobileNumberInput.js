@@ -24,6 +24,7 @@ export const MobileNumberInput = ({
     dropdown = false,
     dropdownHeading = 'Select',
     inboxPlaceHolder = 'Enter Number',
+    width = '100%'
 }) => {
     const [isFocused, setIsFocused] = useState(false);
     const getMaxLength = () => {
@@ -39,13 +40,9 @@ export const MobileNumberInput = ({
     };
 
     return (
-        <View style={{ marginVertical: '2%' }}>
+        <View style={{ marginVertical: '2%', width }}>
             <View style={{ flexDirection: "row", alignItems: 'center' }}>
-                <Text style={styles.heading}>{heading}</Text>
-                {required &&
-                    <Text style={styles.heading2}>*</Text>
-
-                }
+                <Text style={styles.heading}>{heading}{required && <Text style={styles.heading2}>*</Text>}</Text>
             </View>
             <View style={[styles.container, {
                 borderColor: isFocused ? Colors.blue : Colors.borderColor2,

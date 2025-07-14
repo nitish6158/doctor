@@ -482,8 +482,10 @@ const EditAccountScreen = (props) => {
                       value={firstName}
                       onChangeText={setFirstName}
                       type="text"
-                      width='100%'
+                      scrollRef={scrollRef}
+                      width='95%'
                       editIcon={true}
+                      required={true}
                     />
                     <CustomTextInput
                       heading={t('lastName')}
@@ -491,8 +493,10 @@ const EditAccountScreen = (props) => {
                       value={lastName}
                       onChangeText={setLastName}
                       type="text"
-                      width='100%'
+                      scrollRef={scrollRef}
+                      width='95%'
                       editIcon={true}
+                      required={true}
                     />
                     <CustomTextInput
                       heading={t('Email')}
@@ -500,32 +504,29 @@ const EditAccountScreen = (props) => {
                       value={email}
                       onChangeText={setEmail}
                       type="email"
-                      width='100%'
+                      scrollRef={scrollRef}
+                      width='95%'
                       editable={false}
-
+                      required={true}
                     />
-                    <View style={{ width: '100%', marginVertical: '1%' }}>
-                      <MobileNumberInput
-                        heading={t('mobileNo')}
-                        value={phone}
-                        onChangePhone={setPhone}
-                        selectedCode={selectedCode}
-                        onChangeCode={setSelectedCode}
-                        countries={countryArr}
-                        // editable={false}
-                        codeDisable={false}
-                        dropdown={true}
-                      />
-                    </View>
-                    {/* <DateOfBirth
-                        value={dob}
-                        onDateChange={(newDob) => {
-                          setDob(newDob);
-                        }}
-                      /> */}
+                    <MobileNumberInput
+                      heading={t('mobileNo')}
+                      value={phone}
+                      onChangePhone={setPhone}
+                      selectedCode={selectedCode}
+                      onChangeCode={setSelectedCode}
+                      countries={countryArr}
+                      // editable={false}
+                      codeDisable={false}
+                      dropdown={true}
+                      required={true}
+                      width='95%'
+                    />
                     <DateOfBirthPicker
                       value={dob}
                       onDateSelected={handleDateSelected}
+                      required={true}
+                      width='95%'
                     />
                     <View style={{ marginVertical: '1%' }}>
                       <View style={{
@@ -535,6 +536,7 @@ const EditAccountScreen = (props) => {
                       }}>
                         <Text style={SignupStyles.label}>
                           {t('SelectGender')}
+                          <Text style={SignupStyles.heading2}>*</Text>
                         </Text>
                         <Image
                           source={Images.editBlack}
@@ -564,7 +566,8 @@ const EditAccountScreen = (props) => {
                       selectedValue={country}
                       onValueChange={setCountry}
                       options={countryArr}
-                      width='100%'
+                      scrollRef={scrollRef}
+                      width='95%'
                       type="country"
                       required={true}
                     />
@@ -573,7 +576,9 @@ const EditAccountScreen = (props) => {
                       placeholder={t('EnterAddress')}
                       value={address}
                       onChangeText={setAddress}
-                      width='100%'
+                      scrollRef={scrollRef}
+                      width='95%'
+                      required={true}
                     />
                   </>
                 }
@@ -587,11 +592,13 @@ const EditAccountScreen = (props) => {
                       onValueChange={setProfile}
                       // options={profileArr}
                       options={[...(profileArr || []), t('other')]}
-                      width='100%'
+                      scrollRef={scrollRef}
+                      width='95%'
                       type="profile"
                       containerstyle={{
                         marginTop: wp * 2 / 100
                       }}
+                      required={true}
                     />
                     {(
                       profile === 'Other'
@@ -606,7 +613,8 @@ const EditAccountScreen = (props) => {
                           value={otherProfile}
                           onChangeText={setOtherProfile}
                           type="text"
-                          width="100%"
+                          scrollRef={scrollRef}
+                          width='95%'
                           required={true}
                         />
                       )}
@@ -616,8 +624,10 @@ const EditAccountScreen = (props) => {
                       selectedValue={specialization}
                       onValueChange={setSpecialization}
                       options={specializationArr}
-                      width='100%'
+                      scrollRef={scrollRef}
+                      width='95%'
                       type="specialization"
+                      required={true}
                     />
                     {!(props.userData?.clinicResponseList?.length > 0
                       ||
@@ -629,7 +639,8 @@ const EditAccountScreen = (props) => {
                         value={fees}
                         onChangeText={setFees}
                         type="fees"
-                        width='100%'
+                        scrollRef={scrollRef}
+                        width='95%'
                         editIcon={true}
                         isEditable={false}
                       />
@@ -640,32 +651,33 @@ const EditAccountScreen = (props) => {
                       value={experience}
                       onChangeText={setExperience}
                       type="experience"
-                      width='100%'
+                      scrollRef={scrollRef}
+                      width='95%'
                       editIcon={true}
                       isEditable={false}
                       maxLength={5}
+                      required={true}
                     />
-                    <View style={{ width: '100%', marginVertical: '1%' }}>
-                      <MultiSelectDropdown
-                        heading="Languages"
-                        placeholder="Choose languages"
-                        options={languageArr}
-                        selectedItems={language}
-                        onSelectionChange={(selectedArray) => {
-                          setLanguage(selectedArray);
-                        }}
-                      />
-                    </View>
-                    <View style={{ width: '100%', marginVertical: '1%' }}>
-                      <AddressInput
-                        heading={t('ProfileDescription')}
-                        placeholder={t('EnterDescription')}
-                        value={description}
-                        onChangeText={setDescription}
-                        width='100%'
-                        autocapitalize="sentence"
-                      />
-                    </View>
+                    <MultiSelectDropdown
+                      heading="Languages"
+                      placeholder="Choose languages"
+                      options={languageArr}
+                      selectedItems={language}
+                      onSelectionChange={(selectedArray) => {
+                        setLanguage(selectedArray);
+                      }}
+                      required={true}
+                      width='95%'
+                    />
+                    <AddressInput
+                      heading={t('ProfileDescription')}
+                      placeholder={t('EnterDescription')}
+                      value={description}
+                      onChangeText={setDescription}
+                      width='95%'
+                      autocapitalize="sentence"
+                      required={true}
+                    />
                     <View style={SignupStyles.genderContainer}>
                       {sectorOptions.map((option, index) => (
                         <TouchableOpacity
@@ -684,7 +696,7 @@ const EditAccountScreen = (props) => {
                       heading={t('CV')}
                       title={t('CVPDF')}
                       onPress={() => downloadFile(FILE_BASE_URL + "" + props?.userData?.cv)}
-                      width='100%'
+                      width='95%'
                       textStyle={AccountStyle.textStyle}
                       disabled={downloadLoading}
                       paddingVertical="0%"

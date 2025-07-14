@@ -9,6 +9,7 @@ import {
   ScrollView,
   Alert,
   Platform,
+  Keyboard,
   Linking,
 } from 'react-native';
 import { SignupStyles } from './SignupStyles';
@@ -134,6 +135,7 @@ const SignupScreen = props => {
     props.navigation.navigate(target);
   };
   const handleSubmit = async () => {
+    Keyboard.dismiss()
     if (!uploadedFile) {
       ToastMsg(t('PleaseUploadCV'), 'bottom');
       return false;
@@ -208,6 +210,8 @@ const SignupScreen = props => {
   };
 
   const handleNext = () => {
+    Keyboard.dismiss()
+
     if (!firstName) {
       ToastMsg(t('PleaseFirstName'), 'bottom');
       return false;

@@ -1,55 +1,24 @@
-import React, { useEffect, useState } from 'react';
-import {
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  TouchableWithoutFeedback,
-  View
-} from 'react-native';
-import { WindowWidth as wp, WindowHeight as hp } from '../../../../../assets';
-const KeyboardAwareWrapper = ({ children, scrollRef, paddingHorizontal = wp * 5 / 100 }) => {
-  const [keyboardHeight, setKeyboardHeight] = useState(0);
+import React from 'react';
+import { Keyboard, TouchableWithoutFeedback } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
-  useEffect(() => {
-    const onKeyboardShow = (e) => {
-      setKeyboardHeight(e.endCoordinates.height);
-    };
-
-    const onKeyboardHide = () => {
-      setKeyboardHeight(0);
-    };
-
-    const showSub = Keyboard.addListener('keyboardDidShow', onKeyboardShow);
-    const hideSub = Keyboard.addListener('keyboardDidHide', onKeyboardHide);
-
-    return () => {
-      showSub.remove();
-      hideSub.remove();
-    };
-  }, []);
-
+const KeyboardAwareWrapper = ({ children, scrollRef, style = {} }) => {
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      style={{ flex: 1 }}
-      keyboardVerticalOffset={Platform.OS === 'ios' ? 80 : 0}
-    >
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <ScrollView
-          ref={scrollRef}
-          contentContainerStyle={{
-            paddingBottom: keyboardHeight,
-            flexGrow: 1,
-            paddingHorizontal,
-          }}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}
-        >
-          {children}
-        </ScrollView>
-      </TouchableWithoutFeedback>
-    </KeyboardAvoidingView>
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+      <KeyboardAwareScrollView
+        enableOnAndroid
+        extraScrollHeight={10}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        innerRef={(ref) => {
+          if (scrollRef) scrollRef.current = ref;
+        }}
+        style={[{ flex: 1 }, style]}
+        contentContainerStyle={{ flexGrow: 1, paddingBottom: 20, alignItems: 'center' }}
+      >
+        {children}
+      </KeyboardAwareScrollView>
+    </TouchableWithoutFeedback>
   );
 };
 

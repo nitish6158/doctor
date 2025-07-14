@@ -1,6 +1,6 @@
 //import liraries
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, ImageBackground, Image, KeyboardAvoidingView, ScrollView, Platform, Button, TouchableOpacity } from 'react-native';
+import { View, Text, ImageBackground, Image, KeyboardAvoidingView, ScrollView, Platform, Button, TouchableOpacity, Keyboard } from 'react-native';
 import { LoginStyles } from './LoginStyles';
 import { Images, Colors, ResponsiveFont } from '../../../assets';
 import { CustomTextInput } from '../../../components/input';
@@ -76,6 +76,7 @@ const LoginScreen = (props) => {
     };
 
     const handleLogin = async () => {
+        Keyboard.dismiss()
         if (!email) {
             ToastMsg(t('PleaseEmailId'), 'bottom');
             return false;
