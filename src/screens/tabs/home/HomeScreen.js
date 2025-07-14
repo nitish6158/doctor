@@ -322,9 +322,7 @@ const HomeScreen = props => {
                   </View>
                 </View>
                 <View style={HomeStyles.textHeader}>
-                  <Text style={HomeStyles.textHeaderContent}>
-                    {t('HopeYoureFeelingWellToday')}
-                  </Text>
+                  <Text style={HomeStyles.textHeaderContent}>{t('HiGreeting')}{" "}{capitalize(props?.userData?.firstName)}{' !'}{'\n'}{t('HaveANiceDay')}</Text>
                 </View>
               </View>
               <View style={HomeStyles.details}>

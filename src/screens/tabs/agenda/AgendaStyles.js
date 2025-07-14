@@ -184,8 +184,8 @@ export const AgendaStyles = StyleSheet.create({
         // marginTop: '1.8%'
     },
     calenderStyle: {
-        borderWidth: 1,
-        borderColor: Colors.blue,
+        borderWidth: 2,
+        borderColor: Colors.light_blue2,
         borderRadius: 10,
         width: '95%',
         marginVertical: '3%',

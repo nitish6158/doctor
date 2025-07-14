@@ -517,6 +517,17 @@ export const Languages = {
     AR: 'تم',
     FN: 'Terminé',
   },
+  HiGreeting: {
+    EN: 'Hi',
+    AR: 'مرحبًا',
+    FN: 'Salut',
+  },
+
+  HaveANiceDay: {
+    EN: 'Have a nice day!',
+    AR: 'أتمنى لك يومًا سعيدًا!',
+    FN: 'Bonne journée !',
+  },
 
   SendRequestForIndividualAccount: {
     EN: 'Send a Request for an Individual Account',

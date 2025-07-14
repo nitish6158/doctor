@@ -212,9 +212,9 @@ export const HomeStyles = StyleSheet.create({
         justifyContent: 'space-between',
         alignItems: 'center',
         padding: (wp * 2.5) / 100,
-        borderWidth: wp * 0.1 / 100,
+        borderWidth: wp * 0.5 / 100,
         borderRadius: wp * 6 / 100,
-        borderColor: Colors.blue,
+        borderColor: Colors.light_blue2,
     },
     dashboardBoxTitleContainer: {
         flexDirection: 'row',
