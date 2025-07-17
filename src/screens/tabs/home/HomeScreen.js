@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useCallback} from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   View,
   ScrollView,
@@ -20,13 +20,13 @@ import {
   WindowWidth as wp,
   Images,
 } from '../../../assets';
-import {HomeStyles} from './HomeStyles';
-import {CustomButton} from '../../../components/button';
-import {FloatingBackgroundCard} from '../../../components/card';
-import {connect} from 'react-redux';
-import {useTranslation} from '../../../components/customhooks';
-import {useFocusEffect} from '@react-navigation/native';
-import {BankModal, Loader} from '../../../components/modal';
+import { HomeStyles } from './HomeStyles';
+import { CustomButton } from '../../../components/button';
+import { FloatingBackgroundCard } from '../../../components/card';
+import { connect } from 'react-redux';
+import { useTranslation } from '../../../components/customhooks';
+import { useFocusEffect } from '@react-navigation/native';
+import { BankModal, Loader } from '../../../components/modal';
 import {
   UpdateUserInfo,
   UpdateClinicIdAction,
@@ -34,18 +34,18 @@ import {
   GetCountsAction,
   ClearStatusOfRequestIndividual,
 } from '../../../Redux/actions';
-import {FILE_BASE_URL} from '../../../Redux/config';
+import { FILE_BASE_URL } from '../../../Redux/config';
 
 import ClinicDropdownItem from './components/ClinicDropdownItem';
-import {CompleteProfileView} from './components/CompleteProfileView';
-import {DashboardSection} from './components/DashboardSection';
-import {RequestAccountView} from './components/RequestAccountView';
-import {UnderReviewView} from './components/UnderReviewView';
+import { CompleteProfileView } from './components/CompleteProfileView';
+import { DashboardSection } from './components/DashboardSection';
+import { RequestAccountView } from './components/RequestAccountView';
+import { UnderReviewView } from './components/UnderReviewView';
 import AppWrapper from '../../../components/AppWrapper';
-import {PendingProfile} from './components/PendingProfile';
-import {RejectedProfile} from './components/RejectedProfile';
+import { PendingProfile } from './components/PendingProfile';
+import { RejectedProfile } from './components/RejectedProfile';
 
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const HomeScreen = props => {
   const t = useTranslation();
@@ -64,16 +64,12 @@ const HomeScreen = props => {
     ...(props.userData?.clinicResponseList?.filter(
       item => item?.id !== selectedClinicId,
     ) || []),
-    {id: 0, clinicName: t('Self')},
+    { id: 0, clinicName: t('Self') },
   ]);
   const openMenu = () => {
     setMenuVisible(true);
   };
   const closeMenu = () => setMenuVisible(false);
-  const handleBankDetails = () => {
-    setIsBankModalOpen(false);
-    props.navigation.navigate('BankFormScreen');
-  };
   const handleContractDetails = () => {
     props.navigation.navigate('AccountScreen');
   };
@@ -82,7 +78,6 @@ const HomeScreen = props => {
     await props.SendIndividualRequest(props.userId);
   };
 
-  const [isBankModalOpen, setIsBankModalOpen] = useState(false);
 
   useFocusEffect(
     React.useCallback(() => {
@@ -98,11 +93,8 @@ const HomeScreen = props => {
     }, []),
   );
 
-  const handleCloseBankModal = () => {
-    setIsBankModalOpen(false);
-  };
 
-  const renderClinicName = ({item}) => (
+  const renderClinicName = ({ item }) => (
     <ClinicDropdownItem
       item={item}
       selectedClinicId={selectedClinicId}
@@ -140,14 +132,11 @@ const HomeScreen = props => {
 
   useEffect(() => {
     if (props?.userData?.clinicResponseList?.length > 0) {
-      // setGlobalClinicId(props?.userData?.clinicResponseList?.[0]);
-      // updateUserData();
       getConsultationCounts(props.GlobalSelectedClinicId);
     }
   }, []);
   const clearStatus = async () => {
     await props.ClearStatusOfRequestIndividual();
-    // await updateUserData();
   };
   useEffect(() => {
     if (props.individualRequestStatus == 200) {
@@ -176,7 +165,6 @@ const HomeScreen = props => {
         />
       );
     }
-
     if (props.isVerified === 5 && selectedClinicId === 0) {
       return props.userData?.clinicResponseList?.length > 0 ? (
         <UnderReviewView
@@ -192,7 +180,6 @@ const HomeScreen = props => {
         />
       );
     }
-
     if (
       selectedClinicId === 0 &&
       props.isVerified !== 1 &&
@@ -207,11 +194,9 @@ const HomeScreen = props => {
         />
       );
     }
-
     if (props.isVerified === 3 && selectedClinicId === 0) {
       return <RejectedProfile t={t} userData={props.userData} />;
     }
-
     if (
       props.isVerified === 4 &&
       props.userData?.isContractSend === 1 &&
@@ -219,7 +204,6 @@ const HomeScreen = props => {
     ) {
       return <CompleteProfileView t={t} onPress={handleContractDetails} />;
     }
-
     if (
       props.isVerified === 4 &&
       props.userData?.isContractSend === 0 &&
@@ -235,7 +219,6 @@ const HomeScreen = props => {
         <CompleteProfileView t={t} onPress={handleContractDetails} />
       );
     }
-
     if (
       props.isVerified === 2 &&
       props.userData?.isContractSend === 0 &&
@@ -249,7 +232,6 @@ const HomeScreen = props => {
         />
       );
     }
-
     return (
       <PendingProfile
         t={t}
@@ -258,6 +240,7 @@ const HomeScreen = props => {
       />
     );
   };
+
   const capitalize = str =>
     str?.charAt(0).toUpperCase() + str?.slice(1).toLowerCase();
 
@@ -267,11 +250,11 @@ const HomeScreen = props => {
         source={Images.backgroundImage}
         style={HomeStyles.background}
         resizeMode="cover">
-        <View style={{flex: 1}}>
+        <View style={{ flex: 1 }}>
           <View
             style={HomeStyles.buttonHeader}
             onLayout={event => {
-              const {height} = event.nativeEvent.layout;
+              const { height } = event.nativeEvent.layout;
               setButtonHeaderHeight(height);
             }}>
             <View
@@ -306,7 +289,7 @@ const HomeScreen = props => {
                     </TouchableOpacity>
                   )}
                 </View>
-                <View style={{flexDirection: 'row'}}>
+                <View style={{ flexDirection: 'row' }}>
                   <TouchableOpacity
                     onPress={() => {
                       props.navigation.navigate('ChatCallHistoryScreen');
@@ -331,58 +314,93 @@ const HomeScreen = props => {
               </View>
             </View>
           </View>
-          <Pressable
+          {/* <Pressable
             onPress={() => menuVisible && setMenuVisible(false)}
             style={{flex: 1}} // important for layout
-          >
-            <ScrollView
-              keyboardShouldPersistTaps="handled"
-              contentContainerStyle={{
-                flexGrow: 1,
-                paddingBottom: 40,
-              }}
-              refreshControl={
-                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-              }>
-              <View style={HomeStyles.topView}>
-                <View style={HomeStyles.header}>
-                  <View style={HomeStyles.textHeader}>
-                    <Text style={HomeStyles.textHeaderContent}>
-                      {t('HiGreeting')} {capitalize(props?.userData?.firstName)}
-                      {' !'}
-                      {'\n'}
-                      {t('HaveANiceDay')}
-                    </Text>
+          > */}
+          <ScrollView
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={{
+              flexGrow: 1,
+            }}
+            refreshControl={
+              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }>
+            <View style={HomeStyles.textHeader}>
+              <Text style={HomeStyles.textHeaderContent}>
+                {t('HiGreeting')} {capitalize(props?.userData?.firstName)}
+                {' !'}
+                {'\n'}
+                {t('HaveANiceDay')}
+              </Text>
+            </View>
+            <View style={HomeStyles.details}>
+              <View style={HomeStyles.imageArea}>
+                <View style={HomeStyles.curverHolder}>
+                  <View style={HomeStyles.imageCurve}>
+                    <Image
+                      source={
+                        props?.userData?.image &&
+                          props?.userData?.image != ''
+                          ? { uri: userProfilePicture }
+                          : Images.Thumbnail
+                      }
+                      style={HomeStyles.doctorImageNew}
+                      onLoadStart={() => setImageInProgress(true)}
+                      onLoadEnd={() => setImageInProgress(false)}
+                      resizeMode='contain'
+                    />
+                    {imageInProgress && (
+                      <ActivityIndicator
+                        size="large"
+                        color={Colors.white}
+                        style={[
+                          HomeStyles.doctorImageNew,
+                          {
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                          },
+                        ]}
+                      />
+                    )}
                   </View>
                 </View>
-
               </View>
-
-              <View style={HomeStyles.bottomView}>
-                {!props.userData?.doctorClinicProfileCompleted &&
-                props.GlobalSelectedClinicId !== 0 ? (
-                  <CompleteProfileView t={t} onPress={handleContractDetails} />
-                ) : (
-                  renderBottomContent()
+              <View style={HomeStyles.textContainer}>
+                {props?.userData && (
+                  <Text
+                    style={[HomeStyles.doctorName, { flexWrap: 'wrap' }]}
+                    numberOfLines={2}>
+                    {`${t('DoctorTitle')} ${capitalize(
+                      props?.userData?.firstName,
+                    )} ${capitalize(props?.userData?.lastName)}`}
+                  </Text>
                 )}
+                <View style={HomeStyles.specialityContainer}>
+                  <Text style={HomeStyles.speciality}>
+                    {props?.userData?.specialization}
+                  </Text>
+                </View>
               </View>
+            </View>
+            <View style={[{ flex: 1 }, HomeStyles.startFrmoBottom]}>
 
-              <Loader
-                visible={
-                  props.individualRequestLoading ||
-                  props.updateLoading ||
-                  props.countLoading
-                }
-              />
-              <BankModal
-                isModalOpen={isBankModalOpen}
-                onClose={handleCloseBankModal}
-                buttonOnpress={handleBankDetails}
-              />
-            </ScrollView>
-          </Pressable>
+              {!props.userData?.doctorClinicProfileCompleted &&
+                props.GlobalSelectedClinicId !== 0 ? (
+                <CompleteProfileView t={t} onPress={handleContractDetails} />
+              ) : (
+                renderBottomContent()
+              )}
+            </View>
+          </ScrollView>
+          {/* </Pressable> */}
           {props.userData?.clinicResponseList?.length > 0 && menuVisible && (
-            <View style={[HomeStyles.cardView, {top: buttonHeaderHeight}]}>
+            <View style={[HomeStyles.cardView, { top: buttonHeaderHeight }]}>
               <FlatList
                 // data={[
                 //   { id: 0, clinicName: t('Self') },
@@ -391,7 +409,7 @@ const HomeScreen = props => {
                 //   ) || []),
                 // ]}
                 data={[
-                  {id: 0, clinicName: t('Self')},
+                  { id: 0, clinicName: t('Self') },
                   ...(props.userData?.clinicResponseList?.filter(
                     item => item?.id !== selectedClinicId,
                   ) || []),
@@ -404,6 +422,14 @@ const HomeScreen = props => {
               />
             </View>
           )}
+          <Loader
+            visible={
+              props.individualRequestLoading ||
+              props.updateLoading ||
+              props.countLoading
+            }
+          />
+
         </View>
       </ImageBackground>
     </AppWrapper>

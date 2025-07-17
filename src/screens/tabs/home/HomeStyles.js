@@ -1,37 +1,27 @@
-import {StyleSheet} from 'react-native';
+import { StyleSheet } from 'react-native';
 import {
   Colors,
   Fonts,
   ResponsiveFont,
   WindowWidth as wp,
+  WindowHeight as hp,
 } from '../../../assets';
 export const HomeStyles = StyleSheet.create({
   background: {
     flex: 1,
-    // width: '100%',
-    // height: '100%',
-  },
-  topView: {
-    backgroundColor:'red'
   },
   bottomView: {
   },
   cardView: {
     position: 'absolute',
-    // maxHeight: "50%",
     width: (wp * 55) / 100,
     backgroundColor: Colors.lightblue4,
     marginLeft: '3%',
     borderRadius: 10,
   },
-  header: {
-    // flex: 3.5,
-  },
   textHeader: {
-    // flex: 1,
     paddingHorizontal: '3%',
     justifyContent: 'flex-end',
-    backgroundColor:'blue'
   },
   textHeaderContent: {
     fontFamily: Fonts.SemiBold,
@@ -55,10 +45,10 @@ export const HomeStyles = StyleSheet.create({
     width: (wp * 55) / 100,
   },
   details: {
-    // flex: 6.5,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    backgroundColor:'yellow'
+    height: hp * 30 / 100,
+    width: wp * 100 / 100,
   },
   doctorImage: {
     width: (wp * 60) / 100,
@@ -66,8 +56,8 @@ export const HomeStyles = StyleSheet.create({
     resizeMode: 'contain',
   },
   doctorImageNew: {
-    width: '100%',
-    height: '100%',
+    width: wp * 45 / 100,
+    height: hp * 22.5 / 100,
     borderRadius: 30,
   },
   iconStyle: {
@@ -168,7 +158,6 @@ export const HomeStyles = StyleSheet.create({
   chatButtonContainer: {
     backgroundColor: Colors.light_blue,
     width: (wp * 12) / 100,
-    height: (wp * 12) / 100,
     justifyContent: 'center',
     alignItems: 'center',
     padding: (wp * 2.5) / 100,
@@ -178,7 +167,6 @@ export const HomeStyles = StyleSheet.create({
   notificationButtonContainer: {
     backgroundColor: Colors.white,
     width: (wp * 12) / 100,
-    height: (wp * 12) / 100,
     justifyContent: 'center',
     alignItems: 'center',
     padding: (wp * 2.5) / 100,
@@ -187,8 +175,14 @@ export const HomeStyles = StyleSheet.create({
   customStyles: {
     padding: '4%',
     width: '100%',
-    // height:'100%',
-    // flex: 1,
+  },
+  customStylesforFloting: {
+    padding: '4%',
+    width: '100%',
+    alignItems: 'center',
+    borderTopRightRadius: 30,
+    borderTopLeftRadius: 30,
+    backgroundColor: Colors.white,
   },
   dashboardtextContainer: {
     width: '100%',
@@ -200,7 +194,6 @@ export const HomeStyles = StyleSheet.create({
     color: Colors.black,
   },
   dashboardItemContainer: {
-    // flex: 1,
     width: '100%',
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -234,9 +227,7 @@ export const HomeStyles = StyleSheet.create({
   },
   totalArea: {
     justifyContent: 'center',
-    // alignItems: 'center',
     width: '50%',
-    // padding:'6%',
     borderColor: Colors.blue,
   },
   column: {
@@ -284,7 +275,6 @@ export const HomeStyles = StyleSheet.create({
   },
   card: {
     width: '100%',
-    // flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -358,7 +348,6 @@ export const HomeStyles = StyleSheet.create({
     borderRadius: 10,
     padding: (wp * 2) / 100,
     marginVertical: (wp * 2) / 100,
-    // width: wp * 90 / 100,
   },
   resiontextContainer3: {
     backgroundColor: Colors.shadowBlue,
@@ -370,14 +359,12 @@ export const HomeStyles = StyleSheet.create({
     fontSize: ResponsiveFont(17),
     color: Colors.black,
     width: (wp * 85) / 100,
-    // alignSelf:'center'
   },
   resiontext: {
     fontFamily: Fonts.SemiBold,
     fontSize: ResponsiveFont(16),
     color: Colors.black,
     width: (wp * 85) / 100,
-    // marginHorizontal: '5%',
   },
   text2: {
     fontFamily: Fonts.SemiBold,
@@ -394,25 +381,29 @@ export const HomeStyles = StyleSheet.create({
     resizeMode: 'contain',
   },
   imageCurve: {
-    width: '90%',
-    height: '90%',
-    // padding: 2,
+    // width: '90%',
+    // height: '90%',
     borderRadius: 40,
     alignItems: 'center',
     justifyContent: 'center',
+    paddingVertical: '5%'
   },
   curverHolder: {
-    width: '90%',
-    height: '60%',
+    // width: '90%',
+    // height: '60%',
     borderRadius: 35,
     borderWidth: 2,
     borderColor: Colors.white,
     alignItems: 'center',
     justifyContent: 'center',
+
   },
   imageArea: {
-    width: '50%',
+    width: wp * 50 / 100,
     alignItems: 'flex-end',
     justifyContent: 'center',
+  },
+  startFrmoBottom:{
+    justifyContent:'flex-end'
   },
 });

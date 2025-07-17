@@ -3,10 +3,9 @@ import {View, Text, Image} from 'react-native';
 import {Colors, Images} from '../../../../assets';
 import {HomeStyles} from '../HomeStyles';
 import {CustomButton} from '../../../../components/button';
-import {FloatingBackgroundCard} from '../../../../components/card';
 
 export const CompleteProfileView = ({t, onPress}) => (
-  <FloatingBackgroundCard customStyles={HomeStyles.customStyles}>
+  <View style={HomeStyles.customStylesforFloting}>
     <View style={HomeStyles.card}>
       <Image source={Images.handshake} style={HomeStyles.cardImage} />
       <Text style={HomeStyles.text}>{t('PleaseCompleteYourProfile')}</Text>
@@ -19,5 +18,5 @@ export const CompleteProfileView = ({t, onPress}) => (
         onPress={onPress}
       />
     </View>
-  </FloatingBackgroundCard>
+  </View>
 );

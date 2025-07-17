@@ -4,10 +4,9 @@ import {View, Text, Image} from 'react-native';
 import {CustomButton} from '../../../../components/button';
 import {Images} from '../../../../assets';
 import {HomeStyles} from '../HomeStyles';
-import {FloatingBackgroundCard} from '../../../../components/card';
 
 export const DashboardSection = ({countObject, navigation, t}) => (
-  <FloatingBackgroundCard customStyles={HomeStyles.customStyles}>
+  <View style={HomeStyles.customStylesforFloting}>
     <View style={HomeStyles.dashboardtextContainer}>
       <Text style={HomeStyles.dashboardtext}>{t('Dashboard')}</Text>
     </View>
@@ -59,5 +58,5 @@ export const DashboardSection = ({countObject, navigation, t}) => (
         </View>
       ))}
     </View>
-  </FloatingBackgroundCard>
+    </View>
 );
