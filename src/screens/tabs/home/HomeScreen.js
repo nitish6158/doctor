@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, {useEffect, useState, useCallback} from 'react';
 import {
   View,
   ScrollView,
@@ -20,13 +20,13 @@ import {
   WindowWidth as wp,
   Images,
 } from '../../../assets';
-import { HomeStyles } from './HomeStyles';
-import { CustomButton } from '../../../components/button';
-import { FloatingBackgroundCard } from '../../../components/card';
-import { connect } from 'react-redux';
-import { useTranslation } from '../../../components/customhooks';
-import { useFocusEffect } from '@react-navigation/native';
-import { BankModal, Loader } from '../../../components/modal';
+import {HomeStyles} from './HomeStyles';
+import {CustomButton} from '../../../components/button';
+import {FloatingBackgroundCard} from '../../../components/card';
+import {connect} from 'react-redux';
+import {useTranslation} from '../../../components/customhooks';
+import {useFocusEffect} from '@react-navigation/native';
+import {BankModal, Loader} from '../../../components/modal';
 import {
   UpdateUserInfo,
   UpdateClinicIdAction,
@@ -34,18 +34,18 @@ import {
   GetCountsAction,
   ClearStatusOfRequestIndividual,
 } from '../../../Redux/actions';
-import { FILE_BASE_URL } from '../../../Redux/config';
+import {FILE_BASE_URL} from '../../../Redux/config';
 
 import ClinicDropdownItem from './components/ClinicDropdownItem';
-import { CompleteProfileView } from './components/CompleteProfileView';
-import { DashboardSection } from './components/DashboardSection';
-import { RequestAccountView } from './components/RequestAccountView';
-import { UnderReviewView } from './components/UnderReviewView';
+import {CompleteProfileView} from './components/CompleteProfileView';
+import {DashboardSection} from './components/DashboardSection';
+import {RequestAccountView} from './components/RequestAccountView';
+import {UnderReviewView} from './components/UnderReviewView';
 import AppWrapper from '../../../components/AppWrapper';
-import { PendingProfile } from './components/PendingProfile';
-import { RejectedProfile } from './components/RejectedProfile';
+import {PendingProfile} from './components/PendingProfile';
+import {RejectedProfile} from './components/RejectedProfile';
 
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 const HomeScreen = props => {
   const t = useTranslation();
@@ -64,7 +64,7 @@ const HomeScreen = props => {
     ...(props.userData?.clinicResponseList?.filter(
       item => item?.id !== selectedClinicId,
     ) || []),
-    { id: 0, clinicName: t('Self') },
+    {id: 0, clinicName: t('Self')},
   ]);
   const openMenu = () => {
     setMenuVisible(true);
@@ -98,12 +98,11 @@ const HomeScreen = props => {
     }, []),
   );
 
-
   const handleCloseBankModal = () => {
     setIsBankModalOpen(false);
   };
 
-  const renderClinicName = ({ item }) => (
+  const renderClinicName = ({item}) => (
     <ClinicDropdownItem
       item={item}
       selectedClinicId={selectedClinicId}
@@ -118,13 +117,14 @@ const HomeScreen = props => {
       doctorStaffId: props?.userData?.doctorStaff
         ? props?.userData?.doctorStaffResponse?.id
         : 0,
-      appLanguage: props.appLanguage?.toLowerCase()
-
+      appLanguage: props.appLanguage?.toLowerCase(),
     };
     await props.UpdateUserInfo(req);
   }, [props.userId, props.UpdateUserInfo, props.individualRequestStatus]);
 
-  const getConsultationCounts = async (clinicId = props.GlobalSelectedClinicId) => {
+  const getConsultationCounts = async (
+    clinicId = props.GlobalSelectedClinicId,
+  ) => {
     await props.GetCountsAction({
       clinicId: clinicId,
       userId: props.userId,
@@ -137,7 +137,6 @@ const HomeScreen = props => {
     await getConsultationCounts(props.GlobalSelectedClinicId);
     setRefreshing(false);
   };
-
 
   useEffect(() => {
     if (props?.userData?.clinicResponseList?.length > 0) {
@@ -165,22 +164,41 @@ const HomeScreen = props => {
 
   const renderBottomContent = () => {
     if (
-      (props.userData?.clinicResponseList?.length > 0 && selectedClinicId !== 0) ||
+      (props.userData?.clinicResponseList?.length > 0 &&
+        selectedClinicId !== 0) ||
       (selectedClinicId === 0 && props.isVerified === 1)
     ) {
-      return <DashboardSection countObject={props.countObject} navigation={props.navigation} t={t} />;
-    }
-
-    if (props.isVerified === 5 && selectedClinicId === 0) {
       return (
-        props.userData?.clinicResponseList?.length > 0 ?
-          <UnderReviewView t={t} image={Images.documents} msg={'IndividualProfileUnderReview'} />
-          :
-          <UnderReviewView t={t} image={Images.documents} msg={'ProfileUnderReview'} />
+        <DashboardSection
+          countObject={props.countObject}
+          navigation={props.navigation}
+          t={t}
+        />
       );
     }
 
-    if (selectedClinicId === 0 && props.isVerified !== 1 && !props.individual && !props.userData?.clinic) {
+    if (props.isVerified === 5 && selectedClinicId === 0) {
+      return props.userData?.clinicResponseList?.length > 0 ? (
+        <UnderReviewView
+          t={t}
+          image={Images.documents}
+          msg={'IndividualProfileUnderReview'}
+        />
+      ) : (
+        <UnderReviewView
+          t={t}
+          image={Images.documents}
+          msg={'ProfileUnderReview'}
+        />
+      );
+    }
+
+    if (
+      selectedClinicId === 0 &&
+      props.isVerified !== 1 &&
+      !props.individual &&
+      !props.userData?.clinic
+    ) {
       return (
         <RequestAccountView
           t={t}
@@ -191,46 +209,57 @@ const HomeScreen = props => {
     }
 
     if (props.isVerified === 3 && selectedClinicId === 0) {
-      return (
-        <RejectedProfile
-          t={t}
-          userData={props.userData}
-        />
-      );
+      return <RejectedProfile t={t} userData={props.userData} />;
     }
 
+    if (
+      props.isVerified === 4 &&
+      props.userData?.isContractSend === 1 &&
+      selectedClinicId === 0
+    ) {
+      return <CompleteProfileView t={t} onPress={handleContractDetails} />;
+    }
 
-
-    if (props.isVerified === 4 && props.userData?.isContractSend === 1 && selectedClinicId === 0) {
-      return (
+    if (
+      props.isVerified === 4 &&
+      props.userData?.isContractSend === 0 &&
+      selectedClinicId === 0
+    ) {
+      return props?.userData?.isContractSend === 0 ? (
+        <PendingProfile
+          t={t}
+          image={Images.documents}
+          massage={'WaitForContractUpload'}
+        />
+      ) : (
         <CompleteProfileView t={t} onPress={handleContractDetails} />
       );
     }
 
-    if (props.isVerified === 4 && props.userData?.isContractSend === 0 && selectedClinicId === 0) {
+    if (
+      props.isVerified === 2 &&
+      props.userData?.isContractSend === 0 &&
+      selectedClinicId === 0
+    ) {
       return (
-        props?.userData?.isContractSend === 0 ?
-          <PendingProfile t={t} image={Images.documents} massage={'WaitForContractUpload'} />
-          :
-          <CompleteProfileView t={t} onPress={handleContractDetails} />
+        <PendingProfile
+          t={t}
+          image={Images.documents}
+          massage={'YourAccountHasYetToBeVerified'}
+        />
       );
     }
 
-    if (props.isVerified === 2 && props.userData?.isContractSend === 0 && selectedClinicId === 0) {
-      return (
-        <PendingProfile t={t} image={Images.documents} massage={'YourAccountHasYetToBeVerified'} />
-      );
-    }
-
-    return <PendingProfile
-      t={t}
-      image={Images.documents}
-      massage={'YourAccountHasYetToBeVerified'}
-    />;
-
+    return (
+      <PendingProfile
+        t={t}
+        image={Images.documents}
+        massage={'YourAccountHasYetToBeVerified'}
+      />
+    );
   };
-  const capitalize = str => str?.charAt(0).toUpperCase() + str?.slice(1).toLowerCase();
-
+  const capitalize = str =>
+    str?.charAt(0).toUpperCase() + str?.slice(1).toLowerCase();
 
   return (
     <AppWrapper>
@@ -238,175 +267,122 @@ const HomeScreen = props => {
         source={Images.backgroundImage}
         style={HomeStyles.background}
         resizeMode="cover">
-        <Pressable
-          onPress={() => {
-            if (menuVisible) setMenuVisible(false);
-            // Keyboard.dismiss();
-          }}
-          style={{ flex: 1, height: '100%', width: '100%' }}>
+        <View style={{flex: 1}}>
           <View
-            style={HomeStyles.topView}
+            style={HomeStyles.buttonHeader}
+            onLayout={event => {
+              const {height} = event.nativeEvent.layout;
+              setButtonHeaderHeight(height);
+            }}>
+            <View
+              style={[
+                HomeStyles.buttonContainer,
+                {
+                  justifyContent:
+                    props.userData?.clinicResponseList?.length > 0
+                      ? 'space-between'
+                      : 'flex-end',
+                },
+              ]}>
+              <View style={HomeStyles.buttonSubContainer}>
+                <View style={HomeStyles.dropdownWrapper}>
+                  {props.userData?.clinicResponseList?.length > 0 && (
+                    <TouchableOpacity
+                      onPress={() => openMenu()}
+                      style={HomeStyles.dropdownContainer}>
+                      <View style={HomeStyles.dropdownIMGText}>
+                        <Image
+                          source={Images.icon_hospital}
+                          style={HomeStyles.iconStyle2}
+                        />
+                        <Text style={HomeStyles.speciality5}>
+                          {selectedClinicName}
+                        </Text>
+                      </View>
+                      <Image
+                        source={Images.icon_dropdown3}
+                        style={HomeStyles.iconStyle2}
+                      />
+                    </TouchableOpacity>
+                  )}
+                </View>
+                <View style={{flexDirection: 'row'}}>
+                  <TouchableOpacity
+                    onPress={() => {
+                      props.navigation.navigate('ChatCallHistoryScreen');
+                    }}
+                    style={HomeStyles.chatButtonContainer}>
+                    <Image
+                      source={Images.icon_chat}
+                      style={HomeStyles.iconStyle}
+                    />
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={HomeStyles.notificationButtonContainer}
+                    onPress={() =>
+                      props.navigation.navigate('NotificationScreen')
+                    }>
+                    <Image
+                      source={Images.icon_notification}
+                      style={HomeStyles.iconStyle}
+                    />
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </View>
+          </View>
+          <Pressable
+            onPress={() => menuVisible && setMenuVisible(false)}
+            style={{flex: 1}} // important for layout
           >
             <ScrollView
-              contentContainerStyle={{ flexGrow: 1, height: '100%', width: '100%', }}
+              keyboardShouldPersistTaps="handled"
+              contentContainerStyle={{
+                flexGrow: 1,
+                paddingBottom: 40,
+              }}
               refreshControl={
                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-              }
-              keyboardShouldPersistTaps="handled"
-              nestedScrollEnabled={true}
-              bounces={false}
-            >
-              <View style={HomeStyles.header}>
-                <View
-                  style={HomeStyles.buttonHeader}
-                  onLayout={event => {
-                    const { height } = event.nativeEvent.layout;
-                    setButtonHeaderHeight(height);
-                  }}
-                >
-                  <View
-                    style={[
-                      HomeStyles.buttonContainer,
-                      {
-                        justifyContent:
-                          props.userData?.clinicResponseList?.length > 0
-                            ? 'space-between'
-                            : 'flex-end',
-                      },
-                    ]}>
-                    <View style={HomeStyles.buttonSubContainer}>
-                      <View style={HomeStyles.dropdownWrapper}>
-                        {props.userData?.clinicResponseList?.length > 0 && (
-                          <TouchableOpacity
-                            onPress={() => openMenu()}
-                            style={HomeStyles.dropdownContainer}>
-                            <View style={HomeStyles.dropdownIMGText}>
-                              <Image
-                                source={Images.icon_hospital}
-                                style={HomeStyles.iconStyle2}
-                              />
-                              <Text style={HomeStyles.speciality5}>
-                                {selectedClinicName}
-                              </Text>
-                            </View>
-                            <Image
-                              source={Images.icon_dropdown3}
-                              style={HomeStyles.iconStyle2}
-                            />
-                          </TouchableOpacity>
-                        )}
-                      </View>
-                      <View style={{ flexDirection: 'row' }}>
-                        <TouchableOpacity
-                          onPress={() => {
-                            props.navigation.navigate('ChatCallHistoryScreen');
-                          }}
-                          style={HomeStyles.chatButtonContainer}>
-                          <Image
-                            source={Images.icon_chat}
-                            style={HomeStyles.iconStyle}
-                          />
-                        </TouchableOpacity>
-                        <TouchableOpacity
-                          style={HomeStyles.notificationButtonContainer}
-                          onPress={() =>
-                            props.navigation.navigate('NotificationScreen')
-                          }>
-                          <Image
-                            source={Images.icon_notification}
-                            style={HomeStyles.iconStyle}
-                          />
-                        </TouchableOpacity>
-                      </View>
-                    </View>
-                  </View>
-                </View>
-                <View style={HomeStyles.textHeader}>
-                  <Text style={HomeStyles.textHeaderContent}>{t('HiGreeting')}{" "}{capitalize(props?.userData?.firstName)}{' !'}{'\n'}{t('HaveANiceDay')}</Text>
-                </View>
-              </View>
-              <View style={HomeStyles.details}>
-                <View style={HomeStyles.imageArea}>
-                  <View style={HomeStyles.curverHolder}>
-                    <View style={HomeStyles.imageCurve}>
-                      <Image
-                        source={
-                          props?.userData?.image && props?.userData?.image != ''
-                            ?
-                            { uri: userProfilePicture }
-                            :
-                            Images.Thumbnail
-                        }
-                        style={HomeStyles.doctorImageNew}
-                        onLoadStart={() => setImageInProgress(true)}
-                        onLoadEnd={() => setImageInProgress(false)}
-                      />
-                      {imageInProgress && <ActivityIndicator
-                        size="large"
-                        color={Colors.white}
-                        style={[
-                          HomeStyles.doctorImageNew,
-                          {
-                            position: 'absolute',
-                            top: 0,
-                            left: 0,
-                            right: 0,
-                            bottom: 0,
-                            justifyContent: 'center',
-                            alignItems: 'center',
-                          },
-                        ]}
-                      />}
-                    </View>
-                  </View>
-
-                </View>
-                <View style={HomeStyles.textContainer}>
-                  {props?.userData &&
-                    <Text
-                      style={[HomeStyles.doctorName, { flexWrap: 'wrap' }]}
-                      numberOfLines={2}
-                    >
-                      {`${t('DoctorTitle')} ${capitalize(props?.userData?.firstName)} ${capitalize(props?.userData?.lastName)}`}
-                    </Text>
-
-                  }
-                  <View style={HomeStyles.specialityContainer}>
-                    <Text style={HomeStyles.speciality}>
-                      {props?.userData?.specialization}
+              }>
+              <View style={HomeStyles.topView}>
+                <View style={HomeStyles.header}>
+                  <View style={HomeStyles.textHeader}>
+                    <Text style={HomeStyles.textHeaderContent}>
+                      {t('HiGreeting')} {capitalize(props?.userData?.firstName)}
+                      {' !'}
+                      {'\n'}
+                      {t('HaveANiceDay')}
                     </Text>
                   </View>
                 </View>
-              </View>
-            </ScrollView>
-          </View>
 
-          <View style={HomeStyles.bottomView}>
-            <FloatingBackgroundCard customStyles={HomeStyles.customStyles}>
-              {
-                !props.userData?.doctorClinicProfileCompleted && props.GlobalSelectedClinicId !== 0
-                  ?
+              </View>
+
+              <View style={HomeStyles.bottomView}>
+                {!props.userData?.doctorClinicProfileCompleted &&
+                props.GlobalSelectedClinicId !== 0 ? (
                   <CompleteProfileView t={t} onPress={handleContractDetails} />
-                  :
+                ) : (
                   renderBottomContent()
-              }
-            </FloatingBackgroundCard>
-            <Loader
-              visible={
-                props.individualRequestLoading ||
-                props.updateLoading ||
-                props.countLoading
-              }
-            />
-            <BankModal
-              isModalOpen={isBankModalOpen}
-              onClose={handleCloseBankModal}
-              buttonOnpress={handleBankDetails}
-            />
-          </View>
+                )}
+              </View>
 
+              <Loader
+                visible={
+                  props.individualRequestLoading ||
+                  props.updateLoading ||
+                  props.countLoading
+                }
+              />
+              <BankModal
+                isModalOpen={isBankModalOpen}
+                onClose={handleCloseBankModal}
+                buttonOnpress={handleBankDetails}
+              />
+            </ScrollView>
+          </Pressable>
           {props.userData?.clinicResponseList?.length > 0 && menuVisible && (
-            <View style={[HomeStyles.cardView, { top: buttonHeaderHeight }]}>
+            <View style={[HomeStyles.cardView, {top: buttonHeaderHeight}]}>
               <FlatList
                 // data={[
                 //   { id: 0, clinicName: t('Self') },
@@ -415,7 +391,7 @@ const HomeScreen = props => {
                 //   ) || []),
                 // ]}
                 data={[
-                  { id: 0, clinicName: t('Self') },
+                  {id: 0, clinicName: t('Self')},
                   ...(props.userData?.clinicResponseList?.filter(
                     item => item?.id !== selectedClinicId,
                   ) || []),
@@ -428,7 +404,7 @@ const HomeScreen = props => {
               />
             </View>
           )}
-        </Pressable>
+        </View>
       </ImageBackground>
     </AppWrapper>
   );
@@ -464,530 +440,525 @@ const mapDispatchToProps = {
 };
 export default connect(mapStateToProps, mapDispatchToProps)(HomeScreen);
 
-
-
-
-const json = 
-
-[
+const json = [
   {
-    "id": 1,
-    "clinicName": "Clinic 1",
-    "email": "clinic1@mailinator.com",
-    "mobileNo": 646474789,
-    "profile": "",
-    "document": "/doctorandpatient/doc1.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 1, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract1.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract1.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:01:02",
-    "updatedDate": "2025-07-01 01:01:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 1,
-    "location": "",
-    "doctorFees": 1250,
-    "code": "+33",
-    "loginClinicType": true
+    id: 1,
+    clinicName: 'Clinic 1',
+    email: 'clinic1@mailinator.com',
+    mobileNo: 646474789,
+    profile: '',
+    document: '/doctorandpatient/doc1.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 1, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract1.pdf',
+    contractAdmin: '/doctorandpatient/admincontract1.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:01:02',
+    updatedDate: '2025-07-01 01:01:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 1,
+    location: '',
+    doctorFees: 1250,
+    code: '+33',
+    loginClinicType: true,
   },
   {
-    "id": 2,
-    "clinicName": "Clinic 2",
-    "email": "clinic2@mailinator.com",
-    "mobileNo": 646474790,
-    "profile": "",
-    "document": "/doctorandpatient/doc2.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 2, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract2.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract2.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:02:02",
-    "updatedDate": "2025-07-01 01:02:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 2,
-    "location": "",
-    "doctorFees": 1300,
-    "code": "+33",
-    "loginClinicType": true
+    id: 2,
+    clinicName: 'Clinic 2',
+    email: 'clinic2@mailinator.com',
+    mobileNo: 646474790,
+    profile: '',
+    document: '/doctorandpatient/doc2.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 2, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract2.pdf',
+    contractAdmin: '/doctorandpatient/admincontract2.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:02:02',
+    updatedDate: '2025-07-01 01:02:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 2,
+    location: '',
+    doctorFees: 1300,
+    code: '+33',
+    loginClinicType: true,
   },
   {
-    "id": 3,
-    "clinicName": "Clinic 3",
-    "email": "clinic3@mailinator.com",
-    "mobileNo": 646474791,
-    "profile": "",
-    "document": "/doctorandpatient/doc3.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 3, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract3.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract3.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:03:02",
-    "updatedDate": "2025-07-01 01:03:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 3,
-    "location": "",
-    "doctorFees": 1350,
-    "code": "+33",
-    "loginClinicType": true
+    id: 3,
+    clinicName: 'Clinic 3',
+    email: 'clinic3@mailinator.com',
+    mobileNo: 646474791,
+    profile: '',
+    document: '/doctorandpatient/doc3.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 3, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract3.pdf',
+    contractAdmin: '/doctorandpatient/admincontract3.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:03:02',
+    updatedDate: '2025-07-01 01:03:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 3,
+    location: '',
+    doctorFees: 1350,
+    code: '+33',
+    loginClinicType: true,
   },
   {
-    "id": 4,
-    "clinicName": "Clinic 4",
-    "email": "clinic4@mailinator.com",
-    "mobileNo": 646474792,
-    "profile": "",
-    "document": "/doctorandpatient/doc4.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 4, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract4.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract4.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:04:02",
-    "updatedDate": "2025-07-01 01:04:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 4,
-    "location": "",
-    "doctorFees": 1400,
-    "code": "+33",
-    "loginClinicType": true
+    id: 4,
+    clinicName: 'Clinic 4',
+    email: 'clinic4@mailinator.com',
+    mobileNo: 646474792,
+    profile: '',
+    document: '/doctorandpatient/doc4.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 4, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract4.pdf',
+    contractAdmin: '/doctorandpatient/admincontract4.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:04:02',
+    updatedDate: '2025-07-01 01:04:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 4,
+    location: '',
+    doctorFees: 1400,
+    code: '+33',
+    loginClinicType: true,
   },
   {
-    "id": 5,
-    "clinicName": "Clinic 5",
-    "email": "clinic5@mailinator.com",
-    "mobileNo": 646474793,
-    "profile": "",
-    "document": "/doctorandpatient/doc5.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 5, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract5.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract5.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:05:02",
-    "updatedDate": "2025-07-01 01:05:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 0,
-    "location": "",
-    "doctorFees": 1200,
-    "code": "+33",
-    "loginClinicType": true
+    id: 5,
+    clinicName: 'Clinic 5',
+    email: 'clinic5@mailinator.com',
+    mobileNo: 646474793,
+    profile: '',
+    document: '/doctorandpatient/doc5.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 5, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract5.pdf',
+    contractAdmin: '/doctorandpatient/admincontract5.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:05:02',
+    updatedDate: '2025-07-01 01:05:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 0,
+    location: '',
+    doctorFees: 1200,
+    code: '+33',
+    loginClinicType: true,
   },
   {
-    "id": 6,
-    "clinicName": "Clinic 6",
-    "email": "clinic6@mailinator.com",
-    "mobileNo": 646474794,
-    "profile": "",
-    "document": "/doctorandpatient/doc6.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 6, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract6.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract6.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:06:02",
-    "updatedDate": "2025-07-01 01:06:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 1,
-    "location": "",
-    "doctorFees": 1250,
-    "code": "+33",
-    "loginClinicType": true
+    id: 6,
+    clinicName: 'Clinic 6',
+    email: 'clinic6@mailinator.com',
+    mobileNo: 646474794,
+    profile: '',
+    document: '/doctorandpatient/doc6.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 6, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract6.pdf',
+    contractAdmin: '/doctorandpatient/admincontract6.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:06:02',
+    updatedDate: '2025-07-01 01:06:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 1,
+    location: '',
+    doctorFees: 1250,
+    code: '+33',
+    loginClinicType: true,
   },
   {
-    "id": 7,
-    "clinicName": "Clinic 7",
-    "email": "clinic7@mailinator.com",
-    "mobileNo": 646474795,
-    "profile": "",
-    "document": "/doctorandpatient/doc7.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 7, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract7.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract7.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:07:02",
-    "updatedDate": "2025-07-01 01:07:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 2,
-    "location": "",
-    "doctorFees": 1300,
-    "code": "+33",
-    "loginClinicType": true
+    id: 7,
+    clinicName: 'Clinic 7',
+    email: 'clinic7@mailinator.com',
+    mobileNo: 646474795,
+    profile: '',
+    document: '/doctorandpatient/doc7.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 7, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract7.pdf',
+    contractAdmin: '/doctorandpatient/admincontract7.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:07:02',
+    updatedDate: '2025-07-01 01:07:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 2,
+    location: '',
+    doctorFees: 1300,
+    code: '+33',
+    loginClinicType: true,
   },
   {
-    "id": 8,
-    "clinicName": "Clinic 8",
-    "email": "clinic8@mailinator.com",
-    "mobileNo": 646474796,
-    "profile": "",
-    "document": "/doctorandpatient/doc8.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 8, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract8.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract8.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:08:02",
-    "updatedDate": "2025-07-01 01:08:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 3,
-    "location": "",
-    "doctorFees": 1350,
-    "code": "+33",
-    "loginClinicType": true
+    id: 8,
+    clinicName: 'Clinic 8',
+    email: 'clinic8@mailinator.com',
+    mobileNo: 646474796,
+    profile: '',
+    document: '/doctorandpatient/doc8.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 8, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract8.pdf',
+    contractAdmin: '/doctorandpatient/admincontract8.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:08:02',
+    updatedDate: '2025-07-01 01:08:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 3,
+    location: '',
+    doctorFees: 1350,
+    code: '+33',
+    loginClinicType: true,
   },
   {
-    "id": 9,
-    "clinicName": "Clinic 9",
-    "email": "clinic9@mailinator.com",
-    "mobileNo": 646474797,
-    "profile": "",
-    "document": "/doctorandpatient/doc9.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 9, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract9.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract9.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:09:02",
-    "updatedDate": "2025-07-01 01:09:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 4,
-    "location": "",
-    "doctorFees": 1400,
-    "code": "+33",
-    "loginClinicType": true
+    id: 9,
+    clinicName: 'Clinic 9',
+    email: 'clinic9@mailinator.com',
+    mobileNo: 646474797,
+    profile: '',
+    document: '/doctorandpatient/doc9.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 9, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract9.pdf',
+    contractAdmin: '/doctorandpatient/admincontract9.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:09:02',
+    updatedDate: '2025-07-01 01:09:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 4,
+    location: '',
+    doctorFees: 1400,
+    code: '+33',
+    loginClinicType: true,
   },
   {
-    "id": 10,
-    "clinicName": "Clinic 10",
-    "email": "clinic10@mailinator.com",
-    "mobileNo": 646474798,
-    "profile": "",
-    "document": "/doctorandpatient/doc10.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 10, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract10.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract10.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:10:02",
-    "updatedDate": "2025-07-01 01:10:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 0,
-    "location": "",
-    "doctorFees": 1200,
-    "code": "+33",
-    "loginClinicType": true
+    id: 10,
+    clinicName: 'Clinic 10',
+    email: 'clinic10@mailinator.com',
+    mobileNo: 646474798,
+    profile: '',
+    document: '/doctorandpatient/doc10.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 10, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract10.pdf',
+    contractAdmin: '/doctorandpatient/admincontract10.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:10:02',
+    updatedDate: '2025-07-01 01:10:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 0,
+    location: '',
+    doctorFees: 1200,
+    code: '+33',
+    loginClinicType: true,
   },
   {
-    "id": 11,
-    "clinicName": "Clinic 11",
-    "email": "clinic11@mailinator.com",
-    "mobileNo": 646474799,
-    "profile": "",
-    "document": "/doctorandpatient/doc11.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 11, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract11.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract11.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:11:02",
-    "updatedDate": "2025-07-01 01:11:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 1,
-    "location": "",
-    "doctorFees": 1250,
-    "code": "+33",
-    "loginClinicType": true
+    id: 11,
+    clinicName: 'Clinic 11',
+    email: 'clinic11@mailinator.com',
+    mobileNo: 646474799,
+    profile: '',
+    document: '/doctorandpatient/doc11.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 11, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract11.pdf',
+    contractAdmin: '/doctorandpatient/admincontract11.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:11:02',
+    updatedDate: '2025-07-01 01:11:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 1,
+    location: '',
+    doctorFees: 1250,
+    code: '+33',
+    loginClinicType: true,
   },
   {
-    "id": 12,
-    "clinicName": "Clinic 12",
-    "email": "clinic12@mailinator.com",
-    "mobileNo": 646474800,
-    "profile": "",
-    "document": "/doctorandpatient/doc12.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 12, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract12.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract12.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:12:02",
-    "updatedDate": "2025-07-01 01:12:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 2,
-    "location": "",
-    "doctorFees": 1300,
-    "code": "+33",
-    "loginClinicType": true
+    id: 12,
+    clinicName: 'Clinic 12',
+    email: 'clinic12@mailinator.com',
+    mobileNo: 646474800,
+    profile: '',
+    document: '/doctorandpatient/doc12.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 12, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract12.pdf',
+    contractAdmin: '/doctorandpatient/admincontract12.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:12:02',
+    updatedDate: '2025-07-01 01:12:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 2,
+    location: '',
+    doctorFees: 1300,
+    code: '+33',
+    loginClinicType: true,
   },
   {
-    "id": 13,
-    "clinicName": "Clinic 13",
-    "email": "clinic13@mailinator.com",
-    "mobileNo": 646474801,
-    "profile": "",
-    "document": "/doctorandpatient/doc13.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 13, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract13.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract13.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:13:02",
-    "updatedDate": "2025-07-01 01:13:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 3,
-    "location": "",
-    "doctorFees": 1350,
-    "code": "+33",
-    "loginClinicType": true
+    id: 13,
+    clinicName: 'Clinic 13',
+    email: 'clinic13@mailinator.com',
+    mobileNo: 646474801,
+    profile: '',
+    document: '/doctorandpatient/doc13.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 13, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract13.pdf',
+    contractAdmin: '/doctorandpatient/admincontract13.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:13:02',
+    updatedDate: '2025-07-01 01:13:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 3,
+    location: '',
+    doctorFees: 1350,
+    code: '+33',
+    loginClinicType: true,
   },
   {
-    "id": 14,
-    "clinicName": "Clinic 14",
-    "email": "clinic14@mailinator.com",
-    "mobileNo": 646474802,
-    "profile": "",
-    "document": "/doctorandpatient/doc14.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 14, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract14.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract14.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:14:02",
-    "updatedDate": "2025-07-01 01:14:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 4,
-    "location": "",
-    "doctorFees": 1400,
-    "code": "+33",
-    "loginClinicType": true
+    id: 14,
+    clinicName: 'Clinic 14',
+    email: 'clinic14@mailinator.com',
+    mobileNo: 646474802,
+    profile: '',
+    document: '/doctorandpatient/doc14.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 14, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract14.pdf',
+    contractAdmin: '/doctorandpatient/admincontract14.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:14:02',
+    updatedDate: '2025-07-01 01:14:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 4,
+    location: '',
+    doctorFees: 1400,
+    code: '+33',
+    loginClinicType: true,
   },
   {
-    "id": 15,
-    "clinicName": "Clinic 15",
-    "email": "clinic15@mailinator.com",
-    "mobileNo": 646474803,
-    "profile": "",
-    "document": "/doctorandpatient/doc15.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 15, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract15.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract15.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:15:02",
-    "updatedDate": "2025-07-01 01:15:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 0,
-    "location": "",
-    "doctorFees": 1200,
-    "code": "+33",
-    "loginClinicType": true
+    id: 15,
+    clinicName: 'Clinic 15',
+    email: 'clinic15@mailinator.com',
+    mobileNo: 646474803,
+    profile: '',
+    document: '/doctorandpatient/doc15.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 15, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract15.pdf',
+    contractAdmin: '/doctorandpatient/admincontract15.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:15:02',
+    updatedDate: '2025-07-01 01:15:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 0,
+    location: '',
+    doctorFees: 1200,
+    code: '+33',
+    loginClinicType: true,
   },
   {
-    "id": 16,
-    "clinicName": "Clinic 16",
-    "email": "clinic16@mailinator.com",
-    "mobileNo": 646474804,
-    "profile": "",
-    "document": "/doctorandpatient/doc16.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 16, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract16.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract16.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:16:02",
-    "updatedDate": "2025-07-01 01:16:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 1,
-    "location": "",
-    "doctorFees": 1250,
-    "code": "+33",
-    "loginClinicType": true
+    id: 16,
+    clinicName: 'Clinic 16',
+    email: 'clinic16@mailinator.com',
+    mobileNo: 646474804,
+    profile: '',
+    document: '/doctorandpatient/doc16.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 16, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract16.pdf',
+    contractAdmin: '/doctorandpatient/admincontract16.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:16:02',
+    updatedDate: '2025-07-01 01:16:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 1,
+    location: '',
+    doctorFees: 1250,
+    code: '+33',
+    loginClinicType: true,
   },
   {
-    "id": 17,
-    "clinicName": "Clinic 17",
-    "email": "clinic17@mailinator.com",
-    "mobileNo": 646474805,
-    "profile": "",
-    "document": "/doctorandpatient/doc17.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 17, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract17.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract17.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:17:02",
-    "updatedDate": "2025-07-01 01:17:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 2,
-    "location": "",
-    "doctorFees": 1300,
-    "code": "+33",
-    "loginClinicType": true
+    id: 17,
+    clinicName: 'Clinic 17',
+    email: 'clinic17@mailinator.com',
+    mobileNo: 646474805,
+    profile: '',
+    document: '/doctorandpatient/doc17.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 17, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract17.pdf',
+    contractAdmin: '/doctorandpatient/admincontract17.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:17:02',
+    updatedDate: '2025-07-01 01:17:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 2,
+    location: '',
+    doctorFees: 1300,
+    code: '+33',
+    loginClinicType: true,
   },
   {
-    "id": 18,
-    "clinicName": "Clinic 18",
-    "email": "clinic18@mailinator.com",
-    "mobileNo": 646474806,
-    "profile": "",
-    "document": "/doctorandpatient/doc18.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 18, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract18.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract18.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:18:02",
-    "updatedDate": "2025-07-01 01:18:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 3,
-    "location": "",
-    "doctorFees": 1350,
-    "code": "+33",
-    "loginClinicType": true
+    id: 18,
+    clinicName: 'Clinic 18',
+    email: 'clinic18@mailinator.com',
+    mobileNo: 646474806,
+    profile: '',
+    document: '/doctorandpatient/doc18.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 18, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract18.pdf',
+    contractAdmin: '/doctorandpatient/admincontract18.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:18:02',
+    updatedDate: '2025-07-01 01:18:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 3,
+    location: '',
+    doctorFees: 1350,
+    code: '+33',
+    loginClinicType: true,
   },
   {
-    "id": 19,
-    "clinicName": "Clinic 19",
-    "email": "clinic19@mailinator.com",
-    "mobileNo": 646474807,
-    "profile": "",
-    "document": "/doctorandpatient/doc19.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 19, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract19.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract19.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:19:02",
-    "updatedDate": "2025-07-01 01:19:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 4,
-    "location": "",
-    "doctorFees": 1400,
-    "code": "+33",
-    "loginClinicType": true
+    id: 19,
+    clinicName: 'Clinic 19',
+    email: 'clinic19@mailinator.com',
+    mobileNo: 646474807,
+    profile: '',
+    document: '/doctorandpatient/doc19.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 19, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract19.pdf',
+    contractAdmin: '/doctorandpatient/admincontract19.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:19:02',
+    updatedDate: '2025-07-01 01:19:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 4,
+    location: '',
+    doctorFees: 1400,
+    code: '+33',
+    loginClinicType: true,
   },
   {
-    "id": 20,
-    "clinicName": "Clinic 20",
-    "email": "clinic20@mailinator.com",
-    "mobileNo": 646474808,
-    "profile": "",
-    "document": "/doctorandpatient/doc20.pdf",
-    "isVerified": 1,
-    "status": 1,
-    "remark": null,
-    "country": "France",
-    "address": "Address 20, Indore",
-    "userType": "CLINIC",
-    "contract": "/doctorandpatient/contract20.pdf",
-    "contractAdmin": "/doctorandpatient/admincontract20.pdf",
-    "languageType": "en",
-    "createdDate": "2025-07-01 01:20:02",
-    "updatedDate": "2025-07-01 01:20:02",
-    "termAccepted": true,
-    "sendContract": 2,
-    "experience": 0,
-    "location": "",
-    "doctorFees": 1200,
-    "code": "+33",
-    "loginClinicType": true
-  }
-]
+    id: 20,
+    clinicName: 'Clinic 20',
+    email: 'clinic20@mailinator.com',
+    mobileNo: 646474808,
+    profile: '',
+    document: '/doctorandpatient/doc20.pdf',
+    isVerified: 1,
+    status: 1,
+    remark: null,
+    country: 'France',
+    address: 'Address 20, Indore',
+    userType: 'CLINIC',
+    contract: '/doctorandpatient/contract20.pdf',
+    contractAdmin: '/doctorandpatient/admincontract20.pdf',
+    languageType: 'en',
+    createdDate: '2025-07-01 01:20:02',
+    updatedDate: '2025-07-01 01:20:02',
+    termAccepted: true,
+    sendContract: 2,
+    experience: 0,
+    location: '',
+    doctorFees: 1200,
+    code: '+33',
+    loginClinicType: true,
+  },
+];

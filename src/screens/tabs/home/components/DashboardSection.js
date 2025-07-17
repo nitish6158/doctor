@@ -1,31 +1,35 @@
 // DashboardSection.js
 import React from 'react';
-import { View, Text, Image, } from 'react-native';
-import { CustomButton } from '../../../../components/button';
-import { Images } from '../../../../assets';
-import { HomeStyles } from '../HomeStyles';
+import {View, Text, Image} from 'react-native';
+import {CustomButton} from '../../../../components/button';
+import {Images} from '../../../../assets';
+import {HomeStyles} from '../HomeStyles';
+import {FloatingBackgroundCard} from '../../../../components/card';
 
-export const DashboardSection = ({ countObject, navigation, t }) => (
-  <View>
+export const DashboardSection = ({countObject, navigation, t}) => (
+  <FloatingBackgroundCard customStyles={HomeStyles.customStyles}>
     <View style={HomeStyles.dashboardtextContainer}>
       <Text style={HomeStyles.dashboardtext}>{t('Dashboard')}</Text>
     </View>
     <View style={HomeStyles.dashboardItemContainer}>
-      {[{
-        icon: Images.icon_firstAddBox,
-        label: 'Consultations',
-        total: countObject?.total || 0,
-        subTotal: countObject?.completed || 0,
-        subLabel: 'Completed',
-        navigateTo: 'MyAppointment',
-      }, {
-        icon: Images.icon_chat2,
-        label: 'Chat',
-        total: 0,
-        subTotal: 0,
-        subLabel: 'New',
-        navigateTo: 'ChatCallHistoryScreen',
-      }].map((item, idx) => (
+      {[
+        {
+          icon: Images.icon_firstAddBox,
+          label: 'Consultations',
+          total: countObject?.total || 0,
+          subTotal: countObject?.completed || 0,
+          subLabel: 'Completed',
+          navigateTo: 'MyAppointment',
+        },
+        {
+          icon: Images.icon_chat2,
+          label: 'Chat',
+          total: 0,
+          subTotal: 0,
+          subLabel: 'New',
+          navigateTo: 'ChatCallHistoryScreen',
+        },
+      ].map((item, idx) => (
         <View key={idx} style={HomeStyles.dashboardBox}>
           <View style={HomeStyles.dashboardBoxTitleContainer}>
             <View style={HomeStyles.dashboardBoxIconContainer}>
@@ -34,13 +38,12 @@ export const DashboardSection = ({ countObject, navigation, t }) => (
             <Text style={HomeStyles.boxHeadingText}>{t(item.label)}</Text>
           </View>
           <View style={HomeStyles.dashboardUnderBox}>
-            <View style={[HomeStyles.totalArea, {  width: '39.5%',  }]}>
+            <View style={[HomeStyles.totalArea, {width: '39.5%'}]}>
               <Text style={HomeStyles.totalText}>{t('Total')}</Text>
               <Text style={HomeStyles.totalValue}>{item.total}</Text>
             </View>
-            <View style={HomeStyles.column}>
-            </View>
-            <View style={[HomeStyles.totalArea, { width: '59.5%',}]}>
+            <View style={HomeStyles.column}></View>
+            <View style={[HomeStyles.totalArea, {width: '59.5%'}]}>
               <Text style={HomeStyles.totalText}>{t(item.subLabel)}</Text>
               <Text style={HomeStyles.totalValue}>{item.subTotal}</Text>
             </View>
@@ -56,5 +59,5 @@ export const DashboardSection = ({ countObject, navigation, t }) => (
         </View>
       ))}
     </View>
-  </View>
+  </FloatingBackgroundCard>
 );
