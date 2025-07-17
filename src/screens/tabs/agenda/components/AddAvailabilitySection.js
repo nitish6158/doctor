@@ -65,9 +65,9 @@ const AddAvailabilitySection = ({
 
   const renderArrow = (direction) => {
     const isRTL = appLanguage === 'AR';
-    const symbol = direction === 'left' ? '<' : '>';
+    const symbol = direction === 'left' ? '<<' : '>>';
     const visual = isRTL
-      ? direction === 'left' ? '>' : '<'
+      ? direction === 'left' ? '>>' : '<<'
       : symbol;
     const alignStyle = {
       transform: [{ scaleX: isRTL ? -1 : 1 }],
@@ -377,8 +377,10 @@ const AddAvailabilitySection = ({
                         style={[
                           AgendaStyles.modeButton,
                           {
-                            backgroundColor: slot.type === type ? Colors.blue : Colors.white
-                          }
+                            backgroundColor: slot.type === type ? Colors.blue : Colors.white,
+                          },
+                          type === 'online' && { marginHorizontal: 0 }, 
+
                         ]}
                         onPress={() => {
                           if (

@@ -63,7 +63,7 @@ export const AvailabilityList = ({
                                     return (
                                         <TouchableOpacity
                                             key={index}
-                                            style={[AgendaStyles.tabButton,
+                                            style={[AgendaStyles.tabButtonX,
                                             {
                                                 backgroundColor: !slot.isBlockedByTime ?
                                                     Colors.shadowBlue :
@@ -90,7 +90,7 @@ export const AvailabilityList = ({
                                                 { color: slot.isBlockedByTime ? Colors.red5 : Colors.black },
                                             ]
                                             }>
-                                                {slot.startTime}-{slot.endTime}
+                                                {slot.startTime}{" - "}{slot.endTime}
                                             </Text>
                                         </TouchableOpacity>
                                     );

@@ -228,6 +228,8 @@ export const HomeStyles = StyleSheet.create({
         height: (wp * 18) / 100,
         borderRadius: (wp * 4.5) / 100,
         flexDirection: 'row',
+        alignItems:'center',
+        justifyContent:'center'
     },
     totalArea: {
         justifyContent: 'center',
@@ -235,6 +237,12 @@ export const HomeStyles = StyleSheet.create({
         width: '50%',
         // padding:'6%',
         borderColor: Colors.blue,
+    },
+    column: {
+        borderColor: Colors.colom,
+        borderLeftWidth: 2,
+        width: '1%',
+        height:'60%',
     },
     totalText: {
         fontFamily: Fonts.Bold,

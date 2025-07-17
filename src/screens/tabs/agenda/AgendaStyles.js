@@ -232,7 +232,6 @@ export const AgendaStyles = StyleSheet.create({
         width: '100%',
         marginVertical: '2%',
         paddingHorizontal: '2%',
-
     },
     tabContainer3: {
         flexDirection: "row",
@@ -248,7 +247,17 @@ export const AgendaStyles = StyleSheet.create({
         borderRadius: (wp * 2) / 100,
         backgroundColor: Colors.shadowBlue,
         margin: '1%',
-        width:wp*27/100,
+        width: wp * 27 / 100,
+    },
+    tabButtonX: {
+        paddingVertical: '3%',
+        paddingHorizontal: '4%',
+        borderRadius: (wp * 2) / 100,
+        backgroundColor: Colors.shadowBlue,
+        margin: '2%',
+        width: wp * 40 / 100,
+        alignItems:'center',
+        justifyContent:'center'
     },
     tabButton5: {
         paddingVertical: '3%',
@@ -466,7 +475,7 @@ export const AgendaStyles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        borderBottomWidth: 1,
+        // borderBottomWidth: 1,
         borderColor: Colors.blue,
         paddingVertical: '2%',
     },
@@ -489,7 +498,7 @@ export const AgendaStyles = StyleSheet.create({
         color: Colors.black,
     },
     modeContainer: {
-        width: '100%',
+        width: '90%',
         flexDirection: 'row',
         justifyContent: 'flex-start',
         flexWrap: 'wrap',
@@ -669,7 +678,7 @@ export const AgendaStyles = StyleSheet.create({
     restoreText: {
         fontFamily: Fonts.SemiBold,
         fontSize: ResponsiveFont(16),
-        color: Colors.black,
+        color: Colors.blue,
         textAlign: 'center'
     },
     restoreDate: {

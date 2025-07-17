@@ -42,9 +42,9 @@ const TeamAvailability = ({
   
   const renderArrow = (direction) => {
     const isRTL = appLanguage === 'AR';
-    const symbol = direction === 'left' ? '<' : '>';
+    const symbol = direction === 'left' ? '<<' : '>>';
     const visual = isRTL
-      ? direction === 'left' ? '>' : '<'
+      ? direction === 'left' ? '>>' : '<<'
       : symbol;
     const alignStyle = {
       transform: [{ scaleX: isRTL ? -1 : 1 }],

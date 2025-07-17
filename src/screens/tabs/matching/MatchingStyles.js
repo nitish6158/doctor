@@ -245,9 +245,9 @@ export const MatchingStyles = StyleSheet.create({
         alignItems: 'flex-end'
     },
     editIcon: {
-        width: wp * 5 / 100,
-        height: wp * 5 / 100,
-        resizeMode: 'contain'
+        width: wp * 4 / 100,
+        height: wp * 4 / 100,
+        resizeMode: 'contain',
     },
     cardBottomView: {
 
@@ -300,7 +300,7 @@ export const MatchingStyles = StyleSheet.create({
     },
     editIconContainer: {
         backgroundColor: Colors.lightblue6,
-        width: (wp * 11) / 100,
+        width: (wp * 10) / 100,
         justifyContent: 'center',
         alignItems: 'center',
         padding: (wp * 3) / 100,

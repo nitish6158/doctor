@@ -9,7 +9,7 @@ const KeyboardAwareWrapper = ({ children, scrollRef, style = {} }) => {
         enableOnAndroid
         extraScrollHeight={10}
         keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
+        showsVerticalScrollIndicator={false}  
         innerRef={(ref) => {
           if (scrollRef) scrollRef.current = ref;
         }}

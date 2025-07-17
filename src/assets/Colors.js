@@ -3,7 +3,7 @@ export const Colors = {
   light_black: '#323232',
   light_black2: '#090909',
   light_black3: '#262626',
-  drawerFont:'#434343',
+  drawerFont: '#434343',
   white: '#FFFFFF',
   gray: '#9E9E9F',
   gray2: '#474747',
@@ -24,7 +24,8 @@ export const Colors = {
   lightblue5: '#CEEBFF',
   lightblue6: '#C8E9FF',
   green: '#2BBB4B',
-
+  colom: '#C7E9FF',
+  saprator:'#949494',
   upload_background: '#F8FBFB',
 
   font_blue: '#0099FF',
@@ -34,9 +35,9 @@ export const Colors = {
   red2: '#A30014',
   red3: "#FD4755",
   red4: "#FFF7F5",
-  red5:'#FF5533',
-  red6:'#FFE8E7',
-  primary:'#1A73E8',
+  red5: '#FF5533',
+  red6: '#FFE8E7',
+  primary: '#1A73E8',
 };
 
 

@@ -13,7 +13,7 @@ import OnboardingScreen from '../screens/onboarding/OnboardingScreen';
 import OnboardingLanguageScreen from '../screens/onboarding/OnboardingLanguageScreen';
 import DrawerNavigator from './navigators/DrawerNavigator';
 // container flow screens
-import ChatCallHistoryScreen from '../screens/container/history/ChatCallHistoryScreen';
+import ChatCallHistoryScreen from '../screens/tabs/MyAppointment/ChatCallHistoryScreen';
 // drawer tab flow screen
 import LocationScreen from '../screens/tabs/drawer/tabScreens/location/LocationScreen';
 import ContractScreen from '../screens/tabs/drawer/tabScreens/contract/ContractScreen';

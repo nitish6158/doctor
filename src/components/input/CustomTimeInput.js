@@ -75,8 +75,8 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     alignItems: "center",
-    borderWidth: 1,
-    borderColor: Colors.blue,
+    borderWidth: 1.5,
+    borderColor: Colors.light_blue2,
     borderRadius: 10,
     paddingHorizontal: 10,
     backgroundColor: Colors.white,

@@ -34,11 +34,13 @@ export const DashboardSection = ({ countObject, navigation, t }) => (
             <Text style={HomeStyles.boxHeadingText}>{t(item.label)}</Text>
           </View>
           <View style={HomeStyles.dashboardUnderBox}>
-            <View style={[HomeStyles.totalArea, { borderRightWidth: 0.5, width: '40%' }]}>
+            <View style={[HomeStyles.totalArea, {  width: '39.5%',  }]}>
               <Text style={HomeStyles.totalText}>{t('Total')}</Text>
               <Text style={HomeStyles.totalValue}>{item.total}</Text>
             </View>
-            <View style={[HomeStyles.totalArea, { borderLeftWidth: 0.5, width: '60%' }]}>
+            <View style={HomeStyles.column}>
+            </View>
+            <View style={[HomeStyles.totalArea, { width: '59.5%',}]}>
               <Text style={HomeStyles.totalText}>{t(item.subLabel)}</Text>
               <Text style={HomeStyles.totalValue}>{item.subTotal}</Text>
             </View>

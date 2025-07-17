@@ -67,8 +67,8 @@ export const TimePicker = ({
       <TouchableOpacity
         onPress={() => setShow(true)}
         style={{
-          borderWidth: 1,
-          borderColor: Colors.blue,
+          borderWidth: 1.5,
+          borderColor: Colors.light_blue2,
           padding: 12,
           borderRadius: 10,
           backgroundColor: Colors.white

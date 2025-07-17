@@ -52,9 +52,9 @@ const MyAvailability = ({
   const renderArrow = (direction) => {
     const isRTL = appLanguage === 'AR';
 
-    const symbol = direction === 'left' ? '<' : '>';
+    const symbol = direction === 'left' ? '<<' : '>>';
     const visual = isRTL
-      ? direction === 'left' ? '>' : '<' // flip the actual symbol for RTL
+      ? direction === 'left' ? '>>' : '<<' // flip the actual symbol for RTL
       : symbol;
 
     const alignStyle = {

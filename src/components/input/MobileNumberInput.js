@@ -78,9 +78,10 @@ export const MobileNumberInput = ({
                                 borderWidth={0}
                                 extraStyle={{
                                     width: '100%',
-                                    borderRightWidth: 1,
-                                    borderRightColor: Colors.black,
+                                    // borderRightWidth: 1,
+                                    // borderRightColor: Colors.black,
                                     paddingVertical: wp * 0.5 / 100,
+
                                 }}
                             />
 
@@ -123,7 +124,14 @@ export const MobileNumberInput = ({
                 }
 
 
-
+                <View
+                    style={{
+                        borderColor: Colors.saprator,
+                        backgroundColor:Colors.saprator,
+                        borderWidth: 0.5,
+                        height: '60%',
+                    }}
+                />
 
                 {/* Mobile Number Input */}
                 <View style={styles.inputContainer}>
@@ -175,6 +183,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         paddingHorizontal: wp * 2 / 100,
         flex: 1,
+
     },
     input: {
         flex: 1,
