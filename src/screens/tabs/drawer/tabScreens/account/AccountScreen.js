@@ -1183,6 +1183,7 @@ const AccountScreen = (props) => {
                       width='95%'
                       type="country"
                       required={true}
+                      containerstyle={{marginTop:'2%'}}
                     />
                     <CustomTextInput
                       heading={t('AccountHolderName')}

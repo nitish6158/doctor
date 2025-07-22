@@ -390,6 +390,7 @@ const AccessScreen = props => {
                   onChangeText={setFullName}
                   type="text"
                   width="100%"
+                  required={true}
                 />
                 <CustomTextInput
                   heading={t('email')}
@@ -398,6 +399,7 @@ const AccessScreen = props => {
                   onChangeText={setEmail}
                   type="email"
                   width="100%"
+                  required={true}
                 />
                 <MobileNumberInput
                   heading={t('mobileNo')}
@@ -406,8 +408,8 @@ const AccessScreen = props => {
                   selectedCode={selectedCode}
                   onChangeCode={setSelectedCode}
                   countries={countryArr}
-                  // editable={false}
-                  codeDisable={false}
+                  codeDisable={true}
+                  required={true}
                   dropdown={true}
                 />
                 {editingStaffId === 0 && (
@@ -418,6 +420,7 @@ const AccessScreen = props => {
                     onChangeText={setPassword}
                     type="password"
                     width="100%"
+                    required={true}
                   />
                 )}
                 <View style={{ width: '95%' }}>

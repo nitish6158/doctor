@@ -97,13 +97,14 @@ const PolicyScreen = (props) => {
       >
         <View style={PolicyStyles.cardHeader}>
           <Text style={PolicyStyles.faqQuestion}>{t(typeKeyMap[item])}</Text>
-          <Image
+          {!isExpanded && <Image
             source={Images.icon_dropdown}
             style={[
               PolicyStyles.dropIcon,
               { transform: [{ scaleY: isExpanded ? -1 : 1 }] },
             ]}
           />
+          }
         </View>
 
         {isExpanded && (

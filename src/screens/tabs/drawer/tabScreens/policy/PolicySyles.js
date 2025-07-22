@@ -18,14 +18,14 @@ export const PolicyStyles = StyleSheet.create({
     alignItems: 'center',
   },
   faqQuestion: {
-    fontFamily: Fonts.Bold,
+    fontFamily: Fonts.SemiBold,
     fontSize: ResponsiveFont(18),
     color: Colors.black,
   },
   content: {
-    fontFamily: Fonts.Bold,
+    fontFamily: Fonts.Regular,
     fontSize: ResponsiveFont(14),
-    color: Colors.black,
+    color: Colors.light_black,
   },
   card: {
     width: wp * 90 / 100,

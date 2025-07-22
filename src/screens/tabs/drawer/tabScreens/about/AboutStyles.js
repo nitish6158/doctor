@@ -84,15 +84,15 @@ export const AboutStyles = StyleSheet.create({
     color: Colors.black,
   },
   faqQuestion: {
-    fontFamily: Fonts.Bold,
+    fontFamily: Fonts.SemiBold,
     fontSize: ResponsiveFont(18),
     color: Colors.black,
     marginHorizontal: wp * 4 / 100,
   },
   content: {
-    fontFamily: Fonts.Bold,
+    fontFamily: Fonts.Regular,
     fontSize: ResponsiveFont(14),
-    color: Colors.black,
+    color: Colors.light_black,
     marginHorizontal: wp * 4 / 100,
   },
   faqAnswer: {
