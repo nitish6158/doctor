@@ -15,12 +15,12 @@ export const HomeStyles = StyleSheet.create({
   cardView: {
     position: 'absolute',
     width: (wp * 55) / 100,
-    backgroundColor: Colors.lightblue4,
     marginLeft: '3%',
     borderRadius: 10,
   },
   textHeader: {
     paddingHorizontal: '3%',
+    paddingVertical: '5%',
     justifyContent: 'flex-end',
   },
   textHeaderContent: {
@@ -47,8 +47,9 @@ export const HomeStyles = StyleSheet.create({
   details: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    height: hp * 30 / 100,
     width: wp * 100 / 100,
+    paddingVertical: '10%',
+
   },
   doctorImage: {
     width: (wp * 60) / 100,
@@ -56,9 +57,9 @@ export const HomeStyles = StyleSheet.create({
     resizeMode: 'contain',
   },
   doctorImageNew: {
-    width: wp * 45 / 100,
-    height: hp * 22.5 / 100,
-    borderRadius: 30,
+    width: wp * 40 / 100,
+    height: hp * 18 / 100,
+    borderRadius: 40,
   },
   iconStyle: {
     width: (wp * 6) / 100,
@@ -177,18 +178,20 @@ export const HomeStyles = StyleSheet.create({
     width: '100%',
   },
   customStylesforFloting: {
-    padding: '4%',
+    paddingVertical: '8%',
+    paddingHorizontal: '4%',
     width: '100%',
     alignItems: 'center',
     borderTopRightRadius: 30,
     borderTopLeftRadius: 30,
     backgroundColor: Colors.white,
+    height: '100%',
   },
   dashboardtextContainer: {
     width: '100%',
   },
   dashboardtext: {
-    fontFamily: Fonts.Bold,
+    fontFamily: Fonts.SemiBold,
     fontSize: ResponsiveFont(18),
     lineHeight: ResponsiveFont(20),
     color: Colors.black,
@@ -371,7 +374,7 @@ export const HomeStyles = StyleSheet.create({
     fontSize: ResponsiveFont(22),
     lineHeight: ResponsiveFont(28),
     color: Colors.black,
-    textAlign: 'center',
+    // textAlign: 'center',
     marginVertical: '3%',
     width: (wp * 85) / 100,
   },
@@ -381,29 +384,27 @@ export const HomeStyles = StyleSheet.create({
     resizeMode: 'contain',
   },
   imageCurve: {
-    // width: '90%',
-    // height: '90%',
     borderRadius: 40,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: '5%'
+    paddingVertical: '5%',
   },
   curverHolder: {
-    // width: '90%',
-    // height: '60%',
-    borderRadius: 35,
+    borderRadius: 45,
     borderWidth: 2,
     borderColor: Colors.white,
     alignItems: 'center',
     justifyContent: 'center',
-
+    paddingHorizontal: '3%',
+    paddingVertical: '3%'
   },
   imageArea: {
     width: wp * 50 / 100,
     alignItems: 'flex-end',
     justifyContent: 'center',
+
   },
-  startFrmoBottom:{
-    justifyContent:'flex-end'
+  startFrmoBottom: {
+    justifyContent: 'flex-end',
   },
 });

@@ -26,6 +26,7 @@ export const Colors = {
   green: '#2BBB4B',
   colom: '#C7E9FF',
   saprator:'#949494',
+  line:'#45B5FF',
   upload_background: '#F8FBFB',
 
   font_blue: '#0099FF',

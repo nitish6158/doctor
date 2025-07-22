@@ -2,8 +2,8 @@
 export const BASE_URL = 'http://72.167.33.207:4000/api/v1';
 export const FILE_BASE_URL = 'http://72.167.33.207:3030';
 export const SERVER_URL = 'http://72.167.33.207';
-export const TERM_CONDITIONS = '/dp-website/termsandcondition';
-export const PRIVACY_POLICY = '/dp-website/privacyandpolicy';
+export const TERM_CONDITIONS = '/medier-website/termsandcondition';
+export const PRIVACY_POLICY = '/medier-website/privacyandpolicy';
 
 export const END_POINT = {
   login: '/authController/login',

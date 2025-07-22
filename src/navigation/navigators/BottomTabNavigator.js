@@ -41,10 +41,15 @@ const tabIcons = {
   },
 };
 
-const TabBarIcon = ({ routeName, focused }) => (
+const TabBarIcon = ({ routeName, focused, disabled }) => (
   <Image
     source={focused ? tabIcons[routeName].active : tabIcons[routeName].inactive}
-    style={{ width: 42, height: 42, resizeMode: 'contain' }}
+    style={{
+      width: 42,
+      height: 42,
+      resizeMode: 'contain',
+      opacity: disabled ? 0.3 : 1,
+    }}
   />
 );
 
@@ -90,16 +95,23 @@ const BottomTabNavigator = ({ navigation }) => {
             <TabBarIcon
               routeName={route.name}
               focused={route.name === 'DrawerScreen' ? isDrawerOpen : focused}
+              disabled={isDrawerOpen && route.name !== 'DrawerScreen'}
             />
           ),
 
+
           tabBarButton: props => {
             const isProtected = protectedRoutes.includes(route.name);
+            const isDrawerTab = route.name === 'DrawerScreen';
+            const isDisabled = !isDrawerTab && isDrawerOpen;
+
             return (
               <TouchableOpacity
                 {...props}
                 activeOpacity={0.8}
                 onPress={() => {
+                  if (isDisabled) return;
+
                   if (userData?.doctorClinicProfileCompleted) {
                     if (isProtected && !allowAccess(route.name)) {
                       if (userData?.doctorStaff) {
@@ -115,7 +127,11 @@ const BottomTabNavigator = ({ navigation }) => {
                   }
                   props.onPress();
                 }}
-                style={styles.tabButton}
+                style={[
+                  styles.tabButton,
+                  isDisabled && styles.disabledTabButton,
+                ]}
+                disabled={isDisabled}
               />
             );
           },
@@ -168,5 +184,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  disabledTabButton: {
+    opacity: 0.3,
+  },
+
 });
 export default BottomTabNavigator;

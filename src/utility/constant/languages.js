@@ -1810,11 +1810,6 @@ export const Languages = {
     AR: 'هل تريد تسجيل الخروج؟',
     FN: 'Voulez-vous vous déconnecter ?',
   },
-  CopiedToClipboard: {
-    EN: 'Copied to Clipboard',
-    AR: 'تم النسخ إلى الحافظة',
-    FN: 'Copié dans le presse-papiers',
-  },
   EndTimeAfterStartTime: {
     EN: 'End time must be after start time.',
     AR: 'يجب أن يكون وقت الانتهاء بعد وقت البدء.',
@@ -1826,12 +1821,6 @@ export const Languages = {
     AR: 'تفاصيل التطابق',
     FN: 'Détail de la correspondance',
   },
-  CopiedToClipboard: {
-    EN: 'Copied to Clipboard',
-    AR: 'تم النسخ إلى الحافظة',
-    FN: 'Copié dans le presse-papiers',
-  },
-
   MatchingDetail: {
     EN: 'Matching Detail',
     AR: 'تفاصيل التطابق',

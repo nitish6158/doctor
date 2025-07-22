@@ -323,6 +323,7 @@ const HomeScreen = props => {
             contentContainerStyle={{
               flexGrow: 1,
             }}
+            showsVerticalScrollIndicator={false}
             refreshControl={
               <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
             }>
@@ -337,40 +338,41 @@ const HomeScreen = props => {
             <View style={HomeStyles.details}>
               <View style={HomeStyles.imageArea}>
                 <View style={HomeStyles.curverHolder}>
-                  <View style={HomeStyles.imageCurve}>
-                    <Image
-                      source={
-                        props?.userData?.image &&
-                          props?.userData?.image != ''
-                          ? { uri: userProfilePicture }
-                          : Images.Thumbnail
-                      }
-                      style={HomeStyles.doctorImageNew}
-                      onLoadStart={() => setImageInProgress(true)}
-                      onLoadEnd={() => setImageInProgress(false)}
-                      resizeMode='contain'
+                  {/* <View style={HomeStyles.imageCurve}> */}
+                  <Image
+                    source={
+                      props?.userData?.image &&
+                        props?.userData?.image != ''
+                        ? { uri: userProfilePicture }
+                        : Images.Thumbnail
+                    }
+                    style={HomeStyles.doctorImageNew}
+                    onLoadStart={() => setImageInProgress(true)}
+                    onLoadEnd={() => setImageInProgress(false)}
+                    resizeMode='cover'
+                  />
+                  {imageInProgress && (
+                    <ActivityIndicator
+                      size="large"
+                      color={Colors.white}
+                      style={[
+                        HomeStyles.doctorImageNew,
+                        {
+                          position: 'absolute',
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          justifyContent: 'center',
+                          alignItems: 'center',
+                        },
+                      ]}
                     />
-                    {imageInProgress && (
-                      <ActivityIndicator
-                        size="large"
-                        color={Colors.white}
-                        style={[
-                          HomeStyles.doctorImageNew,
-                          {
-                            position: 'absolute',
-                            top: 0,
-                            left: 0,
-                            right: 0,
-                            bottom: 0,
-                            justifyContent: 'center',
-                            alignItems: 'center',
-                          },
-                        ]}
-                      />
-                    )}
-                  </View>
+                  )}
+                  {/* </View> */}
                 </View>
               </View>
+
               <View style={HomeStyles.textContainer}>
                 {props?.userData && (
                   <Text
@@ -389,7 +391,6 @@ const HomeScreen = props => {
               </View>
             </View>
             <View style={[{ flex: 1 }, HomeStyles.startFrmoBottom]}>
-
               {!props.userData?.doctorClinicProfileCompleted &&
                 props.GlobalSelectedClinicId !== 0 ? (
                 <CompleteProfileView t={t} onPress={handleContractDetails} />
@@ -397,10 +398,29 @@ const HomeScreen = props => {
                 renderBottomContent()
               )}
             </View>
+
+            {menuVisible && (
+              <Pressable
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  zIndex: 1, // Make sure it stays above ScrollView
+                }}
+                onPress={() => setMenuVisible(false)}
+              />
+            )}
+
           </ScrollView>
           {/* </Pressable> */}
           {props.userData?.clinicResponseList?.length > 0 && menuVisible && (
-            <View style={[HomeStyles.cardView, { top: buttonHeaderHeight }]}>
+            <View style={[HomeStyles.cardView, {
+              zIndex: 2,
+              position: 'absolute',
+              top:buttonHeaderHeight
+            }]}>
               <FlatList
                 // data={[
                 //   { id: 0, clinicName: t('Self') },
@@ -417,8 +437,8 @@ const HomeScreen = props => {
                 keyExtractor={item => item?.id.toString()}
                 renderItem={renderClinicName}
                 showsVerticalScrollIndicator={false}
-                scrollEnabled={true}
-                nestedScrollEnabled={true}
+                scrollEnabled={false}
+                nestedScrollEnabled={false}
               />
             </View>
           )}
@@ -442,14 +462,13 @@ const mapStateToProps = state => {
     userData: state.authReducer.userData,
     GlobalSelectedClinicId: state.authReducer.selectedClinicId,
     GlobalSelectedClinicName: state.authReducer.selectedClinicName,
-    // isVerified: 5, //  2-4-5-3/1  6 for bank
+    // isVerified: 6, //  2-4-5-3/1  6 for bank
     updateLoading: state.bankReducer.updateLoading,
     userId: state.authReducer.userId,
     individual: state.authReducer.individual,
     allClinics: state.getAllClinicReducer.data,
     profileImageUrl: state.authReducer.profileImageUrl,
     appLanguage: state.authReducer.appLanguage,
-
     individualRequestLoading: state.authReducer.individualRequestLoading,
     individualRequestStatus: state.authReducer.individualRequestStatus,
     countObject: state.HomeReducer.data,
@@ -727,6 +746,10 @@ const json = [
     code: '+33',
     loginClinicType: true,
   },
+
+];
+
+const temp = [
   {
     id: 11,
     clinicName: 'Clinic 11',
@@ -987,4 +1010,4 @@ const json = [
     code: '+33',
     loginClinicType: true,
   },
-];
+]

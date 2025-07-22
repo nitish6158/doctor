@@ -5,7 +5,7 @@ import {HomeStyles} from '../HomeStyles';
 import {CustomButton} from '../../../../components/button';
 
 export const CompleteProfileView = ({t, onPress}) => (
-  <View style={HomeStyles.customStylesforFloting}>
+  <View style={[HomeStyles.customStylesforFloting,{alignItems:'center',justifyContent:'center'}]}>
     <View style={HomeStyles.card}>
       <Image source={Images.handshake} style={HomeStyles.cardImage} />
       <Text style={HomeStyles.text}>{t('PleaseCompleteYourProfile')}</Text>

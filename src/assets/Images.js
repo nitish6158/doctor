@@ -41,41 +41,29 @@ export const Images = {
   icon_arrow_back: require('./icons/arrow_back.png'),
   icon_checkbox: require('./icons/checkbox.png'),
   icon_checkbox_enable: require('./icons/checkBoxEnable.png'),
-
   icon_email_active: require('./icons/email_active.png'),
   icon_email_deactive: require('./icons/email_deactive.png'),
-
   icon_language_active: require('./icons/language_active.png'),
   icon_language_deactive: require('./icons/language_deactive.png'),
-
   icon_lock_active: require('./icons/lock_active.png'),
   icon_lock_deactive: require('./icons/lock_deactive.png'),
-
   icon_mobile_active: require('./icons/mobile_active.png'),
   icon_mobile_deactive: require('./icons/mobile_deactive.png'),
-
   icon_select_contry_active: require('./icons/select_contry_active.png'),
   icon_select_contry_deactive: require('./icons/select_contry_deactive.png'),
-
   icon_success: require('./icons/success.png'),
-
   icon_user_doctor_active: require('./icons/user_doctor_active.png'),
   icon_user_doctor_deactive: require('./icons/user_doctor_deactive.png'),
-
   user_icon_active: require('./icons/user_icon_active.png'),
   user_icon_deactive: require('./icons/user_icon_deactive.png'),
-
   icon_upload: require('./icons/upload.png'),
   icon_dropdown: require('./icons/dropdown.png'),
   icon_dropdown2: require('./icons/dropdown2.png'),
   icon_dropdown3: require('./icons/dropdown3.png'),
-
   icon_eye_open: require('./icons/eye_open.png'),
   icon_eye_close: require('./icons/eye_close.png'),
-
   right_arrow: require('./icons/right_arrow.png'),
   light_right_arrow: require('./icons/light_right_arrow.png'),
-
   icon_done: require('./icons/done.png'),
   icon_rolemanagement: require('./icons/RoleManagement.png'),
   icon_profileBackground: require('./images/profileBackground.png'),

@@ -21,12 +21,13 @@ const ClinicDropdownItem = ({
         flexDirection: 'row',
         alignItems: 'center',
         backgroundColor: Colors.lightblue4,
-        borderColor: Colors.lightblue4,
         paddingHorizontal: '5%',
         paddingVertical: '7.2%',
         width: (wp * 55) / 100,
         justifyContent: 'space-between',
         borderRadius: 10,
+        borderTopWidth:0.5,
+        borderTopColor:Colors.line,
       }}
     >
       <View style={HomeStyles.dropdownIMGText}>

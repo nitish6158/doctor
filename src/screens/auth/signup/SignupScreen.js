@@ -172,6 +172,11 @@ const SignupScreen = props => {
       return false;
     }
 
+    if (address == '' || !address) {
+      ToastMsg(t('EnterAddress'), 'bottom');
+      return false;
+    }
+
     if (!termsAccepted) {
       ToastMsg(t('AcceptTerms'), 'bottom');
       return false;

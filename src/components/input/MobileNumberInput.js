@@ -46,8 +46,8 @@ export const MobileNumberInput = ({
             </View>
             <View style={[styles.container, {
                 borderColor: isFocused ? Colors.blue : Colors.borderColor2,
+                
             }]}>
-                {/* Country Code Dropdown */}
 
                 {
                     dropdown ?
@@ -56,7 +56,7 @@ export const MobileNumberInput = ({
                             alignItems: 'center',
                             justifyContent: 'space-between',
                             flexDirection: "row",
-                            borderRightColor: Colors.black,
+                            // borderRightColor: Colors.black,
                         }}>
                             <CustomDropdown
                                 headingLine={false}
@@ -92,10 +92,7 @@ export const MobileNumberInput = ({
                             alignItems: 'center',
                             justifyContent: 'space-between',
                             flexDirection: "row",
-                            borderRightWidth: 1,
-                            borderRightColor: Colors.black,
                             padding: wp * 3 / 100,
-                            // backgroundColor:'green'
                         }}>
                             {selectedCode ?
                                 <View style={styles.flagContainer}>
