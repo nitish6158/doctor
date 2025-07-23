@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Modal, Image, FlatList, Pressable } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Modal, Image, FlatList, Pressable, Keyboard } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
 import { Colors, Fonts, ResponsiveFont, WindowWidth as wp, WindowHeight as hp, opacityOfButton, Images } from '../../assets';
 import { FILE_BASE_URL } from '../../Redux/config';
@@ -116,6 +116,7 @@ export const CustomDropdown = ({
         }
         onPress={() => {
           if (editable) {
+            Keyboard.dismiss()
             setModalVisible(true)
           }
         }

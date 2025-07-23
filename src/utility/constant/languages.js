@@ -225,11 +225,7 @@ export const Languages = {
     FN: 'Adresse',
   },
 
-  EnterAddress: {
-    EN: 'Enter Address',
-    AR: 'أدخل العنوان',
-    FN: 'Entrez l’adresse',
-  },
+
 
   SignUpSuccessful: {
     EN: 'Sign Up Successful',
@@ -332,13 +328,11 @@ export const Languages = {
     AR: 'اسم البنك',
     FN: 'Nom de la banque',
   },
-
   EnterBankName: {
-    EN: 'Enter Bank Name',
+    EN: 'Enter bank name',
     AR: 'أدخل اسم البنك',
     FN: 'Entrez le nom de la banque',
   },
-
   AccountType: {
     EN: 'Account Type',
     AR: 'نوع الحساب',
@@ -378,11 +372,6 @@ export const Languages = {
     FN: 'Télécharger le contrat',
   },
 
-  UploadSignedContract: {
-    EN: 'Upload Signed Contract',
-    AR: 'تحميل العقد الموقع',
-    FN: 'Téléverser le contrat signé',
-  },
 
   UploadContract: {
     EN: 'Upload Contract',
@@ -725,9 +714,9 @@ export const Languages = {
     FN: 'à votre portefeuille.',
   },
   Conform: {
-    EN: 'Conform',
-    AR: 'يتوافق',
-    FN: 'Se conformer',
+    EN: 'Confirm',
+    AR: 'تأكيد',
+    FN: 'Confirmer',
   },
   submit: {
     EN: 'Submit',
@@ -740,42 +729,43 @@ export const Languages = {
     FN: 'Vendredi 15 juillet',
   },
   PleaseEmailId: {
-    EN: 'Please Enter Email Id',
+    EN: 'Please enter email id',
     AR: 'يرجى إدخال البريد الإلكتروني',
     FN: "Veuillez entrer l'identifiant e-mail",
   },
   ValidEmailId: {
-    EN: 'Please Enter Valid Email Id',
+    EN: 'Please enter valid email id',
     AR: 'يرجى إدخال بريد إلكتروني صالح',
     FN: 'Veuillez entrer un identifiant e-mail valide',
   },
   PleasePassword: {
-    EN: 'Please Enter your password',
+    EN: 'Please enter your password',
     AR: 'يرجى إدخال كلمة المرور الخاصة بك',
     FN: 'Veuillez entrer votre mot de passe',
   },
   PleaseFirstName: {
-    EN: 'Please Enter First Name',
+    EN: 'Please enter first name',
     AR: 'يرجى إدخال الاسم الأول',
     FN: 'Veuillez entrer votre prénom',
   },
+
   ValidFirstName: {
-    EN: 'Please Enter Valid First Name',
+    EN: 'Please enter valid first name',
     AR: 'يرجى إدخال اسم أول صالح',
     FN: 'Veuillez entrer un prénom valide',
   },
   PleaseLastName: {
-    EN: 'Please Enter Last Name',
+    EN: 'Please enter last name',
     AR: 'يرجى إدخال اسم العائلة',
     FN: 'Veuillez entrer votre nom de famille',
   },
   ValidLastName: {
-    EN: 'Please Enter Valid Last Name',
+    EN: 'Please enter valid last name',
     AR: 'يرجى إدخال اسم عائلة صالح',
     FN: 'Veuillez entrer un nom de famille valide',
   },
   PleaseMobileNumber: {
-    EN: 'Please Enter Mobile Number',
+    EN: 'Please enter mobile number',
     AR: 'يرجى إدخال رقم الهاتف المحمول',
     FN: 'Veuillez entrer votre numéro de téléphone portable',
   },
@@ -814,10 +804,11 @@ export const Languages = {
     AR: 'يرجى اختيار القطاع الخاص بك',
     FN: 'Veuillez choisir votre secteur',
   },
+
   UploadSignedContract: {
-    EN: 'Upload your signed contract',
-    AR: 'قم بتحميل العقد الموقع الخاص بك',
-    FN: 'Téléchargez votre contrat signé',
+    EN: 'Please upload your signed contract',
+    AR: 'يرجى تحميل العقد الموقع الخاص بك',
+    FN: 'Veuillez télécharger votre contrat signé',
   },
   ValidMobileNumber: {
     EN: 'Please Enter Valid Mobile Number',
@@ -942,11 +933,7 @@ export const Languages = {
     AR: 'اسم الفرع',
     FN: "Nom de l'agence",
   },
-  EnterBranchName: {
-    EN: 'Enter branch name',
-    AR: 'أدخل اسم الفرع',
-    FN: "Entrez le nom de l'agence",
-  },
+
   BankCode: {
     EN: 'Bank Code',
     AR: 'رمز البنك',
@@ -1003,9 +990,9 @@ export const Languages = {
     FN: 'Veuillez entrer les détails du bâtiment',
   },
   EnterAddress: {
-    EN: 'Please Enter Address',
-    AR: 'يرجى إدخال العنوان',
-    FN: "Veuillez entrer l'adresse",
+    EN: 'Enter address',
+    AR: 'أدخل العنوان',
+    FN: 'Entrez l’adresse',
   },
   EnterPayPalEmail: {
     EN: 'Enter your PayPal email address.',
@@ -1270,7 +1257,7 @@ export const Languages = {
     FN: "Entrez l'expérience professionnelle",
   },
   SelectConsultationType: {
-    EN: 'Select Consultation Type',
+    EN: 'Select consultation type',
     AR: 'اختر نوع الاستشارة',
     FN: 'Sélectionnez le type de consultation',
   },
@@ -1284,8 +1271,9 @@ export const Languages = {
     AR: 'غير متصل',
     FN: 'Hors ligne',
   },
+
   AddJobInformation: {
-    EN: 'Please Add Your Job Information',
+    EN: 'Please add your job information',
     AR: 'يرجى إضافة معلومات وظيفتك',
     FN: 'Veuillez ajouter vos informations professionnelles',
   },
@@ -1838,7 +1826,7 @@ export const Languages = {
     FN: 'Détail de la correspondance',
   },
   CopiedToClipboard: {
-    EN: 'Copied to Clipboard',
+    EN: 'Copied to clipboard',
     AR: 'تم النسخ إلى الحافظة',
     FN: 'Copié dans le presse-papiers',
   },
@@ -2028,54 +2016,31 @@ export const Languages = {
   },
 
   EnterExperience: {
-    EN: 'Please Enter Experience',
+    EN: 'Please enter experience',
     AR: 'يرجى إدخال الخبرة',
     FN: 'Veuillez entrer votre expérience',
   },
   EnterDescription: {
-    EN: 'Please Enter Description',
+    EN: 'Please enter description',
     AR: 'يرجى إدخال الوصف',
     FN: 'Veuillez entrer une description',
   },
-  UploadSignedContract: {
-    EN: 'Please Upload Your Signed Contract',
-    AR: 'يرجى تحميل العقد الموقع الخاص بك',
-    FN: 'Veuillez télécharger votre contrat signé',
-  },
-  EnterAccountHolderName: {
-    EN: 'Please Enter Account Holder Name',
-    AR: 'يرجى إدخال اسم صاحب الحساب',
-    FN: 'Veuillez entrer le nom du titulaire du compte',
-  },
   EnterBankAccountNumber: {
-    EN: 'Please Enter Bank Account Number',
+    EN: 'Please enter bank account number',
     AR: 'يرجى إدخال رقم الحساب البنكي',
     FN: 'Veuillez entrer le numéro de compte bancaire',
   },
-
-  EnterBankName: {
-    EN: 'Please Enter Bank Name',
-    AR: 'يرجى إدخال اسم البنك',
-    FN: 'Veuillez entrer le nom de la banque',
-  },
-
   EnterBankAccountType: {
-    EN: 'Please Enter Bank Account Type',
+    EN: 'Please enter bank account type',
     AR: 'يرجى إدخال نوع الحساب البنكي',
     FN: 'Veuillez entrer le type de compte bancaire',
   },
-
-  EnterAddress: {
-    EN: 'Please Enter Address',
-    AR: 'يرجى إدخال العنوان',
-    FN: "Veuillez entrer l'adresse",
-  },
-
   EnterBranchName: {
-    EN: 'Please Enter Branch Name',
-    AR: 'يرجى إدخال اسم الفرع',
-    FN: "Veuillez entrer le nom de l'agence",
+    EN: 'Enter branch name',
+    AR: 'أدخل اسم الفرع',
+    FN: "Entrez le nom de l'agence",
   },
+
   MyProfile: {
     EN: 'My Profile',
     AR: 'ملفي الشخصي',
@@ -2140,7 +2105,7 @@ export const Languages = {
     FN: 'Nom du titulaire du compte',
   },
   EnterAccountHolderName: {
-    EN: 'Enter Account Holder Name',
+    EN: 'Enter account holder name',
     AR: 'أدخل اسم صاحب الحساب',
     FN: 'Entrez le nom du titulaire du compte',
   },

@@ -152,6 +152,10 @@ const BankFormScreen = (props) => {
             ToastMsg(t('EnterPayPalEmail'), 'bottom');
             return false;
         }
+        if (!validateEmail(paypalEmail)) {
+            ToastMsg(t('ValidEmailId'), 'bottom');
+            return false;
+        }
         if (bankName == '' || !bankName) {
             ToastMsg(t('EnterBankName'), 'bottom');
             return false;

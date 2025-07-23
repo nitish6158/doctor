@@ -418,7 +418,11 @@ const AccountScreen = (props) => {
       ToastMsg(t('EnterPayPalEmail'), 'bottom');
       return false;
     }
-
+    if (!validateEmail(paypalEmail)) {
+      ToastMsg(t('ValidEmailId'), 'bottom');
+      return false;
+    }
+    
     if (bankName == '' || !bankName) {
       ToastMsg(t('EnterBankName'), 'bottom');
       return false;
@@ -962,7 +966,7 @@ const AccountScreen = (props) => {
                       required={true}
                       width='95%'
                       customStyles={{
-                        marginVertical:'2%',
+                        marginVertical: '2%',
                         // backgroundColor:'red'
                       }}
                     />
