@@ -165,4 +165,6 @@ export const Images = {
   unchecked: require('./icons/unchecked.png'),
   Address: require('./icons/Frame.png'),
   pdfIcon: require('./icons/pdfIcon.png'),
+  patientIcon: require('./icons/patientIcon.png'),
+
 };
