@@ -177,8 +177,9 @@ const styles = StyleSheet.create({
   tabBar: {
     width: '100%',
     backgroundColor: Colors.white,
-    height: Platform.OS == 'ios' ? hp * 9 / 100 : hp * 9 / 100,
-    borderTopWidth: 0,
+    height: Platform.OS == 'ios' ? hp * 9 / 100 : hp * 7 / 100,
+    borderTopWidth: 0.3,
+    borderColor:Colors.lightblue7,
     elevation: 0,
     shadowOpacity: 0,
   },

@@ -23,6 +23,7 @@ export const Colors = {
   lightblue4: '#19A3FF',
   lightblue5: '#CEEBFF',
   lightblue6: '#C8E9FF',
+  lightblue7: '#9AD7FF',
   green: '#2BBB4B',
   colom: '#C7E9FF',
   saprator:'#949494',
