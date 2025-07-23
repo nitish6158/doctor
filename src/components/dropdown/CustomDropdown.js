@@ -69,7 +69,7 @@ export const CustomDropdown = ({
       <Text style={styles.optionStyle}>{
         type === 'location'
           ?
-          item?.locationName
+          item?.address
           :
           type === 'profile'
             ?

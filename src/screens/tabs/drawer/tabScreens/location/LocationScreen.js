@@ -128,10 +128,10 @@ const LocationScreen = (props) => {
             return false;
         }
 
-        if (!buildingDetail) {
-            ToastMsg(t('EnterBuildingDetails'), 'bottom');
-            return false;
-        }
+        // if (!buildingDetail) {
+        //     ToastMsg(t('EnterBuildingDetails'), 'bottom');
+        //     return false;
+        // }
 
         if (!address) {
             ToastMsg(t('EnterAddress'), 'bottom');

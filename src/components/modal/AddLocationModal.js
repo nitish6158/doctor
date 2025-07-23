@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity,Keyboard, StyleSheet, Modal, Image, KeyboardAvoidingView ,TouchableWithoutFeedback} from 'react-native';
+import { View, Text, TouchableOpacity, Keyboard, StyleSheet, Modal, Image, KeyboardAvoidingView, TouchableWithoutFeedback } from 'react-native';
 import { Images, Colors, WindowWidth as wp, WindowHeight as hp, Fonts, ResponsiveFont } from '../../assets';
 import { ToastMsg } from '../Toast';
 import { ListingCard } from '../card';
 import { CustomTimeInput, AddressInput, CustomTextInput } from '../input';
 import { CustomButton } from '../button';
 import { useTranslation } from '../customhooks';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+
 import KeyboardAwareWrapper from '../../screens/tabs/drawer/tabScreens/account/KeyboardAwareWrapper';
 export const AddLocationModal = ({
   visible,
@@ -37,16 +39,21 @@ export const AddLocationModal = ({
         { height: wp * 100 / 100, width: wp * 100 / 100 }
       } > */}
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          style={{ flex: 1, justifyContent: 'center' }}
-        >
-          <View style={styles.overlay}>
-            <TouchableOpacity style={styles.closeButton} onPress={onClose}>
-              <Image source={Images.icon_cross} style={styles.iconClose} />
-            </TouchableOpacity>
 
-            <View style={styles.modal}>
+        <View style={styles.overlay}>
+          <TouchableOpacity style={styles.closeButton} onPress={onClose}>
+            <Image source={Images.icon_cross} style={styles.iconClose} />
+          </TouchableOpacity>
+
+          <View style={styles.modal}>
+            <KeyboardAwareScrollView
+              enableOnAndroid
+              keyboardShouldPersistTaps="handled"
+              extraScrollHeight={Platform.OS === 'android' ? 100 : 0}
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={{ paddingBottom: hp * 2/100 }}
+            >
+
               {isUpdate ?
                 <Text style={styles.title}>{t('UpdateLocation')}</Text>
                 :
@@ -100,19 +107,21 @@ export const AddLocationModal = ({
                 }</Text>
               </TouchableOpacity>
 
-              {/* </View> */}
+            </KeyboardAwareScrollView>
+
+            {/* </View> */}
 
 
 
-              {/* <CustomButton
+            {/* <CustomButton
             title={"Add New Location"}
             width={wp * 90 / 100}
             onPress={() => { console.log("hellow") }}
             marginVertical='1.5%'
           /> */}
-            </View>
           </View>
-        </KeyboardAvoidingView>
+        </View>
+
       </TouchableWithoutFeedback>
       {/* </KeyboardAwareWrapper> */}
 
@@ -130,7 +139,9 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     borderTopLeftRadius: '8%',
     borderTopRightRadius: '8%',
-    padding: '3%',
+    paddingVertical: '3%',
+    paddingHorizontal:'3%',
+    paddingBottom:'5%',
     // alignItems: 'center',
     width: '100%',
   },

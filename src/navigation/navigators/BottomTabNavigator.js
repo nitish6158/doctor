@@ -13,7 +13,7 @@ import MyAppointment from '../../screens/tabs/MyAppointment/MyAppointment';
 import AgendaScreen from '../../screens/tabs/agenda/AgendaScreen';
 import MatchingScreen from '../../screens/tabs/matching/MatchingScreen';
 import { useSelector } from 'react-redux';
-import { Colors, Images, WindowHeight as hp } from '../../assets';
+import { Colors, Images, WindowHeight as hp,WindowWidth as wp } from '../../assets';
 import { useTranslation } from '../../components/customhooks';
 import { useDrawerStatus } from '@react-navigation/drawer';
 
@@ -45,8 +45,8 @@ const TabBarIcon = ({ routeName, focused, disabled }) => (
   <Image
     source={focused ? tabIcons[routeName].active : tabIcons[routeName].inactive}
     style={{
-      width: 42,
-      height: 42,
+      width: Platform.OS == 'ios' ? 42 : wp * 9 / 100,
+      height: Platform.OS == 'ios' ? 42 : hp * 4 / 100,
       resizeMode: 'contain',
       opacity: disabled ? 0.3 : 1,
     }}
@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
   tabBar: {
     width: '100%',
     backgroundColor: Colors.white,
-    height: Platform.OS == 'ios' ? hp * 9 / 100 : hp * 7.28 / 100,
+    height: Platform.OS == 'ios' ? hp * 9 / 100 : hp * 10 / 100,
   },
   tabButton: {
     flex: 1,
