@@ -23,6 +23,7 @@ import { getRequest } from '../../../Redux/config';
 import { useFocusEffect } from '@react-navigation/native';
 import WebView from 'react-native-webview';
 import queryString from 'query-string';
+import { useIsFocused } from '@react-navigation/native';
 
 import {
     addMatchingAction,
@@ -54,6 +55,8 @@ import KeyboardAwareWrapper from '../drawer/tabScreens/account/KeyboardAwareWrap
 
 
 const MatchingScreen = (props) => {
+    const isFocused = useIsFocused();
+
     const paymentDetails = props?.userData?.paymentDetails;
     const lang = props?.appLanguage?.toLowerCase()
     const t = useTranslation();
@@ -97,10 +100,12 @@ const MatchingScreen = (props) => {
     const webviewRef = useRef(null);
 
     useEffect(() => {
+        if (!isFocused) return;
+
         if (props.createOrderData?.approvalUrl) {
             setPaypalUrl(props.createOrderData.approvalUrl);
         }
-    }, [props.createOrderData]);
+    }, [props.createOrderData, isFocused]);
 
     const paymentSuccess = async (orderId) => {
         if (!orderId || captureOnceRef.current) return;
@@ -142,13 +147,13 @@ const MatchingScreen = (props) => {
     };
 
     useEffect(() => {
-        if (props.captureOrderResponseCode === 200) {
+        if (isFocused && props.captureOrderResponseCode === 200) {
             setIsAddBalanceModalVisible(false);
             setPaypalUrl(null);
             handleExecute(selectedPlan); // Open plan confirmation modal
             updateUserData();
         }
-    }, [props.captureOrderResponseCode]);
+    }, [props.captureOrderResponseCode, isFocused]);
 
 
 
@@ -419,7 +424,7 @@ const MatchingScreen = (props) => {
             }
 
             return () => {
-
+                props.ClearPaymentStatus();
             };
         }, [props?.isJobAdded])
     );
@@ -437,6 +442,8 @@ const MatchingScreen = (props) => {
     }, [props?.isJobAdded, paymentDetails]);
 
     const handleExecute = (plan) => {
+        if (!isFocused) return;
+
         setIsPerchaseModalVisible(true)
     }
 
@@ -1487,7 +1494,8 @@ const MatchingScreen = (props) => {
                     walletBalance={props?.userData?.walletBalance}
                 />
                 <PerchasePlanModal
-                    visible={isPerchaseModalVisible}
+                    visible={isPerchaseModalVisible && props?.route?.name == 'MatchingScreen'}
+                    // visible={false}
                     plan={selectedPlan}
                     onClose={() => {
                         setIsPerchaseModalVisible(false);
