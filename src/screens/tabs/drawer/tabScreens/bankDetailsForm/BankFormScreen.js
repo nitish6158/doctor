@@ -64,6 +64,8 @@ const BankFormScreen = (props) => {
     const [isModal, setIsmodal] = useState(false);
     const [fullName, setFullName] = useState(props?.bankDetailsResponse?.doctorName);
     const [bankAccountNumber, setBankAccountNumber] = useState(props?.bankDetailsResponse?.accountNumber);
+    const [paypalEmail, setPaypalEmail] = useState(props?.userData?.bankDetailsResponse?.email);
+
     const [bankName, setBankName] = useState(props?.bankDetailsResponse?.bankName);
     const [bankAccountType, setBankAccountType] = useState(props?.bankDetailsResponse?.accountType);
     const [nationalId, setNationalId] = useState(props?.bankDetailsResponse?.nationalId);
@@ -146,6 +148,10 @@ const BankFormScreen = (props) => {
             ToastMsg(t('EnterBankAccountNumber'), 'bottom');
             return false;
         }
+        if (paypalEmail == '' || !paypalEmail) {
+            ToastMsg(t('EnterPayPalEmail'), 'bottom');
+            return false;
+        }
         if (bankName == '' || !bankName) {
             ToastMsg(t('EnterBankName'), 'bottom');
             return false;
@@ -178,7 +184,7 @@ const BankFormScreen = (props) => {
             "accountType": bankAccountType,
             "nationalId": nationalId,
             "bankAddress": address,
-            "email": email,
+            "email": paypalEmail,
             "mobileNumber": cleanedPhone,
             "countryName": country,
             "branchName": branchName,
@@ -318,6 +324,8 @@ const BankFormScreen = (props) => {
                                     type="text"
                                     width='100%'
                                     borderColor={Colors.borderColor2}
+                                    required={true}
+
                                 // editable={false}
                                 />
                                 <CustomTextInput
@@ -327,7 +335,18 @@ const BankFormScreen = (props) => {
                                     onChangeText={setBankAccountNumber}
                                     type="phone"
                                     width='100%'
+                                    required={true}
+
                                 // editable={false}
+                                />
+                                <CustomTextInput
+                                    heading={t('PayPalEmailAddress')}
+                                    placeholder={t('EnterPayPalEmail')}
+                                    value={paypalEmail}
+                                    onChangeText={setPaypalEmail}
+                                    type="email"
+                                    width="100%"
+                                    required={true}
                                 />
                                 <CustomTextInput
                                     heading={t('BankName')}
@@ -335,6 +354,8 @@ const BankFormScreen = (props) => {
                                     value={bankName}
                                     onChangeText={setBankName}
                                     type="text"
+                                    required={true}
+
                                     width='100%'
                                 // editable={false}
                                 />
@@ -345,26 +366,32 @@ const BankFormScreen = (props) => {
                                     value={bankAccountType}
                                     onChangeText={setBankAccountType}
                                     type="text"
+                                    required={true}
+
                                     width='100%'
                                 // editable={false}
                                 />
 
-                                {showNationalId && nationalId!= null && nationalId &&
-                                 <CustomTextInput
-                                    heading={t('NationalID')}
-                                    placeholder={t('EnterNationalIDNumber')}
-                                    value={nationalId}
-                                    onChangeText={setNationalId}
-                                    type="phone"
-                                    width='100%'
-                                // editable={false}
-                                />}
+                                {showNationalId && nationalId != null && nationalId &&
+                                    <CustomTextInput
+                                        heading={t('NationalID')}
+                                        placeholder={t('EnterNationalIDNumber')}
+                                        value={nationalId}
+                                        onChangeText={setNationalId}
+                                        type="phone"
+                                        required={true}
+
+                                        width='100%'
+                                    // editable={false}
+                                    />}
                                 <AddressInput
                                     heading={t('Address')}
                                     placeholder={t('EnterAddress')}
                                     value={address}
                                     onChangeText={setAddress}
                                     width='100%'
+                                    required={true}
+
                                     // editable={false}
                                     editIcon={false}
                                 />
@@ -376,6 +403,8 @@ const BankFormScreen = (props) => {
                                     onChangeText={setEmail}
                                     type="email"
                                     width='100%'
+                                    required={true}
+
                                 // editable={false}
                                 />
                                 <CustomDropdown
@@ -385,8 +414,9 @@ const BankFormScreen = (props) => {
                                     onValueChange={setCountry}
                                     options={countryArr}
                                     width='100%'
-                                    type="country"
                                     required={true}
+
+                                    type="country"
                                 />
                                 <MobileNumberInput
                                     heading={t('mobileNo')}
@@ -398,6 +428,8 @@ const BankFormScreen = (props) => {
                                     // editable={false}
                                     codeDisable={false}
                                     dropdown={true}
+                                    required={true}
+
                                 />
                                 <CustomTextInput
                                     heading={t('BranchName')}
@@ -406,6 +438,8 @@ const BankFormScreen = (props) => {
                                     onChangeText={setBranchName}
                                     type="text"
                                     width='100%'
+                                    required={true}
+
                                 // editable={false}
                                 />
                                 {showBankCode && bankCode != null && bankCode &&
@@ -416,6 +450,8 @@ const BankFormScreen = (props) => {
                                         onChangeText={setBankCode}
                                         type="phone"
                                         width='100%'
+                                        required={true}
+
                                     // editable={false}
                                     />}
                                 {showIban && iban != null && iban && (
@@ -425,6 +461,8 @@ const BankFormScreen = (props) => {
                                         value={iban}
                                         onChangeText={setIban}
                                         type="text"
+                                        required={true}
+
                                         width='100%'
                                     // editable={false}
                                     />
@@ -438,6 +476,8 @@ const BankFormScreen = (props) => {
                                         onChangeText={setSirenNo}
                                         type="text"
                                         width='100%'
+                                        required={true}
+
                                     // editable={false}
                                     />
                                 )}

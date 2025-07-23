@@ -655,6 +655,7 @@ const SignupScreen = props => {
                   value={address}
                   onChangeText={setAddress}
                   width="100%"
+                  required={true}
                 />
 
                 {/* <TouchableOpacity

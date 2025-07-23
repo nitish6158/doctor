@@ -137,6 +137,8 @@ const AccountScreen = (props) => {
   //
   const [fullName, setFullName] = useState(props?.userData?.bankDetailsResponse?.doctorName);
   const [bankAccountNumber, setBankAccountNumber] = useState(props?.userData?.bankDetailsResponse?.accountNumber);
+  const [paypalEmail, setPaypalEmail] = useState(props?.userData?.bankDetailsResponse?.email);
+
   const [bankName, setBankName] = useState(props?.userData?.bankDetailsResponse?.bankName);
   const [bankAccountType, setBankAccountType] = useState(props?.userData?.bankDetailsResponse?.accountType);
   const [nationalId, setNationalId] = useState(props?.userData?.bankDetailsResponse?.nationalId);
@@ -412,6 +414,11 @@ const AccountScreen = (props) => {
       return false;
     }
 
+    if (paypalEmail == '' || !paypalEmail) {
+      ToastMsg(t('EnterPayPalEmail'), 'bottom');
+      return false;
+    }
+
     if (bankName == '' || !bankName) {
       ToastMsg(t('EnterBankName'), 'bottom');
       return false;
@@ -541,7 +548,7 @@ const AccountScreen = (props) => {
       "accountType": bankAccountType,
       "nationalId": nationalId,
       "bankAddress": address,
-      "email": email,
+      "email": paypalEmail,
       "mobileNumber": cleanedPhone,
       "countryName": country,
       "branchName": branchName,
@@ -917,6 +924,7 @@ const AccountScreen = (props) => {
                       editIcon={true}
                       required={true}
                       scrollRef={scrollRef}
+                      marginVertical='0%'
                     />
                     <CustomTextInput
                       heading={t('Email')}
@@ -942,12 +950,21 @@ const AccountScreen = (props) => {
                       required={true}
                       width='95%'
                       scrollRef={scrollRef}
+                      customStyles={
+                        {
+                          marginVertical: '1%'
+                        }
+                      }
                     />
                     <DateOfBirthPicker
                       value={dob}
                       onDateSelected={handleDateSelected}
                       required={true}
                       width='95%'
+                      customStyles={{
+                        marginVertical:'2%',
+                        // backgroundColor:'red'
+                      }}
                     />
                     <AddressInput
                       heading={t('Address')}
@@ -958,6 +975,9 @@ const AccountScreen = (props) => {
                       autocapitalize="sentence"
                       required={true}
                       scrollRef={scrollRef}
+                      containerstyle={{
+                        marginVertical: '2%'
+                      }}
                     />
                     {!(props.userData?.locationResponseList?.length > 0)
                       &&
@@ -1091,16 +1111,16 @@ const AccountScreen = (props) => {
                       required={true}
                       width='95%'
                     />
-                      <AddressInput
-                        heading={t('ProfileDescription')}
-                        placeholder={t('EnterDescription')}
-                        value={description}
-                        onChangeText={setDescription}
-                        width='95%'
-                        autocapitalize="sentence"
-                        required={true}
-                        scrollRef={scrollRef}
-                      />
+                    <AddressInput
+                      heading={t('ProfileDescription')}
+                      placeholder={t('EnterDescription')}
+                      value={description}
+                      onChangeText={setDescription}
+                      width='95%'
+                      autocapitalize="sentence"
+                      required={true}
+                      scrollRef={scrollRef}
+                    />
                     <View style={SignupStyles.genderContainer}>
                       {sectorOptions.map((option, index) => (
                         <TouchableOpacity
@@ -1183,7 +1203,7 @@ const AccountScreen = (props) => {
                       width='95%'
                       type="country"
                       required={true}
-                      containerstyle={{marginTop:'2%'}}
+                      containerstyle={{ marginTop: '2%' }}
                     />
                     <CustomTextInput
                       heading={t('AccountHolderName')}
@@ -1205,6 +1225,15 @@ const AccountScreen = (props) => {
                       width='95%'
                       required={true}
                       scrollRef={scrollRef}
+                    />
+                    <CustomTextInput
+                      heading={t('PayPalEmailAddress')}
+                      placeholder={t('EnterPayPalEmail')}
+                      value={paypalEmail}
+                      onChangeText={setPaypalEmail}
+                      type="email"
+                      width="95%"
+                      required={true}
                     />
                     <CustomTextInput
                       heading={t('BankName')}

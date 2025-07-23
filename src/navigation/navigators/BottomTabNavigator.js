@@ -13,7 +13,7 @@ import MyAppointment from '../../screens/tabs/MyAppointment/MyAppointment';
 import AgendaScreen from '../../screens/tabs/agenda/AgendaScreen';
 import MatchingScreen from '../../screens/tabs/matching/MatchingScreen';
 import { useSelector } from 'react-redux';
-import { Colors, Images, WindowHeight as hp,WindowWidth as wp } from '../../assets';
+import { Colors, Images, WindowHeight as hp, WindowWidth as wp } from '../../assets';
 import { useTranslation } from '../../components/customhooks';
 import { useDrawerStatus } from '@react-navigation/drawer';
 
@@ -177,7 +177,10 @@ const styles = StyleSheet.create({
   tabBar: {
     width: '100%',
     backgroundColor: Colors.white,
-    height: Platform.OS == 'ios' ? hp * 9 / 100 : hp * 10 / 100,
+    height: Platform.OS == 'ios' ? hp * 9 / 100 : hp * 9 / 100,
+    borderTopWidth: 0,
+    elevation: 0,
+    shadowOpacity: 0,
   },
   tabButton: {
     flex: 1,

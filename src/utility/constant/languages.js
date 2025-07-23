@@ -1007,6 +1007,17 @@ export const Languages = {
     AR: 'يرجى إدخال العنوان',
     FN: "Veuillez entrer l'adresse",
   },
+  EnterPayPalEmail: {
+    EN: 'Enter your PayPal email address.',
+    AR: 'أدخل عنوان بريدك الإلكتروني في PayPal.',
+    FN: 'Entrez votre adresse e-mail PayPal.',
+  },
+  PayPalEmailAddress: {
+    EN: 'PayPal Email Address',
+    AR: 'عنوان البريد الإلكتروني في PayPal',
+    FN: 'Adresse e-mail PayPal',
+  },
+
   MyLocations: {
     EN: 'My Locations',
     AR: 'مواقعي',
