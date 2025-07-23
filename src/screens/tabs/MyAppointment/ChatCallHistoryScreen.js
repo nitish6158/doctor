@@ -72,7 +72,7 @@ const ChatCallHistoryScreen = (props) => {
     };
 
     const openChat = chat => {
-        props.navigation.navigate('ChatScreen', {
+        props.navigation.navigate('ChatHistory', {
             appointmentId: chat.appointmentId,
             currentUserId: props?.userId,
             currentUserName:
