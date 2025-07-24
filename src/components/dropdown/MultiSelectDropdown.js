@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
-  View, Text, TouchableOpacity, StyleSheet, Modal, FlatList, Pressable, Image
+  View, Text, TouchableOpacity, StyleSheet, Modal, FlatList, Pressable, Image, Keyboard
 } from 'react-native';
 import {
   Colors, Fonts, ResponsiveFont, WindowWidth as wp, WindowHeight as hp, Images
@@ -12,7 +12,7 @@ export const MultiSelectDropdown = ({
   options = [],
   selectedItems = [],
   onSelectionChange,
-  width = '100%',
+  width = '95%',
   height = hp * 0.07,
   borderRadius = 16,
   backgroundColor = Colors.white,
@@ -30,7 +30,6 @@ export const MultiSelectDropdown = ({
   const [modalVisible, setModalVisible] = useState(false);
   const [localSelection, setLocalSelection] = useState(selectedItems || []);
 
-  // Sync when props.selectedItems change
   useEffect(() => {
     setLocalSelection(selectedItems || []);
   }, [selectedItems]);
@@ -43,12 +42,12 @@ export const MultiSelectDropdown = ({
     }
   };
 
-  const renderOptions = ({ item }) => {
+  const renderOptions = ({ item, index }) => {
     const itemName = item?.fullName || item;
     const isSelected = localSelection.includes(itemName);
 
     return (
-      <TouchableOpacity
+      <Pressable
         style={styles.optionContainer}
         onPress={() => toggleSelection(itemName)}
       >
@@ -59,7 +58,10 @@ export const MultiSelectDropdown = ({
           />
           <Text style={styles.optionStyle}>{itemName}</Text>
         </View>
-      </TouchableOpacity>
+        {options.length - 1 !== index && (
+          <View style={styles.saprator} />
+        )}
+      </Pressable>
     );
   };
 
@@ -78,11 +80,21 @@ export const MultiSelectDropdown = ({
           { backgroundColor, borderRadius, width, height, borderColor, borderWidth },
           style,
         ]}
-        onPress={() => editable && setModalVisible(true)}
+        onPress={() => {
+          if (editable) {
+            Keyboard.dismiss();
+            setModalVisible(true);
+          }
+        }}
         activeOpacity={1}
       >
         <View style={[styles.dropsownTextContainer, extraStyle]}>
-          <Text style={[styles.dropdownText, { color: textColor }, textStyle]}>
+          <Image source={Images.user_icon_deactive} style={styles.icon} />
+          <Text
+            numberOfLines={1}
+            ellipsizeMode="tail"
+            style={[styles.dropdownText, { color: textColor }, textStyle]}
+          >
             {localSelection.length > 0 ? localSelection.join(', ') : placeholder}
           </Text>
         </View>
@@ -98,7 +110,10 @@ export const MultiSelectDropdown = ({
         statusBarTranslucent={true}
       >
         <Pressable style={styles.modalContainer} onPress={() => setModalVisible(false)}>
-          <Pressable style={styles.pickerContainer}>
+          <View style={styles.closeIconContainer}>
+            <Image source={Images.icon_cross} style={styles.closeIcon} />
+          </View>
+          <View style={styles.pickerContainer}>
             <FlatList
               data={options}
               renderItem={renderOptions}
@@ -110,13 +125,13 @@ export const MultiSelectDropdown = ({
             <TouchableOpacity
               style={styles.confirmButton}
               onPress={() => {
-                onSelectionChange(localSelection); // 🚀 Send string array up
+                onSelectionChange(localSelection);
                 setModalVisible(false);
               }}
             >
               <Text style={styles.confirmText}>Confirm</Text>
             </TouchableOpacity>
-          </Pressable>
+          </View>
         </Pressable>
       </Modal>
     </View>
@@ -134,26 +149,29 @@ const styles = StyleSheet.create({
   dropsownTextContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    width: '80%',
+    width: '60%',
   },
   dropdownText: {
     fontFamily: Fonts.Regular,
     fontSize: ResponsiveFont(14),
-    marginLeft: '2%',
+    lineHeight: ResponsiveFont(18),
+    marginLeft: '7%',
+    width: wp * 70 / 100,
   },
   modalContainer: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
     alignItems: 'center',
     backgroundColor: Colors.shadow,
   },
   pickerContainer: {
-    width: '90%',
+    width: '100%',
     backgroundColor: Colors.white,
-    borderRadius: wp * 3 / 100,
-    paddingHorizontal: wp * 2 / 100,
-    paddingVertical: wp * 2 / 100,
-    maxHeight: '60%',
+    borderTopRightRadius: wp * 7 / 100,
+    borderTopLeftRadius: wp * 7 / 100,
+    paddingHorizontal: wp * 5 / 100,
+    paddingTop: wp * 5 / 100,
+    maxHeight: '50%',
   },
   heading: {
     fontFamily: Fonts.Bold,
@@ -170,17 +188,18 @@ const styles = StyleSheet.create({
   optionContainer: {
     width: '100%',
     backgroundColor: Colors.white,
-    marginVertical: '0.5%',
-    paddingVertical: wp * 3 / 100,
+    justifyContent: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 16,
   },
   optionRow: {
     flexDirection: 'row',
     alignItems: 'center',
   },
   optionStyle: {
-    fontFamily: Fonts.Bold,
-    fontSize: ResponsiveFont(18),
-    lineHeight: ResponsiveFont(24),
+    fontFamily: Fonts.SemiBold,
+    fontSize: ResponsiveFont(16),
+    lineHeight: ResponsiveFont(20),
     color: Colors.black,
     marginLeft: 10,
   },
@@ -194,6 +213,11 @@ const styles = StyleSheet.create({
     height: (wp * 4) / 100,
     resizeMode: 'contain',
   },
+  saprator: {
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: Colors.line,
+    marginTop: 8,
+  },
   confirmButton: {
     marginTop: 10,
     backgroundColor: Colors.blue,
@@ -205,5 +229,17 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.Bold,
     fontSize: ResponsiveFont(16),
     color: Colors.white,
+  },
+  closeIconContainer: {
+    alignSelf: 'center',
+    marginBottom: '2%',
+    backgroundColor: Colors.white,
+    padding: '4%',
+    borderRadius: wp * 10 / 100,
+  },
+  closeIcon: {
+    width: wp * 5 / 100,
+    height: wp * 5 / 100,
+    resizeMode: 'contain',
   },
 });

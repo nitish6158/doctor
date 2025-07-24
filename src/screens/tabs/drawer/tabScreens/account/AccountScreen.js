@@ -970,7 +970,7 @@ const AccountScreen = (props) => {
                         // backgroundColor:'red'
                       }}
                     />
-                    <AddressInput
+                    <CustomTextInput
                       heading={t('Address')}
                       placeholder={t('EnterAddress')}
                       value={permanenetAddress}
@@ -982,12 +982,13 @@ const AccountScreen = (props) => {
                       containerstyle={{
                         marginVertical: '2%'
                       }}
+                      icon={false}
                     />
                     {!(props.userData?.locationResponseList?.length > 0)
                       &&
                       (props.GlobalSelectedClinicId == 0)
                       &&
-                      <AddressInput
+                      <CustomTextInput
                         heading={t('NameThisLocation')}
                         placeholder={t('DefaultLocationName')}
                         value={locationName}
@@ -996,6 +997,8 @@ const AccountScreen = (props) => {
                         autocapitalize="sentence"
                         required={true}
                         scrollRef={scrollRef}
+                        icon={false}
+
                       />
                     }
                     <View style={{ marginVertical: '1%' }}>
@@ -1011,7 +1014,7 @@ const AccountScreen = (props) => {
                           resizeMode='contain'
                         />
                       </View>
-                      <View style={SignupStyles.genderContainer}>
+                      <View style={AccountStyle.genderContainer}>
                         {genderOptions.map((option, index) => (
                           <TouchableOpacity
                             key={index}
@@ -1115,7 +1118,7 @@ const AccountScreen = (props) => {
                       required={true}
                       width='95%'
                     />
-                    <AddressInput
+                    <CustomTextInput
                       heading={t('ProfileDescription')}
                       placeholder={t('EnterDescription')}
                       value={description}
@@ -1124,8 +1127,10 @@ const AccountScreen = (props) => {
                       autocapitalize="sentence"
                       required={true}
                       scrollRef={scrollRef}
+                      icon={false}
+
                     />
-                    <View style={SignupStyles.genderContainer}>
+                    <View style={AccountStyle.genderContainer}>
                       {sectorOptions.map((option, index) => (
                         <TouchableOpacity
                           key={index}
@@ -1271,7 +1276,7 @@ const AccountScreen = (props) => {
                       required={true}
                       scrollRef={scrollRef}
                     />
-                    <AddressInput
+                    <CustomTextInput
                       heading={t('BankAddress')}
                       placeholder={t('EnterBankAddress')}
                       value={address}
@@ -1279,6 +1284,8 @@ const AccountScreen = (props) => {
                       width='95%'
                       required={true}
                       scrollRef={scrollRef}
+                      icon={false}
+
                     />
                     <CustomTextInput
                       heading={t('BranchName')}
