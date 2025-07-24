@@ -220,7 +220,7 @@ const MyAppointment = props => {
               }
               onError={() => setImageError(true)}
               style={styles.image}
-              resizeMode='contain'
+              // resizeMode='contain'
             />
           </View>
           <View style={styles.infoContainer}>

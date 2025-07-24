@@ -69,7 +69,7 @@ export const CustomDropdown = ({
       <Text style={styles.optionStyle}>{
         type === 'location'
           ?
-          item?.address
+          item?.locationName
           :
           type === 'profile'
             ?
@@ -143,11 +143,15 @@ export const CustomDropdown = ({
               {selectedValue?.code || placeholder}
             </Text>
             :
-            <Text style={[styles.dropdownText, { color: textColor }, textStyle]}>
+            <Text
+              numberOfLines={1}
+              ellipsizeMode="tail"
+              style={[styles.dropdownText, { color: textColor }, textStyle]}>
               {
                 type === 'clinic'
                   ? selectedValue?.clinicName
                   || placeholder
+                                    
                   : selectedValue
                   || placeholder
               }
@@ -223,6 +227,7 @@ const styles = StyleSheet.create({
   dropdownText: {
     fontFamily: Fonts.Regular,
     fontSize: ResponsiveFont(14),
+    lineHeight: ResponsiveFont(18),
     marginLeft: '7%',
     // backgroundColor:'red',
     width: wp * 70 / 100,

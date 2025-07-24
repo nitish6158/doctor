@@ -38,7 +38,7 @@ export const AvailabilityList = ({
                                     <Text style={AgendaStyles.date}>{date}</Text>
                                     <View style={AgendaStyles.modeButton}>
                                         <Text style={AgendaStyles.modeText}>
-                                            {type == 'online' ? t('Online') : t('Offline') }
+                                            {type == 'online' ? t('Online') : t('Offline')}
                                         </Text>
                                     </View>
                                 </View>
@@ -103,20 +103,20 @@ export const AvailabilityList = ({
 
                             {item.location && item.location !== "" && type == 'offline' ?
 
-                                <View style={AgendaStyles.addressContainer2}>
+                                <View style={[AgendaStyles.addressContainer2, { alignItems: 'flex-start' }]}>
                                     <Image
                                         source={Images.icon_map}
-                                        style={AgendaStyles.iconStyle3}
+                                        style={[AgendaStyles.iconStyle3, { marginTop: 5 }]}
                                     />
                                     <Text style={AgendaStyles.address3}>{item.location}</Text>
                                 </View>
                                 :
                                 <>
                                     {item.address && item.address != "" && type == 'offline' &&
-                                        <View style={AgendaStyles.addressContainer2}>
+                                        <View style={[AgendaStyles.addressContainer2, { alignItems: 'flex-start', }]}>
                                             <Image
                                                 source={Images.icon_map}
-                                                style={AgendaStyles.iconStyle3}
+                                                style={[AgendaStyles.iconStyle3, { marginTop: 5 }]}
                                             />
                                             <Text style={AgendaStyles.address3}>{item.address}</Text>
                                         </View>}
