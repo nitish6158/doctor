@@ -36,7 +36,8 @@ export const SignupStyles = StyleSheet.create({
         flexDirection: "row",
         // alignItems:'center',
         paddingVertical: wp * 3 / 100,
-        justifyContent: 'flex-start'
+        justifyContent: 'flex-start',
+        marginVertical:'1.5%'
     },
     iconStyle: {
         resizeMode: 'contain',
@@ -48,10 +49,8 @@ export const SignupStyles = StyleSheet.create({
         fontSize: ResponsiveFont(14),
         lineHeight: ResponsiveFont(20),
         color: Colors.black,
-        width: '85%',
-        marginLeft: '2%'
-
-
+        width: '90%',
+        marginLeft: '2%',
     },
     bottomView: {
         flex: 9.95,
@@ -82,15 +81,19 @@ export const SignupStyles = StyleSheet.create({
     genderContainer: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        width: '95%',
+        width: '100%',
         marginTop: '2%',
         marginBottom: '4%',
+        // backgroundColor:"red"
 
     },
     selectGender: {
         flexDirection: 'row',
         alignItems: 'center',
-        paddingHorizontal: '5%',
+        // paddingHorizontal: '5%',
+        width:'30%',
+        alignItems:'center',
+        justifyContent:'center',
         paddingVertical: '3%',
         borderRadius: wp * 4 / 100,
         backgroundColor: Colors.light_gray,

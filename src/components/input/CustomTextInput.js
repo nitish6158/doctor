@@ -34,6 +34,7 @@ export const CustomTextInput = ({
   onPressEditIcon,
   icon = true,
   marginVertical = '2%',
+  customstyles={},
   scrollRef,
   ...rest
 }) => {
@@ -76,7 +77,7 @@ export const CustomTextInput = ({
 
 
   return (
-    <View ref={inputWrapperRef} style={{ marginVertical }}>
+    <View ref={inputWrapperRef} style={[{ marginVertical},customstyles]}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
         <View style={{ flexDirection: "row", alignItems: 'center' }}>
           {heading && <Text style={[styles.heading, { textStyles }]}>{heading}</Text>}

@@ -12,7 +12,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DrawerContentStyles } from './DrawerContentStyles';
 import { Images } from '../../../assets';
-import { Loader, LogoutModal, SuccessFailModal } from '../../../components/modal';
+import { CustomAlertModal, Loader, LogoutModal, SuccessFailModal } from '../../../components/modal';
 import { useTranslation } from '../../../components/customhooks';
 import { connect } from 'react-redux';
 import {
@@ -121,6 +121,8 @@ const DrawerContent = (props) => {
   const [isLogoutModalVisible, setLogoutModalVisible] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
   const [modalMessage, setModalMessage] = useState('');
+  const [alertModalVisible, setAlertModalVisible] = useState(false);
+  const [subHeading, setSubHeading] = useState(t('ProfileUnderReview'));
 
   const handleLogoutPress = () => {
     setLogoutModalVisible(!isLogoutModalVisible);
@@ -175,7 +177,7 @@ const DrawerContent = (props) => {
       }
       return true;
     } else {
-      if(!props.userData?.doctorClinicProfileCompleted)
+      if (!props.userData?.doctorClinicProfileCompleted)
         return false
       if (props.GlobalSelectedClinicId && props.GlobalSelectedClinicId !== 0)
         return true;
@@ -217,9 +219,13 @@ const DrawerContent = (props) => {
                   // ToastMsg(t('AccessDeniedFeature'), 'bottom')
                   // showToastModal(t('AccessDeniedFeature'));
                   if (props?.userData?.doctorStaff) {
-                    Alert.alert(t('tabAccessRestricted'));
+                    // Alert.alert(t('tabAccessRestricted'));
+                    setSubHeading(t('NoPermissionForThisTab'))
+                    setAlertModalVisible(true)
                   } else {
-                    Alert.alert(t('AccessDeniedFeature'));
+                    // Alert.alert(t('AccessDeniedFeature'));
+                    setSubHeading(t('AccessDeniedFeature'))
+                    setAlertModalVisible(true)
                   }
                 } else if (item.screenName != '') {
                   props.navigation.navigate(item.screenName);
@@ -304,6 +310,12 @@ const DrawerContent = (props) => {
           massage={modalMessage}
         />
       </View>
+      <CustomAlertModal
+        visible={alertModalVisible}
+        onClose={() => setAlertModalVisible(false)}
+        heading={t('AccessDenied')}
+        subheading={subHeading}
+      />
     </ImageBackground>
   );
 };

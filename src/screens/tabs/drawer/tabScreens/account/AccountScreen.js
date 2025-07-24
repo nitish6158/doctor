@@ -422,7 +422,7 @@ const AccountScreen = (props) => {
       ToastMsg(t('ValidEmailId'), 'bottom');
       return false;
     }
-    
+
     if (bankName == '' || !bankName) {
       ToastMsg(t('EnterBankName'), 'bottom');
       return false;
@@ -1149,6 +1149,9 @@ const AccountScreen = (props) => {
                           width='95%'
                           fileurl={cv}
                           required={true}
+                          onclear={() => {
+                            setCv(null)
+                          }}
                         />
                         <UploadFileButton
                           heading={t('MRNDocument')}
@@ -1157,6 +1160,9 @@ const AccountScreen = (props) => {
                           width='95%'
                           fileurl={mrnDoc}
                           required={true}
+                          onclear={() => {
+                            setMrnDoc(null)
+                          }}
                         />
                         <UploadFileButton
                           heading={t('uploadPicture')}
@@ -1165,6 +1171,9 @@ const AccountScreen = (props) => {
                           width='95%'
                           fileurl={mrnImage}
                           required={true}
+                          onclear={() => {
+                            setMrnImage(null)
+                          }}
                         />
                       </>
                     }
@@ -1192,6 +1201,9 @@ const AccountScreen = (props) => {
                       fileurl={uploadedFile}
                       disabled={pdfUrl == null}
                       required={true}
+                      onclear={() => {
+                        setUploadedFile(null)
+                      }}
                     />
                   </>
                 }

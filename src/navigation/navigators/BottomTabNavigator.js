@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Image,
   View,
@@ -16,7 +16,7 @@ import { useSelector } from 'react-redux';
 import { Colors, Images, WindowHeight as hp, WindowWidth as wp } from '../../assets';
 import { useTranslation } from '../../components/customhooks';
 import { useDrawerStatus } from '@react-navigation/drawer';
-
+import { CustomAlertModal } from '../../components/modal';
 const Tab = createBottomTabNavigator();
 const tabIcons = {
   HomeScreen: {
@@ -56,6 +56,8 @@ const TabBarIcon = ({ routeName, focused, disabled }) => (
 const BottomTabNavigator = ({ navigation }) => {
   const t = useTranslation();
   const isDrawerOpen = useDrawerStatus() === 'open';
+  const [modalVisible, setModalVisible] = useState(false);
+  const [subHeading, setSubHeading] = useState(t('ProfileUnderReview'));
 
   const {
     isVerified,
@@ -115,14 +117,20 @@ const BottomTabNavigator = ({ navigation }) => {
                   if (userData?.doctorClinicProfileCompleted) {
                     if (isProtected && !allowAccess(route.name)) {
                       if (userData?.doctorStaff) {
-                        Alert.alert(t('tabAccessRestricted'));
+                        // Alert.alert(t('tabAccessRestricted'));
+                        setSubHeading(t('ProfileUnderReview'))
+                        setModalVisible(true)
                       } else {
-                        Alert.alert(t('accessDeniedProfileUnderReview'));
+                        // Alert.alert(t('accessDeniedProfileUnderReview'));
+                        setSubHeading(t('NoPermissionForThisTab'))
+                        setModalVisible(true)
                       }
                       return;
                     }
                   } else {
-                    Alert.alert(t('tabAccessRestricted'));
+                    // Alert.alert(t('tabAccessRestricted'));
+                    setSubHeading(t('ProfileUnderReview'))
+                    setModalVisible(true)
                     return;
                   }
                   props.onPress();
@@ -170,6 +178,12 @@ const BottomTabNavigator = ({ navigation }) => {
         </Tab.Screen>
 
       </Tab.Navigator>
+      <CustomAlertModal
+        visible={modalVisible}
+        onClose={() => setModalVisible(false)}
+        heading={t('AccessDenied')}
+        subheading={subHeading}
+      />
     </>
   );
 };
@@ -179,7 +193,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     height: Platform.OS == 'ios' ? hp * 9 / 100 : hp * 7 / 100,
     borderTopWidth: 0.3,
-    borderColor:Colors.lightblue7,
+    borderColor: Colors.lightblue7,
     elevation: 0,
     shadowOpacity: 0,
   },

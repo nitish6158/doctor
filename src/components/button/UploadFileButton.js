@@ -7,7 +7,7 @@ export const UploadFileButton = ({
   onPress,
   backgroundColor = Colors.upload_background,
   textColor = Colors.gray,
-  fontSize = ResponsiveFont(16),
+  fontSize = ResponsiveFont(12),
   disabled = false,
   style = {},
   textStyle = {},
@@ -20,11 +20,12 @@ export const UploadFileButton = ({
   borderColor = Colors.light_black,
   heading = '',
   fileurl = null,
-  required = false
+  required = false,
+  onclear=()=>{}
 }) => {
   const t = useTranslation()
   return (
-    <View style={{ marginVertical: '2%',width }}>
+    <View style={{ marginVertical: '2%', width }}>
       <View style={{ flexDirection: "row", alignItems: 'center' }}>
         <Text style={styles.heading}>{heading}</Text>
         {required &&
@@ -40,7 +41,7 @@ export const UploadFileButton = ({
             borderColor,
             paddingVertical,
             paddingHorizontal,
-            width:"100%",
+            width: "100%",
             height,
             borderWidth: fileurl ? 0 : 1,
             borderStyle: fileurl ? 'solid' : 'dashed'
@@ -53,23 +54,35 @@ export const UploadFileButton = ({
         disabled={fileurl || disabled ? true : false}
       >
         <View style={styles.placeHolderContainer}>
-          <Image
-            source={Images.icon_upload}
-            style={styles.iconStyle}
-          />
-          <Text style={[styles.buttonText,
-          
-            textStyle,
-          {
-            color: disabled ? Colors.white : textColor,
-            fontSize: fontSize
-          },
-          ]}>
-            {fileurl ? t('FileUploaded') : title}
-          </Text>
+          <View style={styles.centerContent}>
+            <Image
+              source={Images.icon_upload}
+              style={styles.iconStyle}
+            />
+            <Text style={[
+              styles.buttonText,
+              textStyle,
+              {
+                color: disabled ? Colors.white : textColor,
+                fontSize: fontSize
+              }
+            ]}>
+              {fileurl ? t('FileUploaded') : title}
+            </Text>
+          </View>
+          {fileurl && fileurl != '' &&
+            <TouchableOpacity
+            onPress={onclear}
+            >
+              <Image
+                source={Images.crossIcon}
+                style={styles.iconStyle3}
+              />
+            </TouchableOpacity>
+          }
         </View>
-
       </TouchableOpacity>
+
     </View>
 
   );
@@ -83,21 +96,24 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: Colors.white,
-    fontFamily: Fonts.Bold,
+    fontFamily: Fonts.SemiBold,
     lineHeight: ResponsiveFont(24),
   },
   disabledButton: {
     backgroundColor: Colors.gray,
   },
-  placeHolderContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
+
   iconStyle: {
-    width: wp * 5 / 100,
-    height: wp * 5 / 100,
+    width: wp * 4 / 100,
+    height: wp * 4 / 100,
     resizeMode: 'contain',
     marginHorizontal: wp * 2 / 100
+  },
+  iconStyle3: {
+    width: wp * 7 / 100,
+    height: wp * 7 / 100,
+    resizeMode: 'contain',
+    // marginHorizontal: wp * 2 / 100
   },
   heading: {
     fontFamily: Fonts.Bold,
@@ -111,4 +127,18 @@ const styles = StyleSheet.create({
     lineHeight: ResponsiveFont(17.5),
     color: Colors.red2
   },
+  placeHolderContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
+  },
+
+  centerContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flex: 1,
+  },
+
 });
