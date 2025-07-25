@@ -72,8 +72,8 @@ export const AvailabilityModal = ({
                                   Images.icon_availability
 
               } style={{
-                width: (wp * 25) / 100,
-                height: (wp * 25) / 100,
+                width: (wp * 22) / 100,
+                height: (wp * 22) / 100,
                 resizeMode: 'contain'
               }} />
 
