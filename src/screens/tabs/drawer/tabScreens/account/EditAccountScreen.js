@@ -545,7 +545,7 @@ const EditAccountScreen = (props) => {
                         />
                       </View>
 
-                      <View style={SignupStyles.genderContainer}>
+                      <View style={AccountStyle.genderContainer}>
                         {genderOptions.map((option, index) => (
                           <TouchableOpacity
                             key={index}
@@ -571,7 +571,7 @@ const EditAccountScreen = (props) => {
                       type="country"
                       required={true}
                     />
-                    <AddressInput
+                    <CustomTextInput
                       heading={t('Address')}
                       placeholder={t('EnterAddress')}
                       value={address}
@@ -579,6 +579,7 @@ const EditAccountScreen = (props) => {
                       scrollRef={scrollRef}
                       width='95%'
                       required={true}
+                      icon={false}
                     />
                   </>
                 }
@@ -669,7 +670,7 @@ const EditAccountScreen = (props) => {
                       required={true}
                       width='95%'
                     />
-                    <AddressInput
+                    <CustomTextInput
                       heading={t('ProfileDescription')}
                       placeholder={t('EnterDescription')}
                       value={description}
@@ -677,8 +678,10 @@ const EditAccountScreen = (props) => {
                       width='95%'
                       autocapitalize="sentence"
                       required={true}
+                      icon={false}
+
                     />
-                    <View style={SignupStyles.genderContainer}>
+                    <View style={AccountStyle.genderContainer}>
                       {sectorOptions.map((option, index) => (
                         <TouchableOpacity
                           key={index}
@@ -701,7 +704,6 @@ const EditAccountScreen = (props) => {
                       disabled={downloadLoading}
                       paddingVertical="0%"
                     />
-
                   </>
                 }
               </KeyboardAwareWrapper>

@@ -25,7 +25,7 @@ export const MobileNumberInput = ({
     dropdownHeading = 'Select',
     inboxPlaceHolder = 'Enter Number',
     width = '100%',
-    customStyles={}
+    customStyles = {}
 }) => {
     const [isFocused, setIsFocused] = useState(false);
     const getMaxLength = () => {
@@ -41,13 +41,13 @@ export const MobileNumberInput = ({
     };
 
     return (
-        <View style={[{ marginVertical: '2%', width },customStyles]}>
+        <View style={[{ marginVertical: '2%', width }, customStyles]}>
             <View style={{ flexDirection: "row", alignItems: 'center' }}>
                 <Text style={styles.heading}>{heading}{required && <Text style={styles.heading2}>*</Text>}</Text>
             </View>
             <View style={[styles.container, {
                 borderColor: isFocused ? Colors.blue : Colors.borderColor2,
-                
+
             }]}>
 
                 {
@@ -57,7 +57,6 @@ export const MobileNumberInput = ({
                             alignItems: 'center',
                             justifyContent: 'space-between',
                             flexDirection: "row",
-                            // borderRightColor: Colors.black,
                         }}>
                             <CustomDropdown
                                 headingLine={false}
@@ -94,6 +93,7 @@ export const MobileNumberInput = ({
                             justifyContent: 'space-between',
                             flexDirection: "row",
                             padding: wp * 3 / 100,
+
                         }}>
                             {selectedCode ?
                                 <View style={styles.flagContainer}>
@@ -125,9 +125,10 @@ export const MobileNumberInput = ({
                 <View
                     style={{
                         borderColor: Colors.saprator,
-                        backgroundColor:Colors.saprator,
+                        backgroundColor: Colors.saprator,
                         borderWidth: 0.5,
                         height: '60%',
+                        marginLeft: '2%',
                     }}
                 />
 
@@ -202,7 +203,7 @@ const styles = StyleSheet.create({
         color: Colors.red2
     },
     flagContainer: {
-        width: (wp * 10) / 100,
+        width: (wp * 8) / 100,
     },
     flag: {
         width: (wp * 8) / 100,
@@ -218,8 +219,7 @@ const styles = StyleSheet.create({
         fontSize: ResponsiveFont(16),
         marginLeft: '7%',
         color: Colors.black,
-        width: wp * 15 / 100,
-
+        // width: wp * 15 / 100,
     },
     placeholderText: {
         color: Colors.placeholder_color,

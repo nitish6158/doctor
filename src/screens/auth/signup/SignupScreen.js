@@ -568,6 +568,9 @@ const SignupScreen = props => {
                   width="100%"
                   fileurl={uploadedFile}
                   required={true}
+                  onclear={() => {
+                    setUploadedFile(null)
+                  }}
                 />
                 <UploadFileButton
                   heading={t('MRNDocument')}
@@ -576,6 +579,9 @@ const SignupScreen = props => {
                   width="100%"
                   fileurl={uploadMedicalDocument}
                   required={true}
+                  onclear={() => {
+                    setUploadMedicalDocument(null)
+                  }}
                 />
                 <UploadFileButton
                   heading={t('uploadPicture')}
@@ -584,6 +590,9 @@ const SignupScreen = props => {
                   width="100%"
                   fileurl={uploadPicMRN}
                   required={true}
+                  onclear={() => {
+                    setUploadPicMRN(null)
+                  }}
                 />
                 <CustomDropdown
                   heading={t('SelectProfile')}
@@ -595,6 +604,10 @@ const SignupScreen = props => {
                   type="profile"
                   required={true}
                   options={[...(profileArr || []), t('other')]}
+                  containerstyle={{
+                    marginTop: '3%',
+                    // backgroundColor: 'red'
+                  }}
                 />
                 {(
                   profile === 'Other'
@@ -611,6 +624,13 @@ const SignupScreen = props => {
                       type="text"
                       width="100%"
                       required={true}
+                      marginVertical={'0%'}
+                      customstyles={
+                        {
+                          // backgroundColor: 'green',
+                          marginTop: '3%'
+                        }
+                      }
                     />
                   )}
                 <CustomDropdown
@@ -622,8 +642,11 @@ const SignupScreen = props => {
                   width="100%"
                   type="specialization"
                   required={true}
+                  containerstyle={{
+                    marginTop: '4%',
+                    // backgroundColor: 'red'
+                  }}
                 />
-
                 <View style={{ marginVertical: '1%' }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Text style={SignupStyles.label}>{t('SelectSector1')}</Text>
@@ -649,13 +672,15 @@ const SignupScreen = props => {
                   </View>
                 </View>
 
-                <AddressInput
+                <CustomTextInput
                   heading={t('Address')}
                   placeholder={t('EnterAddress')}
                   value={address}
                   onChangeText={setAddress}
                   width="100%"
                   required={true}
+                  icon={false}
+                  marginVertical={'0%'}
                 />
 
                 {/* <TouchableOpacity

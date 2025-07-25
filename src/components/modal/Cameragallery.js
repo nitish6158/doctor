@@ -15,7 +15,7 @@ export const Cameragallery = props => {
   const t = useTranslation();
   return (
     <Modal
-      animationType="slide"
+      animationType="fade"
       transparent={true}
       visible={props.mediamodal}
       onRequestClose={() => { }}

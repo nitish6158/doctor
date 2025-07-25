@@ -82,6 +82,7 @@ export const Images = {
   walletIcon: require('./icons/wallet_Icon.png'),
   filterIcon: require('./icons/filterIcon.png'),
   arrowRightGray: require('./icons/arrowRightGray.png'),
+  alert: require('./icons/alert.png'),
 
 
 

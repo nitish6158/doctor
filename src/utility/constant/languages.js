@@ -2508,10 +2508,20 @@ export const Languages = {
     AR: 'تم رفض الوصول: الملف قيد المراجعة',
     FN: "Accès refusé : profil en cours d'examen",
   },
+  AccessDenied: {
+    EN: 'Access Denied',
+    AR: 'تم رفض الوصول',
+    FN: 'Accès refusé',
+  },
   tabAccessRestricted: {
     EN: 'Access Denied: No permission for this tab',
     AR: 'تم رفض الوصول: لا إذن لهذا التبويب',
     FN: 'Accès refusé : aucun accès à cet onglet',
+  },
+  NoPermissionForThisTab: {
+    EN: 'No permission for this tab',
+    AR: 'لا يوجد إذن لهذا التبويب',
+    FN: 'Aucune autorisation pour cet onglet',
   },
 
   AvailableBalance: {

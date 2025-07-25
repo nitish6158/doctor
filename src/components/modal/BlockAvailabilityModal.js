@@ -49,9 +49,13 @@ export const BlockAvailabilityModal = ({
             >
                 <View style={styles.overlay}>
 
-                    <TouchableOpacity style={styles.closeButton} onPress={onCloseBlockAvailabilityModal}>
-                        <Image source={Images.icon_cross} style={styles.iconClose} />
-                    </TouchableOpacity>
+                    <View style={styles.closeButton} >
+                        <Image source={Images.icon_cross} style={{
+                            width: wp * 5 / 100,
+                            height: wp * 5 / 100,
+                            resizeMode: 'contain'
+                        }} />
+                    </View>
                     {/* 
                 <View style={styles.modal}>
                     <Text style={styles.title}>{t('BlockAvailability')}</Text>

@@ -48,8 +48,9 @@ export const CustomDropdown = ({
         return Images.user_icon_deactive;
     }
   };
-  const renderOptions = ({ item }) => (
-    <TouchableOpacity style={styles.optionContainer}
+  const renderOptions = (item, index) => (
+    <Pressable
+      style={styles.optionContainer}
       onPress={() => {
         onValueChange(
           type === 'profile'
@@ -93,7 +94,13 @@ export const CustomDropdown = ({
                     :
                     item
       }</Text>
-    </TouchableOpacity>
+
+      {options?.length - 1 !== index &&
+        <View
+          style={styles.saprator}
+        />
+      }
+    </Pressable>
   )
 
   return (
@@ -151,7 +158,7 @@ export const CustomDropdown = ({
                 type === 'clinic'
                   ? selectedValue?.clinicName
                   || placeholder
-                                    
+
                   : selectedValue
                   || placeholder
               }
@@ -176,26 +183,27 @@ export const CustomDropdown = ({
           style={styles.modalContainer}
           onPress={() => setModalVisible(false)}
         >
+          <View style={{
+            alignSelf: 'center',
+            marginBottom: '2%',
+            backgroundColor: Colors.white,
+            padding: '4%',
+            borderRadius: '50%',
+          }} >
+            <Image source={Images.icon_cross} style={{
+              width: wp * 5 / 100,
+              height: wp * 5 / 100,
+              resizeMode: 'contain'
+            }} />
+          </View>
           <View style={styles.pickerContainer}>
-            {/* <Picker
-                selectedValue={selectedValue}
-                onValueChange={(itemValue) => {
-                  onValueChange(itemValue);
-                  setModalVisible(false);
-                }}
-              >
-                {options.map((option, index) => (
-                  <Picker.Item key={index} label={option} value={option} />
-                ))}
-              </Picker> */}
             <FlatList
               data={options}
-              renderItem={renderOptions}
-              scrollEnabled={true}  // Allow scrolling when options exceed the limit
+              renderItem={({ item, index }) => renderOptions(item, index)}
+              scrollEnabled={true}  
               nestedScrollEnabled={true}
               showsVerticalScrollIndicator={false}
               keyExtractor={(item, index) => index.toString()}
-
             />
           </View>
         </Pressable>
@@ -236,16 +244,17 @@ const styles = StyleSheet.create({
   },
   modalContainer: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
     alignItems: 'center',
     backgroundColor: Colors.shadow,
   },
   pickerContainer: {
-    width: '90%',
+    width: '100%',
     backgroundColor: Colors.white,
-    borderRadius: wp * 3 / 100,
-    paddingHorizontal: wp * 2 / 100,
-    paddingVertical: wp * 2 / 100,
+    borderTopRightRadius: wp * 7 / 100,
+    borderTopLeftRadius: wp * 7 / 100,
+    paddingHorizontal: wp * 5 / 100,
+    paddingTop: wp * 5 / 100,
     maxHeight: '50%',  // Ensure the modal only takes up to 50% of screen height
   },
   heading: {
@@ -267,17 +276,23 @@ const styles = StyleSheet.create({
     color: Colors.red2
   },
   optionContainer: {
-    width: '100%%',
+    width: '100%',
     backgroundColor: Colors.white,
-    marginVertical: '0.5%',
-    paddingVertical: wp * 3 / 100,
+    justifyContent: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 16,
   },
   optionStyle: {
-    fontFamily: Fonts.Bold,
-    fontSize: ResponsiveFont(18),
-    lineHeight: ResponsiveFont(24),
+    fontFamily: Fonts.SemiBold,
+    fontSize: ResponsiveFont(16),
+    lineHeight: ResponsiveFont(20),
     color: Colors.black,
-    textAlign: 'center'
+    // textAlign: 'center'
+  },
+  saprator: {
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: Colors.line,
+    marginTop: 8,
   },
   optionsList: {
     maxHeight: '50%', // Limit dropdown height
@@ -298,3 +313,4 @@ const styles = StyleSheet.create({
     borderRadius: wp * 30 / 100,
   },
 });
+
