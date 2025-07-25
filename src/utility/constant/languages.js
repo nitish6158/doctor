@@ -738,6 +738,13 @@ export const Languages = {
     AR: 'يرجى إدخال بريد إلكتروني صالح',
     FN: 'Veuillez entrer un identifiant e-mail valide',
   },
+  ValidPayPalEmail: {
+    EN: 'Enter a valid email linked to your PayPal account',
+    AR: 'أدخل بريدًا إلكترونيًا صالحًا مرتبطًا بحسابك في PayPal',
+    FN: 'Entrez une adresse e-mail valide associée à votre compte PayPal',
+  },
+
+
   PleasePassword: {
     EN: 'Please enter your password',
     AR: 'يرجى إدخال كلمة المرور الخاصة بك',

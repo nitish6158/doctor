@@ -172,6 +172,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: wp * 5 / 100,
     paddingTop: wp * 5 / 100,
     maxHeight: '50%',
+    paddingBottom:hp*5/100,
   },
   heading: {
     fontFamily: Fonts.Bold,
@@ -224,6 +225,8 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: 10,
     alignItems: 'center',
+    width:'95%',
+    alignSelf:'center'
   },
   confirmText: {
     fontFamily: Fonts.Bold,

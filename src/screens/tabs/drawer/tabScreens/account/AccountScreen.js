@@ -419,7 +419,7 @@ const AccountScreen = (props) => {
       return false;
     }
     if (!validateEmail(paypalEmail)) {
-      ToastMsg(t('ValidEmailId'), 'bottom');
+      ToastMsg(t('ValidPayPalEmail'), 'bottom');
       return false;
     }
 
@@ -996,7 +996,7 @@ const AccountScreen = (props) => {
                         required={true}
                         scrollRef={scrollRef}
                         icon={false}
-
+                        marginVertical='0%'
                       />
                     }
                     <View style={{ marginVertical: '1%' }}>
