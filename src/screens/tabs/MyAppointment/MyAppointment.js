@@ -363,7 +363,7 @@ const MyAppointment = props => {
                         width: '47%',
                       },
                     ]}>
-                    <Text style={styles.cancelText}>{t('cancel')}</Text>
+                    <Text style={styles.cancelText}>{t('Cancel')}</Text>
                   </TouchableOpacity>
                   {/* {rescheduledButtonVisible && (
                     <TouchableOpacity style={styles.rescheduleButton}>
@@ -380,11 +380,11 @@ const MyAppointment = props => {
                       styles.cancelButton,
                       {
                         width: '47%',
-                        backgroundColor: Colors.light_gray,
+                        backgroundColor: Colors.light_gray4,
                       },
                     ]}>
                     <Text style={[styles.cancelText, {color: Colors.white}]}>
-                      {t('join')}
+                      {t('Join')}
                     </Text>
                   </TouchableOpacity>
                 </View>
