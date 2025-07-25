@@ -36,7 +36,14 @@ const formatDateParts = (date) => {
 
 const formatDate = ({ d, m, y }) => `${d}-${m}-${y}`;
 
-const DateOfBirthPicker = ({ value, onDateSelected, required = false ,width='100%',customStyles={}}) => {
+const DateOfBirthPicker = (
+  { value,
+    onDateSelected,
+    required = false,
+    width = '100%',
+    customStyles = {},
+    editIcon = false
+  }) => {
   const t = useTranslation();
   const today = new Date();
   const maxDate = new Date(today.getFullYear() - 21, today.getMonth(), today.getDate());
@@ -84,16 +91,18 @@ const DateOfBirthPicker = ({ value, onDateSelected, required = false ,width='100
     : { d: 'Day', m: 'Month', y: 'Year' };
 
   return (
-    <View style={[styles.wrapper,{width},customStyles,]}>
+    <View style={[styles.wrapper, { width }, customStyles,]}>
       <View style={styles.header}>
         <Text style={styles.label}>{t('DateOfBirth')}{require && <Text style={styles.heading2}>*</Text>}</Text>
-        <TouchableOpacity onPress={openPicker}>
-          <Image
-            source={Images.editBlack}
-            style={styles.editIcon}
-            resizeMode='contain'
-          />
-        </TouchableOpacity>
+        {editIcon &&
+          <TouchableOpacity onPress={openPicker}>
+            <Image
+              source={Images.editBlack}
+              style={styles.editIcon}
+              resizeMode='contain'
+            />
+          </TouchableOpacity>
+        }
       </View>
 
       <TouchableOpacity style={styles.pickerRow} onPress={openPicker} activeOpacity={0.7}>

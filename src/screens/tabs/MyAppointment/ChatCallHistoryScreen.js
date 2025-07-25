@@ -30,7 +30,6 @@ const ChatCallHistoryScreen = (props) => {
     const [refreshingChat, setRefreshingChat] = useState(false);
     const [refreshingCall, setRefreshingCall] = useState(false);
 
-    const callData = [];
 
     useEffect(() => {
         if (!props?.userId) return;
@@ -150,8 +149,8 @@ const ChatCallHistoryScreen = (props) => {
     );
 
     const isChatTab = activeTab === 'Chat';
-    const isLoading = isChatTab ? chatLoading : props.loading;
-    const currentData = isChatTab ? chatData : props.callData;
+    const isLoading = isChatTab ? chatLoading : props.loadingOfCall;
+    const currentData = isChatTab ? chatData || [] : props.callData || [];
     const renderItem = isChatTab ? renderChatItem : renderCallItem;
     const fetchCallHistory = async () => {
         await props.CallHistoryAction(props.userId)
@@ -239,9 +238,7 @@ const ChatCallHistoryScreen = (props) => {
                             <Text style={[
                                 ChatCallStyles.tabText,
                                 !isChatTab && ChatCallStyles.activeTabText
-                            ]}>
-                                {t('Call')}
-                            </Text>
+                            ]}>{t('call')}</Text>
                         </TouchableOpacity>
                     </View>
 
@@ -259,11 +256,17 @@ const ChatCallHistoryScreen = (props) => {
                     )}
 
                     {!isLoading && currentData?.length === 0 && (
-                        <Image
-                            source={Images.nodatafound}
-                            style={ChatCallStyles.NoDataFound}
-                        />
+                        <View style={ChatCallStyles.NoDataFoundContainer}>
+                            <Image
+                                source={Images.nodatafound}
+                                style={ChatCallStyles.NoDataFound}
+                                resizeMode="contain"
+                            />
+
+                        </View>
                     )}
+
+
                 </FloatingBackgroundCard>
             </View>
             <Loader

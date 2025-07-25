@@ -174,7 +174,7 @@ const LoginScreen = (props) => {
         setIsmodal(true);
         autoDismissTimer.current = setTimeout(() => {
             handleLoginModalClose();
-        }, 2000);
+        }, 1500);
     };
 
     const handleLoginModalClose = () => {

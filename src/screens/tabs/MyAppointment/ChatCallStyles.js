@@ -52,6 +52,7 @@ export const ChatCallStyles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-around',
         marginVertical: wp * 3 / 100,
+        width:'95%'
     },
     tabButton: {
         paddingVertical: wp * 3 / 100,

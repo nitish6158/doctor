@@ -287,7 +287,7 @@ const SignupScreen = props => {
     // Auto-close the modal after 2.5 seconds
     autoDismissTimer.current = setTimeout(() => {
       handleSuccessModalClose();
-    }, 2500);
+    }, 1500);
   };
 
   const handleSuccessModalClose = () => {

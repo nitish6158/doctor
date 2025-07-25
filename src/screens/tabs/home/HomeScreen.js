@@ -242,7 +242,13 @@ const HomeScreen = props => {
   };
 
   const capitalize = str =>
-    str?.charAt(0).toUpperCase() + str?.slice(1).toLowerCase();
+    str
+      ?.split(' ')
+      .map(word =>
+        word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+      )
+      .join(' ');
+
 
   return (
     <AppWrapper>
@@ -329,7 +335,12 @@ const HomeScreen = props => {
             }>
             <View style={HomeStyles.textHeader}>
               <Text style={HomeStyles.textHeaderContent}>
-                {t('HiGreeting')} {capitalize(props?.userData?.firstName)}
+                {t('HiGreeting')}{" "}
+                {props.userData?.doctorStaff ?
+                  capitalize(props?.userData?.doctorStaffResponse?.userName)
+                  :
+                  capitalize(props?.userData?.firstName)
+                }
                 {' !'}
                 {'\n'}
                 {t('HaveANiceDay')}
@@ -419,7 +430,7 @@ const HomeScreen = props => {
             <View style={[HomeStyles.cardView, {
               zIndex: 2,
               position: 'absolute',
-              top:buttonHeaderHeight
+              top: buttonHeaderHeight
             }]}>
               <FlatList
                 // data={[

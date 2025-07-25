@@ -484,7 +484,6 @@ const EditAccountScreen = (props) => {
                       type="text"
                       scrollRef={scrollRef}
                       width='95%'
-                      editIcon={true}
                       required={true}
                     />
                     <CustomTextInput
@@ -495,7 +494,6 @@ const EditAccountScreen = (props) => {
                       type="text"
                       scrollRef={scrollRef}
                       width='95%'
-                      editIcon={true}
                       required={true}
                     />
                     <CustomTextInput
@@ -538,11 +536,11 @@ const EditAccountScreen = (props) => {
                           {t('SelectGender')}
                           <Text style={SignupStyles.heading2}>*</Text>
                         </Text>
-                        <Image
+                        {/* <Image
                           source={Images.editBlack}
                           style={AccountStyle.editIcon}
                           resizeMode='contain'
-                        />
+                        /> */}
                       </View>
 
                       <View style={AccountStyle.genderContainer}>
@@ -642,7 +640,6 @@ const EditAccountScreen = (props) => {
                         type="fees"
                         scrollRef={scrollRef}
                         width='95%'
-                        editIcon={true}
                         isEditable={false}
                       />
                     }
@@ -654,7 +651,6 @@ const EditAccountScreen = (props) => {
                       type="experience"
                       scrollRef={scrollRef}
                       width='95%'
-                      editIcon={true}
                       isEditable={false}
                       maxLength={5}
                       required={true}

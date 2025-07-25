@@ -914,7 +914,6 @@ const AccountScreen = (props) => {
                       onChangeText={setFirstName}
                       type="text"
                       width='95%'
-                      editIcon={true}
                       required={true}
                       scrollRef={scrollRef}
                     />
@@ -925,7 +924,6 @@ const AccountScreen = (props) => {
                       onChangeText={setLastName}
                       type="text"
                       width='95%'
-                      editIcon={true}
                       required={true}
                       scrollRef={scrollRef}
                       marginVertical='0%'
@@ -1008,11 +1006,11 @@ const AccountScreen = (props) => {
                         justifyContent: 'space-between'
                       }}>
                         <Text style={SignupStyles.label}>{t('SelectGender')}<Text style={SignupStyles.heading2}>*</Text></Text>
-                        <Image
+                        {/* <Image
                           source={Images.editBlack}
                           style={AccountStyle.editIcon}
                           resizeMode='contain'
-                        />
+                        /> */}
                       </View>
                       <View style={AccountStyle.genderContainer}>
                         {genderOptions.map((option, index) => (
@@ -1088,7 +1086,6 @@ const AccountScreen = (props) => {
                         onChangeText={setFees}
                         type="fees"
                         width='95%'
-                        editIcon={true}
                         isEditable={false}
                         required={true}
                         scrollRef={scrollRef}
@@ -1101,7 +1098,6 @@ const AccountScreen = (props) => {
                       onChangeText={setExperience}
                       type="experience"
                       width='95%'
-                      editIcon={true}
                       isEditable={false}
                       maxLength={5}
                       required={true}
