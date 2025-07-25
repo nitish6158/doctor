@@ -1,4 +1,4 @@
-import {StyleSheet} from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import {
   verticalScale,
@@ -8,7 +8,8 @@ import {
   radiusScale,
   horizontalMarginScale,
 } from '../../../utility/DimensionConstant';
-import {Colors, Fonts} from '../../../assets';
+import { WindowHeight as hp , WindowWidth as wp,ResponsiveFont, Colors, Fonts } from '../../../assets';
+
 const styles = StyleSheet.create({
   bg: {
     flex: 1,
@@ -24,6 +25,15 @@ const styles = StyleSheet.create({
     width: '80%',
     marginTop: verticalMarginScale(10),
     // backgroundColor:"red"
+  },
+  headertemp: {
+    // flex: 1,
+    paddingBottom:wp*10/100,
+    // backgroundColor:'red'
+  },
+  header5: {
+    position: 'relative',
+    justifyContent: 'center'
   },
   timerText: {
     fontFamily: Fonts.Medium,
@@ -273,8 +283,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.font_blue, // Blue
     marginHorizontal: horizontalScale(2),
   },
-  flexdrctnRow: {flexDirection: 'row'},
-  nameView: {alignItems: 'center', justifyContent: 'space-between'},
+  flexdrctnRow: { flexDirection: 'row' },
+  nameView: { alignItems: 'center', justifyContent: 'space-between' },
   modalContainer: {
     flex: 1,
     backgroundColor: 'rgba(0, 153, 255, 0.5)',
@@ -334,8 +344,8 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(10),
   },
   dropDownIcon: {
-    width: horizontalScale(20),
-    height: verticalScale(20),
+    width: horizontalScale(16),
+    height: verticalScale(16),
     marginLeft: horizontalScale(10),
   },
   qustionopenclose: {
@@ -438,6 +448,28 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(10),
     paddingHorizontal: horizontalScale(10),
     borderRadius: radiusScale(10),
+  },
+  backIconContainer: {
+    position: 'absolute',
+    left: 0,
+    paddingHorizontal: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 10,
+  },
+  backIcon: {
+    width: wp * 5 / 100,
+    height: wp * 5 / 100,
+    resizeMode: 'contain',
+  },
+  centerContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tabName: {
+    fontFamily: Fonts.Medium,
+    fontSize: ResponsiveFont(22),
+    color: Colors.white,
   },
 });
 export default styles;

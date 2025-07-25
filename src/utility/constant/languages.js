@@ -2290,9 +2290,9 @@ export const Languages = {
     FN: 'Soi',
   },
   MyAppointments: {
-    EN: 'My Appointments',
-    AR: 'مواعيدي',
-    FN: 'Mes rendez-vous',
+    EN: 'My Appointment',
+    AR: 'موعدي',
+    FN: 'Mon rendez-vous',
   },
   CancelAppointments: {
     EN: 'Cancel Appointments',
@@ -2655,4 +2655,10 @@ export const Languages = {
     AR: 'وقت الانتهاء',
     FN: "Heure d'expiration",
   },
+  join: {
+    EN: 'Join',
+    AR: 'انضم',
+    FN: 'Rejoindre',
+  }
+
 };

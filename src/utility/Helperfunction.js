@@ -1,7 +1,7 @@
-import {Alert, Platform,  findNodeHandle, UIManager} from 'react-native';
-import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
-import {request, PERMISSIONS} from 'react-native-permissions';
-import {PermissionsAndroid,Linking} from 'react-native';
+import { Alert, Platform, findNodeHandle, UIManager } from 'react-native';
+import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
+import { request, PERMISSIONS } from 'react-native-permissions';
+import { PermissionsAndroid, Linking } from 'react-native';
 import moment from 'moment';
 
 // Request camera permission (for Android/iOS)
@@ -21,7 +21,7 @@ const requestCameraPermission = async () => {
         'Permission Required',
         'Camera permission is required to take pictures. Please enable it from Settings.',
         [
-          {text: 'Cancel', style: 'cancel'},
+          { text: 'Cancel', style: 'cancel' },
           {
             text: 'Open Settings',
             onPress: () => Linking.openSettings(),
@@ -56,7 +56,7 @@ const requestStoragePermission = async () => {
         'Permission Required',
         'Storage permission is required to select images. Please enable it from Settings.',
         [
-          {text: 'Cancel', style: 'cancel'},
+          { text: 'Cancel', style: 'cancel' },
           {
             text: 'Open Settings',
             onPress: () => Linking.openSettings(),
@@ -128,7 +128,7 @@ export const scrollToInput = (ref) => {
     const nodeHandle = findNodeHandle(ref.current);
     if (nodeHandle) {
       UIManager.measure(nodeHandle, (x, y, width, height, pageX, pageY) => {
-        scrollRef.current?.scrollTo({ y: pageY - 100, animated: true }); 
+        scrollRef.current?.scrollTo({ y: pageY - 100, animated: true });
       });
     }
   }, 100);
@@ -156,3 +156,24 @@ export const formatNotificationDate = (dateString) => {
 
   return notificationTime.format('DD-MM-YYYY hh:mm A');
 };
+
+// utils/timeFormatter.js
+
+// utils/timeFormatter.js
+
+export const convertTo12HourFormat = (time24) => {
+  if (!time24) return '';
+
+  // Normalize time string (accepts "HH:mm" or "HH:mm:ss")
+  const [hourStr, minute] = time24.split(':');
+  if (!hourStr || !minute) return ''; // Invalid format
+
+  let hour = parseInt(hourStr, 10);
+  const ampm = hour >= 12 ? 'PM' : 'AM';
+
+  hour = hour % 12 || 12; // Converts 0 to 12 for 12-hour format
+  const formattedHour = hour < 10 ? `0${hour}` : hour;
+
+  return `${formattedHour}:${minute} ${ampm}`;
+};
+

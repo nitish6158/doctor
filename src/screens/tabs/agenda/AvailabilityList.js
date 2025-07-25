@@ -5,6 +5,8 @@ import { AgendaStyles } from './AgendaStyles';
 import { ListingCard } from '../../../components/card';
 import { ToastMsg } from '../../../components/Toast';
 import { useTranslation } from '../../../components/customhooks';
+import { convertTo12HourFormat } from '../../../utility/Helperfunction';
+
 export const AvailabilityList = ({
     type, // 'online' or 'offline'
     slots,
@@ -90,9 +92,11 @@ export const AvailabilityList = ({
                                                 { color: slot.isBlockedByTime ? Colors.red5 : Colors.black },
                                             ]
                                             }>
-                                                {slot.startTime}{" - "}{slot.endTime}
+                                                {/* {slot.startTime}{" - "}{slot.endTime} */}
+            {convertTo12HourFormat(slot.startTime)}{" - "}{convertTo12HourFormat(slot.endTime)}
+
                                             </Text>
-                                        </TouchableOpacity>
+                                        </TouchableOpacity> 
                                     );
                                 })}
                             </View>
