@@ -80,6 +80,7 @@ const ChatCallHistoryScreen = (props) => {
         props.navigation.navigate('ChatHistory', {
             appointmentId: chat.appointmentId,
             currentUserId: props?.userId,
+            image:chat.image,
             currentUserName:
                 props?.userId === chat.doctorId ? chat.doctorName : chat.patientName,
             otherUserId:

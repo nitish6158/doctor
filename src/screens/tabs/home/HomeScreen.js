@@ -35,7 +35,6 @@ import {
   ClearStatusOfRequestIndividual,
 } from '../../../Redux/actions';
 import { FILE_BASE_URL } from '../../../Redux/config';
-
 import ClinicDropdownItem from './components/ClinicDropdownItem';
 import { CompleteProfileView } from './components/CompleteProfileView';
 import { DashboardSection } from './components/DashboardSection';
@@ -46,6 +45,7 @@ import { PendingProfile } from './components/PendingProfile';
 import { RejectedProfile } from './components/RejectedProfile';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { capitalize } from '../../../utility/Helperfunction';
 
 const HomeScreen = props => {
   const t = useTranslation();
@@ -241,13 +241,7 @@ const HomeScreen = props => {
     );
   };
 
-  const capitalize = str =>
-    str
-      ?.split(' ')
-      .map(word =>
-        word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
-      )
-      .join(' ');
+
 
 
   return (

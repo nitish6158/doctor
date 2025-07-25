@@ -177,3 +177,11 @@ export const convertTo12HourFormat = (time24) => {
   return `${formattedHour}:${minute} ${ampm}`;
 };
 
+ export const capitalize = str =>
+    str
+      ?.split(' ')
+      .map(word =>
+        word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+      )
+      .join(' ');
+

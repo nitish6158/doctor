@@ -60,16 +60,16 @@ const AppNavigator = () => {
 
     checkOnboardingStatus();
   }, [loginStatus]);
-  
+
   useEffect(() => {
-    if ((isNavigationReady.current && loginStatus === false) || userStatus === 0 ) {
+    if ((isNavigationReady.current && loginStatus === false) || userStatus === 0) {
       navigationRef.reset({
         index: 0,
         routes: [{ name: 'OnboardingScreen' }],
       });
     }
-  }, [loginStatus,userStatus]);
-  
+  }, [loginStatus, userStatus]);
+
 
   if (!initialRoute) return null;
 
@@ -187,14 +187,14 @@ const AppNavigator = () => {
           name="ChatScreen"
           component={ChatScreen}
         />
-     
+
         <Stack.Screen
           name="ChatHistory"
           component={ChatHistory}
-          options={{ headerShown: true }}
+          options={{ headerShown: false }}
 
         />
-     
+
 
 
       </Stack.Navigator>
