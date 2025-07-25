@@ -50,6 +50,7 @@ export const END_POINT = {
   statusAppointment: '/doctor/statusChangeAppointment',
   deleteLocation: id => `/doctor/location/delete/{id}?id=${id}`,
   callHistory: id => `/doctor/getDoctorAndPatientCallHistory?doctorId=${id}`,
+  getPreAppointmentQuestions:data=>`/doctor/getPreAppointmentQuestions?doctorId=${data.userId}&patientId=${data.patientId}&languageType=${data.appLanguage}`,
   //rating
   getAllRating: '/clinic/getAllRating',
   getAppointment: '/doctor/getMyAppointmentList',
