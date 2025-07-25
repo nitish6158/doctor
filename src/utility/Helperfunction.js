@@ -2,6 +2,7 @@ import {Alert, Platform,  findNodeHandle, UIManager} from 'react-native';
 import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
 import {request, PERMISSIONS} from 'react-native-permissions';
 import {PermissionsAndroid,Linking} from 'react-native';
+import moment from 'moment';
 
 // Request camera permission (for Android/iOS)
 const requestCameraPermission = async () => {
@@ -131,4 +132,27 @@ export const scrollToInput = (ref) => {
       });
     }
   }, 100);
+};
+
+
+export const formatNotificationDate = (dateString) => {
+  const now = moment();
+
+  // Try parsing both possible formats
+  let notificationTime = moment(dateString, [
+    moment.ISO_8601,           // Handles "2025-07-24T09:55:30"
+    'YYYY-MM-DD HH:mm',        // Handles "2025-07-23 09:45"
+  ], true); // strict parsing
+
+  if (!notificationTime.isValid()) return '';
+
+  if (now.isSame(notificationTime, 'day')) {
+    return notificationTime.fromNow();
+  }
+
+  if (now.clone().subtract(1, 'days').isSame(notificationTime, 'day')) {
+    return 'Yesterday';
+  }
+
+  return notificationTime.format('DD-MM-YYYY hh:mm A');
 };

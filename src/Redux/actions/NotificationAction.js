@@ -9,10 +9,16 @@ import {
 export const NotificationHistoryAction = data => {
   return async (dispatch, getState) => {
     dispatch({ type: NOTIFICATION.HISTORY_REQUEST });
-    const reqParam = {
-      "clinicId": data.clinicId,
+    const reqParam =
+    // {
+    //   "clinicId": data.clinicId,
+    //   "doctorId": data.doctorId,
+    //   "date": data.date,
+    // }
+    {
+      "pageIndex": 0,
+      "pageSize": 500,
       "doctorId": data.doctorId,
-      "date": data.date,
     }
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.NotificatioHistory;

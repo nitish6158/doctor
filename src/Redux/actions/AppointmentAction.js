@@ -1,4 +1,4 @@
-import {Alert} from 'react-native';
+import { Alert } from 'react-native';
 import {
   API_METHODS,
   END_POINT,
@@ -10,12 +10,12 @@ import {
 export const AppointmentData = reqParam => {
   console.log('check ', reqParam);
   return async (dispatch, getState) => {
-    dispatch({type: APPOINTMENT.GET_APPOINTMENT_REQUEST});
+    dispatch({ type: APPOINTMENT.GET_APPOINTMENT_REQUEST });
 
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.getAppointment;
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       console.log('check ', response);
       if (response?.data?.status === 200) {
         if (response.data?.data) {
@@ -42,7 +42,7 @@ export const AppointmentData = reqParam => {
           payload: err.response.data,
         });
       } else {
-        dispatch({type: APPOINTMENT.GET_APPOINTMENT_FAIL, payload: err});
+        dispatch({ type: APPOINTMENT.GET_APPOINTMENT_FAIL, payload: err });
       }
     }
   };
@@ -50,12 +50,12 @@ export const AppointmentData = reqParam => {
 export const AddPrescription = reqParam => {
   console.log('check ', reqParam);
   return async (dispatch, getState) => {
-    dispatch({type: APPOINTMENT.ADD_PRESCRIPTION_REQUEST});
+    dispatch({ type: APPOINTMENT.ADD_PRESCRIPTION_REQUEST });
 
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.addPrescription;
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       console.log('check ', response);
       if (response?.data?.status === 200) {
         if (response.data?.data) {
@@ -83,7 +83,7 @@ export const AddPrescription = reqParam => {
           payload: err.response.data,
         });
       } else {
-        dispatch({type: APPOINTMENT.ADD_PRESCRIPTION_FAIL, payload: err});
+        dispatch({ type: APPOINTMENT.ADD_PRESCRIPTION_FAIL, payload: err });
       }
     }
   };
@@ -91,12 +91,12 @@ export const AddPrescription = reqParam => {
 export const VerifyingOtpDoctor = reqParam => {
   console.log('reqParam ', reqParam);
   return async (dispatch, getState) => {
-    dispatch({type: APPOINTMENT.OTP_VERIFY_REQUEST});
+    dispatch({ type: APPOINTMENT.OTP_VERIFY_REQUEST });
 
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.doctorVerifyingOtp;
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       console.log('check ', response);
       if (response?.data?.status == 200) {
         dispatch({
@@ -119,7 +119,7 @@ export const VerifyingOtpDoctor = reqParam => {
         });
         Alert.alert('Error4', err?.message);
       } else {
-        dispatch({type: APPOINTMENT.OTP_VERIFY_FAIL, payload: err});
+        dispatch({ type: APPOINTMENT.OTP_VERIFY_FAIL, payload: err });
         Alert.alert('Error5', err?.message);
       }
     }
@@ -128,12 +128,12 @@ export const VerifyingOtpDoctor = reqParam => {
 export const JoinSubmit = (reqParam, data, navigation) => {
   console.log('reqParam ', reqParam);
   return async (dispatch, getState) => {
-    dispatch({type: APPOINTMENT.JOIN_APPOINTMENT_REQUEST});
+    dispatch({ type: APPOINTMENT.JOIN_APPOINTMENT_REQUEST });
 
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.joinAndSubmit;
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       console.log('check ', response);
       if (response?.data?.status == 200) {
         dispatch({
@@ -157,7 +157,7 @@ export const JoinSubmit = (reqParam, data, navigation) => {
         } else {
           navigation.navigate('VideoCall', session);
         }
-      
+
       } else {
         dispatch({
           type: APPOINTMENT.JOIN_APPOINTMENT_FAIL,
@@ -173,7 +173,7 @@ export const JoinSubmit = (reqParam, data, navigation) => {
         });
         Alert.alert('Error', err?.message);
       } else {
-        dispatch({type: APPOINTMENT.JOIN_APPOINTMENT_FAIL, payload: err});
+        dispatch({ type: APPOINTMENT.JOIN_APPOINTMENT_FAIL, payload: err });
         Alert.alert('Error', err?.message);
       }
     }
@@ -182,12 +182,12 @@ export const JoinSubmit = (reqParam, data, navigation) => {
 export const AppointmentStatusChange = reqParam => {
   console.log('check ', reqParam);
   return async (dispatch, getState) => {
-    dispatch({type: APPOINTMENT.STATUS_APPOINTMENT_REQUEST});
+    dispatch({ type: APPOINTMENT.STATUS_APPOINTMENT_REQUEST });
 
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.statusAppointment;
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       console.log('check ', response);
       if (response?.data?.status === 200) {
         console.log('check11 ', response);
@@ -208,8 +208,40 @@ export const AppointmentStatusChange = reqParam => {
           payload: err.response.data,
         });
       } else {
-        dispatch({type: APPOINTMENT.STATUS_APPOINTMENT_FAIL, payload: err});
+        dispatch({ type: APPOINTMENT.STATUS_APPOINTMENT_FAIL, payload: err });
       }
     }
   };
 };
+
+export const CallHistoryAction = data => {
+    return async (dispatch, getState) => {
+        dispatch({ type: APPOINTMENT.GET_CALL_HISTORY_REQUEST });
+        const reqParam ={}
+        const method = API_METHODS.GET;
+        const endPoint = BASE_URL + END_POINT.callHistory(data);
+        try {
+            const response = await ApiHandler({ endPoint, method, reqParam });
+            if (response?.data?.status === 200) {
+                if (response.data?.data) {
+                    dispatch({
+                        type: APPOINTMENT.GET_CALL_HISTORY_SUCCESS,
+                        payload: response.data,
+                    });
+                }
+                else {
+                    dispatch({ type: APPOINTMENT.GET_CALL_HISTORY_FAIL, payload: response.data });
+                }
+            } else {
+                dispatch({ type: APPOINTMENT.GET_CALL_HISTORY_FAIL, payload: response.data });
+            }
+        } catch (err) {
+            if (err.response?.status === 401) {
+                dispatch({ type: APPOINTMENT.GET_CALL_HISTORY_FAIL, payload: err.response.data });
+            } else {
+                dispatch({ type: APPOINTMENT.GET_CALL_HISTORY_FAIL, payload: err });
+            }
+        }
+    };
+};
+

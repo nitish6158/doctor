@@ -22,6 +22,7 @@ import { NotificationHistoryAction } from '../../../../../Redux/actions';
 import { formatDateDDMMYYYY } from '../../../agenda/components/calendarHelpers';
 import { Loader } from '../../../../../components/modal';
 import AppWrapper from '../../../../../components/AppWrapper';
+import { formatNotificationDate } from '../../../../../utility/Helperfunction';
 const NotificationScreen = (props) => {
     const t = useTranslation();
     const today = formatDateDDMMYYYY(new Date().toISOString().split('T')[0]);
@@ -109,10 +110,11 @@ const NotificationScreen = (props) => {
                 <View style={NotificationStyles.bottomView}>
 
                     <FloatingBackgroundCard>
-                        {props?.historyData ?
+                        {props?.historyData?.notificationHistoryResponseList && props?.historyData?.notificationHistoryResponseList?.length>0 ?
                             <>
                                 <FlatList
-                                    data={getCombinedList()}
+                                    // data={getCombinedList()}
+                                    data={props.historyData?.notificationHistoryResponseList}
                                     renderItem={({ item }) => {
                                         if (item.title) {
                                             return <Text style={NotificationStyles.sectionHeader}>{item.title}</Text>;
@@ -120,15 +122,19 @@ const NotificationScreen = (props) => {
                                         return (
                                             <ListingCard customStyles={NotificationStyles.card}>
                                                 <View style={NotificationStyles.listItem}>
-                                                    <Image source={item.icon} style={NotificationStyles.avatar} />
+                                                    <Image source={Images.icon_notification3} style={NotificationStyles.avatar} />
                                                     <View style={NotificationStyles.textContainer}>
                                                         {/* Use item fields conditionally */}
-                                                        {item.appointmentType && <Text style={NotificationStyles.userName}>{item.appointmentType}</Text>}
-                                                        {item.fromTime && <Text style={NotificationStyles.subText}>{item.fromTime}</Text>}
-                                                        {item.toTime && <Text style={NotificationStyles.subText}>{item.toTime}</Text>}
-                                                        {item.isBooked && <Text style={NotificationStyles.subText}>{item.isBooked}</Text>}
-                                                        {item.reason && <Text style={NotificationStyles.subText}>{item.reason}</Text>}
+                                                        {/* {item.appointmentType && <Text style={NotificationStyles.userName}>{item.appointmentType}</Text>} */}
+                                                        {/* {item.fromTime && <Text style={NotificationStyles.subText}>{item.fromTime}</Text>} */}
+                                                        {/* {item.toTime && <Text style={NotificationStyles.subText}>{item.toTime}</Text>} */}
+                                                        {/* {item.isBooked && <Text style={NotificationStyles.subText}>{item.isBooked}</Text>} */}
+                                                        {/* {item.reason && <Text style={NotificationStyles.subText}>{item.reason}</Text>} */}
                                                         {/* Add other fields as needed */}
+                                                        <Text style={NotificationStyles.userName}>{item.notificationMsg}</Text>
+                                                        <Text style={NotificationStyles.userName}>
+                                                            {formatNotificationDate(item.notificationDate)}
+                                                        </Text>
                                                     </View>
                                                 </View>
                                             </ListingCard>

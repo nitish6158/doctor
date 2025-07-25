@@ -91,7 +91,7 @@ const AppointmentDetail = props => {
   const [isFilterModalVisible, setIsFilterModalVisible] = useState(false);
   const [questionModalVisible, setQuestionModalVisible] = useState(false);
   const [resumeModalVisible, setResumeModalVisible] = useState(false);
-  const [otp, setOtp] = useState(['', '', '', '', '', '']);
+  const [otp, setOtp] = useState(['', '', '', '']);
   const [prescriptionModalVisible, setPrescriptionModalVisible] =
     useState(false);
   const [isAboutDoctorModalVisible, setIsAboutDoctorModalVisible] =

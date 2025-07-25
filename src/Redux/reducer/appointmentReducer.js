@@ -1,4 +1,4 @@
-import {APPOINTMENT, AVAILABILITY} from '../config/types';
+import { APPOINTMENT, AVAILABILITY } from '../config/types';
 
 const initialState = {
   errMsg: null,
@@ -6,6 +6,7 @@ const initialState = {
   appointmentListData: null,
   appointmentStatusData: null,
   OtpVerify: null,
+  callData: null,
 };
 
 const appointmentReducer = (state = initialState, action) => {
@@ -91,6 +92,25 @@ const appointmentReducer = (state = initialState, action) => {
       return Object.assign({}, state, {
         loading: false,
       });
+
+    case APPOINTMENT.GET_CALL_HISTORY_REQUEST:
+      return Object.assign({}, state, {
+        loading: true,
+        errMsg: null,
+        callData: null,
+      });
+    case APPOINTMENT.GET_CALL_HISTORY_SUCCESS:
+      return Object.assign({}, state, {
+        loading: false,
+        callData: action?.payload?.data,
+        errMsg: action?.payload?.message,
+      });
+    case APPOINTMENT.GET_CALL_HISTORY_FAIL:
+      return Object.assign({}, state, {
+        loading: false,
+        errMsg: action?.payload?.message,
+      });
+
     case APPOINTMENT.STATUS_CLEAR:
       return Object.assign({}, state, {
         appointmentStatusData: null,

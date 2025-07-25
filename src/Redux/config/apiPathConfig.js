@@ -47,9 +47,9 @@ export const END_POINT = {
   joinAndSubmit: '/doctor/joinAndSubmit',
   getLocation: id => `/doctor/location/list?id=${id}`,
   allCounts: data => `/doctor/getDoctorConsultationCount?doctorId=${data.userId}&clinicId=${data.clinicId}`,
-  statusAppointment:  '/doctor/statusChangeAppointment',
+  statusAppointment: '/doctor/statusChangeAppointment',
   deleteLocation: id => `/doctor/location/delete/{id}?id=${id}`,
-
+  callHistory: id => `/doctor/getDoctorAndPatientCallHistory?doctorId=${id}`,
   //rating
   getAllRating: '/clinic/getAllRating',
   getAppointment: '/doctor/getMyAppointmentList',
@@ -61,10 +61,10 @@ export const END_POINT = {
   getStaff: '/admin/getAllDoctorStaff',
   deleteStaff: '',
 
-  perchasePlan:"/doctor/processPayment",
-  transactionHistory:"/doctor/getAllTransactionList",
+  perchasePlan: "/doctor/processPayment",
+  transactionHistory: "/doctor/getAllTransactionList",
   createOrder: data => `/doctor/create-order?currency=${data.currency}&amount=${data.amount}`,
   captureOrder: '/doctor/addWalletNew',
-  NotificatioHistory: "/doctor/getNotification",
+  NotificatioHistory: "/doctor/getHistoryNotification",
 }
 

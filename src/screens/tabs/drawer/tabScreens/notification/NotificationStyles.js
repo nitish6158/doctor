@@ -45,6 +45,7 @@ export const NotificationStyles = StyleSheet.create({
         flexDirection: 'row',
         // alignItems: 'center',
         width: '100%',
+        // alignItems:'center'
     },
     avatar: {
         width: wp * 10 / 100,
@@ -55,6 +56,7 @@ export const NotificationStyles = StyleSheet.create({
     },
     textContainer: {
         flex: 1,
+        // backgroundColor:'red'
     },
     userName: {
         fontSize: ResponsiveFont(14),
