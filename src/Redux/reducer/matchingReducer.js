@@ -4,14 +4,15 @@ const initialState = {
   errMsg: null,
   responseCode: null,
   responseCode2: null,
-  responseCode3:null,
-  responseCodePlan:null,
+  responseCode3: null,
+  responseCodePlan: null,
   loading: false,
+  totalMatchingloading: false,
   data: null,
   addMatchingData: null,
   getJobData: null,
-  myMatchingData:null,
-  planData:null,
+  myMatchingData: null,
+  planData: null,
 }
 
 const matchingReducer = (state = initialState, action) => {
@@ -62,55 +63,55 @@ const matchingReducer = (state = initialState, action) => {
       return Object.assign({}, state, {
         responseCode: null,
         errMsg: null,
-        loading: true,
+        totalMatchingloading: true,
         myMatchingData: null,
       });
     case MATCHING.MY_MATCHING_SUCCESS:
       return Object.assign({}, state, {
         responseCode: action?.payload?.status,
         errMsg: action?.payload?.message,
-        loading: false,
+        totalMatchingloading: false,
         myMatchingData: action?.payload?.data,
       });
     case MATCHING.MY_MATCHING_FAIL:
       return Object.assign({}, state, {
         responseCode: action?.payload?.status,
         errMsg: action?.payload?.message,
-        loading: false,
+        totalMatchingloading: false,
         myMatchingData: null,
       });
-      case MATCHING.GET_PLAN_REQUEST:
-        return Object.assign({}, state, {
-          responseCodePlan: null,
-          errMsg: null,
-          loading: true,
-          planData: null,
-        });
-      case MATCHING.GET_PLAN_SUCCESS:
-        return Object.assign({}, state, {
-          responseCodePlan: action?.payload?.status,
-          errMsg: action?.payload?.message,
-          loading: false,
-          planData: action?.payload?.data,
-        });
-      case MATCHING.GET_PLAN_FAIL:
-        return Object.assign({}, state, {
-          responseCodePlan: action?.payload?.status,
-          errMsg: action?.payload?.message,
-          loading: false,
-          planData: null,
-        });
+    case MATCHING.GET_PLAN_REQUEST:
+      return Object.assign({}, state, {
+        responseCodePlan: null,
+        errMsg: null,
+        loading: true,
+        planData: null,
+      });
+    case MATCHING.GET_PLAN_SUCCESS:
+      return Object.assign({}, state, {
+        responseCodePlan: action?.payload?.status,
+        errMsg: action?.payload?.message,
+        loading: false,
+        planData: action?.payload?.data,
+      });
+    case MATCHING.GET_PLAN_FAIL:
+      return Object.assign({}, state, {
+        responseCodePlan: action?.payload?.status,
+        errMsg: action?.payload?.message,
+        loading: false,
+        planData: null,
+      });
     case MATCHING.CLEAR_RESPONSE_STATUS:
       return Object.assign({}, state, {
         errMsg: null,
-        responseCode2:null,
-        responseCode3:null,
-        responseCodePlan:null,
+        responseCode2: null,
+        responseCode3: null,
+        responseCodePlan: null,
         responseCode: null,
       });
 
     case MATCHING.CLEAR_REDUCER:
-      return  Object.assign({},state,{
+      return Object.assign({}, state, {
         errMsg: null,
         responseCode: null,
         responseCode2: null,
@@ -118,10 +119,10 @@ const matchingReducer = (state = initialState, action) => {
         data: null,
         addMatchingData: null,
         getJobData: null,
-        myMatchingData:null,
-        responseCode3:null,
-        responseCodePlan:null,
-
+        myMatchingData: null,
+        responseCode3: null,
+        responseCodePlan: null,
+        totalMatchingloading: null,
       })
 
 

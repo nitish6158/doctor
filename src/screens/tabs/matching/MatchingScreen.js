@@ -206,22 +206,9 @@ const MatchingScreen = (props) => {
             fetchDoctorProfile()
         }
     }, [addMatchingInProgess, isEditing]);
-    useEffect(() => {
-        // if (props?.userData?.isJobAdded == 1) {
-        fetchJobData()
-        // }
-    }, [props?.isJobAdded, props.responseCode2]);
-    useEffect(() => {
-        console.log("tesstttesggtg teadstg tewatwe")
-        if (props?.userData?.isJobAdded == 1) {
-            fetchAllPlans()
-        }
-    }, [props?.userData?.isJobAdded,]);
-    useEffect(() => {
-        if (props?.isJobAdded == 1) {
-            fetchMatchingList()
-        }
-    }, [props.responseCode3,])
+
+
+
     const updateUserData = useCallback(async () => {
         const req = {
             doctorId: props?.userId,
@@ -412,22 +399,37 @@ const MatchingScreen = (props) => {
 
     useFocusEffect(
         useCallback(() => {
-            setIsAddMatchingprogress(false);
-            setIsEditing(false)
-            setIsMatchingModalVisible(false);
-            setIsMakePaymentModalVisible(false);
-            setIsModalVisible(false);
-            fetchJobData();
-            setIsPlansShowing(false)
-            if (props?.isJobAdded == 1) {
-                fetchMatchingList();
-            }
+            const runOnFocus = async () => {
+                setIsAddMatchingprogress(false);
+                setIsEditing(false);
+                setIsMatchingModalVisible(false);
+                setIsMakePaymentModalVisible(false);
+                setIsModalVisible(false);
+                setIsPlansShowing(false);
+
+                // ✅ PRIORITY FIRST CALL
+                await fetchMatchingList();
+
+                // Then supporting calls
+                await fetchJobData();
+                await fetchDoctorSpecialization();
+                await fetchDoctorCountry();
+                await fetchDoctorProfile();
+
+                if (props?.userData?.isJobAdded === 1) {
+                    await fetchAllPlans();
+                }
+            };
+
+            runOnFocus();
 
             return () => {
                 props.ClearPaymentStatus();
             };
-        }, [props?.isJobAdded])
+        }, [props?.userData?.isJobAdded])
     );
+
+
 
     const onRefresh = async () => {
         setRefreshing(true);
@@ -710,7 +712,7 @@ const MatchingScreen = (props) => {
                                                                                     </TouchableOpacity>
                                                                                 </View>
                                                                             </View>
-                                                                       
+
                                                                             <TouchableOpacity
                                                                                 style={MatchingStyles.updateButton}
                                                                                 onPress={
@@ -1010,7 +1012,7 @@ const MatchingScreen = (props) => {
                                                         resizeMode="contain"
                                                     />
 
-                                                    {!(props?.loading) ?
+                                                    {!(props?.totalMatchingloading) ?
                                                         <View style={MatchingStyles.detailContainerforValue}>
                                                             <Text style={MatchingStyles.paymentText}>
                                                                 {t('JobPreferenceMatchesFull_Part1')}{' '}
@@ -1092,9 +1094,9 @@ const MatchingScreen = (props) => {
                                         <>
                                             {isEditing ?
                                                 <>
-                                                    <View style={[MatchingStyles.formContainer,{
+                                                    <View style={[MatchingStyles.formContainer, {
                                                         // backgroundColor:'red',
-                                                        alignSelf:'center'
+                                                        alignSelf: 'center'
                                                     }]}>
                                                         <Text style={MatchingStyles.heading}>{t('AddMatching')}</Text>
                                                         <CustomDropdown
@@ -1313,7 +1315,7 @@ const MatchingScreen = (props) => {
                                         </>
                                         :
                                         addMatchingInProgess ?
-                                            <View style={[MatchingStyles.formContainer,{alignSelf:'center'}]}>
+                                            <View style={[MatchingStyles.formContainer, { alignSelf: 'center' }]}>
                                                 <Text style={MatchingStyles.heading}>{t('AddMatching')}</Text>
                                                 <CustomDropdown
                                                     heading={t('SelectCountry')}
@@ -1564,7 +1566,7 @@ const mapStateToProps = state => {
         perchasePlanData: state.paymentReducer.perchasePlanData,
         createOrderData: state.paymentReducer.createOrderData,
         captureOrderResponseCode: state.paymentReducer.captureOrderResponseCode,
-
+        totalMatchingloading: state.matchingReducer.totalMatchingloading,
     };
 };
 
