@@ -198,7 +198,7 @@ export const MatchingStyles = StyleSheet.create({
     },
     modeButton: {
         paddingVertical: '5%',
-        marginHorizontal: '2%',
+        // marginHorizontal: '2%',
         borderRadius: (wp * 5) / 100,
         borderColor: Colors.gray,
         borderWidth: 0.5,
@@ -227,8 +227,11 @@ export const MatchingStyles = StyleSheet.create({
         marginVertical: '1%',
     },
     formContainer: {
-        paddingHorizontal: '5%',
+        // paddingHorizontal: '5%',
+        // marginHorizontal:'5%'
         // height:'80%',
+        // flex:1,
+        width:'95%'
     },
     cardTopView: {
         flexDirection: 'row',
@@ -376,17 +379,16 @@ export const MatchingStyles = StyleSheet.create({
         shadowOpacity: 0.3,
         shadowRadius: 5,
         width: wp * 95 / 100,
-        // backgroundColor: 'red'
     },
     editbuttonarea: {
         width: '100%',
         flexDirection: 'row',
-        justifyContent:'flex-end',
+        justifyContent: 'flex-end',
         // backgroundColor:'green'
     },
     buttonHolder: {
         paddingVertical: '2%',
-        paddingHorizontal:'3%',
+        paddingHorizontal: '3%',
         borderBottomLeftRadius: wp * 5 / 100,
         borderTopRightRadius: wp * 8 / 100,
         backgroundColor: Colors.lightblue3,
@@ -425,7 +427,7 @@ export const MatchingStyles = StyleSheet.create({
         borderRadius: 25,
         paddingVertical: wp * 2 / 100,
         marginTop: wp * 3 / 100,
-        alignSelf:'center'
+        alignSelf: 'center'
     },
     paymentButtonText: {
         fontSize: ResponsiveFont(18),
@@ -464,5 +466,20 @@ export const MatchingStyles = StyleSheet.create({
         fontFamily: Fonts.Medium,
         fontSize: ResponsiveFont(22),
         color: Colors.white,
+    },
+    updateButton: {
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingVertical: '5%',
+        paddingHorizontal: "5%",
+        flexDirection: 'row',
+        backgroundColor: Colors.blue,
+        borderRadius: 16,
+        marginVertical:wp*5/100,
+    },
+    updateButtonText: {
+        color: Colors.white,
+        fontFamily: Fonts.Bold,
+        fontSize: ResponsiveFont(16),
     },
 });

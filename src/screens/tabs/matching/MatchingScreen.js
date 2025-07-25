@@ -608,7 +608,7 @@ const MatchingScreen = (props) => {
                                                                                 iconInable={false}
                                                                                 editable={false}
                                                                             />
-                                                                            <AddressInput
+                                                                            <CustomTextInput
                                                                                 heading={t('Address')}
                                                                                 placeholder={t('EnterAddress')}
                                                                                 value={address}
@@ -617,6 +617,8 @@ const MatchingScreen = (props) => {
                                                                                 containerstyle={{
                                                                                     marginVertical: '1%',
                                                                                 }}
+                                                                                iconInable={false}
+
                                                                             />
 
                                                                             <CustomDropdown
@@ -708,20 +710,22 @@ const MatchingScreen = (props) => {
                                                                                     </TouchableOpacity>
                                                                                 </View>
                                                                             </View>
-
-                                                                            <CustomButton
-                                                                                title={
+                                                                       
+                                                                            <TouchableOpacity
+                                                                                style={MatchingStyles.updateButton}
+                                                                                onPress={
+                                                                                    handleAddmatching
+                                                                                }
+                                                                            >
+                                                                                <Text style={MatchingStyles.updateButtonText}>{
                                                                                     props?.getJobData?.id ?
                                                                                         t('UpdateMatching')
                                                                                         :
                                                                                         t('AddMatching')
-                                                                                }
-                                                                                width='100%'
-                                                                                marginVertical='7%'
-                                                                                onPress={
-                                                                                    handleAddmatching
-                                                                                }
-                                                                            />
+                                                                                }</Text>
+                                                                            </TouchableOpacity>
+
+
                                                                         </View>
                                                                     </>
                                                                     :
@@ -825,7 +829,7 @@ const MatchingScreen = (props) => {
                                                                         iconInable={false}
                                                                         editable={false}
                                                                     />
-                                                                    <AddressInput
+                                                                    <CustomTextInput
                                                                         heading={t('Address')}
                                                                         placeholder={t('EnterAddress')}
                                                                         value={address}
@@ -834,6 +838,8 @@ const MatchingScreen = (props) => {
                                                                         containerstyle={{
                                                                             marginVertical: '1%',
                                                                         }}
+                                                                        iconInable={false}
+
                                                                     />
 
                                                                     <CustomDropdown
@@ -1086,7 +1092,10 @@ const MatchingScreen = (props) => {
                                         <>
                                             {isEditing ?
                                                 <>
-                                                    <View style={MatchingStyles.formContainer}>
+                                                    <View style={[MatchingStyles.formContainer,{
+                                                        // backgroundColor:'red',
+                                                        alignSelf:'center'
+                                                    }]}>
                                                         <Text style={MatchingStyles.heading}>{t('AddMatching')}</Text>
                                                         <CustomDropdown
                                                             heading={t('SelectCountry')}
@@ -1102,7 +1111,7 @@ const MatchingScreen = (props) => {
                                                             iconInable={false}
                                                             editable={false}
                                                         />
-                                                        <AddressInput
+                                                        <CustomTextInput
                                                             heading={t('Address')}
                                                             placeholder={t('EnterAddress')}
                                                             value={address}
@@ -1111,6 +1120,7 @@ const MatchingScreen = (props) => {
                                                             containerstyle={{
                                                                 marginVertical: '1%',
                                                             }}
+                                                            iconInable={false}
                                                         />
 
                                                         <CustomDropdown
@@ -1303,7 +1313,7 @@ const MatchingScreen = (props) => {
                                         </>
                                         :
                                         addMatchingInProgess ?
-                                            <View style={MatchingStyles.formContainer}>
+                                            <View style={[MatchingStyles.formContainer,{alignSelf:'center'}]}>
                                                 <Text style={MatchingStyles.heading}>{t('AddMatching')}</Text>
                                                 <CustomDropdown
                                                     heading={t('SelectCountry')}
@@ -1319,7 +1329,7 @@ const MatchingScreen = (props) => {
                                                     iconInable={false}
                                                     editable={false}
                                                 />
-                                                <AddressInput
+                                                <CustomTextInput
                                                     heading={t('Address')}
                                                     placeholder={t('EnterAddress')}
                                                     value={address}
@@ -1328,6 +1338,7 @@ const MatchingScreen = (props) => {
                                                     containerstyle={{
                                                         marginVertical: '1%',
                                                     }}
+                                                    iconInable={false}
                                                 />
 
                                                 <CustomDropdown

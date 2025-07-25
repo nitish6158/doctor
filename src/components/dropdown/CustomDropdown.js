@@ -255,7 +255,8 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: wp * 7 / 100,
     paddingHorizontal: wp * 5 / 100,
     paddingTop: wp * 5 / 100,
-    maxHeight: '50%',  // Ensure the modal only takes up to 50% of screen height
+    maxHeight: '50%',  
+    paddingBottom:hp*5/100,
   },
   heading: {
     fontFamily: Fonts.Bold,
