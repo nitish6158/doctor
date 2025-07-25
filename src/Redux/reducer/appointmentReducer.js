@@ -7,6 +7,7 @@ const initialState = {
   appointmentStatusData: null,
   OtpVerify: null,
   callData: null,
+  preAppointmentQuestionData: null,
 };
 
 const appointmentReducer = (state = initialState, action) => {
@@ -106,6 +107,23 @@ const appointmentReducer = (state = initialState, action) => {
         errMsg: action?.payload?.message,
       });
     case APPOINTMENT.GET_CALL_HISTORY_FAIL:
+      return Object.assign({}, state, {
+        loading: false,
+        errMsg: action?.payload?.message,
+      });
+    case APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_REQUEST:
+      return Object.assign({}, state, {
+        loading: true,
+        errMsg: null,
+        preAppointmentQuestionData: null,
+      });
+    case APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_SUCCESS:
+      return Object.assign({}, state, {
+        loading: false,
+        preAppointmentQuestionData: action?.payload?.data,
+        errMsg: action?.payload?.message,
+      });
+    case APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_FAIL:
       return Object.assign({}, state, {
         loading: false,
         errMsg: action?.payload?.message,

@@ -37,9 +37,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   headerTxt: {
-    color: '#FFFFFF',
     fontSize: fontScale(22),
-    fontFamily: Fonts.Bold,
+    // fontFamily: Fonts.Bold,
+    marginLeft: verticalScale(74),
+    fontFamily: Fonts.Medium,
+    // fontSize: ResponsiveFont(22),
+    color: Colors.white,
   },
   subContainer: {
     backgroundColor: Colors.white,
@@ -64,7 +67,7 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.SemiBold,
     color: '#6C8493',
     marginTop: verticalMarginScale(20),
-    textAlign:"center",
+    textAlign: 'center',
   },
   tabsContainer: {
     flexDirection: 'row',
@@ -73,9 +76,10 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start', // align from left
     marginBottom: verticalMarginScale(15),
   },
+
   tabs: {
     color: Colors.gray,
-    fontSize: fontScale(16),
+    fontSize: fontScale(14),
     fontFamily: Fonts.Bold,
     lineHeight: 22,
   },
@@ -108,7 +112,6 @@ const styles = StyleSheet.create({
   },
   topView: {
     flexDirection: 'row',
-    
   },
   bottomView: {
     flexDirection: 'row',
@@ -132,7 +135,6 @@ const styles = StyleSheet.create({
     height: verticalScale(109),
 
     justifyContent: 'space-between',
-   
   },
   doctor: {
     fontSize: fontScale(16),
@@ -232,17 +234,21 @@ const styles = StyleSheet.create({
   },
   slectedTab: {
     backgroundColor: Colors.font_blue,
-    paddingVertical: 15,
-    paddingHorizontal: 20,
+    paddingVertical: 7,
+    paddingHorizontal: 25,
     borderRadius: radiusScale(25),
     marginTop: verticalScale(10),
+    // width:'30%',
+    // alignItems:'center'
   },
   unslectedTab: {
     backgroundColor: Colors.light_gray,
-    paddingVertical: 15,
-    paddingHorizontal: 20,
+    paddingVertical: 7,
+    paddingHorizontal: 25,
     borderRadius: radiusScale(25),
     marginTop: verticalScale(10),
+    // width:'30%',
+    // alignItems:'center'
   },
   adress: {
     height: verticalScale(18),

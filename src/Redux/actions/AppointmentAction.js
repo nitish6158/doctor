@@ -245,3 +245,34 @@ export const CallHistoryAction = data => {
     };
 };
 
+export const GetPreAppointmentQuestions = data => {
+    return async (dispatch, getState) => {
+        dispatch({ type: APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_REQUEST });
+        const reqParam ={}
+        const method = API_METHODS.GET;
+        const endPoint = BASE_URL + END_POINT.getPreAppointmentQuestions(data);
+        try {
+            const response = await ApiHandler({ endPoint, method, reqParam });
+            if (response?.data?.status === 200) {
+                if (response.data?.data) {
+                    dispatch({
+                        type: APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_SUCCESS,
+                        payload: response.data,
+                    });
+                }
+                else {
+                    dispatch({ type: APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_FAIL, payload: response.data });
+                }
+            } else {
+                dispatch({ type: APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_FAIL, payload: response.data });
+            }
+        } catch (err) {
+            if (err.response?.status === 401) {
+                dispatch({ type: APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_FAIL, payload: err.response.data });
+            } else {
+                dispatch({ type: APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_FAIL, payload: err });
+            }
+        }
+    };
+};
+
