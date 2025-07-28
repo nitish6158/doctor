@@ -18,7 +18,7 @@ export const NotificationHistoryAction = data => {
     {
       "pageIndex": 0,
       "pageSize": 500,
-      "doctorId": data.doctorId,
+      "doctorId": data.userId,
     }
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.NotificatioHistory;

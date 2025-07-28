@@ -37,8 +37,9 @@ export const SignupAction = data => {
       "dateOfBirth": "",
       "knowLanguages": [],
       "languageType": data.appLanguage,
-      "doctorClinicProfileCompleted": true
-
+      "doctorClinicProfileCompleted": true,
+      "deviceToken": data.deviceToken,
+      "deviceType": data.deviceType,
     };
 
 

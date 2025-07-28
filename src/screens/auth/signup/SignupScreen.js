@@ -45,7 +45,8 @@ import {
 import { useMediaSelectorAndUploader } from '../../../components/customhooks';
 // import { SignupAction, ClearStatusSignup } from '../../../Redux/actions/auth';
 import { SignupAction, ClearStatusSignup } from '../../../Redux/actions';
-
+import { firebapushnotification } from '../../../components/firebase/FirebasePushNotification';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
   lineHeight: ResponsiveFont(49),
@@ -88,6 +89,7 @@ const SignupScreen = props => {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [uploadPicMRN, setUploadPicMRN] = useState(null);
+  const [deviceToken, setDeviceToken] = useState('');
 
   const [otherProfile, setOtherProfile] = useState('');
   const [mediamodal, setmediamodal] = useState(false);
@@ -134,6 +136,25 @@ const SignupScreen = props => {
   const handleNavigation = target => {
     props.navigation.navigate(target);
   };
+
+  useEffect(() => {
+    const initializeFCM = async () => {
+      try {
+        await firebapushnotification.requestUserPermission();
+        await firebapushnotification.getFcmToken();
+        const token = await AsyncStorage.getItem('playerID');
+        if (token) {
+          setDeviceToken(token);
+        } else {
+          console.warn('Device token is null after fetching.');
+        }
+      } catch (error) {
+        console.error('Error initializing FCM:', error);
+      }
+    };
+    initializeFCM();
+  }, []);
+
   const handleSubmit = async () => {
     Keyboard.dismiss()
     if (!uploadedFile) {
@@ -209,6 +230,8 @@ const SignupScreen = props => {
       mrnImage: uploadPicMRN,
       sector: selectedSector,
       appLanguage: props.appLanguage?.toLowerCase(),
+      deviceToken,
+      deviceType: Platform.OS,
     };
     await props.SignupAction(reqParams);
     // console.log(reqParams)

@@ -34,7 +34,7 @@ const NotificationScreen = (props) => {
         }
         const reqParam2 = {
             "clinicId": 0,
-            "doctorId": 125,
+            "userId": props.userId,
             "date": "10-06-2025"
         }
         await props?.NotificationHistoryAction(reqParam2);
