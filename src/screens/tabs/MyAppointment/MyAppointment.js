@@ -194,7 +194,7 @@ const MyAppointment = props => {
       ? shouldDisableButton(item.appointmentDate, item.appointmentStartingTime)
       : false;
     const timeRange = item?.appointmentTime; // assuming "01:00-01:15"
-    // const [startTime, endTime] = timeRange.split('-');
+    // const [StartTime, endTime] = timeRange.split('-');
     return (
       <View style={styles.card}>
         <TouchableOpacity
@@ -509,7 +509,7 @@ const MyAppointment = props => {
                     fontSize: fontScale(8),
                     color: '#292D32',
                   }}>
-                  {t('startTime')}
+                  {t('StartTime')}
                 </Text>
                 <Text
                   style={{
@@ -581,7 +581,7 @@ const MyAppointment = props => {
                     fontSize: fontScale(8),
                     color: '#292D32',
                   }}>
-                  {t('startTime')}
+                  {t('StartTime')}
                 </Text>
                 <Text
                   style={{
@@ -638,7 +638,7 @@ const MyAppointment = props => {
                   color: '#555B6C',
                   marginTop: verticalScale(10),
                 }}>
-                {t('cancellationReason')}
+                {t('CancellationReason')}
               </Text>
               <View style={styles.cancellationContainer}>
                 <Text style={styles.cancellationText} numberOfLines={3}>

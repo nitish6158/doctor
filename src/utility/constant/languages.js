@@ -278,6 +278,11 @@ export const Languages = {
     AR: 'العقد',
     FN: 'Contrat',
   },
+  cancelledDate: {
+    EN: 'Cancelled Date',
+    AR: 'تاريخ الإلغاء',
+    FN: 'Date annulée',
+  },
 
   DownloadContractInfo: {
     EN: 'You can download your contract from here',
@@ -2288,11 +2293,6 @@ export const Languages = {
     EN: 'Self',
     AR: 'ذاتي',
     FN: 'Soi',
-  },
-  MyAppointments: {
-    EN: 'My Appointment',
-    AR: 'موعدي',
-    FN: 'Mon rendez-vous',
   },
   CancelAppointments: {
     EN: 'Cancel Appointments',
