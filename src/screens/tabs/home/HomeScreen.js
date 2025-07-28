@@ -45,8 +45,7 @@ import { PendingProfile } from './components/PendingProfile';
 import { RejectedProfile } from './components/RejectedProfile';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { capitalize } from '../../../utility/Helperfunction';
-
+import { askNotificationPermissionOnce, capitalize } from '../../../utility/Helperfunction';
 const HomeScreen = props => {
   const t = useTranslation();
   const [buttonHeaderHeight, setButtonHeaderHeight] = useState(0);
@@ -77,7 +76,9 @@ const HomeScreen = props => {
   const handleRequstSend = async () => {
     await props.SendIndividualRequest(props.userId);
   };
-
+  useEffect(() => {
+    askNotificationPermissionOnce();
+  }, []);
 
   useFocusEffect(
     React.useCallback(() => {

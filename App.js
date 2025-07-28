@@ -16,28 +16,24 @@ import { configureCalendarLocales } from './src/utility/constant';
 
 const App = () => {
   useEffect(() => {
-    configureCalendarLocales(); 
+    configureCalendarLocales();
     firebapushnotification.requestUserPermission();
     firebapushnotification.NotificationsListener();
     SplashScreen.hide();
   }, []);
 
   return (
-      <Provider store={store}>
-        <PersistGate loading={null} persistor={persistor}>
-              <GestureHandlerRootView style={{ flex: 1 }}>
-
+    <Provider store={store}>
+      <PersistGate loading={null} persistor={persistor}>
+        <GestureHandlerRootView style={{ flex: 1 }}>
           <CustomStatusBar />
           <View style={{ flex: 1 }}>
             <AppNavigator />
           </View>
-              </GestureHandlerRootView>
-
-        </PersistGate>
-      </Provider>
-  )
+        </GestureHandlerRootView>
+      </PersistGate>
+    </Provider>
+  );
 };
 
 export default App;
-
-

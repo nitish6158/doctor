@@ -1,9 +1,8 @@
-import { Alert, Platform, findNodeHandle, UIManager } from 'react-native';
+import { Alert, Platform, findNodeHandle, UIManager ,PermissionsAndroid, Linking } from 'react-native';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { request, PERMISSIONS } from 'react-native-permissions';
-import { PermissionsAndroid, Linking } from 'react-native';
 import moment from 'moment';
-
+import AsyncStorage from '@react-native-async-storage/async-storage';
 // Request camera permission (for Android/iOS)
 const requestCameraPermission = async () => {
   if (Platform.OS === 'ios') {
@@ -185,3 +184,30 @@ export const convertTo12HourFormat = (time24) => {
       )
       .join(' ');
 
+
+export const askNotificationPermissionOnce = async () => {
+  const alreadyAsked = await AsyncStorage.getItem('notifPermissionAsked');
+  if (alreadyAsked) return;
+
+  if (Platform.OS === 'ios') {
+    const authStatus = await messaging().requestPermission();
+    const enabled =
+      authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+      authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+    console.log(enabled ? '✅ iOS permission granted' : '🚫 iOS permission denied');
+  } else if (Platform.OS === 'android' && Platform.Version >= 33) {
+    const result = await PermissionsAndroid.request(
+      PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
+    );
+    if (result === PermissionsAndroid.RESULTS.GRANTED) {
+      console.log('✅ Android permission granted');
+    } else {
+      console.log('🚫 Android permission denied');
+    }
+  } else {
+    console.log('✅ No need to ask permission (Android < 13)');
+  }
+
+  await AsyncStorage.setItem('notifPermissionAsked', 'true'); // Mark as asked
+};
