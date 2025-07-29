@@ -27,6 +27,8 @@ export const Images = {
   appointmentNotFound: require('./images/appointmentNotFound.png'),
   back_Icon: require('./icons/Back_Icon.png'),
   // icons
+  blockuser: require('./icons/blockuser.png'),
+  unblockuser: require('./icons/image.png'),
   NoAvailability: require('./icons/NoAvailability.png'),
   cut: require('./icons/cut.png'),
   switchcamera: require('./icons/switchcamera.png'),

@@ -63,6 +63,42 @@ export const AddStaffAction = data => {
     };
 };
 
+export const BlockStaffAction = data => {
+    return async (dispatch, getState) => {
+        dispatch({ type: STAFF.BLOCK_STAFF_REQUEST });
+        const reqParam =
+        {
+            userId: data.id,
+            status: data.status,
+        }
+
+        const method = API_METHODS.GET;
+        const endPoint = BASE_URL + END_POINT.blockStaff(reqParam);
+        try {
+            const response = await ApiHandler({ endPoint, method, reqParam });
+            if (response?.data?.status === 200) {
+                if (response.data?.data) {
+                    dispatch({
+                        type: STAFF.BLOCK_STAFF_SUCCESS,
+                        payload: response.data,
+                    });
+                }
+                else {
+                    dispatch({ type: STAFF.BLOCK_STAFF_FAIL, payload: response.data });
+                }
+            } else {
+                dispatch({ type: STAFF.BLOCK_STAFF_FAIL, payload: response.data });
+            }
+        } catch (err) {
+            if (err.response?.status === 401) {
+                dispatch({ type: STAFF.BLOCK_STAFF_FAIL, payload: err.response.data });
+            } else {
+                dispatch({ type: STAFF.BLOCK_STAFF_FAIL, payload: err });
+            }
+        }
+    };
+};
+
 export const GetStaffAction = data => {
     console.log("dhgduh")
     return async (dispatch, getState) => {

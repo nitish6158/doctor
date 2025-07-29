@@ -59,6 +59,7 @@ export const END_POINT = {
   aboutUs: type => `/doctor/getTermAndCondAndPrivacyAndPolicy?type=${type}`,
   contactUs: '/admin/getContactUs',
   addStaff: '/admin/addDoctorStaff',
+  blockStaff: data=>`/admin/blockDoctorRole?id=${data.userId}&status=${data.status}`,
   getStaff: '/admin/getAllDoctorStaff',
   deleteStaff: '',
 

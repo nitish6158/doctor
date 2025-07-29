@@ -2434,6 +2434,17 @@ export const Languages = {
     AR: 'استئناف الاستشارة',
     FN: 'Reprendre la consultation',
   },
+  BlockUserConfirmation: {
+    EN: 'Block this user?',
+    AR: 'حظر هذا المستخدم؟',
+    FN: 'Bloquer cet utilisateur ?',
+  },
+UnblockUserConfirmation: {
+  EN: 'Unblock this user?',
+  AR: 'إلغاء حظر هذا المستخدم؟',
+  FN: 'Débloquer cet utilisateur ?',
+},
+
   CancellationReason: {
     EN: 'Cancellation Reason',
     AR: 'سبب الإلغاء',

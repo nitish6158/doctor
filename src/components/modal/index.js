@@ -19,6 +19,7 @@ import { PerchasePlanModal } from "./PerchasePlanModal";
 import { LowBalanceModal } from "./LowBalanceModal";
 import { TransactionFilterModal } from "./TransactionFilterModal";
 import { CustomAlertModal } from "./CustomAlertModal";
+import { BlockUserModal } from "./BlockUserModal";
 export {
     SuccessModal,
     LogoutModal,
@@ -40,5 +41,6 @@ export {
     PerchasePlanModal,
     LowBalanceModal,
     TransactionFilterModal,
-    CustomAlertModal
+    CustomAlertModal,
+    BlockUserModal,
 }

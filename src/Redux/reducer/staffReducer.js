@@ -2,11 +2,13 @@ import { STAFF } from '../config/types';
 
 const initialState = {
   addStaffResponseCode: null,
+  blockStaffResponseCode: null,
   deleteStaffResponseCode: null,
   getStaffResponseCode: null,
   errMsg: null,
   loading: false,
   addStaffData: null,
+  blockStaffData: null,
   getStaffData: null,
   deleteStaffData: null,
 }
@@ -33,6 +35,27 @@ const staffReducer = (state = initialState, action) => {
         errMsg: action?.payload?.message,
         loading: false,
         addStaffData: null,
+      });
+    case STAFF.BLOCK_STAFF_REQUEST:
+      return Object.assign({}, state, {
+        blockStaffResponseCode: null,
+        errMsg: null,
+        loading: true,
+        blockStaffData: null,
+      });
+    case STAFF.BLOCK_STAFF_SUCCESS:
+      return Object.assign({}, state, {
+        blockStaffResponseCode: action?.payload?.status,
+        errMsg: action?.payload?.message,
+        loading: false,
+        blockStaffData: action?.payload?.data,
+      });
+    case STAFF.BLOCK_STAFF_FAIL:
+      return Object.assign({}, state, {
+        blockStaffResponseCode: action?.payload?.status,
+        errMsg: action?.payload?.message,
+        loading: false,
+        blockStaffData: null,
       });
 
 
@@ -86,6 +109,8 @@ const staffReducer = (state = initialState, action) => {
         errMsg: null,
         loading: false,
         addStaffData: null,
+        blockStaffResponseCode: null,
+        blockStaffData: null,
       });
 
     default:

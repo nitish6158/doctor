@@ -25,8 +25,8 @@ import {
   validateFirstName,
   validateUserName,
 } from '../../../../../utility/Validator';
-import { AvailabilityModal, Loader } from '../../../../../components/modal';
-import { AddStaffAction, GetStaffAction, ClearStaffStatus } from '../../../../../Redux/actions';
+import { AvailabilityModal, BlockUserModal, Loader } from '../../../../../components/modal';
+import { AddStaffAction, GetStaffAction, ClearStaffStatus, BlockStaffAction } from '../../../../../Redux/actions';
 import { connect } from 'react-redux';
 import { MobileNumberInput } from '../../../../../components/input';
 import { END_POINT } from '../../../../../Redux/config';
@@ -47,6 +47,8 @@ const AccessScreen = props => {
   const [password, setPassword] = useState('');
   const [isEditing, setIsEditing] = useState(false);
   const [isAccessModalVisible, setIsAccessModalVisible] = useState(false);
+  const [blockUserModalVisible, setBlockUserModalVisible] = useState(false);
+  const [selectedUser, setSelectedUser] = useState(null);
   const permissionKeys = [
     'appointments',
     'agenda',
@@ -201,6 +203,16 @@ const AccessScreen = props => {
     }
   }, [props?.addStaffResponseCode])
 
+  useEffect(() => {
+    if (props.blockStaffResponseCode === 200) {
+      getStaffMembers();
+      props.ClearStaffStatus(); // Clean state
+    } else if (props.blockStaffResponseCode && props.errMsg) {
+      ToastMsg(props.errMsg, 'bottom');
+      props.ClearStaffStatus();
+    }
+  }, [props.blockStaffResponseCode]);
+
 
   useEffect(() => {
     fetchDoctorCountry()
@@ -286,26 +298,51 @@ const AccessScreen = props => {
             </Text>
             <Text style={{ color: Colors.gray }}>{item.email}</Text>
           </View>
+          <View style={{
+            width: '25%',
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center'
+          }}>
+            <TouchableOpacity
+              onPress={() => {
+                setSelectedUser(item)
+                setBlockUserModalVisible(true);
+                // console.log("test")
+              }}
+              style={{ padding: 10 }}
+            >
+              <Image
+                source={
+                  item?.status === 0 ?
+                    Images.blockuser
+                    :
+                    Images.sucessQuestion
+                }
+                style={{ width: 16, height: 16, }}
+                resizeMode='cover'
+              />
+            </TouchableOpacity>
 
-         
-          <TouchableOpacity
-            onPress={() => {
-              setIsEditing(true);
-              setEditingStaffId(item.id);
-              setFullName(item.userName);
-              setEmail(item.email);
-              setPhone(item.mobileNo || '');
-              const newPermissions = {};
-              permissionKeys.forEach(key => {
-                newPermissions[key] = item[key] ?? false;
-              });
-              setStaffData(newPermissions);
-              setModalMassage(t('AccessUpdated'))
-            }}
-            style={{ padding: 10 }}
-          >
-            <Image source={Images.rightArrow} style={{ width: 16, height: 16 }} />
-          </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {
+                setIsEditing(true);
+                setEditingStaffId(item.id);
+                setFullName(item.userName);
+                setEmail(item.email);
+                setPhone(item.mobileNo || '');
+                const newPermissions = {};
+                permissionKeys.forEach(key => {
+                  newPermissions[key] = item[key] ?? false;
+                });
+                setStaffData(newPermissions);
+                setModalMassage(t('AccessUpdated'))
+              }}
+              style={{ padding: 10 }}
+            >
+              <Image source={Images.rightArrow} style={[{ width: 16, height: 16 }]} />
+            </TouchableOpacity>
+          </View>
 
         </View>
       </ListingCard>
@@ -322,6 +359,14 @@ const AccessScreen = props => {
       ...prev,
       [key]: value,
     }));
+  };
+
+  const BlockUser = async (data) => {
+    const payload = {
+      id: data.id,
+      status: data.status === 1 ? 0 : 1, // Toggle status
+    };
+    await props.BlockStaffAction(payload);
   };
 
 
@@ -504,6 +549,21 @@ const AccessScreen = props => {
         <Loader
           visible={props.loading}
         />
+        <BlockUserModal
+          isModalOpen={blockUserModalVisible}
+          heading={selectedUser?.status === 1 ? "BlockUserConfirmation" : "UnblockUserConfirmation"}
+          image={selectedUser?.status === 1 ? Images.blockuser : Images.sucessQuestion}
+          onClose={() => {
+            setBlockUserModalVisible(false);
+            setSelectedUser(null);
+          }}
+          onConfirmBlock={(user) => {
+            BlockUser(user);
+            setBlockUserModalVisible(false);
+          }}
+          selectedUser={selectedUser}
+        />
+
       </ImageBackground>
     </AppWrapper>
   );
@@ -515,6 +575,7 @@ const mapStateToProps = state => {
     userId: state.authReducer.userId,
     loading: state.staffReducer.loading,
     addStaffResponseCode: state.staffReducer.addStaffResponseCode,
+    blockStaffResponseCode: state.staffReducer.blockStaffResponseCode,
     errMsg: state.staffReducer.errMsg,
     getStaffData: state.staffReducer.getStaffData?.doctorStaffResponseList,
     userData: state.authReducer.userData,
@@ -523,6 +584,7 @@ const mapStateToProps = state => {
 };
 const mapDispatchToProps = {
   AddStaffAction,
+  BlockStaffAction,
   GetStaffAction,
   ClearStaffStatus,
 };
