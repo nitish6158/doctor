@@ -26,7 +26,7 @@ import { FloatingBackgroundCard } from '../../../components/card';
 import { connect } from 'react-redux';
 import { useTranslation } from '../../../components/customhooks';
 import { useFocusEffect } from '@react-navigation/native';
-import { BankModal, Loader } from '../../../components/modal';
+import { BankModal, CustomAlertModal, Loader } from '../../../components/modal';
 import {
   UpdateUserInfo,
   UpdateClinicIdAction,
@@ -58,7 +58,8 @@ const HomeScreen = props => {
   const [menuVisible, setMenuVisible] = useState(false);
   const selectedClinicId = props.GlobalSelectedClinicId;
   const selectedClinicName = props.GlobalSelectedClinicName || t('Self');
-
+  const [modalVisible, setModalVisible] = useState(false);
+  const [subHeading, setSubHeading] = useState(t('ProfileUnderReview'));
   const [allClinics, setAllClinics] = useState([
     ...(props.userData?.clinicResponseList?.filter(
       item => item?.id !== selectedClinicId,
@@ -293,7 +294,23 @@ const HomeScreen = props => {
                 <View style={{ flexDirection: 'row' }}>
                   <TouchableOpacity
                     onPress={() => {
-                      props.navigation.navigate('ChatCallHistoryScreen');
+                      if (props?.userData?.doctorStaff) {
+                        if (props?.userData?.doctorStaffResponse?.chat) {
+                          props.navigation.navigate('ChatCallHistoryScreen')
+                        } else {
+                          setSubHeading(t('NoPermissionForThisTab'))
+                          setModalVisible(true)
+                        }
+                      } else if (
+                        (props.userData?.clinicResponseList?.length > 0 &&
+                          selectedClinicId !== 0) ||
+                        (selectedClinicId === 0 && props.isVerified === 1)
+                      ) {
+                        props.navigation.navigate('ChatCallHistoryScreen');
+                      } else {
+                        setSubHeading(t('ProfileUnderReview'))
+                        setModalVisible(true)
+                      }
                     }}
                     style={HomeStyles.chatButtonContainer}>
                     <Image
@@ -303,9 +320,26 @@ const HomeScreen = props => {
                   </TouchableOpacity>
                   <TouchableOpacity
                     style={HomeStyles.notificationButtonContainer}
-                    onPress={() =>
-                      props.navigation.navigate('NotificationScreen')
-                    }>
+                    onPress={() => {
+                      if (props?.userData?.doctorStaff) {
+                        if (props?.userData?.doctorStaffResponse?.notifications) {
+                          props.navigation.navigate('NotificationScreen')
+                        } else {
+                          setSubHeading(t('NoPermissionForThisTab'))
+                          setModalVisible(true)
+                        }
+                      } else if (
+                        (props.userData?.clinicResponseList?.length > 0 &&
+                          selectedClinicId !== 0) ||
+                        (selectedClinicId === 0 && props.isVerified === 1)
+                      ) {
+                        props.navigation.navigate('NotificationScreen');
+                      } else {
+                        setSubHeading(t('ProfileUnderReview'))
+                        setModalVisible(true)
+                      }
+                    }}
+                  >
                     <Image
                       source={Images.icon_notification}
                       style={HomeStyles.iconStyle}
@@ -336,7 +370,7 @@ const HomeScreen = props => {
                   :
                   capitalize(props?.userData?.firstName)
                 }
-                {' !'}
+                {'!'}
                 {'\n'}
                 {t('HaveANiceDay')}
               </Text>
@@ -454,6 +488,12 @@ const HomeScreen = props => {
               props.updateLoading ||
               props.countLoading
             }
+          />
+          <CustomAlertModal
+            visible={modalVisible}
+            onClose={() => setModalVisible(false)}
+            heading={t('AccessDenied')}
+            subheading={subHeading}
           />
 
         </View>

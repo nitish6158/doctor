@@ -105,18 +105,22 @@ const LocationScreen = (props) => {
                         resizeMode="contain"
                     />
                 </TouchableOpacity>
-                <TouchableOpacity
-                    style={[LocationStyles.ButtonContainer, { marginTop: "5%" }]}
-                    onPress={() => {
-                        setIsDeleteModalVisible(true),
-                            setIdForDelete(item.id)
-                    }}>
-                    <Image
-                        source={Images.icon_delete}
-                        style={LocationStyles.icon}
-                        resizeMode="contain"
-                    />
-                </TouchableOpacity>
+
+                {props?.getLocationData?.length > 1 &&
+
+                    <TouchableOpacity
+                        style={[LocationStyles.ButtonContainer, { marginTop: "5%" }]}
+                        onPress={() => {
+                            setIsDeleteModalVisible(true),
+                                setIdForDelete(item.id)
+                        }}>
+                        <Image
+                            source={Images.icon_delete}
+                            style={LocationStyles.icon}
+                            resizeMode="contain"
+                        />
+                    </TouchableOpacity>
+                }
             </View>
         </ListingCard>
 

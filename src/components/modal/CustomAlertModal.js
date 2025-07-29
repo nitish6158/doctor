@@ -12,8 +12,10 @@ export const CustomAlertModal = ({ visible, onClose, heading, subheading }) => {
     <Modal
       animationType="fade"
       transparent
-      visible={visible} // <-- fixed here
+      visible={visible}
       onRequestClose={onClose}
+      presentationStyle="overFullScreen"
+      statusBarTranslucent={true}
     >
       <View style={styles.overlay}>
         <View style={styles.modalContainer}>

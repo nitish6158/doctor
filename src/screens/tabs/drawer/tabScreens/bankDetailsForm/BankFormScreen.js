@@ -400,7 +400,7 @@ const BankFormScreen = (props) => {
                                     editIcon={false}
                                 />
 
-                                <CustomTextInput
+                                {/* <CustomTextInput
                                     heading={t('email')}
                                     placeholder={t('enterEmail')}
                                     value={email}
@@ -410,7 +410,7 @@ const BankFormScreen = (props) => {
                                     required={true}
 
                                 // editable={false}
-                                />
+                                /> */}
                                 <CustomDropdown
                                     heading={t('SelectCountry')}
                                     placeholder={t('Select')}

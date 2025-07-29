@@ -116,7 +116,7 @@ const BottomTabNavigator = ({ navigation }) => {
 
                   if (userData?.doctorClinicProfileCompleted) {
                     if (isProtected && !allowAccess(route.name)) {
-                      if (userData?.doctorStaff) {
+                      if (!userData?.doctorStaff) {
                         // Alert.alert(t('tabAccessRestricted'));
                         setSubHeading(t('ProfileUnderReview'))
                         setModalVisible(true)

@@ -196,7 +196,8 @@ const AccessScreen = props => {
       }, 1500);
       ClearReducer();
     } else if (props?.addStaffResponseCode && props?.errMsg !== null) {
-      ToastMsg(props?.errMsg)
+      ToastMsg(props?.errMsg, 'bottom')
+      ClearReducer();
     }
   }, [props?.addStaffResponseCode])
 
@@ -286,6 +287,7 @@ const AccessScreen = props => {
             <Text style={{ color: Colors.gray }}>{item.email}</Text>
           </View>
 
+         
           <TouchableOpacity
             onPress={() => {
               setIsEditing(true);
@@ -300,6 +302,7 @@ const AccessScreen = props => {
               setStaffData(newPermissions);
               setModalMassage(t('AccessUpdated'))
             }}
+            style={{ padding: 10 }}
           >
             <Image source={Images.rightArrow} style={{ width: 16, height: 16 }} />
           </TouchableOpacity>
