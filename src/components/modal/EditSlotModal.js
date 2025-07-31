@@ -137,17 +137,7 @@ export const EditSlotModal = ({
               />
             </View>
 
-            {/* {editMode === 'offline' && (
-              <View style={styles.addressContainer4}>
-                <AddressInput
-                  heading={t('SelectLocation')}
-                  placeholder={t('SelectLocation')}
-                  value={editLocation}
-                  onChangeText={setEditLocation}
-                  width='100%'
-                />
-              </View>
-            )} */}
+
           </ListingCard>
 
           <CustomButton
@@ -212,7 +202,7 @@ export const EditSlotModal = ({
               //   // ✅ Do NOT override location or mode unless user is allowed to edit them in future
               // };
 
-                
+
 
 
               onPressUpdateSlot(updatedData);

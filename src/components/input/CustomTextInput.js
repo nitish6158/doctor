@@ -26,21 +26,24 @@ export const CustomTextInput = ({
   heading,
   required = false,
   isForgotPasswordVisible = false,
+  isPaypal = false,
   onPressForgotpassword = () => { },
+  onPressCreateAccount = () => { },
   ForgotText = 'Forgot Password',
+  paypaltext = 'Create Paypal',
   isInvalidCredentails = false,
   editIcon = false,
   editable = true,
   onPressEditIcon,
   icon = true,
   marginVertical = '2%',
-  customstyles={},
+  customstyles = {},
   scrollRef,
   ...rest
 }) => {
   const inputWrapperRef = useRef(null);
   const [isFocused, setIsFocused] = useState(false);
-  const [secureText, setSecureText] = useState(type === 'password' ? true : false); 
+  const [secureText, setSecureText] = useState(type === 'password' ? true : false);
 
   const getIcons = () => {
     switch (type) {
@@ -69,7 +72,7 @@ export const CustomTextInput = ({
       const handle = findNodeHandle(inputWrapperRef.current);
       if (handle) {
         UIManager.measureInWindow(handle, (x, y, width, height) => {
-          scrollRef.current.scrollToPosition(0, y - 100, true); 
+          scrollRef.current.scrollToPosition(0, y - 100, true);
         });
       }
     }
@@ -77,7 +80,7 @@ export const CustomTextInput = ({
 
 
   return (
-    <View ref={inputWrapperRef} style={[{ marginVertical},customstyles]}>
+    <View ref={inputWrapperRef} style={[{ marginVertical }, customstyles]}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
         <View style={{ flexDirection: "row", alignItems: 'center' }}>
           {heading && <Text style={[styles.heading, { textStyles }]}>{heading}</Text>}
@@ -107,12 +110,12 @@ export const CustomTextInput = ({
             styles.input,
             {
               textAlign: I18nManager.isRTL ? 'right' : 'left',
-              writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr', 
+              writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr',
             }
           ]}
           placeholder={placeholder}
           value={value}
-          secureTextEntry={secureText} 
+          secureTextEntry={secureText}
           onChangeText={onChangeText}
           editable={editable}
           keyboardType={
@@ -137,7 +140,7 @@ export const CustomTextInput = ({
         {type === 'password' && (
           <TouchableOpacity onPress={() => setSecureText(!secureText)}>
             <Image
-              source={secureText ? Images.icon_eye_close : Images.icon_eye_open} // Toggle icons
+              source={secureText ? Images.icon_eye_close : Images.icon_eye_open}
               style={styles.eyeIcon}
             />
           </TouchableOpacity>
@@ -148,7 +151,22 @@ export const CustomTextInput = ({
           <TouchableOpacity onPress={onPressForgotpassword}>
             <Text style={styles.subBoldText}>{ForgotText}</Text>
           </TouchableOpacity>
-        </View>}
+        </View>
+      }
+      {isForgotPasswordVisible &&
+        <View style={styles.forgotText}>
+          <TouchableOpacity onPress={onPressForgotpassword}>
+            <Text style={styles.subBoldText}>{ForgotText}</Text>
+          </TouchableOpacity>
+        </View>
+      }
+      {isPaypal &&
+        <View style={styles.forgotText}>
+          <TouchableOpacity onPress={onPressCreateAccount}>
+            <Text style={styles.subBoldTextPaypal}>{paypaltext}</Text>
+          </TouchableOpacity>
+        </View>
+      }
     </View>
   );
 };
@@ -164,8 +182,8 @@ const styles = StyleSheet.create({
     marginVertical: hp * 0.5 / 100,
   },
   icon: {
-    width: (wp * 4.6) / 100,
-    height: (wp * 4.6) / 100,
+    width: (wp * 4) / 100,
+    height: (wp * 4) / 100,
     marginRight: wp * 2.5 / 100,
     resizeMode: 'contain',
   },
@@ -195,6 +213,11 @@ const styles = StyleSheet.create({
   subBoldText: {
     fontFamily: Fonts.Bold,
     fontSize: ResponsiveFont(14),
+    color: Colors.font_blue
+  },
+  subBoldTextPaypal: {
+    fontFamily: Fonts.Regular,
+    fontSize: ResponsiveFont(12),
     color: Colors.font_blue
   },
   forgotText: {

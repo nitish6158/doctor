@@ -4,6 +4,8 @@ import {
   Text,
   TouchableOpacity,
   Image,
+  TextInput,
+  Pressable
 } from 'react-native';
 import { LocaleConfig } from 'react-native-calendars';
 import { Calendar } from 'react-native-calendars';
@@ -25,6 +27,9 @@ const AddAvailabilitySection = ({
   GlobalClinic,
   addAvailabilitySelectedDate,
   autoFillStartTime,
+  inputRef,
+  fillSlotTime,
+  setFillSlotTime,
   setAutoFillStartTime,
   autoFillEndTime,
   setAutoFillEndTime,
@@ -231,6 +236,49 @@ const AddAvailabilitySection = ({
         <>
           <View style={AgendaStyles.heading2}>
             <Text style={AgendaStyles.slotText2}>{t('SelectTimeRange')}</Text>
+            <Pressable
+              onPress={() => inputRef.current?.focus()}
+              style={AgendaStyles.inputWrapper}
+            >
+              <TextInput
+                ref={inputRef}
+                value={fillSlotTime}
+                onChangeText={(text) => {
+                  if (/^\d*$/.test(text)) {
+                    setFillSlotTime(text);
+                  }
+                }}
+                maxLength={2}
+                keyboardType="number-pad"
+                style={[
+                  AgendaStyles.inputWithSuffix,
+                  { paddingRight: 30, paddingLeft: 10 },
+                ]}
+              />
+
+              {/* Custom placeholder that works like a real one */}
+              {fillSlotTime === '' && (
+                <Text
+                  style={{
+                    position: 'absolute',
+                    textAlign: 'center',
+                    width: '100%',
+                    fontSize: 15,
+                    color: Colors.blue,
+                    top: '50%',
+                    transform: [{ translateY: -10 }],
+                  }}
+                  pointerEvents="none" // Ensures tap passes through to Pressable
+                >
+                  {t('Duration')}
+                </Text>
+              )}
+
+              {fillSlotTime !== '' && (
+                <Text style={AgendaStyles.suffixText}>{t('min')}</Text>
+              )}
+            </Pressable>
+
           </View>
           <ListingCard customStyles={{ width: '95%', alignSelf: "center" }}>
             <View style={AgendaStyles.cardContainer}>
@@ -379,7 +427,7 @@ const AddAvailabilitySection = ({
                           {
                             backgroundColor: slot.type === type ? Colors.blue : Colors.white,
                           },
-                          type === 'online' && { marginHorizontal: 0 }, 
+                          type === 'online' && { marginHorizontal: 0 },
 
                         ]}
                         onPress={() => {

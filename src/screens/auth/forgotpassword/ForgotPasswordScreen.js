@@ -105,6 +105,7 @@ const ForgotPasswordScreen = (props) => {
                             onChangeText={setEmail}
                             type="email"
                             width='100%'
+                            required = {true}
                         />
 
                         <CustomButton

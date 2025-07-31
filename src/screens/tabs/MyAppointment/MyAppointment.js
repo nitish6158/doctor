@@ -943,6 +943,7 @@ const MyAppointment = props => {
               eyeicon={false}
               countrycode={undefined}
               countrycodeicon={undefined}
+              required = {true}
             />
             <AppButton
               style={{marginTop: verticalScale(70)}}

@@ -159,6 +159,7 @@ const ChangePasswordScreen = (props) => {
                                         onChangeText={setCurrentPassword}
                                         type="password"
                                         width="100%"
+                                        required = {true}
                                     />
                                 </View>
 
@@ -170,6 +171,7 @@ const ChangePasswordScreen = (props) => {
                                         onChangeText={setNewPassword}
                                         type="password"
                                         width="100%"
+                                        required = {true}
                                     />
                                 </View>
 
@@ -181,6 +183,7 @@ const ChangePasswordScreen = (props) => {
                                         onChangeText={setConfirmPassword}
                                         type="password"
                                         width="100%"
+                                        required = {true}
                                     />
                                 </View>
 

@@ -167,7 +167,7 @@ export const CustomDropdown = ({
         </View>
         {iconInable &&
           <>
-            {!(type == "phone") && <Image source={Images.icon_dropdown} style={styles.icon2} />}
+            {!(type == "phone") && <Image source={Images.icon_dropdown} style={styles.icon5} />}
           </>
         }
       </TouchableOpacity>
@@ -299,13 +299,18 @@ const styles = StyleSheet.create({
     maxHeight: '50%', // Limit dropdown height
   },
   icon: {
-    width: (wp * 5) / 100,
-    height: (wp * 5) / 100,
+    width: (wp * 4) / 100,
+    height: (wp * 4) / 100,
     resizeMode: 'contain',
   },
   icon2: {
     width: (wp * 4) / 100,
     height: (wp * 4) / 100,
+    resizeMode: 'contain',
+  },
+  icon5: {
+    width: (wp * 3) / 100,
+    height: (wp * 3) / 100,
     resizeMode: 'contain',
   },
   flag: {

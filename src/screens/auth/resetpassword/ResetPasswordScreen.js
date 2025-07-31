@@ -64,6 +64,7 @@ const ResetPasswordScreen = (props) => {
                             onChangeText={setPassword}
                             type="password"
                             width='100%'
+                            required = {true}
                         />
                         <CustomTextInput
                             heading={t('ConfirmNewPassword')}
@@ -72,6 +73,7 @@ const ResetPasswordScreen = (props) => {
                             onChangeText={setConfirmPassword}
                             type="password"
                             width='100%'
+                            required = {true}
                         />
 
                         <CustomButton

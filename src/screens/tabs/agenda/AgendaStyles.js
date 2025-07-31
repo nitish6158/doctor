@@ -256,8 +256,8 @@ export const AgendaStyles = StyleSheet.create({
         backgroundColor: Colors.shadowBlue,
         margin: '2%',
         width: wp * 40 / 100,
-        alignItems:'center',
-        justifyContent:'center'
+        alignItems: 'center',
+        justifyContent: 'center'
     },
     tabButton5: {
         paddingVertical: '3%',
@@ -497,6 +497,33 @@ export const AgendaStyles = StyleSheet.create({
         fontSize: ResponsiveFont(18),
         color: Colors.black,
     },
+    durationBox: {
+        backgroundColor: 'red',
+        width: '24%'
+    },
+    inputWrapper: {
+        // position: 'relative',
+        width: 100,
+        height: 40,
+        justifyContent: 'center',
+    },
+    inputWithSuffix: {
+        height: '100%',
+        borderWidth: 1,
+        borderColor: Colors.light_blue2,
+        borderRadius: 10,
+        fontSize: 15,
+        color:Colors.blue,
+    },
+    suffixText: {
+        position: 'absolute',
+        right: 10,
+        top: '50%',
+        transform: [{ translateY: -10 }],
+        fontSize: 15,
+        color:Colors.blue,
+    },
+
     modeContainer: {
         width: '90%',
         flexDirection: 'row',

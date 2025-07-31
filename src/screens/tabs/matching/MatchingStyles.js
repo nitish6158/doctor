@@ -12,7 +12,11 @@ export const MatchingStyles = StyleSheet.create({
         alignItems: 'center',
         flexDirection: 'row',
     },
-
+    start: {
+        fontFamily: Fonts.Bold,
+        fontSize: ResponsiveFont(20),
+        color: Colors.red2
+    },
     topView3: {
         flex: 1.5,
         alignItems: 'center',
@@ -231,7 +235,7 @@ export const MatchingStyles = StyleSheet.create({
         // marginHorizontal:'5%'
         // height:'80%',
         // flex:1,
-        width:'95%'
+        width: '95%'
     },
     cardTopView: {
         flexDirection: 'row',
@@ -475,7 +479,7 @@ export const MatchingStyles = StyleSheet.create({
         flexDirection: 'row',
         backgroundColor: Colors.blue,
         borderRadius: 16,
-        marginVertical:wp*5/100,
+        marginVertical: wp * 5 / 100,
     },
     updateButtonText: {
         color: Colors.white,

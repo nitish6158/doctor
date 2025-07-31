@@ -216,14 +216,17 @@ const MatchingScreen = (props) => {
                 ? props?.userData?.doctorStaffResponse?.id
                 : 0,
             appLanguage: props.appLanguage?.toLowerCase()
-
         };
         await props.UpdateUserInfo(req);
     }, [props.userId, props.UpdateUserInfo]);
+
     useEffect(() => {
         if (props.responseCode2 === 200) {
-            updatejobStatus(1)
-            updateUserData();
+            if (props.isJobAdded !== 1) {
+                updatejobStatus(1)
+                updateUserData();
+            }
+            fetchJobData()
             setIsModalVisible(true);
             setTimeout(() => {
                 setIsModalVisible(false)
@@ -609,6 +612,7 @@ const MatchingScreen = (props) => {
                                                                                 }}
                                                                                 iconInable={false}
                                                                                 editable={false}
+                                                                                required={true}
                                                                             />
                                                                             <CustomTextInput
                                                                                 heading={t('Address')}
@@ -620,7 +624,7 @@ const MatchingScreen = (props) => {
                                                                                     marginVertical: '1%',
                                                                                 }}
                                                                                 iconInable={false}
-
+                                                                                required={true}
                                                                             />
 
                                                                             <CustomDropdown
@@ -632,6 +636,7 @@ const MatchingScreen = (props) => {
                                                                                 options={[...(profileArr || []), t('other')]}
                                                                                 width='100%'
                                                                                 type="profile"
+                                                                                required={true}
                                                                             />
                                                                             {(
                                                                                 profile === 'Other'
@@ -663,6 +668,7 @@ const MatchingScreen = (props) => {
                                                                                 }}
                                                                                 editable={false}
                                                                                 iconInable={false}
+                                                                                required={true}
                                                                             />
                                                                             <CustomTextInput
                                                                                 heading={t('Experience')}
@@ -671,11 +677,13 @@ const MatchingScreen = (props) => {
                                                                                 onChangeText={setExperience}
                                                                                 type="experience"
                                                                                 width='100%'
+                                                                                maxLength={5}
+                                                                                required={true}
                                                                             />
                                                                             <View style={{
                                                                                 marginVertical: '1%',
                                                                             }}>
-                                                                                <Text style={MatchingStyles.consulationText}>{t('SelectConsultationType')}</Text>
+                                                                                <Text style={MatchingStyles.consulationText}>{t('SelectConsultationType')}<Text style={MatchingStyles.start}>*</Text></Text>
                                                                                 <View style={MatchingStyles.modeContainer}>
                                                                                     <TouchableOpacity
                                                                                         style={[MatchingStyles.modeButton, {
@@ -830,6 +838,7 @@ const MatchingScreen = (props) => {
                                                                         }}
                                                                         iconInable={false}
                                                                         editable={false}
+                                                                        required={true}
                                                                     />
                                                                     <CustomTextInput
                                                                         heading={t('Address')}
@@ -841,7 +850,7 @@ const MatchingScreen = (props) => {
                                                                             marginVertical: '1%',
                                                                         }}
                                                                         iconInable={false}
-
+                                                                        required={true}
                                                                     />
 
                                                                     <CustomDropdown
@@ -853,6 +862,7 @@ const MatchingScreen = (props) => {
                                                                         options={[...(profileArr || []), t('other')]}
                                                                         width='100%'
                                                                         type="profile"
+                                                                        required={true}
                                                                     />
                                                                     {(
                                                                         profile === 'Other'
@@ -884,6 +894,7 @@ const MatchingScreen = (props) => {
                                                                         }}
                                                                         editable={false}
                                                                         iconInable={false}
+                                                                        required={true}
                                                                     />
                                                                     <CustomTextInput
                                                                         heading={t('Experience')}
@@ -892,11 +903,13 @@ const MatchingScreen = (props) => {
                                                                         onChangeText={setExperience}
                                                                         type="experience"
                                                                         width='100%'
+                                                                        maxLength={5}
+                                                                        required={true}
                                                                     />
                                                                     <View style={{
                                                                         marginVertical: '1%',
                                                                     }}>
-                                                                        <Text style={MatchingStyles.consulationText}>{t('SelectConsultationType')}</Text>
+                                                                        <Text style={MatchingStyles.consulationText}>{t('SelectConsultationType')}<Text style={MatchingStyles.start}>*</Text></Text>
                                                                         <View style={MatchingStyles.modeContainer}>
                                                                             <TouchableOpacity
                                                                                 style={[MatchingStyles.modeButton, {
@@ -1089,7 +1102,9 @@ const MatchingScreen = (props) => {
                             </View>
 
                             <FloatingBackgroundCard customStyles={MatchingStyles.bottomView}>
-                                <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
+                                <ScrollView style={{ flex: 1 }}
+                                    contentContainerStyle={{ paddingBottom: 20, }}
+                                    showsVerticalScrollIndicator={false}>
                                     {props?.isJobAdded == 1 ?
                                         <>
                                             {isEditing ?
@@ -1112,6 +1127,7 @@ const MatchingScreen = (props) => {
                                                             }}
                                                             iconInable={false}
                                                             editable={false}
+                                                            required={true}
                                                         />
                                                         <CustomTextInput
                                                             heading={t('Address')}
@@ -1123,6 +1139,7 @@ const MatchingScreen = (props) => {
                                                                 marginVertical: '1%',
                                                             }}
                                                             iconInable={false}
+                                                            required={true}
                                                         />
 
                                                         <CustomDropdown
@@ -1134,6 +1151,7 @@ const MatchingScreen = (props) => {
                                                             options={[...(profileArr || []), t('other')]}
                                                             width='100%'
                                                             type="profile"
+                                                            required={true}
                                                         />
                                                         {(
                                                             profile === 'Other'
@@ -1165,6 +1183,7 @@ const MatchingScreen = (props) => {
                                                             }}
                                                             editable={false}
                                                             iconInable={false}
+                                                            required={true}
                                                         />
                                                         <CustomTextInput
                                                             heading={t('Experience')}
@@ -1173,11 +1192,13 @@ const MatchingScreen = (props) => {
                                                             onChangeText={setExperience}
                                                             type="experience"
                                                             width='100%'
+                                                            maxLength={5}
+                                                            required={true}
                                                         />
                                                         <View style={{
                                                             marginVertical: '1%',
                                                         }}>
-                                                            <Text style={MatchingStyles.consulationText}>{t('SelectConsultationType')}</Text>
+                                                            <Text style={MatchingStyles.consulationText}>{t('SelectConsultationType')}<Text style={MatchingStyles.start}>*</Text></Text>
                                                             <View style={MatchingStyles.modeContainer}>
                                                                 <TouchableOpacity
                                                                     style={[MatchingStyles.modeButton, {
@@ -1330,6 +1351,7 @@ const MatchingScreen = (props) => {
                                                     }}
                                                     iconInable={false}
                                                     editable={false}
+                                                    required={true}
                                                 />
                                                 <CustomTextInput
                                                     heading={t('Address')}
@@ -1341,6 +1363,7 @@ const MatchingScreen = (props) => {
                                                         marginVertical: '1%',
                                                     }}
                                                     iconInable={false}
+                                                    required={true}
                                                 />
 
                                                 <CustomDropdown
@@ -1352,6 +1375,7 @@ const MatchingScreen = (props) => {
                                                     options={[...(profileArr || []), t('other')]}
                                                     width='100%'
                                                     type="profile"
+                                                    required={true}
                                                 />
                                                 {(
                                                     profile === 'Other'
@@ -1383,6 +1407,7 @@ const MatchingScreen = (props) => {
                                                     }}
                                                     editable={false}
                                                     iconInable={false}
+                                                    required={true}
                                                 />
                                                 <CustomTextInput
                                                     heading={t('Experience')}
@@ -1391,11 +1416,13 @@ const MatchingScreen = (props) => {
                                                     onChangeText={setExperience}
                                                     type="experience"
                                                     width='100%'
+                                                    maxLength={5}
+                                                    required={true}
                                                 />
                                                 <View style={{
                                                     marginVertical: '1%',
                                                 }}>
-                                                    <Text style={MatchingStyles.consulationText}>{t('SelectConsultationType')}</Text>
+                                                    <Text style={MatchingStyles.consulationText}>{t('SelectConsultationType')}<Text style={MatchingStyles.start}>*</Text></Text>
                                                     <View style={MatchingStyles.modeContainer}>
                                                         <TouchableOpacity
                                                             style={[MatchingStyles.modeButton, {

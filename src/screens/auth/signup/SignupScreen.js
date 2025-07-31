@@ -88,17 +88,17 @@ const SignupScreen = props => {
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [uploadPicMRN, setUploadPicMRN] = useState(null);
+  // const [uploadPicMRN, setUploadPicMRN] = useState(null);
   const [deviceToken, setDeviceToken] = useState('');
 
   const [otherProfile, setOtherProfile] = useState('');
   const [mediamodal, setmediamodal] = useState(false);
-  const { handleImageUpload, isUploading } = useMediaSelectorAndUploader(
-    uploadedUrl => {
-      setUploadPicMRN(uploadedUrl);
-    },
-    () => setmediamodal(false),
-  );
+  // const { handleImageUpload, isUploading } = useMediaSelectorAndUploader(
+  //   uploadedUrl => {
+  //     setUploadPicMRN(uploadedUrl);
+  //   },
+  //   () => setmediamodal(false),
+  // );
   // const [selectedCode, setSelectedCode] = useState(countryArr?.[0] || {
   //     "name": "SAUDI ARABIA",
   //     "code": "+966"
@@ -165,10 +165,10 @@ const SignupScreen = props => {
       ToastMsg(t('SelectMRNDocument'), 'bottom');
       return false;
     }
-    if (!uploadPicMRN) {
-      ToastMsg(t('PleaseUploadMRNDocument'), 'bottom');
-      return false;
-    }
+    // if (!uploadPicMRN) {
+    //   ToastMsg(t('PleaseUploadMRNDocument'), 'bottom');
+    //   return false;
+    // }
     if (profile == '') {
       ToastMsg(t('PleaseSelectProfile'), 'bottom');
       return false;
@@ -227,7 +227,8 @@ const SignupScreen = props => {
       fees: '',
       code: selectedCode?.code,
       mrnDoc: uploadMedicalDocument,
-      mrnImage: uploadPicMRN,
+      // mrnImage: uploadPicMRN,
+      mrnImage: "",
       sector: selectedSector,
       appLanguage: props.appLanguage?.toLowerCase(),
       deviceToken,
@@ -422,7 +423,7 @@ const SignupScreen = props => {
 
   const handleUploadPicture = async value => {
     setmediamodal(true);
-    handleImageUpload(value);
+    // handleImageUpload(value);
   };
 
   return (
@@ -585,8 +586,8 @@ const SignupScreen = props => {
             {step === 2 && (
               <>
                 <UploadFileButton
-                  heading={t('CVMustIncludePhoto')}
-                  title={t('UploadCV')}
+                  heading={t('CV')}
+                  title={t('CVMustIncludePhoto')}
                   onPress={handleFileUpload}
                   width="100%"
                   fileurl={uploadedFile}
@@ -596,8 +597,8 @@ const SignupScreen = props => {
                   }}
                 />
                 <UploadFileButton
-                  heading={t('MRNDocument')}
-                  title={t('UploadMRNDocument')}
+                  heading={t('MedicalLicenceDocument')}
+                  title={t('UploadMedicalLicenceDocument')}
                   onPress={handleDocumentUpload}
                   width="100%"
                   fileurl={uploadMedicalDocument}
@@ -606,7 +607,7 @@ const SignupScreen = props => {
                     setUploadMedicalDocument(null)
                   }}
                 />
-                <UploadFileButton
+                {/* <UploadFileButton
                   heading={t('uploadPicture')}
                   title={t('uploadPictureForMRN')}
                   onPress={() => setmediamodal(true)}
@@ -616,7 +617,7 @@ const SignupScreen = props => {
                   onclear={() => {
                     setUploadPicMRN(null)
                   }}
-                />
+                /> */}
                 <CustomDropdown
                   heading={t('SelectProfile')}
                   placeholder={t('Select')}
@@ -817,7 +818,7 @@ const SignupScreen = props => {
               </View>
             )}
           </View>
-          <Loader visible={props.loading || loading || isUploading} />
+          <Loader visible={props.loading || loading } />
         </ScrollView>
       </KeyboardAvoidingView>
     </ImageBackground>

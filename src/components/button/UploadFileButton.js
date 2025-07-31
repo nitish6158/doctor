@@ -21,7 +21,7 @@ export const UploadFileButton = ({
   heading = '',
   fileurl = null,
   required = false,
-  onclear=()=>{}
+  onclear = () => { }
 }) => {
   const t = useTranslation()
   return (
@@ -59,6 +59,7 @@ export const UploadFileButton = ({
               source={Images.icon_upload}
               style={styles.iconStyle}
             />
+
             <Text style={[
               styles.buttonText,
               textStyle,
@@ -72,7 +73,7 @@ export const UploadFileButton = ({
           </View>
           {fileurl && fileurl != '' &&
             <TouchableOpacity
-            onPress={onclear}
+              onPress={onclear}
             >
               <Image
                 source={Images.crossIcon}

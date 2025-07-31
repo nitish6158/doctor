@@ -641,6 +641,7 @@ const EditAccountScreen = (props) => {
                         scrollRef={scrollRef}
                         width='95%'
                         isEditable={false}
+                        required = {true}
                       />
                     }
                     <CustomTextInput

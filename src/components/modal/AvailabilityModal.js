@@ -67,7 +67,7 @@ export const AvailabilityModal = ({
                                 Images.location_Updated
                                 :
                                 type == "payment" ?
-                                  Images.icon_checkbox_enable
+                                  Images.sucessQuestion
                                   :
                                   Images.icon_availability
 

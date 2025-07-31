@@ -4,6 +4,7 @@ export const FILE_BASE_URL = 'http://72.167.33.207:3030';
 export const SERVER_URL = 'http://72.167.33.207';
 export const TERM_CONDITIONS = '/medier-website/termsandcondition';
 export const PRIVACY_POLICY = '/medier-website/privacyandpolicy';
+export const PAYPAL_URL = 'https://www.paypal.com/signup';
 
 export const END_POINT = {
   login: '/authController/login',
@@ -50,7 +51,7 @@ export const END_POINT = {
   statusAppointment: '/doctor/statusChangeAppointment',
   deleteLocation: id => `/doctor/location/delete/{id}?id=${id}`,
   callHistory: id => `/doctor/getDoctorAndPatientCallHistory?doctorId=${id}`,
-  getPreAppointmentQuestions:data=>`/doctor/getPreAppointmentQuestions?doctorId=${data.userId}&patientId=${data.patientId}&languageType=${data.appLanguage}`,
+  getPreAppointmentQuestions: data => `/doctor/getPreAppointmentQuestions?doctorId=${data.userId}&patientId=${data.patientId}&languageType=${data.appLanguage}`,
   //rating
   getAllRating: '/clinic/getAllRating',
   getAppointment: '/doctor/getMyAppointmentList',
@@ -59,7 +60,7 @@ export const END_POINT = {
   aboutUs: type => `/doctor/getTermAndCondAndPrivacyAndPolicy?type=${type}`,
   contactUs: '/admin/getContactUs',
   addStaff: '/admin/addDoctorStaff',
-  blockStaff: data=>`/admin/blockDoctorRole?id=${data.userId}&status=${data.status}`,
+  blockStaff: data => `/admin/blockDoctorRole?id=${data.userId}&status=${data.status}`,
   getStaff: '/admin/getAllDoctorStaff',
   deleteStaff: '',
 

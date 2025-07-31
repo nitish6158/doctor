@@ -60,30 +60,26 @@ export const AddLocationModal = ({
                 <Text style={styles.title}>{t('AddNewLocation')}</Text>
               }
 
-              <AddressInput
+              <CustomTextInput
                 heading={t('LocationName')}
                 placeholder={t('EnterLocationName')}
                 value={locationName}
                 onChangeText={setLocationName}
                 width='100%'
                 containerstyle={styles.containerstyle}
+                icon={false}
+                required = {true}
               />
-              {/* <AddressInput
-              heading={t('BuildingNameFloorNumber')}
-              placeholder={t('EnterDetail')}
-              value={buildingDetail}
-              onChangeText={setBuildingDetail}
-              width='100%'
-              containerstyle={styles.containerstyle}
-
-            /> */}
-              <AddressInput
+              
+              <CustomTextInput
                 heading={t('Address')}
                 placeholder={t('EnterAddress')}
                 value={address}
                 onChangeText={setAddress}
                 width='100%'
                 containerstyle={styles.containerstyle}
+                icon={false}
+                required = {true}
               />
               <CustomTextInput
                 placeholder={t('EnterFees')}
@@ -94,6 +90,7 @@ export const AddLocationModal = ({
                 heading={t('Fees')}
                 icon={false}
                 height={hp * 0.067}
+                required = {true}
               />
               <TouchableOpacity
                 onPress={onAddNewLocation}

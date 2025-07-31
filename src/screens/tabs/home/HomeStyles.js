@@ -227,11 +227,13 @@ export const HomeStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+
   },
   totalArea: {
     justifyContent: 'center',
     width: '50%',
     borderColor: Colors.blue,
+
   },
   column: {
     borderColor: Colors.colom,
@@ -246,6 +248,8 @@ export const HomeStyles = StyleSheet.create({
     color: Colors.light_black2,
     width: '75%',
     marginHorizontal: (wp * 3) / 100,
+    textAlign: 'center'
+
   },
   boxHeadingText: {
     fontFamily: Fonts.Bold,
@@ -261,6 +265,7 @@ export const HomeStyles = StyleSheet.create({
     color: Colors.light_black2,
     width: '75%',
     marginHorizontal: (wp * 3) / 100,
+    textAlign: 'center'
   },
   buttonTextStyle: {
     fontFamily: Fonts.SemiBold,

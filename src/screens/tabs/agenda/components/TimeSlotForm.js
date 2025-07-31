@@ -81,12 +81,14 @@ const TimeSlotForm = ({
 
       {slot.type === 'offline' && (
         <View style={AgendaStyles.addressContainer4}>
-          <AddressInput
+          <CustomTextInput
             heading={t('Address')}
             placeholder={t('EnterAddress')}
             value={slot.location}
             onChangeText={handleLocationChange}
             width="100%"
+            icon={false}
+            required = {true}
           />
         </View>
       )}

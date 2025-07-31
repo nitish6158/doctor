@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import {
   View,
   ScrollView,
@@ -62,10 +62,13 @@ import AppWrapper from '../../../components/AppWrapper';
 
 const MyAgenda = (props) => {
   const t = useTranslation();
+  const inputRef = useRef(null);
+
   const today = new Date().toISOString().split('T')[0];
   const TIME_DURATION = 15;
   // State Management
   const [autoFillStartTime, setAutoFillStartTime] = useState('');
+  const [fillSlotTime, setFillSlotTime] = useState('15');
   const [autoFillEndTime, setAutoFillEndTime] = useState('');
   const [autoFillType, setAutoFillType] = useState('online')
   const [autoFillLocation, setAutoFillLocation] = useState('')
@@ -438,6 +441,9 @@ const MyAgenda = (props) => {
                     userData={props.userData}
                     autoFillStartTime={autoFillStartTime}
                     setAutoFillStartTime={setAutoFillStartTime}
+                    inputRef={inputRef}
+                    fillSlotTime={fillSlotTime}
+                    setFillSlotTime={setFillSlotTime}
                     autoFillEndTime={autoFillEndTime}
                     setAutoFillEndTime={setAutoFillEndTime}
                     autoFillType={autoFillType}
@@ -449,6 +455,16 @@ const MyAgenda = (props) => {
                     showAutoFillCard={showAutoFillCard}
                     setShowAutoFillCard={setShowAutoFillCard}
                     makeAutoCreateSlots={() => {
+
+                      if (!fillSlotTime || fillSlotTime == '' ) {
+                        return showToastModal(t('EnterDuration'));
+                      }
+
+                      const duration = parseInt(fillSlotTime, 10);
+                      if (!duration || duration <= 0 || duration > 180) {
+                        return showToastModal(t('PleaseEnterValidDuration'));
+                      }
+
                       if (!autoFillStartTime || !autoFillEndTime) {
                         return showToastModal(t('PleaseSelectStartAndEndTime'));
                       }
@@ -461,7 +477,7 @@ const MyAgenda = (props) => {
                       let current = start.clone();
                       while (current.isBefore(end)) {
                         const fromTime = current.format('HH:mm');
-                        const toTime = current.clone().add(15, 'minutes');
+                        const toTime = current.clone().add(duration, 'minutes');
                         if (toTime.isAfter(end)) break;
                         generatedSlots.push({
                           fromTime,

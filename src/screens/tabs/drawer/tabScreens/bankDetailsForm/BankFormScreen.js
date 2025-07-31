@@ -388,14 +388,14 @@ const BankFormScreen = (props) => {
                                         width='100%'
                                     // editable={false}
                                     />}
-                                <AddressInput
+                                <CustomTextInput
                                     heading={t('Address')}
                                     placeholder={t('EnterAddress')}
                                     value={address}
                                     onChangeText={setAddress}
                                     width='100%'
                                     required={true}
-
+icon={false}
                                     // editable={false}
                                     editIcon={false}
                                 />

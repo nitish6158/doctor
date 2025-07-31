@@ -182,6 +182,11 @@ export const Languages = {
     AR: 'السيرة الذاتية.pdf',
     FN: 'CV.pdf',
   },
+  NeedPayPalAccount: {
+    EN: 'Need a PayPal account? Create one here!',
+    AR: 'هل تحتاج إلى حساب PayPal؟ أنشئ واحدًا هنا!',
+    FN: 'Besoin d’un compte PayPal ? Créez-en un ici !',
+  },
 
   UploadCV: {
     EN: 'Upload CV',
@@ -2324,6 +2329,27 @@ export const Languages = {
     AR: 'وقت البدء',
     FN: 'Heure de début',
   },
+  Duration: {
+    EN: 'Duration',
+    AR: 'المدة',
+    FN: 'Durée',
+  },
+  EnterDuration: {
+    EN: 'Please enter a duration',
+    AR: 'يرجى إدخال المدة',
+    FN: 'Veuillez entrer une durée',
+  },
+  PleaseEnterValidDuration: {
+    EN: 'Please enter a valid duration',
+    AR: 'يرجى إدخال مدة صالحة',
+    FN: 'Veuillez entrer une durée valide',
+  },
+  YourAccountType: {
+    EN: 'Your Account Type',
+    AR: 'نوع حسابك',
+    FN: 'Type de votre compte',
+  },
+
   EndTime: {
     EN: 'End Time',
     AR: 'وقت الانتهاء',
@@ -2439,11 +2465,21 @@ export const Languages = {
     AR: 'حظر هذا المستخدم؟',
     FN: 'Bloquer cet utilisateur ?',
   },
-UnblockUserConfirmation: {
-  EN: 'Unblock this user?',
-  AR: 'إلغاء حظر هذا المستخدم؟',
-  FN: 'Débloquer cet utilisateur ?',
-},
+  UnblockUserConfirmation: {
+    EN: 'Unblock this user?',
+    AR: 'إلغاء حظر هذا المستخدم؟',
+    FN: 'Débloquer cet utilisateur ?',
+  },
+  MedicalLicenceDocument: {
+    EN: 'Medical Licence Document',
+    AR: 'وثيقة الترخيص الطبي',
+    FN: 'Document de licence médicale',
+  },
+  UploadMedicalLicenceDocument: {
+    EN: 'Upload your Medical Licence Document',
+    AR: 'قم بتحميل وثيقة الترخيص الطبي الخاصة بك',
+    FN: 'Téléchargez votre document de licence médicale',
+  },
 
   CancellationReason: {
     EN: 'Cancellation Reason',
@@ -2670,6 +2706,35 @@ UnblockUserConfirmation: {
     EN: 'Join',
     AR: 'انضم',
     FN: 'Rejoindre',
-  }
+  },
+  SelectYourBankAccountType: {
+    EN: 'Select Your Bank Account Type',
+    AR: 'حدد نوع الحساب المصرفي الخاص بك',
+    FN: 'Sélectionnez le type de votre compte bancaire',
+  },
+
+  BankAccountTypes: [
+    {
+      EN: "Savings Account",
+      AR: "حساب توفير",
+      FN: "Compte d’épargne",
+    },
+    {
+      EN: "Current Account",
+      AR: "حساب جاري",
+      FN: "Compte courant",
+    },
+    {
+      EN: "Business Account",
+      AR: "حساب أعمال",
+      FN: "Compte professionnel",
+    },
+    {
+      EN: "Other",
+      AR: "أخرى",
+      FN: "Autre",
+    }
+  ]
+
 
 };

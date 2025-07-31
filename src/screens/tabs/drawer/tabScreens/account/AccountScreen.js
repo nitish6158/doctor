@@ -5,7 +5,8 @@ import {
   ImageBackground,
   TouchableOpacity,
   Image,
-  ActivityIndicator
+  ActivityIndicator,
+  Linking
 } from 'react-native';
 import { I18nManager } from 'react-native';
 import { Images } from '../../../../../assets';
@@ -31,7 +32,7 @@ import { WindowWidth as wp } from '../../../../../assets';
 import { CustomDropdown, MultiSelectDropdown } from '../../../../../components/dropdown';
 import { useTranslation } from '../../../../../components/customhooks';
 import { useFileUpload } from '../../../../../components/customhooks';
-import { API_METHODS, ApiHandler, BASE_URL, END_POINT } from '../../../../../Redux/config';
+import { API_METHODS, ApiHandler, BASE_URL, END_POINT, PAYPAL_URL } from '../../../../../Redux/config';
 import { SignupStyles } from '../../../../auth/signup/SignupStyles';
 import { Colors, ResponsiveFont, Fonts } from '../../../../../assets';
 import { usePdfDownloader, useApi } from '../../../../../components/customhooks';
@@ -65,6 +66,7 @@ import { validateSiren } from '../../../../../utility/Validator';
 import { validateNationalIDOrIqama } from '../../../../../utility/Validator';
 import KeyboardAwareWrapper from './KeyboardAwareWrapper';
 import { ClearLocationStatus } from '../../../../../Redux/actions/LocationAction';
+import { Languages } from '../../../../../utility/constant';
 
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
@@ -133,6 +135,7 @@ const AccountScreen = (props) => {
   const [cv, setCv] = useState(props?.userData?.cv)
   const [pdfUrl, setPdfUrl] = useState(null)
   const [selectedSector, setSelectedSector] = useState(props?.userData?.sector);
+  const localizedAccountTypes = Languages?.BankAccountTypes?.map(item => item[props.appLanguage]);
 
   //
   const [fullName, setFullName] = useState(props?.userData?.bankDetailsResponse?.doctorName);
@@ -141,6 +144,7 @@ const AccountScreen = (props) => {
 
   const [bankName, setBankName] = useState(props?.userData?.bankDetailsResponse?.bankName);
   const [bankAccountType, setBankAccountType] = useState(props?.userData?.bankDetailsResponse?.accountType);
+  const [bankAccountTypeOther, setBankAccountTypeOther] = useState(props?.userData?.bankDetailsResponse?.accountType);
   const [nationalId, setNationalId] = useState(props?.userData?.bankDetailsResponse?.nationalId);
   const [locationName, setLocationName] = useState('');
   const [permanenetAddress, setPermanentAddress] = useState(props?.userData?.address || '');
@@ -151,7 +155,7 @@ const AccountScreen = (props) => {
   const [swiftBicCode, setSwiftBicCode] = useState(props?.userData?.bankDetailsResponse?.swiftBicCode);
   const [sirenNo, setSirenNo] = useState(props?.userData?.bankDetailsResponse?.sirenNo);
   const [mrnDoc, setMrnDoc] = useState(props?.userData?.mrnDoc);
-  const [mrnImage, setMrnImage] = useState(props?.userData?.mrnImage);
+  // const [mrnImage, setMrnImage] = useState(props?.userData?.mrnImage);
   const [mediamodal, setmediamodal] = useState(false)
   const [openModalForProfile, setOpenModalForProfile] = useState(false)
   const setProfileImageInReducer = async (data) => {
@@ -166,7 +170,7 @@ const AccountScreen = (props) => {
           setProfileImage(uploadedUrl);
           setOpenModalForProfile(false)
         } else {
-          setMrnImage(uploadedUrl)
+          // setMrnImage(uploadedUrl)
         }
       } else {
         setProfileImage(uploadedUrl);
@@ -384,10 +388,10 @@ const AccountScreen = (props) => {
       return false;
     }
 
-    if (!!!mrnImage) {
-      ToastMsg(t('PleaseUploadMRNDocument'), 'bottom');
-      return false;
-    }
+    // if (!!!mrnImage) {
+    //   ToastMsg(t('PleaseUploadMRNDocument'), 'bottom');
+    //   return false;
+    // }
 
     if (selectedSector == '') {
       ToastMsg(t('SelectSector'), 'bottom');
@@ -427,7 +431,14 @@ const AccountScreen = (props) => {
       ToastMsg(t('EnterBankName'), 'bottom');
       return false;
     }
+
+
     if (bankAccountType == '' || !bankAccountType) {
+      ToastMsg(t('SelectYourBankAccountType'), 'bottom');
+      return false;
+    }
+
+    if ((bankAccountType === 'Other' || bankAccountType === 'أخرى' || bankAccountType === 'Autre') && otherProfile == '') {
       ToastMsg(t('EnterBankAccountType'), 'bottom');
       return false;
     }
@@ -480,19 +491,34 @@ const AccountScreen = (props) => {
 
   const handleActions = async () => {
     setApiStatus({ user: null, bank: null, contract: null });
-    handleBankDetails();
+    // handleBankDetails();
     handleUserDetail();
   }
+
   useEffect(() => {
-    const allParamsReady =
-      uploadedFile &&
-      props?.BankResponseCode &&
-      props.userData?.doctorClinicProfileCompleted &&
-      props.userData?.isContractSend == 1;
-    if (allParamsReady) {
-      sendContractAction();
+    const userOk = props.updateUseResponseCode === 200;
+    const bankOk = props.BankResponseCode === 200;
+    const contractRequired = props.userData?.doctorClinicProfileCompleted && props.userData?.isContractSend == 1;
+    if (userOk && bankOk) {
+      if (contractRequired) {
+        if (uploadedFile) {
+          sendContractAction();
+        }
+        // If contract is required but file isn't uploaded yet,
+        // do nothing here; the existing validations already ask for it
+      } else {
+        // No contract needed → we’re done
+        setApiStatus({ user: 200, bank: 200, contract: 200 });
+      }
     }
-  }, [props?.BankResponseCode]);
+  }, [
+    props.updateUseResponseCode,
+    props.BankResponseCode,
+    uploadedFile,
+    props.userData?.doctorClinicProfileCompleted,
+    props.userData?.isContractSend
+  ]);
+
 
   const handleUserDetail = async () => {
     const selectedProfile = (
@@ -526,7 +552,8 @@ const AccountScreen = (props) => {
       "clinicId": 0,
       "clinicFees": "",
       "mrnDoc": mrnDoc,
-      "mrnImage": mrnImage,
+      // "mrnImage": mrnImage,
+      "mrnImage": "",
       "appLanguage": props.appLanguage?.toLowerCase(),
 
     }
@@ -699,6 +726,9 @@ const AccountScreen = (props) => {
 
   useEffect(() => {
     console.log("update", props.updateUseResponseCode, props.errMsg)
+    if (props.updateUseResponseCode === 200) {
+      handleBankDetails();
+    }
   }, [props.updateUseResponseCode])
 
   const updateUserData = async () => {
@@ -804,10 +834,10 @@ const AccountScreen = (props) => {
         ToastMsg(t('SelectMRNDocument'), 'bottom');
         return false;
       }
-      if (!!!mrnImage) {
-        ToastMsg(t('PleaseUploadMRNDocument'), 'bottom');
-        return false;
-      }
+      // if (!!!mrnImage) {
+      //   ToastMsg(t('PleaseUploadMRNDocument'), 'bottom');
+      //   return false;
+      // }
       if (selectedSector == '') {
         ToastMsg(t('SelectSector'), 'bottom');
         return false;
@@ -1165,7 +1195,7 @@ const AccountScreen = (props) => {
                             setMrnDoc(null)
                           }}
                         />
-                        <UploadFileButton
+                        {/* <UploadFileButton
                           heading={t('uploadPicture')}
                           title={t('uploadPictureForMRN')}
                           onPress={() => handleUploadPicture(true)}
@@ -1175,7 +1205,7 @@ const AccountScreen = (props) => {
                           onclear={() => {
                             setMrnImage(null)
                           }}
-                        />
+                        /> */}
                       </>
                     }
                   </>
@@ -1234,6 +1264,18 @@ const AccountScreen = (props) => {
                       scrollRef={scrollRef}
                     />
                     <CustomTextInput
+                      heading={t('PayPalEmailAddress')}
+                      placeholder={t('EnterPayPalEmail')}
+                      value={paypalEmail}
+                      onChangeText={setPaypalEmail}
+                      type="email"
+                      width="95%"
+                      required={true}
+                      paypaltext={t('NeedPayPalAccount')}
+                      isPaypal={true}
+                      onPressCreateAccount={() => Linking.openURL(PAYPAL_URL)}
+                    />
+                    <CustomTextInput
                       heading={t('AccountNumber')}
                       placeholder={t('EnterAccountNumber')}
                       value={bankAccountNumber}
@@ -1243,15 +1285,7 @@ const AccountScreen = (props) => {
                       required={true}
                       scrollRef={scrollRef}
                     />
-                    <CustomTextInput
-                      heading={t('PayPalEmailAddress')}
-                      placeholder={t('EnterPayPalEmail')}
-                      value={paypalEmail}
-                      onChangeText={setPaypalEmail}
-                      type="email"
-                      width="95%"
-                      required={true}
-                    />
+
                     <CustomTextInput
                       heading={t('BankName')}
                       placeholder={t('EnterBankName')}
@@ -1262,16 +1296,39 @@ const AccountScreen = (props) => {
                       required={true}
                       scrollRef={scrollRef}
                     />
-                    <CustomTextInput
+                    <CustomDropdown
                       heading={t('AccountType')}
-                      placeholder={t('EnterAccountType')}
-                      value={bankAccountType}
-                      onChangeText={setBankAccountType}
-                      type="text"
+                      placeholder={t('Select')}
+                      selectedValue={bankAccountType}
+                      onValueChange={setBankAccountType}
+                      options={localizedAccountTypes}
                       width='95%'
+                      type="profile"
+                      containerstyle={{
+                        marginTop: wp * 2 / 100
+                      }}
                       required={true}
                       scrollRef={scrollRef}
                     />
+                    {(
+                      bankAccountType === 'Other'
+                      ||
+                      bankAccountType === 'أخرى'
+                      ||
+                      bankAccountType === 'Autre'
+                    ) && (
+                        <CustomTextInput
+                          heading={t('YourAccountType')}
+                          placeholder={t('EnterAccountType')}
+                          value={bankAccountTypeOther}
+                          onChangeText={setBankAccountTypeOther}
+                          type="text"
+                          width='95%'
+                          required={true}
+                          scrollRef={scrollRef}
+                        />
+                      )}
+
                     <CustomTextInput
                       heading={t('BankAddress')}
                       placeholder={t('EnterBankAddress')}
