@@ -69,5 +69,6 @@ export const END_POINT = {
   createOrder: data => `/doctor/create-order?currency=${data.currency}&amount=${data.amount}`,
   captureOrder: '/doctor/addWalletNew',
   NotificatioHistory: "/doctor/getHistoryNotification",
+  deleteNotification: id => `/doctor/clearNotification?id=${id}`,
 }
 

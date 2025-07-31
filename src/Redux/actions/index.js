@@ -72,7 +72,7 @@ import { AppointmentData } from "./AppointmentAction";
 import { GetCountsAction } from "./HomeActions";
 import { AboutUsAction } from "./AboutUsAction";
 import { AddStaffAction, GetStaffAction, ClearStaffStatus, BlockStaffAction } from "./StaffAction";
-import { NotificationHistoryAction } from "./NotificationAction";
+import { NotificationHistoryAction, DeleteNotification, ClearNotificationReducer } from "./NotificationAction";
 export {
     LanguageAction,
     UpdateIsVerifiedAction,

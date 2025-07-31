@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
     View,
     Text,
@@ -20,22 +20,18 @@ import { useTranslation } from '../../../../../components/customhooks';
 import { connect } from 'react-redux';
 import { NotificationHistoryAction } from '../../../../../Redux/actions';
 import { formatDateDDMMYYYY } from '../../../agenda/components/calendarHelpers';
-import { Loader } from '../../../../../components/modal';
+import { BlockUserModal, Loader } from '../../../../../components/modal';
 import AppWrapper from '../../../../../components/AppWrapper';
 import { formatNotificationDate } from '../../../../../utility/Helperfunction';
+import { ClearNotificationReducer, DeleteNotification } from '../../../../../Redux/actions/NotificationAction';
 const NotificationScreen = (props) => {
     const t = useTranslation();
     const today = formatDateDDMMYYYY(new Date().toISOString().split('T')[0]);
+    const [selectedNotification, setSelectedNotification] = useState(null);
+    const [isConfurmModalOpen, setIsConformModalOpen] = useState(false);
     const getNotificationHistory = async (date) => {
-        const reqParam = {
-            "clinicId": props.selectedClinicId,
-            "doctorId": props.userId,
-            "date": date,
-        }
         const reqParam2 = {
-            "clinicId": 0,
             "userId": props.userId,
-            "date": "10-06-2025"
         }
         await props?.NotificationHistoryAction(reqParam2);
     }
@@ -56,6 +52,21 @@ const NotificationScreen = (props) => {
     useEffect(() => {
         getNotificationHistory(today)
     }, [])
+
+    const removeNotification = async (notification) => {
+        await props.DeleteNotification(notification?.id)
+    }
+
+    const handleClearReducer = async () => {
+        await props.ClearNotificationReducer()
+    }
+
+    useEffect(() => {
+        if (props.responseCodeDelete && props.responseCodeDelete === 200) {
+            handleClearReducer();
+            getNotificationHistory();
+        }
+    }, [props.responseCodeDelete])
     return (
         <AppWrapper>
             <ImageBackground
@@ -110,7 +121,7 @@ const NotificationScreen = (props) => {
                 <View style={NotificationStyles.bottomView}>
 
                     <FloatingBackgroundCard>
-                        {props?.historyData?.notificationHistoryResponseList && props?.historyData?.notificationHistoryResponseList?.length>0 ?
+                        {props?.historyData?.notificationHistoryResponseList && props?.historyData?.notificationHistoryResponseList?.length > 0 ?
                             <>
                                 <FlatList
                                     // data={getCombinedList()}
@@ -122,20 +133,26 @@ const NotificationScreen = (props) => {
                                         return (
                                             <ListingCard customStyles={NotificationStyles.card}>
                                                 <View style={NotificationStyles.listItem}>
-                                                    <Image source={Images.icon_notification3} style={NotificationStyles.avatar} />
-                                                    <View style={NotificationStyles.textContainer}>
-                                                        {/* Use item fields conditionally */}
-                                                        {/* {item.appointmentType && <Text style={NotificationStyles.userName}>{item.appointmentType}</Text>} */}
-                                                        {/* {item.fromTime && <Text style={NotificationStyles.subText}>{item.fromTime}</Text>} */}
-                                                        {/* {item.toTime && <Text style={NotificationStyles.subText}>{item.toTime}</Text>} */}
-                                                        {/* {item.isBooked && <Text style={NotificationStyles.subText}>{item.isBooked}</Text>} */}
-                                                        {/* {item.reason && <Text style={NotificationStyles.subText}>{item.reason}</Text>} */}
-                                                        {/* Add other fields as needed */}
-                                                        <Text style={NotificationStyles.userName}>{item.notificationMsg}</Text>
-                                                        <Text style={NotificationStyles.userName}>
-                                                            {formatNotificationDate(item.notificationDate)}
-                                                        </Text>
+                                                    <View style={NotificationStyles.details}>
+                                                        <Image source={Images.icon_notification3} style={NotificationStyles.avatar} />
+                                                        <View style={NotificationStyles.textContainer}>
+                                                            <Text style={NotificationStyles.userName}>{item.notificationMsg}</Text>
+                                                            <Text style={NotificationStyles.userName}>
+                                                                {formatNotificationDate(item.notificationDate)}
+                                                            </Text>
+                                                        </View>
                                                     </View>
+                                                    <TouchableOpacity
+                                                        onPress={() => {
+                                                            setSelectedNotification(item);
+                                                            setIsConformModalOpen(true)
+                                                        }}
+                                                    >
+                                                        <Image
+                                                            source={Images.deleteCover}
+                                                            style={NotificationStyles.deleteIcon}
+                                                        />
+                                                    </TouchableOpacity>
                                                 </View>
                                             </ListingCard>
                                         );
@@ -160,6 +177,20 @@ const NotificationScreen = (props) => {
                 <Loader
                     visible={props.loading}
                 />
+                <BlockUserModal
+                    isModalOpen={isConfurmModalOpen}
+                    onClose={() => {
+                        setIsConformModalOpen(false);
+                        setSelectedNotification(null);
+                    }}
+                    onConfirmBlock={(notification) => {
+                        removeNotification(notification);
+                        setIsConformModalOpen(false);
+                    }}
+                    selectedUser={selectedNotification}
+                    heading="DeleteThisNotification"
+                    image={Images.deleteCover}
+                />
             </ImageBackground>
         </AppWrapper>
     );
@@ -173,11 +204,14 @@ const mapStateToProps = state => {
         loading: state.notificationReducer.loading,
         errMsg: state.notificationReducer.errMsg,
         historyData: state.notificationReducer.data,
+        responseCodeDelete: state.notificationReducer.responseCodeDelete,
     };
 };
 
 const mapDispatchToProps = {
-    NotificationHistoryAction
+    NotificationHistoryAction,
+    DeleteNotification,
+    ClearNotificationReducer,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(NotificationScreen);
 

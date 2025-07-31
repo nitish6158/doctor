@@ -1,9 +1,11 @@
 import { NOTIFICATION } from "../config/types";
 const initialState = {
     responseCode: null,
+    responseCodeDelete: null,
     errMsg: null,
     loading: false,
     data: null,
+    deleteData: null,
 }
 
 const notificationReducer = (state = initialState, action) => {
@@ -28,6 +30,33 @@ const notificationReducer = (state = initialState, action) => {
                 errMsg: action?.payload?.message,
                 loading: false,
                 data: null,
+            });
+        case NOTIFICATION.DELETE_REQUEST:
+            return Object.assign({}, state, {
+                responseCodeDelete: null,
+                errMsg: null,
+                loading: true,
+                deleteData: null,
+            });
+        case NOTIFICATION.DELETE_SUCCESS:
+            return Object.assign({}, state, {
+                responseCodeDelete: action?.payload?.status,
+                errMsg: action?.payload?.message,
+                loading: false,
+                deleteData: action?.payload?.data,
+            });
+        case NOTIFICATION.DELETE_FAIL:
+            return Object.assign({}, state, {
+                responseCodeDelete: action?.payload?.status,
+                errMsg: action?.payload?.message,
+                loading: false,
+                deleteData: null,
+            });
+        case NOTIFICATION.CLEAR:
+            return Object.assign({}, state, {
+                responseCodeDelete: null,
+                errMsg: null,
+                loading: false,
             });
         default:
             return state;

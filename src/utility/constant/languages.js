@@ -2702,6 +2702,12 @@ export const Languages = {
     AR: 'وقت الانتهاء',
     FN: "Heure d'expiration",
   },
+  DeleteThisNotification: {
+    EN: 'Delete this notification?',
+    AR: 'هل تريد حذف هذا الإشعار؟',
+    FN: 'Supprimer cette notification ?',
+  },
+
   join: {
     EN: 'Join',
     AR: 'انضم',
