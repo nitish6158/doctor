@@ -100,6 +100,8 @@ const EditAccountScreen = (props) => {
   const [profile, setProfile] = useState(props?.userData?.profile);
   const [otherProfile, setOtherProfile] = useState('');
   const [specialization, setSpecialization] = useState(props?.userData?.specialization);
+  const [otherSpeciality, setOtherSpeciality] = useState('');
+
   const [country, setCountry] = useState(props?.userData?.country);
   const [fees, setFees] = useState(props?.userData?.fees);
   const [experience, setExperience] = useState(props?.userData?.experience)
@@ -641,7 +643,7 @@ const EditAccountScreen = (props) => {
                         scrollRef={scrollRef}
                         width='95%'
                         isEditable={false}
-                        required = {true}
+                        required={true}
                       />
                     }
                     <CustomTextInput

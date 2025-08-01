@@ -222,6 +222,13 @@ const SignupScreen = props => {
       ||
       profile === 'Autre'
     ) && otherProfile ? otherProfile : profile;
+    const selectedSpeciality = (
+      specialization === 'Other'
+      ||
+      specialization === 'أخرى'
+      ||
+      specialization === 'Autre'
+    ) && otherSpeciality ? otherSpeciality : specialization;
     const reqParams = {
       userName: userName,
       password: password,
@@ -231,7 +238,7 @@ const SignupScreen = props => {
       mobileNo: cleanedPhone,
       profile: selectedProfile,
       cv: uploadedFile,
-      specialization: specialization,
+      specialization: selectedSpeciality,
       country: country,
       address: address,
       language: props.appLanguage?.toLowerCase(),

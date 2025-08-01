@@ -95,7 +95,7 @@ export const CustomDropdown = ({
                     item
       }</Text>
 
-      {options?.length - 1 !== index &&
+      {((options?.length === 1) || (options?.length - 1 !== index)) &&
         <View
           style={styles.saprator}
         />
@@ -200,7 +200,7 @@ export const CustomDropdown = ({
             <FlatList
               data={options}
               renderItem={({ item, index }) => renderOptions(item, index)}
-              scrollEnabled={true}  
+              scrollEnabled={true}
               nestedScrollEnabled={true}
               showsVerticalScrollIndicator={false}
               keyExtractor={(item, index) => index.toString()}
@@ -255,8 +255,8 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: wp * 7 / 100,
     paddingHorizontal: wp * 5 / 100,
     paddingTop: wp * 5 / 100,
-    maxHeight: '50%',  
-    paddingBottom:hp*5/100,
+    maxHeight: '50%',
+    paddingBottom: hp * 5 / 100,
   },
   heading: {
     fontFamily: Fonts.Bold,

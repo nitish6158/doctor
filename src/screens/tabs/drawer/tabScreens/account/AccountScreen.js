@@ -125,6 +125,8 @@ const AccountScreen = (props) => {
   const [profile, setProfile] = useState(props?.userData?.profile);
   const [otherProfile, setOtherProfile] = useState('');
   const [specialization, setSpecialization] = useState(props?.userData?.specialization);
+  const [otherSpeciality, setOtherSpeciality] = useState('');
+
   const [country, setCountry] = useState(props?.userData?.country);
   const [fees, setFees] = useState(props?.userData?.fees);
   const [experience, setExperience] = useState(props?.userData?.experience)
@@ -346,6 +348,38 @@ const AccountScreen = (props) => {
       ToastMsg(t('UploadYourPicture'), 'bottom');
       return false;
     }
+
+
+    if (profile == '') {
+      ToastMsg(t('PleaseSelectProfile'), 'bottom');
+      return false;
+    }
+    if ((
+      profile === 'Other'
+      ||
+      profile === 'أخرى'
+      ||
+      profile === 'Autre'
+    ) && otherProfile == '') {
+      ToastMsg(t('EnterProfileName'), 'bottom');
+      return false;
+    }
+
+    if (specialization == '') {
+      ToastMsg(t('SelectSpecialization'), 'bottom');
+      return false;
+    }
+    if ((
+      specialization === 'Other'
+      ||
+      specialization === 'أخرى'
+      ||
+      specialization === 'Autre'
+    ) && otherSpeciality == '') {
+      ToastMsg(t('EnterSpecialization'), 'bottom');
+      return false;
+    }
+
 
     if (
       !(props.userData?.locationResponseList?.length > 0)
@@ -1095,16 +1129,47 @@ const AccountScreen = (props) => {
                         />
                       )}
                     <CustomDropdown
-                      heading={t('specialization')}
+                      heading={t('SelectSpecialization')}
                       placeholder={t('Select')}
                       selectedValue={specialization}
                       onValueChange={setSpecialization}
-                      options={specializationArr}
-                      width='95%'
+                      options={[...(specializationArr || []), {
+                        specializationName: t('other'),
+                        image: "",
+                        specializationContent: "",
+                      }]}
+                      width="100%"
                       type="specialization"
                       required={true}
-                      scrollRef={scrollRef}
+                      containerstyle={{
+                        marginTop: '4%',
+                        // backgroundColor: 'red'
+                      }}
                     />
+                    {(
+                      specialization === 'Other'
+                      ||
+                      specialization === 'أخرى'
+                      ||
+                      specialization === 'Autre'
+                    ) && (
+                        <CustomTextInput
+                          heading={t('specialization')}
+                          placeholder={t('EnterSpecialization')}
+                          value={otherSpeciality}
+                          onChangeText={setOtherSpeciality}
+                          type="text"
+                          width="100%"
+                          required={true}
+                          marginVertical={'0%'}
+                          customstyles={
+                            {
+                              // backgroundColor: 'green',
+                              marginTop: '3%'
+                            }
+                          }
+                        />
+                      )}
                     {!(props.userData?.locationResponseList?.length > 0)
                       &&
                       (props.GlobalSelectedClinicId == 0)
