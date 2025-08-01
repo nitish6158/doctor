@@ -8,6 +8,7 @@ import { AvailabilityList } from '../AvailabilityList';
 import { useTranslation } from '../../../../components/customhooks';
 import { formatDateDDMMYYYY, toArabicNumerals, } from './calendarHelpers';
 const MyAvailability = ({
+  loading,
   calendarKey,
   userId,
   appLanguage,
@@ -45,7 +46,7 @@ const MyAvailability = ({
       </Text>
     );
   };
-  
+
 
 
 
@@ -201,6 +202,7 @@ const MyAvailability = ({
             </>
           )
         ) : (
+          !loading &&
           showNoAvailabilityView()
         )}
       </View>

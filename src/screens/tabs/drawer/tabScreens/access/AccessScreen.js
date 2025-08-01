@@ -62,8 +62,7 @@ const AccessScreen = props => {
     'questions',
     'access',
     'security',
-    'chat',
-    'call',
+    'history',
   ];
 
   const permissionLabels = key => t(key); // use t() only when displaying, not internally
@@ -84,10 +83,12 @@ const AccessScreen = props => {
     security: false,
     chat: false,
     call: false,
+    history: false
   });
 
 
   const handleRole = async () => {
+    console.log(staffData)
     if (!fullName) {
       ToastMsg('Please Enter Full Name', 'bottom');
       return false;
@@ -404,7 +405,12 @@ const AccessScreen = props => {
             <TouchableOpacity
               style={AccessStyles.backIconContainer}
               onPress={() => {
-                props.navigation.goBack();
+                if (isEditing) {
+                  setIsEditing(false)
+
+                } else {
+                  props.navigation.goBack();
+                }
               }}>
               <Image
                 source={Images.back_Icon}

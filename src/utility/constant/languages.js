@@ -217,6 +217,16 @@ export const Languages = {
     AR: 'أدخل التخصص',
     FN: 'Entrez la spécialisation',
   },
+  UploadMedicalLicensePrompt: {
+    EN: 'Please upload your medical license document.',
+    AR: 'يرجى تحميل وثيقة الترخيص الطبي الخاصة بك.',
+    FN: 'Veuillez télécharger votre document de licence médicale.',
+  },
+  history: {
+    EN: 'Chat and Call History',
+    AR: 'سجل الدردشة والمكالمات',
+    FN: 'Historique des discussions et des appels',
+  },
 
   SelectCountry: {
     EN: 'Select Country',
@@ -2409,6 +2419,11 @@ export const Languages = {
     EN: 'My Questions',
     AR: 'أسئلتي',
     FN: 'Mes questions',
+  },
+  CompleteSessionPrompt: {
+    EN: 'Would you like to complete this session?',
+    AR: 'هل ترغب في إنهاء هذه الجلسة؟',
+    FN: 'Souhaitez-vous terminer cette session ?',
   },
   Questions: {
     EN: 'Questions',

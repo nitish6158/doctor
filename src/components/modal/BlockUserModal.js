@@ -8,7 +8,7 @@ export const BlockUserModal = ({
   isModalOpen = false,
   onClose,
   onConfirmBlock,
-  selectedUser,
+  selectedUser="",
   heading="BlockUserConfirmation",
   image=Images.blockuser
 }) => {

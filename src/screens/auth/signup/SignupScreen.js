@@ -92,6 +92,7 @@ const SignupScreen = props => {
   const [deviceToken, setDeviceToken] = useState('');
 
   const [otherProfile, setOtherProfile] = useState('');
+  const [otherSpeciality, setOtherSpeciality] = useState('');
   const [mediamodal, setmediamodal] = useState(false);
   // const { handleImageUpload, isUploading } = useMediaSelectorAndUploader(
   //   uploadedUrl => {
@@ -162,7 +163,7 @@ const SignupScreen = props => {
       return false;
     }
     if (!uploadMedicalDocument) {
-      ToastMsg(t('SelectMRNDocument'), 'bottom');
+      ToastMsg(t('UploadMedicalLicensePrompt'), 'bottom');
       return false;
     }
     // if (!uploadPicMRN) {
@@ -188,6 +189,17 @@ const SignupScreen = props => {
       ToastMsg(t('SelectSpecialization'), 'bottom');
       return false;
     }
+    if ((
+      specialization === 'Other'
+      ||
+      specialization === 'أخرى'
+      ||
+      specialization === 'Autre'
+    ) && otherSpeciality == '') {
+      ToastMsg(t('EnterSpecialization'), 'bottom');
+      return false;
+    }
+
     if (selectedSector == '') {
       ToastMsg(t('SelectSector'), 'bottom');
       return false;
@@ -662,7 +674,11 @@ const SignupScreen = props => {
                   placeholder={t('Select')}
                   selectedValue={specialization}
                   onValueChange={setSpecialization}
-                  options={specializationArr}
+                  options={[...(specializationArr || []), {
+                    specializationName: t('other'),
+                    image: "",
+                    specializationContent: "",
+                  }]}
                   width="100%"
                   type="specialization"
                   required={true}
@@ -671,6 +687,30 @@ const SignupScreen = props => {
                     // backgroundColor: 'red'
                   }}
                 />
+                {(
+                  specialization === 'Other'
+                  ||
+                  specialization === 'أخرى'
+                  ||
+                  specialization === 'Autre'
+                ) && (
+                    <CustomTextInput
+                      heading={t('specialization')}
+                      placeholder={t('EnterSpecialization')}
+                      value={otherSpeciality}
+                      onChangeText={setOtherSpeciality}
+                      type="text"
+                      width="100%"
+                      required={true}
+                      marginVertical={'0%'}
+                      customstyles={
+                        {
+                          // backgroundColor: 'green',
+                          marginTop: '3%'
+                        }
+                      }
+                    />
+                  )}
                 <View style={{ marginVertical: '1%' }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Text style={SignupStyles.label}>{t('SelectSector1')}</Text>
@@ -818,7 +858,7 @@ const SignupScreen = props => {
               </View>
             )}
           </View>
-          <Loader visible={props.loading || loading } />
+          <Loader visible={props.loading || loading} />
         </ScrollView>
       </KeyboardAvoidingView>
     </ImageBackground>

@@ -134,6 +134,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#E5ECFF',
     marginVertical: verticalMarginScale(15),
   },
+  reasion:{
+    fontFamily:Fonts.Bold,
+    fontSize:ResponsiveFont(14),
+    color:Colors.blue
+  },
   image: {
     width: horizontalScale(109),
     height: verticalScale(109),

@@ -68,12 +68,12 @@ const DrawerContent = (props) => {
       screenName: 'PaymentScreen',
       isProtected: true,
     },
-    {
-      icon: Images.icon_notification2,
-      label: t('Notification'),
-      screenName: 'NotificationScreen',
-      isProtected: true,
-    },
+    // {
+    //   icon: Images.icon_notification2,
+    //   label: t('Notification'),
+    //   screenName: 'NotificationScreen',
+    //   isProtected: true,
+    // },
     {
       icon: Images.icon_language,
       label: t('Language'),

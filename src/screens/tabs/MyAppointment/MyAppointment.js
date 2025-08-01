@@ -1,5 +1,5 @@
-import React, {useState, useRef, useEffect, useCallback} from 'react';
-import {useFocusEffect} from '@react-navigation/native';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 
 import {
   Image,
@@ -18,17 +18,17 @@ import {
   MyAppointmentInterface,
   renderItemInterface,
 } from './MyAppointmentInterface';
-import {Images} from '../../../assets';
+import { Images } from '../../../assets';
 import styles from './MyAppointmentStyle';
 
-import {Colors, Fonts} from '../../../assets';
+import { Colors, Fonts } from '../../../assets';
 import {
   fontScale,
   horizontalScale,
   radiusScale,
   verticalScale,
 } from '../../../utility/DimensionConstant';
-import {format} from 'date-fns';
+import { format } from 'date-fns';
 import CustomTextInput from '../../../components/CustomTextinput';
 import AppButton from '../../../components/CustomButton';
 
@@ -36,16 +36,16 @@ import {
   useMediaSelectorAndUploader,
   useTranslation,
 } from '../../../components/customhooks';
-import {Cameragallery, Loader} from '../../../components/modal';
+import { Cameragallery, Loader } from '../../../components/modal';
 import moment from 'moment';
-import {connect, useDispatch} from 'react-redux';
-import {AppointmentData} from '../../../Redux/actions';
+import { connect, useDispatch } from 'react-redux';
+import { AppointmentData } from '../../../Redux/actions';
 import {
   AppointmentStatusChange,
   JoinSubmit,
 } from '../../../Redux/actions/AppointmentAction';
-import {AddPrescription} from '../../../Redux/actions/AppointmentAction';
-import {APPOINTMENT, FILE_BASE_URL} from '../../../Redux/config';
+import { AddPrescription } from '../../../Redux/actions/AppointmentAction';
+import { APPOINTMENT, FILE_BASE_URL } from '../../../Redux/config';
 
 const SESSION_ID =
   '1_MX5hYjMyN2YyZS1hODZlLTRhMDQtYmZjZC0wYWM0MWM0MzFhZDJ-fjE3MjI5NDQ2Mjk4MDB-VDllWVdGOGRtUnZ2emlRcnhZMHhqcENWfn5-';
@@ -56,7 +56,7 @@ const MyAppointment = props => {
   const dispatch = useDispatch();
   var appId = '9d62dbe3-5323-457c-b36c-3eb32d53b86a';
   const t = useTranslation();
-  const {handleImageUpload, isUploading} = useMediaSelectorAndUploader(
+  const { handleImageUpload, isUploading } = useMediaSelectorAndUploader(
     uploadedUrl => {
       setUploadPicMRN(uploadedUrl);
     },
@@ -176,8 +176,8 @@ const MyAppointment = props => {
       );
     }
   };
-  const renderAppointment = ({item}) => {
-    const {bookingDate, slotStartFrom} = item;
+  const renderAppointment = ({ item }) => {
+    const { bookingDate, slotStartFrom } = item;
     const bookingDateTime = bookingDate?.split('T')[0];
     const hasAppointmentData =
       item?.appointmentDate && item?.appointmentStartingTime;
@@ -201,8 +201,8 @@ const MyAppointment = props => {
           onPress={() => {
             selectedStatus == 1 && joinButtonDisable !== true
               ? props.navigation.navigate('AppointmentDetail', {
-                  item: item,
-                })
+                item: item,
+              })
               : '';
           }}
           style={styles.topView}>
@@ -215,13 +215,13 @@ const MyAppointment = props => {
               // }
               source={
                 item?.patientResponse?.image &&
-                item?.patientResponse?.image != ''
-                  ? {uri: FILE_BASE_URL + item?.patientResponse?.image}
+                  item?.patientResponse?.image != ''
+                  ? { uri: FILE_BASE_URL + item?.patientResponse?.image }
                   : Images.patientIcon
               }
               onError={() => setImageError(true)}
               style={styles.image}
-              // resizeMode='contain'
+            // resizeMode='contain'
             />
           </View>
           <View style={styles.infoContainer}>
@@ -238,7 +238,7 @@ const MyAppointment = props => {
               </View>
             )}
             <View style={styles.flexdrctnRow}>
-              <Text style={[styles.time, {marginRight: 5}]}>
+              <Text style={[styles.time, { marginRight: 5 }]}>
                 {format(Date.now(), 'yyyy-MM-dd') == item.appointmentDate
                   ? 'Today'
                   : item.appointmentDate}
@@ -258,7 +258,7 @@ const MyAppointment = props => {
                   resizeMode="contain"
                   style={styles.adress}
                 />
-                <Text style={[styles.doctor, {fontSize: fontScale(14)}]}>
+                <Text style={[styles.doctor, { fontSize: fontScale(14) }]}>
                   {item.doctorResponse?.address}
                 </Text>
               </View>
@@ -383,7 +383,7 @@ const MyAppointment = props => {
                         backgroundColor: Colors.light_gray4,
                       },
                     ]}>
-                    <Text style={[styles.cancelText, {color: Colors.white}]}>
+                    <Text style={[styles.cancelText, { color: Colors.white }]}>
                       {t('Join')}
                     </Text>
                   </TouchableOpacity>
@@ -394,13 +394,119 @@ const MyAppointment = props => {
         )}
         {selectedStatus == 2 && (
           <>
-            <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                width: '100%',
-              }}>
+            {(item?.doctorJoin === true && item?.patientJoin === false)
+              ?
+              <>
+                <Text style={styles.reasion}>{item?.reason}</Text>
+              </>
+              :
+              <>
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    width: '100%',
+                  }}>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      paddingHorizontal: 10,
+                      borderWidth: 0.5,
+                      borderColor: Colors.borderColor,
+                      height: verticalScale(50),
+                      borderRadius: radiusScale(10),
+                    }}>
+                    <View style={{ alignItems: 'center' }}>
+                      <Text
+                        style={{
+                          fontFamily: Fonts.Regular,
+                          fontSize: fontScale(8),
+                          color: Colors.black,
+                        }}>
+                        {t('StartTime')}
+                      </Text>
+                      <Text
+                        style={{
+                          fontFamily: Fonts.Regular,
+                          fontSize: fontScale(12),
+                          color: Colors.black,
+                        }}>
+                        {moment(item?.joiningTime, 'HH:mm').format('h:mm A')}
+                      </Text>
+                    </View>
+                    <Image
+                      source={Images.blueArrowhorizontol}
+                      resizeMode="contain"
+                      style={{
+                        width: horizontalScale(25),
+                        height: verticalScale(25),
+                        marginHorizontal: horizontalScale(10),
+                      }}
+                    />
+                    <View style={{ alignItems: 'center' }}>
+                      <Text
+                        style={{
+                          fontFamily: Fonts.Regular,
+                          fontSize: fontScale(8),
+                          color: Colors.black,
+                        }}>
+                        {t('EndTime')}
+                      </Text>
+                      <Text
+                        style={{
+                          fontFamily: Fonts.Regular,
+                          fontSize: fontScale(12),
+                          color: Colors.black,
+                        }}>
+                        {moment(item?.endingTime, 'HH:mm').format('h:mm A')}
+                      </Text>
+                    </View>
+                  </View>
+                  <TouchableOpacity
+                    onPress={() => {
+                      setmediamodal(true),
+                        setData({
+                          clinicId: item.clinicResponse?.id,
+                          doctorId: item?.doctorResponse?.id,
+                          patientId: item?.patientResponse?.id,
+                          appointmentId: item.id,
+                        });
+                    }}
+                    style={{
+                      backgroundColor: Colors.font_blue,
+                      paddingHorizontal: 10,
+                      height: verticalScale(50),
+                      borderRadius: radiusScale(10),
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      // width: '45%',
+                    }}>
+                    <Text
+                      style={{
+                        color: Colors.white,
+                        fontFamily: Fonts.Medium,
+                        fontSize: fontScale(12),
+                      }}>
+                      {t('AddPrescription')}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              </>
+            }
+          </>
+
+        )}
+        {selectedStatus === 3 && (
+          <>
+            {(item?.doctorJoin === false && item?.patientJoin === true)
+              ?
+              <>
+                <Text style={styles.reasion}>{item?.reason}</Text>
+              </>
+              :
               <View
                 style={{
                   flexDirection: 'row',
@@ -412,12 +518,12 @@ const MyAppointment = props => {
                   height: verticalScale(50),
                   borderRadius: radiusScale(10),
                 }}>
-                <View style={{alignItems: 'center'}}>
+                <View style={{ alignItems: 'center' }}>
                   <Text
                     style={{
                       fontFamily: Fonts.Regular,
                       fontSize: fontScale(8),
-                      color: Colors.black,
+                      color: '#292D32',
                     }}>
                     {t('StartTime')}
                   </Text>
@@ -425,104 +531,14 @@ const MyAppointment = props => {
                     style={{
                       fontFamily: Fonts.Regular,
                       fontSize: fontScale(12),
-                      color: Colors.black,
+                      color: '#292D32',
                     }}>
-                    {moment(item?.joiningTime, 'HH:mm').format('h:mm A')}
+                    {moment(item?.appointmentStartingTime, 'HH:mm:ss').format(
+                      'h:mm A',
+                    )}
                   </Text>
                 </View>
-                <Image
-                  source={Images.blueArrowhorizontol}
-                  resizeMode="contain"
-                  style={{
-                    width: horizontalScale(25),
-                    height: verticalScale(25),
-                    marginHorizontal: horizontalScale(10),
-                  }}
-                />
-                <View style={{alignItems: 'center'}}>
-                  <Text
-                    style={{
-                      fontFamily: Fonts.Regular,
-                      fontSize: fontScale(8),
-                      color: Colors.black,
-                    }}>
-                    {t('EndTime')}
-                  </Text>
-                  <Text
-                    style={{
-                      fontFamily: Fonts.Regular,
-                      fontSize: fontScale(12),
-                      color: Colors.black,
-                    }}>
-                    {moment(item?.endingTime, 'HH:mm').format('h:mm A')}
-                  </Text>
-                </View>
-              </View>
-              <TouchableOpacity
-                onPress={() => {
-                  setmediamodal(true),
-                    setData({
-                      clinicId: item.clinicResponse?.id,
-                      doctorId: item?.doctorResponse?.id,
-                      patientId: item?.patientResponse?.id,
-                      appointmentId: item.id,
-                    });
-                }}
-                style={{
-                  backgroundColor: Colors.font_blue,
-                  paddingHorizontal: 10,
-                  height: verticalScale(50),
-                  borderRadius: radiusScale(10),
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  // width: '45%',
-                }}>
-                <Text
-                  style={{
-                    color: Colors.white,
-                    fontFamily: Fonts.Medium,
-                    fontSize: fontScale(12),
-                  }}>
-                  {t('AddPrescription')}
-                </Text>
-              </TouchableOpacity>
-            </View>
-          </>
-        )}
-        {selectedStatus === 3 && (
-          <>
-            <View
-              style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                paddingHorizontal: 10,
-                borderWidth: 0.5,
-                borderColor: Colors.borderColor,
-                height: verticalScale(50),
-                borderRadius: radiusScale(10),
-              }}>
-              <View style={{alignItems: 'center'}}>
-                <Text
-                  style={{
-                    fontFamily: Fonts.Regular,
-                    fontSize: fontScale(8),
-                    color: '#292D32',
-                  }}>
-                  {t('StartTime')}
-                </Text>
-                <Text
-                  style={{
-                    fontFamily: Fonts.Regular,
-                    fontSize: fontScale(12),
-                    color: '#292D32',
-                  }}>
-                  {moment(item?.appointmentStartingTime, 'HH:mm:ss').format(
-                    'h:mm A',
-                  )}
-                </Text>
-              </View>
-              {/* <Image
+                {/* <Image
                   source={IMAGES.blueArrowhorizontol}
                   resizeMode="contain"
                   style={{
@@ -531,34 +547,35 @@ const MyAppointment = props => {
                     marginHorizontal: horizontalScale(10),
                   }}
                 /> */}
-              <View
-                style={{
-                  height: verticalScale(3),
-                  backgroundColor: '#E74424',
-                  width: '65%',
-                }}
-              />
-              <View style={{alignItems: 'center'}}>
-                <Text
+                <View
                   style={{
-                    fontFamily: Fonts.Regular,
-                    fontSize: fontScale(8),
-                    color: '#E74424',
-                  }}>
-                  {t('ExpirationTime')}
-                </Text>
-                <Text
-                  style={{
-                    fontFamily: Fonts.Regular,
-                    fontSize: fontScale(12),
-                    color: '#E74424',
-                  }}>
-                  {moment(item?.appointmentStartingTime, 'HH:mm:ss').format(
-                    'h:mm A',
-                  )}
-                </Text>
+                    height: verticalScale(3),
+                    backgroundColor: '#E74424',
+                    width: '65%',
+                  }}
+                />
+                <View style={{ alignItems: 'center' }}>
+                  <Text
+                    style={{
+                      fontFamily: Fonts.Regular,
+                      fontSize: fontScale(8),
+                      color: '#E74424',
+                    }}>
+                    {t('ExpirationTime')}
+                  </Text>
+                  <Text
+                    style={{
+                      fontFamily: Fonts.Regular,
+                      fontSize: fontScale(12),
+                      color: '#E74424',
+                    }}>
+                    {moment(item?.appointmentStartingTime, 'HH:mm:ss').format(
+                      'h:mm A',
+                    )}
+                  </Text>
+                </View>
               </View>
-            </View>
+            }
           </>
         )}
         {(selectedStatus === 4 || selectedStatus === 5) && (
@@ -574,7 +591,7 @@ const MyAppointment = props => {
                 height: verticalScale(50),
                 borderRadius: radiusScale(10),
               }}>
-              <View style={{alignItems: 'center'}}>
+              <View style={{ alignItems: 'center' }}>
                 <Text
                   style={{
                     fontFamily: Fonts.Regular,
@@ -610,7 +627,7 @@ const MyAppointment = props => {
                   width: '65%',
                 }}
               />
-              <View style={{alignItems: 'center'}}>
+              <View style={{ alignItems: 'center' }}>
                 <Text
                   style={{
                     fontFamily: Fonts.Regular,
@@ -805,14 +822,14 @@ const MyAppointment = props => {
         <View
           style={[
             styles.header,
-            {flexDirection: 'row', alignItems: 'center', width: '100%',justifyContent:'flex-start',position:'relative'},
+            { flexDirection: 'row', alignItems: 'center', width: '100%', justifyContent: 'flex-start', position: 'relative' },
           ]}>
           <TouchableOpacity
-            style={{padding: 10}}
+            style={{ padding: 10 }}
             onPress={() => props.navigation.goBack()}>
             <Image
               source={Images.back_Icon}
-              style={{width: 17, height: 17, resizeMode: 'contain'}}
+              style={{ width: 17, height: 17, resizeMode: 'contain' }}
             />
           </TouchableOpacity>
 
@@ -854,7 +871,7 @@ const MyAppointment = props => {
             renderItem={renderAppointment}
             nestedScrollEnabled={true}
             showsVerticalScrollIndicator={false}
-            style={{marginBottom: verticalScale(50)}}
+            style={{ marginBottom: verticalScale(50) }}
             refreshControl={
               <RefreshControl
                 refreshing={refreshing}
@@ -862,23 +879,28 @@ const MyAppointment = props => {
               />
             }
             ListEmptyComponent={
-              <View style={styles.emptyContainer}>
-                <Image
-                  source={Images.appointmentNotFound}
-                  style={styles.appointmentNotFoundImage}
-                  resizeMode="contain"
-                />
+              <>
+                {
+                  !(props.loading) &&
+                  <View style={styles.emptyContainer}>
+                    <Image
+                      source={Images.appointmentNotFound}
+                      style={styles.appointmentNotFoundImage}
+                      resizeMode="contain"
+                    />
 
-                <Text style={styles.emptyText}>
-                  {selectedStatus == 1
-                    ? t('noUpcomingAppointments')
-                    : selectedStatus == 2
-                    ? t('noCompletedAppointments')
-                    : selectedStatus == 3
-                    ? t('noExpiredAppointments')
-                    : t('noCancelledAppointments')}
-                </Text>
-              </View>
+                    <Text style={styles.emptyText}>
+                      {selectedStatus == 1
+                        ? t('noUpcomingAppointments')
+                        : selectedStatus == 2
+                          ? t('noCompletedAppointments')
+                          : selectedStatus == 3
+                            ? t('noExpiredAppointments')
+                            : t('noCancelledAppointments')}
+                    </Text>
+                  </View>
+                }
+              </>
             }
           />
         </View>
@@ -943,10 +965,10 @@ const MyAppointment = props => {
               eyeicon={false}
               countrycode={undefined}
               countrycodeicon={undefined}
-              required = {true}
+              required={true}
             />
             <AppButton
-              style={{marginTop: verticalScale(70)}}
+              style={{ marginTop: verticalScale(70) }}
               title={t('CancelAppointments')}
               onPress={() => AppointmentStatus(itemid, 5)}
             />
@@ -1008,7 +1030,7 @@ const MyAppointment = props => {
               eyeicon={false}
             /> */}
             <AppButton
-              style={{marginTop: verticalScale(70)}}
+              style={{ marginTop: verticalScale(70) }}
               title={t('CancelAppointments')}
               onPress={() => ''}
             />
@@ -1027,7 +1049,7 @@ const MyAppointment = props => {
           setmediamodal(false);
         }}
       />
-      <Loader visible={props.loading} />
+      <Loader visible={props.loading || isUploading} />
       <Loader visible={isUploading} />
     </ImageBackground>
   );

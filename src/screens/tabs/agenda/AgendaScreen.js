@@ -456,7 +456,7 @@ const MyAgenda = (props) => {
                     setShowAutoFillCard={setShowAutoFillCard}
                     makeAutoCreateSlots={() => {
 
-                      if (!fillSlotTime || fillSlotTime == '' ) {
+                      if (!fillSlotTime || fillSlotTime == '') {
                         return showToastModal(t('EnterDuration'));
                       }
 
@@ -498,6 +498,7 @@ const MyAgenda = (props) => {
                   />
                 ) : (
                   <MyAvailability
+                    loading={props.loading}
                     calendarKey={calendarKey}
                     selectedDate={selectedDate}
                     appLanguage={props.appLanguage}

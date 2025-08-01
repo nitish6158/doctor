@@ -164,6 +164,9 @@ const HomeScreen = props => {
           countObject={props.countObject}
           navigation={props.navigation}
           t={t}
+          doctorStaff={props?.userData?.doctorStaff}
+          doctorStaffResponse={props?.userData?.doctorStaffResponse}
+          setModalVisible={setModalVisible}
         />
       );
     }
@@ -295,7 +298,7 @@ const HomeScreen = props => {
                   <TouchableOpacity
                     onPress={() => {
                       if (props?.userData?.doctorStaff) {
-                        if (props?.userData?.doctorStaffResponse?.chat) {
+                        if (props?.userData?.doctorStaffResponse?.history) {
                           props.navigation.navigate('ChatCallHistoryScreen')
                         } else {
                           setSubHeading(t('NoPermissionForThisTab'))
@@ -430,6 +433,7 @@ const HomeScreen = props => {
                 </View>
               </View>
             </View>
+
             <View style={[{ flex: 1 }, HomeStyles.startFrmoBottom]}>
               {!props.userData?.doctorClinicProfileCompleted &&
                 props.GlobalSelectedClinicId !== 0 ? (

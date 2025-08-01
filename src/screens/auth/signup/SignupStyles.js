@@ -37,7 +37,10 @@ export const SignupStyles = StyleSheet.create({
         // alignItems:'center',
         paddingVertical: wp * 3 / 100,
         justifyContent: 'flex-start',
-        marginVertical:'1.5%'
+        marginVertical:'1.5%',
+        // backgroundColor:'red',
+        width:'98%',
+        alignSelf:'center'
     },
     iconStyle: {
         resizeMode: 'contain',
@@ -49,7 +52,7 @@ export const SignupStyles = StyleSheet.create({
         fontSize: ResponsiveFont(14),
         lineHeight: ResponsiveFont(20),
         color: Colors.black,
-        width: '90%',
+        width: '85%',
         marginLeft: '2%',
     },
     bottomView: {
