@@ -17,7 +17,8 @@ export const addMatchingAction = data => {
             "address": data.address,
             "specialization": data.specialization,
             "experience": data.experience,
-            "type": data.type, //online/offline
+            // "type": data.type, //online/offline
+            "type": "online", //online/offline
             "doctorId": data.doctorId,
             "profile": data.profile,
             "languageType": data.appLanguage

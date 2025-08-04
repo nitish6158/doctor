@@ -437,10 +437,10 @@ const AccountScreen = (props) => {
       return false;
     }
 
-    if ((profile === 'Other' || profile === 'أخرى' || profile === 'Autre') && otherProfile == '') {
-      ToastMsg(t('EnterProfileName'), 'bottom');
-      return false;
-    }
+    // if ((profile === 'Other' || profile === 'أخرى' || profile === 'Autre') && otherProfile == '') {
+    //   ToastMsg(t('EnterProfileName'), 'bottom');
+    //   return false;
+    // }
 
     if (fullName == '' || !fullName) {
       ToastMsg(t('EnterAccountHolderName'), 'bottom');
@@ -472,7 +472,7 @@ const AccountScreen = (props) => {
       return false;
     }
 
-    if ((bankAccountType === 'Other' || bankAccountType === 'أخرى' || bankAccountType === 'Autre') && otherProfile == '') {
+    if ((bankAccountType === 'Other' || bankAccountType === 'أخرى' || bankAccountType === 'Autre') && bankAccountTypeOther == '') {
       ToastMsg(t('EnterBankAccountType'), 'bottom');
       return false;
     }
@@ -562,6 +562,13 @@ const AccountScreen = (props) => {
       ||
       profile === 'Autre'
     ) && otherProfile ? otherProfile : profile;
+    const selectedSpeciality = (
+      specialization === 'Other'
+      ||
+      specialization === 'أخرى'
+      ||
+      specialization === 'Autre'
+    ) && otherSpeciality ? otherSpeciality : specialization;
     const reqParams = {
       "id": props.userId,
       "firstName": firstName,
@@ -569,7 +576,7 @@ const AccountScreen = (props) => {
       "dateOfBirth": dob,
       "profile": selectedProfile,
       "cv": cv,
-      "specialization": specialization,
+      "specialization": selectedSpeciality,
       "country": country,
       "address": permanenetAddress,
       "language": props.appLanguage?.toLowerCase(),
@@ -605,12 +612,19 @@ const AccountScreen = (props) => {
         ? props.userData.bankDetailsResponse.id
         : 0;
 
+    const selectedBankTypeOther = (
+      bankAccountType === 'Other'
+      ||
+      bankAccountType === 'أخرى'
+      ||
+      bankAccountType === 'Autre'
+    ) && bankAccountTypeOther ? bankAccountTypeOther : bankAccountType;
 
     let reqParam = {
       "doctorName": fullName,
       "accountNumber": bankAccountNumber,
       "bankName": bankName,
-      "accountType": bankAccountType,
+      "accountType": selectedBankTypeOther,
       "nationalId": nationalId,
       "bankAddress": address,
       "email": paypalEmail,
@@ -1138,7 +1152,7 @@ const AccountScreen = (props) => {
                         image: "",
                         specializationContent: "",
                       }]}
-                      width="100%"
+                      width='95%'
                       type="specialization"
                       required={true}
                       containerstyle={{
@@ -1159,7 +1173,7 @@ const AccountScreen = (props) => {
                           value={otherSpeciality}
                           onChangeText={setOtherSpeciality}
                           type="text"
-                          width="100%"
+                          width='95%'
                           required={true}
                           marginVertical={'0%'}
                           customstyles={

@@ -281,22 +281,45 @@ const MatchingScreen = (props) => {
             ToastMsg(t('PleaseSelectCountry'), 'bottom');
             return false;
         }
+        if (profile == '') {
+            ToastMsg(t('PleaseSelectProfile'), 'bottom');
+            return false;
+        }
+
+        if ((
+            profile === 'Other'
+            ||
+            profile === 'أخرى'
+            ||
+            profile === 'Autre'
+        ) && otherProfile == '') {
+            ToastMsg(t('EnterProfileName'), 'bottom');
+            return false;
+        }
 
         if (specialization == '') {
             ToastMsg(t('SelectSpecialization'), 'bottom');
-
             return false;
         }
+
         if (experience == '') {
             ToastMsg('Please enter experience', 'bottom');
             return false;
         }
-        if (consultationType == '') {
-            ToastMsg('Please select Consulatation type', 'bottom');
-            return false;
-        }
+        // if (consultationType == '') {
+        //     ToastMsg('Please select Consulatation type', 'bottom');
+        //     return false;
+        // }
 
         let editId = props?.getJobData?.id ? props?.getJobData?.id : 0
+
+        const selectedProfile = (
+            profile === 'Other'
+            ||
+            profile === 'أخرى'
+            ||
+            profile === 'Autre'
+        ) && otherProfile ? otherProfile : profile;
 
         const reqParams = {
             "id": editId,
@@ -304,9 +327,10 @@ const MatchingScreen = (props) => {
             "address": address,
             "specialization": specialization,
             "experience": experience,
-            "type": consultationType,
+            // "type": consultationType,
+            "type": "",
             "doctorId": props.userId,
-            "profile": profile,
+            "profile": selectedProfile,
             "appLanguage": props.appLanguage?.toLowerCase(),
 
         };
@@ -354,7 +378,8 @@ const MatchingScreen = (props) => {
             "profile": (props?.getJobData?.profile && props?.getJobData?.profile != '') ? props?.getJobData?.profile : profile,
             "specialization": (props?.getJobData?.specialization && props?.getJobData?.specialization != '') ? props?.getJobData?.specialization : specialization,
             "experience": (props?.getJobData?.experience && props?.getJobData?.experience != '') ? props?.getJobData?.experience : experience,
-            "type": props?.getJobData?.type ? props?.getJobData?.type : consultationType,
+            // "type": props?.getJobData?.type ? props?.getJobData?.type : consultationType,
+            "type": props?.getJobData?.type ? props?.getJobData?.type : "",
             "languageType": props?.appLanguage?.toLowerCase(),
             "doctorId": props.userId
         }
@@ -370,7 +395,7 @@ const MatchingScreen = (props) => {
         setProfile(props?.getJobData?.profile ? props?.getJobData?.profile : props?.userData?.profile)
         setCountry(props?.getJobData?.country ? props?.getJobData?.country : props?.userData?.country)
         setExperience(props?.getJobData?.experience ? props?.getJobData?.experience : props?.userData?.experience)
-        setConsultationType(props?.getJobData?.type ? props?.getJobData?.type : 'online')
+        // setConsultationType(props?.getJobData?.type ? props?.getJobData?.type : 'online')
         // setIsAddMatchingprogress(true);
         setIsEditing(true)
     }
@@ -431,7 +456,6 @@ const MatchingScreen = (props) => {
             };
         }, [props?.userData?.isJobAdded])
     );
-
 
 
     const onRefresh = async () => {
@@ -683,7 +707,7 @@ const MatchingScreen = (props) => {
                                                                             <View style={{
                                                                                 marginVertical: '1%',
                                                                             }}>
-                                                                                <Text style={MatchingStyles.consulationText}>{t('SelectConsultationType')}<Text style={MatchingStyles.start}>*</Text></Text>
+                                                                                {/* <Text style={MatchingStyles.consulationText}>{t('SelectConsultationType')}<Text style={MatchingStyles.start}>*</Text></Text>
                                                                                 <View style={MatchingStyles.modeContainer}>
                                                                                     <TouchableOpacity
                                                                                         style={[MatchingStyles.modeButton, {
@@ -718,7 +742,7 @@ const MatchingScreen = (props) => {
                                                                                             }
                                                                                         >{t('Offline')}</Text>
                                                                                     </TouchableOpacity>
-                                                                                </View>
+                                                                                </View> */}
                                                                             </View>
 
                                                                             <TouchableOpacity
@@ -765,30 +789,42 @@ const MatchingScreen = (props) => {
                                                                                     </View>
                                                                                     <View style={MatchingStyles.cardBottomView}>
                                                                                         <View style={MatchingStyles.cardUpperView}>
-                                                                                            <View style={MatchingStyles.part1}>
-                                                                                                <Text style={MatchingStyles.headingText}>
+                                                                                            <View style={[MatchingStyles.part1]}>
+                                                                                                {/* <Text style={MatchingStyles.headingText}>
                                                                                                     {t('ConsultationType')}
                                                                                                 </Text>
                                                                                                 <View style={MatchingStyles.modeButton1}>
                                                                                                     <Text style={MatchingStyles.modeText1}>
                                                                                                         {props?.getJobData?.type}
                                                                                                     </Text>
+                                                                                                </View> */}
+                                                                                                <View style={MatchingStyles.part1}>
+                                                                                                    <Text style={MatchingStyles.headingText}>{t('Profile')}</Text>
+                                                                                                    <Text style={MatchingStyles.headingTextValue}>{props?.getJobData?.profile}</Text>
+                                                                                                </View>
+                                                                                                <Text style={MatchingStyles.headingText}>
+                                                                                                    {t('WorkExperience')}
+                                                                                                </Text>
+                                                                                                <View style={MatchingStyles.modeButton1}>
+                                                                                                    <Text style={MatchingStyles.modeText1}>
+                                                                                                        {props?.getJobData?.experience}
+                                                                                                    </Text>
                                                                                                 </View>
                                                                                             </View>
-                                                                                            <View style={MatchingStyles.part2}>
+                                                                                            {/* <View style={MatchingStyles.part2}>
                                                                                                 <Text style={MatchingStyles.headingText}>{t('WorkExperience')}</Text>
                                                                                                 <Text style={MatchingStyles.headingTextValue}>{props?.getJobData?.experience}</Text>
-                                                                                            </View>
+                                                                                            </View> */}
                                                                                         </View>
-                                                                                        <View style={MatchingStyles.cardLowerView}>
+                                                                                        <View style={[MatchingStyles.cardLowerView, { backgroundColor: 'red' }]}>
                                                                                             <View style={MatchingStyles.part2}>
                                                                                                 <Text style={MatchingStyles.headingText}>{t('Country')}</Text>
                                                                                                 <Text style={MatchingStyles.headingTextValue}>{props?.getJobData?.country}</Text>
                                                                                             </View>
-                                                                                            <View style={MatchingStyles.part1}>
+                                                                                            {/* <View style={MatchingStyles.part1}>
                                                                                                 <Text style={MatchingStyles.headingText}>{t('Profile')}</Text>
                                                                                                 <Text style={MatchingStyles.headingTextValue}>{props?.getJobData?.profile}</Text>
-                                                                                            </View>
+                                                                                            </View> */}
                                                                                         </View>
                                                                                     </View>
                                                                                 </ListingCard>
@@ -909,7 +945,7 @@ const MatchingScreen = (props) => {
                                                                     <View style={{
                                                                         marginVertical: '1%',
                                                                     }}>
-                                                                        <Text style={MatchingStyles.consulationText}>{t('SelectConsultationType')}<Text style={MatchingStyles.start}>*</Text></Text>
+                                                                        {/* <Text style={MatchingStyles.consulationText}>{t('SelectConsultationType')}<Text style={MatchingStyles.start}>*</Text></Text>
                                                                         <View style={MatchingStyles.modeContainer}>
                                                                             <TouchableOpacity
                                                                                 style={[MatchingStyles.modeButton, {
@@ -944,7 +980,7 @@ const MatchingScreen = (props) => {
                                                                                     }
                                                                                 >{t('Offline')}</Text>
                                                                             </TouchableOpacity>
-                                                                        </View>
+                                                                        </View> */}
                                                                     </View>
 
                                                                     <CustomButton
@@ -1198,7 +1234,7 @@ const MatchingScreen = (props) => {
                                                         <View style={{
                                                             marginVertical: '1%',
                                                         }}>
-                                                            <Text style={MatchingStyles.consulationText}>{t('SelectConsultationType')}<Text style={MatchingStyles.start}>*</Text></Text>
+                                                            {/* <Text style={MatchingStyles.consulationText}>{t('SelectConsultationType')}<Text style={MatchingStyles.start}>*</Text></Text>
                                                             <View style={MatchingStyles.modeContainer}>
                                                                 <TouchableOpacity
                                                                     style={[MatchingStyles.modeButton, {
@@ -1233,7 +1269,7 @@ const MatchingScreen = (props) => {
                                                                         }
                                                                     >{t('Offline')}</Text>
                                                                 </TouchableOpacity>
-                                                            </View>
+                                                            </View> */}
                                                         </View>
 
                                                         <CustomButton
@@ -1278,7 +1314,7 @@ const MatchingScreen = (props) => {
                                                                 </View>
                                                                 <View style={MatchingStyles.cardBottomView}>
                                                                     <View style={MatchingStyles.cardUpperView}>
-                                                                        <View style={MatchingStyles.part1}>
+                                                                        {/* <View style={MatchingStyles.part1}>
                                                                             <Text style={MatchingStyles.headingText}>
                                                                                 {t('ConsultationType')}
                                                                             </Text>
@@ -1287,6 +1323,10 @@ const MatchingScreen = (props) => {
                                                                                     {props?.getJobData?.type}
                                                                                 </Text>
                                                                             </View>
+                                                                        </View> */}
+                                                                        <View style={MatchingStyles.part1}>
+                                                                            <Text style={MatchingStyles.headingText}>{t('Profile')}</Text>
+                                                                            <Text style={MatchingStyles.headingTextValue}>{props?.getJobData?.profile}</Text>
                                                                         </View>
                                                                         <View style={MatchingStyles.part2}>
                                                                             <Text style={MatchingStyles.headingText}>{t('WorkExperience')}</Text>
@@ -1298,10 +1338,10 @@ const MatchingScreen = (props) => {
                                                                             <Text style={MatchingStyles.headingText}>{t('Country')}</Text>
                                                                             <Text style={MatchingStyles.headingTextValue}>{props?.getJobData?.country}</Text>
                                                                         </View>
-                                                                        <View style={MatchingStyles.part1}>
+                                                                        {/* <View style={MatchingStyles.part1}>
                                                                             <Text style={MatchingStyles.headingText}>{t('Profile')}</Text>
                                                                             <Text style={MatchingStyles.headingTextValue}>{props?.getJobData?.profile}</Text>
-                                                                        </View>
+                                                                        </View> */}
                                                                     </View>
                                                                 </View>
                                                             </ListingCard>
@@ -1419,7 +1459,7 @@ const MatchingScreen = (props) => {
                                                     maxLength={5}
                                                     required={true}
                                                 />
-                                                <View style={{
+                                                {/* <View style={{
                                                     marginVertical: '1%',
                                                 }}>
                                                     <Text style={MatchingStyles.consulationText}>{t('SelectConsultationType')}<Text style={MatchingStyles.start}>*</Text></Text>
@@ -1458,7 +1498,7 @@ const MatchingScreen = (props) => {
                                                             >{t('Offline')}</Text>
                                                         </TouchableOpacity>
                                                     </View>
-                                                </View>
+                                                </View> */}
 
                                                 <CustomButton
                                                     title={

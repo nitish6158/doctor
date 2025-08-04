@@ -234,6 +234,21 @@ const EditAccountScreen = (props) => {
       return false;
     }
 
+    if (specialization == '') {
+      ToastMsg(t('SelectSpecialization'), 'bottom');
+      return false;
+    }
+    if ((
+      specialization === 'Other'
+      ||
+      specialization === 'أخرى'
+      ||
+      specialization === 'Autre'
+    ) && otherSpeciality == '') {
+      ToastMsg(t('EnterSpecialization'), 'bottom');
+      return false;
+    }
+
     if (
       !(props.userData?.clinicResponseList?.length > 0
         ||
@@ -276,12 +291,19 @@ const EditAccountScreen = (props) => {
       ||
       profile === 'Autre'
     ) && otherProfile ? otherProfile : profile;
+    const selectedSpeciality = (
+      specialization === 'Other'
+      ||
+      specialization === 'أخرى'
+      ||
+      specialization === 'Autre'
+    ) && otherSpeciality ? otherSpeciality : specialization;
     const reqParams = {
       "firstName": firstName,
       "lastName": lastName,
       "dateOfBirth": dob,
       "profile": selectedProfile,
-      "specialization": specialization,
+      "specialization": selectedSpeciality,
       "country": country,
       "address": address,
       "gender": selectedGender,
@@ -620,16 +642,47 @@ const EditAccountScreen = (props) => {
                         />
                       )}
                     <CustomDropdown
-                      heading={t('specialization')}
+                      heading={t('SelectSpecialization')}
                       placeholder={t('Select')}
                       selectedValue={specialization}
                       onValueChange={setSpecialization}
-                      options={specializationArr}
-                      scrollRef={scrollRef}
+                      options={[...(specializationArr || []), {
+                        specializationName: t('other'),
+                        image: "",
+                        specializationContent: "",
+                      }]}
                       width='95%'
                       type="specialization"
                       required={true}
+                      containerstyle={{
+                        marginTop: '4%',
+                        // backgroundColor: 'red'
+                      }}
                     />
+                    {(
+                      specialization === 'Other'
+                      ||
+                      specialization === 'أخرى'
+                      ||
+                      specialization === 'Autre'
+                    ) && (
+                        <CustomTextInput
+                          heading={t('specialization')}
+                          placeholder={t('EnterSpecialization')}
+                          value={otherSpeciality}
+                          onChangeText={setOtherSpeciality}
+                          type="text"
+                          width='95%'
+                          required={true}
+                          marginVertical={'0%'}
+                          customstyles={
+                            {
+                              // backgroundColor: 'green',
+                              marginTop: '3%'
+                            }
+                          }
+                        />
+                      )}
                     {!(props.userData?.clinicResponseList?.length > 0
                       ||
                       props.userData?.locationResponseList?.length > 0

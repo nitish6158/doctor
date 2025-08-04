@@ -55,6 +55,8 @@ import { END_POINT } from '../../../../../Redux/config';
 import { getRequest } from '../../../../../Redux/config';
 import { CustomDropdown } from '../../../../../components/dropdown';
 import AppWrapper from '../../../../../components/AppWrapper';
+import { Languages } from '../../../../../utility/constant';
+import { WindowWidth as wp } from '../../../../../assets';
 const NexttextStyle = {
     fontSize: ResponsiveFont(18),
     lineHeight: ResponsiveFont(49),
@@ -65,9 +67,11 @@ const BankFormScreen = (props) => {
     const [fullName, setFullName] = useState(props?.bankDetailsResponse?.doctorName);
     const [bankAccountNumber, setBankAccountNumber] = useState(props?.bankDetailsResponse?.accountNumber);
     const [paypalEmail, setPaypalEmail] = useState(props?.userData?.bankDetailsResponse?.email);
+    const localizedAccountTypes = Languages?.BankAccountTypes?.map(item => item[props.appLanguage]);
 
     const [bankName, setBankName] = useState(props?.bankDetailsResponse?.bankName);
     const [bankAccountType, setBankAccountType] = useState(props?.bankDetailsResponse?.accountType);
+    const [bankAccountTypeOther, setBankAccountTypeOther] = useState(props?.userData?.bankDetailsResponse?.accountType);
     const [nationalId, setNationalId] = useState(props?.bankDetailsResponse?.nationalId);
     const [address, setAddress] = useState(props?.bankDetailsResponse?.bankAddress);
     const [email, setEmail] = useState(props?.bankDetailsResponse?.email);
@@ -164,6 +168,10 @@ const BankFormScreen = (props) => {
             ToastMsg(t('EnterBankAccountType'), 'bottom');
             return false;
         }
+        if ((bankAccountType === 'Other' || bankAccountType === 'أخرى' || bankAccountType === 'Autre') && bankAccountTypeOther == '') {
+            ToastMsg(t('EnterBankAccountType'), 'bottom');
+            return false;
+        }
         if (address == '' || !address) {
             ToastMsg(t('EnterAddress'), 'bottom');
             return false;
@@ -180,12 +188,19 @@ const BankFormScreen = (props) => {
                 ? props.userData.bankDetailsResponse.id
                 : 0;
 
+        const selectedBankTypeOther = (
+            bankAccountType === 'Other'
+            ||
+            bankAccountType === 'أخرى'
+            ||
+            bankAccountType === 'Autre'
+        ) && bankAccountTypeOther ? bankAccountTypeOther : bankAccountType;
 
         let reqParam = {
             "doctorName": fullName,
             "accountNumber": bankAccountNumber,
             "bankName": bankName,
-            "accountType": bankAccountType,
+            "accountType": selectedBankTypeOther,
             "nationalId": nationalId,
             "bankAddress": address,
             "email": paypalEmail,
@@ -364,17 +379,36 @@ const BankFormScreen = (props) => {
                                 // editable={false}
                                 />
 
-                                <CustomTextInput
+                                <CustomDropdown
                                     heading={t('AccountType')}
-                                    placeholder={t('EnterAccountType')}
-                                    value={bankAccountType}
-                                    onChangeText={setBankAccountType}
-                                    type="text"
-                                    required={true}
-
+                                    placeholder={t('Select')}
+                                    selectedValue={bankAccountType}
+                                    onValueChange={setBankAccountType}
+                                    options={localizedAccountTypes}
                                     width='100%'
-                                // editable={false}
+                                    type="profile"
+                                    // containerstyle={{
+                                    //     marginTop: wp * 2 / 100
+                                    // }}
+                                    required={true}
                                 />
+                                {(
+                                    bankAccountType === 'Other'
+                                    ||
+                                    bankAccountType === 'أخرى'
+                                    ||
+                                    bankAccountType === 'Autre'
+                                ) && (
+                                        <CustomTextInput
+                                            heading={t('YourAccountType')}
+                                            placeholder={t('EnterAccountType')}
+                                            value={bankAccountTypeOther}
+                                            onChangeText={setBankAccountTypeOther}
+                                            type="text"
+                                            width='100%'
+                                            required={true}
+                                        />
+                                    )}
 
                                 {showNationalId && nationalId != null && nationalId &&
                                     <CustomTextInput
@@ -395,7 +429,7 @@ const BankFormScreen = (props) => {
                                     onChangeText={setAddress}
                                     width='100%'
                                     required={true}
-icon={false}
+                                    icon={false}
                                     // editable={false}
                                     editIcon={false}
                                 />
