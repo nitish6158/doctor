@@ -106,11 +106,11 @@ export const getMyMatchingAction = data => {
             "type": data.type,
             "profie": data.profile,
             "languageType": data?.languageType,
-              "doctorId": data.doctorId
+            "doctorId": data.doctorId
 
         }
-       {
-}
+        {
+        }
 
         const method = API_METHODS.POST;
         const endPoint = BASE_URL + END_POINT.myMatchings;
@@ -172,8 +172,9 @@ export const getAllPlans = data => {
             "status": 1,
             "doctorId": 0,
             "languageType": data.appLanguage,
-
+            "subscriptionType": data.subscriptionType,
         }
+
         const method = API_METHODS.POST;
         const endPoint = BASE_URL + END_POINT.getAllSubscription;
         try {

@@ -8,6 +8,8 @@ const initialState = {
   OtpVerify: null,
   callData: null,
   preAppointmentQuestionData: null,
+  cancelAppointmentResponse: null,
+  responseCodeForPrescription: null,
 };
 
 const appointmentReducer = (state = initialState, action) => {
@@ -71,14 +73,17 @@ const appointmentReducer = (state = initialState, action) => {
     case APPOINTMENT.ADD_PRESCRIPTION_REQUEST:
       return Object.assign({}, state, {
         loading: true,
+        responseCodeForPrescription: null,
       });
     case APPOINTMENT.ADD_PRESCRIPTION_SUCCESS:
       return Object.assign({}, state, {
         loading: false,
+        responseCodeForPrescription: action?.payload?.status,
       });
     case APPOINTMENT.ADD_PRESCRIPTION_FAIL:
       return Object.assign({}, state, {
         loading: false,
+        responseCodeForPrescription: action?.payload?.status,
       });
     case APPOINTMENT.OTP_VERIFY_REQUEST:
       return Object.assign({}, state, {
@@ -128,12 +133,31 @@ const appointmentReducer = (state = initialState, action) => {
         loading: false,
         errMsg: action?.payload?.message,
       });
-
+    case APPOINTMENT.CANCEL_APPOINTMENT_REQUEST:
+      return Object.assign({}, state, {
+        loading: true,
+        errMsg: null,
+        cancelAppointmentResponse: null,
+      });
+    case APPOINTMENT.CANCEL_APPOINTMENT_SUCCESS:
+      return Object.assign({}, state, {
+        loading: false,
+        cancelAppointmentResponse: action?.payload?.status,
+        errMsg: action?.payload?.message,
+      });
+    case APPOINTMENT.CANCEL_APPOINTMENT_FAIL:
+      return Object.assign({}, state, {
+        loading: false,
+        errMsg: action?.payload?.message,
+        cancelAppointmentResponse: action?.payload?.status,
+      });
     case APPOINTMENT.STATUS_CLEAR:
       return Object.assign({}, state, {
         appointmentStatusData: null,
         errMsg: null,
         loading: false,
+        responseCodeForPrescription: null,
+        cancelAppointmentResponse: null,
       });
 
     default:

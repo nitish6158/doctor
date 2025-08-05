@@ -42,6 +42,8 @@ import { connect, useDispatch } from 'react-redux';
 import { AppointmentData } from '../../../Redux/actions';
 import {
   AppointmentStatusChange,
+  CancelAppointmentFromDoctor,
+  ClearAppointmentReducer,
   JoinSubmit,
 } from '../../../Redux/actions/AppointmentAction';
 import { AddPrescription } from '../../../Redux/actions/AppointmentAction';
@@ -205,7 +207,8 @@ const MyAppointment = props => {
               })
               : '';
           }}
-          style={styles.topView}>
+          activeOpacity={selectedStatus === 1 ? 0.5 : 1}
+          style={[styles.topView, ]}>
           <View>
             <Image
               // source={
@@ -394,7 +397,7 @@ const MyAppointment = props => {
         )}
         {selectedStatus == 2 && (
           <>
-            {(item?.doctorJoin === true && item?.patientJoin === false)
+            {(item?.doctorJoin === true && item?.patientJoin === false && item.appointmentMode !== "Offline")
               ?
               <>
                 <Text style={styles.reasion}>{item?.reason}</Text>
@@ -407,6 +410,7 @@ const MyAppointment = props => {
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     width: '100%',
+
                   }}>
                   <View
                     style={{
@@ -419,7 +423,7 @@ const MyAppointment = props => {
                       height: verticalScale(50),
                       borderRadius: radiusScale(10),
                     }}>
-                    <View style={{ alignItems: 'center' }}>
+                    <View style={{ alignItems: 'center', }}>
                       <Text
                         style={{
                           fontFamily: Fonts.Regular,
@@ -476,21 +480,40 @@ const MyAppointment = props => {
                         });
                     }}
                     style={{
-                      backgroundColor: Colors.font_blue,
+                      backgroundColor: item?.doctorPrescription
+                        && item?.doctorPrescription != ''
+                        && item?.doctorPrescription?.toLowerCase() != 'string'
+                        ? Colors.light_blue2 : Colors.font_blue,
                       paddingHorizontal: 10,
                       height: verticalScale(50),
                       borderRadius: radiusScale(10),
                       alignItems: 'center',
                       justifyContent: 'center',
                       // width: '45%',
-                    }}>
+                    }}
+                    disabled={
+                      item?.doctorPrescription
+                      && item?.doctorPrescription != ''
+                      && item?.doctorPrescription?.toLowerCase() != 'string'
+                    }
+                  >
                     <Text
                       style={{
-                        color: Colors.white,
+                        color: item?.doctorPrescription
+                          && item?.doctorPrescription != ''
+                          && item?.doctorPrescription?.toLowerCase() != 'string'
+                          ? Colors.black : Colors.white,
                         fontFamily: Fonts.Medium,
                         fontSize: fontScale(12),
                       }}>
-                      {t('AddPrescription')}
+                      {item?.doctorPrescription
+                        && item?.doctorPrescription != ''
+                        && item?.doctorPrescription?.toLowerCase() != 'string'
+                        ?
+                        t('PrescriptionUploaded')
+                        :
+                        t('AddPrescription')
+                      }
                     </Text>
                   </TouchableOpacity>
                 </View>
@@ -671,11 +694,14 @@ const MyAppointment = props => {
   useFocusEffect(
     useCallback(() => {
       getAllAppointment();
-    }, [selectedStatus]),
+    }, [
+      selectedStatus,
+      props.appointmentStatusData,
+      props.responseCodeForPrescription,
+      props.cancelAppointmentResponse,
+    ]),
   );
-  useEffect(() => {
-    getAllAppointment();
-  }, [selectedStatus]);
+
   const getAllAppointment = () => {
     const data = {
       pageIndex: 0,
@@ -712,7 +738,10 @@ const MyAppointment = props => {
     props.AppointmentData(data);
     setRefreshing(false);
   };
-  const AppointmentStatus = (item, status) => {
+  const CancelAndRefundToPatient = async (reqParam) => {
+    await props?.CancelAppointmentFromDoctor(reqParam)
+  }
+  const AppointmentStatus = (item, status, type = 'statusChange') => {
     if (status == 5 && reasion == '') {
       Alert.alert('Please enter reason for cancellation');
       return false;
@@ -737,13 +766,24 @@ const MyAppointment = props => {
       clinicShare: item?.clinicResponse?.id != null ? share : 0,
       adminShare: share,
     };
-    props.AppointmentStatusChange(data);
+    if (type === 'cancel') {
+      const reqParam = {
+        "id": item?.id,
+        "doctorId": item?.doctorResponse?.id,
+        "clinicId": item?.clinicResponse?.id != null ? item?.clinicResponse?.id : 0,
+        "patientId": item?.patientResponse?.id,
+        "reason": reasion ? reasion : '',
+        "status": 5,
+        "languageType": props.appLanguage?.toLowerCase(),
+      }
+      CancelAndRefundToPatient(reqParam)
+    } else {
+      props.AppointmentStatusChange(data);
+    }
     setReasion('');
   };
 
-  useEffect(() => {
-    getAllAppointment();
-  }, [props.appointmentStatusData]);
+
   const handleUploadPicture = async value => {
     setmediamodal(true);
     handleImageUpload(value);
@@ -970,7 +1010,7 @@ const MyAppointment = props => {
             <AppButton
               style={{ marginTop: verticalScale(70) }}
               title={t('CancelAppointments')}
-              onPress={() => AppointmentStatus(itemid, 5)}
+              onPress={() => AppointmentStatus(itemid, 5, 'cancel')}
             />
           </View>
         </View>
@@ -1060,6 +1100,8 @@ const mapStateToProps = state => {
     userId: state.authReducer?.userId,
     appointmentListData: state.appointmentReducer?.appointmentListData,
     appointmentStatusData: state.appointmentReducer?.appointmentStatusData,
+    responseCodeForPrescription: state.appointmentReducer?.responseCodeForPrescription,
+    cancelAppointmentResponse: state.appointmentReducer?.cancelAppointmentResponse,
     joinSubmitData: state.appointmentReducer?.joinSubmitData,
     loading: state.appointmentReducer?.loading,
     appLanguage: state.authReducer.appLanguage,
@@ -1072,5 +1114,7 @@ const mapDispatchToProps = {
   AppointmentStatusChange,
   AddPrescription,
   JoinSubmit,
+  CancelAppointmentFromDoctor,
+  ClearAppointmentReducer,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(MyAppointment);

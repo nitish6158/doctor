@@ -361,7 +361,8 @@ const MatchingScreen = (props) => {
     }
     const fetchAllPlans = async () => {
         const req = {
-            appLanguage: props.appLanguage?.toLowerCase()
+            appLanguage: props.appLanguage?.toLowerCase(),
+            "subscriptionType": "CLINICSUBSCRIPTION",
         }
         await props.getAllPlans(req)
     }

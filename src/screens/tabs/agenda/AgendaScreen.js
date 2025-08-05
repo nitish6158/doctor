@@ -114,6 +114,7 @@ const MyAgenda = (props) => {
       type: 'online',
       location: '',
       locationId: 0,
+      bookingLimit: 1,
     }
   ]);
 
@@ -154,6 +155,7 @@ const MyAgenda = (props) => {
       type: slot.type.toUpperCase(),
       location: slot.type === 'offline' ? slot.location : '',
       locationId: slot.type === 'offline' ? slot.locationId : 0,
+      bookingLimit: 1,
     }));
 
     const invalidSlot = timeSlots.find(
@@ -484,7 +486,8 @@ const MyAgenda = (props) => {
                           toTime: toTime.format('HH:mm'),
                           type: autoFillType,
                           location: autoFillType === 'offline' ? autoFillLocation : '',
-                          locationId: autoFillType === 'offline' ? autoFillLocationId : 0
+                          locationId: autoFillType === 'offline' ? autoFillLocationId : 0,
+                          bookingLimit: 1
                         });
                         current = toTime;
                       }

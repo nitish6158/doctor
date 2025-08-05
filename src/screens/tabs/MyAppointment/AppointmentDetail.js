@@ -44,6 +44,8 @@ import { AppointmentData } from '../../../Redux/actions';
 import { APPOINTMENT, FILE_BASE_URL } from '../../../Redux/config';
 import {
   AppointmentStatusChange,
+  CancelAppointmentFromDoctor,
+  ClearAppointmentReducer,
   GetPreAppointmentQuestions,
   JoinSubmit,
   VerifyingOtpDoctor,
@@ -51,6 +53,7 @@ import {
 import { Dispatch } from 'react';
 import AppWrapper from '../../../components/AppWrapper';
 import { convertTo12HourFormat } from '../../../utility/Helperfunction';
+import { ToastMsg } from '../../../components/Toast';
 const SESSION_ID =
   '1_MX5hYjMyN2YyZS1hODZlLTRhMDQtYmZjZC0wYWM0MWM0MzFhZDJ-fjE3MjI5NDQ2Mjk4MDB-VDllWVdGOGRtUnZ2emlRcnhZMHhqcENWfn5-';
 const TOKEN =
@@ -60,6 +63,8 @@ const AppointmentDetail = props => {
   const dispatch = useDispatch();
   const t = useTranslation();
   const item = props?.route?.params?.item;
+  const [isSessionCompleted, setIsSessionCompleted] = useState(false);
+
   console.log(item)
   //   const styles = FirstScreenStyle();
   const tabs = [
@@ -136,8 +141,10 @@ const AppointmentDetail = props => {
   const end = moment(appointmentEndingTime, 'HH:mm:ss');
 
   const diffInSeconds = end.diff(start, 'seconds');
-  console.log('Difference in seconds:', diffInSeconds);
+  const fill = (secondsPassed / diffInSeconds) * 100;
+
   const startTimer = () => {
+    JoinPatient('offline');
     if (intervalRef.current) return; // already running
 
     intervalRef.current = setInterval(() => {
@@ -150,6 +157,9 @@ const AppointmentDetail = props => {
           }
           intervalRef.current = null;
           setIsRunning(false);
+          setTimerShow(false);
+          setIsSessionCompleted(true);
+          completeAppointment();
           return diffInSeconds;
         }
       });
@@ -184,9 +194,19 @@ const AppointmentDetail = props => {
 
   useEffect(() => {
     fetchQuestion()
-  }, [])
+  }, []);
 
-  const fill = (secondsPassed / 900) * 100;
+  useEffect(() => {
+    if (props.cancelAppointmentResponse && props?.cancelAppointmentResponse === 200) {
+      setIsFilterModalVisible(false);
+      props?.ClearAppointmentReducer();
+      props?.navigation.goBack();
+    } else if (props?.errMsg && props?.errMsg !== null && props.cancelAppointmentResponse !== null) {
+      ToastMsg(props?.errMsg, 'bottom')
+    }
+    props?.ClearAppointmentReducer();
+  }, [props.cancelAppointmentResponse])
+
   const AppointmentDone = () => {
     console.log('appointmentStatusData', props.appointmentStatusData);
     if (props.appointmentStatusData?.status == 200) {
@@ -211,7 +231,10 @@ const AppointmentDetail = props => {
       }, 10);
     }
   };
-  const AppointmentStatus = (id, status) => {
+  const CancelAndRefundToPatient = async (reqParam) => {
+    await props?.CancelAppointmentFromDoctor(reqParam)
+  }
+  const AppointmentStatus = (id, status, type = 'statusChange') => {
     if (status == 5 && reasion == '') {
       Alert.alert('Please enter reason for cancellation');
       return false;
@@ -230,8 +253,44 @@ const AppointmentDetail = props => {
       adminShare: share,
     };
 
+    if (type === 'cancel') {
+      const reqParam = {
+        "id": item?.id,
+        "doctorId": item?.doctorResponse?.id,
+        "clinicId": item?.clinicResponse?.id != null ? item?.clinicResponse?.id : 0,
+        "patientId": item?.patientResponse?.id,
+        "reason": reasion ? reasion : '',
+        "status": 5,
+        "languageType": props.appLanguage?.toLowerCase(),
+      }
+      CancelAndRefundToPatient(reqParam)
+    } else {
+      props.AppointmentStatusChange(data);
+    }
+    setIsFilterModalVisible(false)
+  };
+  const completeAppointment = () => {
+    const share = item?.fees ? item.fees / 2 : 0;
+    const data = {
+      bookingId: item.id,
+      status: 2,
+      reason: '',
+      doctorId: item?.doctorResponse?.id,
+      clinicId: props.GlobalSelectedClinicId,
+      doctorShare: item?.clinicResponse == null ? share : 0,
+      clinicShare: item?.clinicResponse != null ? share : 0,
+      adminShare: share,
+    };
     props.AppointmentStatusChange(data);
   };
+  const handleStop = () => {
+    pauseTimer();
+    setIsRunning(false);
+    setTimerShow(false);
+    setIsSessionCompleted(true);
+    completeAppointment();
+  };
+
   useEffect(() => {
     AppointmentDone();
   }, [props.appointmentStatusData]);
@@ -276,7 +335,7 @@ const AppointmentDetail = props => {
       Alert.alert(t('AbleToJoinBefore15Min'));
     }
   };
-  const JoinPatient = () => {
+  const JoinPatient = (mode = 'online') => {
     const data = {
       appointmentId: item?.id,
       fromTime: item?.appointmentStartingTime,
@@ -284,7 +343,7 @@ const AppointmentDetail = props => {
       type: 'doctor',
     };
 
-    props.JoinSubmit(data, item, props.navigation);
+    props.JoinSubmit(data, item, props.navigation, mode);
 
     // const session = {
     //   sessionIdTokBox: userdata?.sessionId,
@@ -524,6 +583,7 @@ const AppointmentDetail = props => {
                         style={[styles.cancelButton, styles.cancelButton1]}>
                         <Text style={styles.cancelText}>{t('Cancel')}</Text>
                       </TouchableOpacity>
+
                       <TouchableOpacity
                         onPress={() => {
                           setIsAboutDoctorModalVisible(true);
@@ -536,6 +596,7 @@ const AppointmentDetail = props => {
                           {t('StartConsultation')}
                         </Text>
                       </TouchableOpacity>
+
                     </>
                   ) : (
                     <>
@@ -607,20 +668,24 @@ const AppointmentDetail = props => {
                         <Text style={styles.timerText}>{t('Stop')}</Text>
                       </View>
                     ) : (
-                      <View
-                        style={{ justifyContent: 'center', alignItems: 'center' }}>
-                        <TouchableOpacity onPress={() => startTimer()}>
-                          <Image
-                            source={Images.startTimer}
-                            style={{
-                              width: horizontalScale(50),
-                              height: verticalScale(50),
-                            }}
-                            resizeMode="contain"
-                          />
-                        </TouchableOpacity>
-                        <Text style={styles.timerText}>{t('Start')}</Text>
-                      </View>
+                      <>
+                        {!isSessionCompleted && timerShow && !isRunning && (
+                          <View
+                            style={{ justifyContent: 'center', alignItems: 'center' }}>
+                            <TouchableOpacity onPress={() => startTimer()}>
+                              <Image
+                                source={Images.startTimer}
+                                style={{
+                                  width: horizontalScale(50),
+                                  height: verticalScale(50),
+                                }}
+                                resizeMode="contain"
+                              />
+                            </TouchableOpacity>
+                            <Text style={styles.timerText}>{t('Start')}</Text>
+                          </View>
+                        )}
+                      </>
                     )}
                   </View>
                 </View>
@@ -683,12 +748,12 @@ const AppointmentDetail = props => {
                 eyeicon={false}
                 countrycode={undefined}
                 countrycodeicon={undefined}
-                required = {true}
+                required={true}
               />
               <AppButton
                 style={{ marginTop: verticalScale(70) }}
                 title={t('CancelAppointments')}
-                onPress={() => AppointmentStatus(item.id, 5)}
+                onPress={() => AppointmentStatus(item.id, 5, 'cancel')}
               />
             </View>
           </View>
@@ -821,6 +886,8 @@ const mapStateToProps = state => {
     appointmentListData: state.appointmentReducer?.appointmentListData,
     questionOptionResponseList: state.appointmentReducer?.preAppointmentQuestionData,
     appointmentStatusData: state.appointmentReducer?.appointmentStatusData,
+    cancelAppointmentResponse: state.appointmentReducer?.cancelAppointmentResponse,
+    errMsg: state.appointmentReducer?.errMsg,
     joinSubmitData: state.appointmentReducer?.joinSubmitData,
     OtpVerify: state.appointmentReducer?.OtpVerify,
     loading: state.appointmentReducer?.loading,
@@ -835,6 +902,8 @@ const mapDispatchToProps = {
   AppointmentStatusChange,
   VerifyingOtpDoctor,
   JoinSubmit,
-  GetPreAppointmentQuestions
+  GetPreAppointmentQuestions,
+  CancelAppointmentFromDoctor,
+  ClearAppointmentReducer,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(AppointmentDetail);

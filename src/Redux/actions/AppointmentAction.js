@@ -125,7 +125,7 @@ export const VerifyingOtpDoctor = reqParam => {
     }
   };
 };
-export const JoinSubmit = (reqParam, data, navigation) => {
+export const JoinSubmit = (reqParam, data, navigation, mode = 'online') => {
   console.log('reqParam ', reqParam);
   return async (dispatch, getState) => {
     dispatch({ type: APPOINTMENT.JOIN_APPOINTMENT_REQUEST });
@@ -140,23 +140,26 @@ export const JoinSubmit = (reqParam, data, navigation) => {
           type: APPOINTMENT.JOIN_APPOINTMENT_SUCCESS,
           payload: response?.data,
         });
-        const session = {
-          sessionIdTokBox: data?.sessionId,
-          tokBoxTokenPublisher: data?.doctorToken,
-          sessionRemainingTime: null,
-        };
-        if (data?.appointmentMode == 'Chat') {
-          navigation.navigate('ChatScreen', {
-            appointmentId: data?.id,
-            currentUserId: data?.doctorResponse?.id,
-            currentUserName: data?.doctorResponse?.firstName,
-            otherUserId: data?.patientResponse?.id,
-            otherUserName: data?.patientResponse?.fullName,
-          });
-          return;
-        } else {
-          navigation.navigate('VideoCall', session);
+        if (mode == "online") {
+          const session = {
+            sessionIdTokBox: data?.sessionId,
+            tokBoxTokenPublisher: data?.doctorToken,
+            sessionRemainingTime: null,
+          };
+          if (data?.appointmentMode == 'Chat') {
+            navigation.navigate('ChatScreen', {
+              appointmentId: data?.id,
+              currentUserId: data?.doctorResponse?.id,
+              currentUserName: data?.doctorResponse?.firstName,
+              otherUserId: data?.patientResponse?.id,
+              otherUserName: data?.patientResponse?.fullName,
+            });
+            return;
+          } else {
+            navigation.navigate('VideoCall', session);
+          }
         }
+
 
       } else {
         dispatch({
@@ -215,64 +218,111 @@ export const AppointmentStatusChange = reqParam => {
 };
 
 export const CallHistoryAction = data => {
-    return async (dispatch, getState) => {
-        dispatch({ type: APPOINTMENT.GET_CALL_HISTORY_REQUEST });
-        const reqParam ={}
-        const method = API_METHODS.GET;
-        const endPoint = BASE_URL + END_POINT.callHistory(data);
-        try {
-            const response = await ApiHandler({ endPoint, method, reqParam });
-            if (response?.data?.status === 200) {
-                if (response.data?.data) {
-                    dispatch({
-                        type: APPOINTMENT.GET_CALL_HISTORY_SUCCESS,
-                        payload: response.data,
-                    });
-                }
-                else {
-                    dispatch({ type: APPOINTMENT.GET_CALL_HISTORY_FAIL, payload: response.data });
-                }
-            } else {
-                dispatch({ type: APPOINTMENT.GET_CALL_HISTORY_FAIL, payload: response.data });
-            }
-        } catch (err) {
-            if (err.response?.status === 401) {
-                dispatch({ type: APPOINTMENT.GET_CALL_HISTORY_FAIL, payload: err.response.data });
-            } else {
-                dispatch({ type: APPOINTMENT.GET_CALL_HISTORY_FAIL, payload: err });
-            }
+  return async (dispatch, getState) => {
+    dispatch({ type: APPOINTMENT.GET_CALL_HISTORY_REQUEST });
+    const reqParam = {}
+    const method = API_METHODS.GET;
+    const endPoint = BASE_URL + END_POINT.callHistory(data);
+    try {
+      const response = await ApiHandler({ endPoint, method, reqParam });
+      if (response?.data?.status === 200) {
+        if (response.data?.data) {
+          dispatch({
+            type: APPOINTMENT.GET_CALL_HISTORY_SUCCESS,
+            payload: response.data,
+          });
         }
-    };
+        else {
+          dispatch({ type: APPOINTMENT.GET_CALL_HISTORY_FAIL, payload: response.data });
+        }
+      } else {
+        dispatch({ type: APPOINTMENT.GET_CALL_HISTORY_FAIL, payload: response.data });
+      }
+    } catch (err) {
+      if (err.response?.status === 401) {
+        dispatch({ type: APPOINTMENT.GET_CALL_HISTORY_FAIL, payload: err.response.data });
+      } else {
+        dispatch({ type: APPOINTMENT.GET_CALL_HISTORY_FAIL, payload: err });
+      }
+    }
+  };
 };
 
 export const GetPreAppointmentQuestions = data => {
-    return async (dispatch, getState) => {
-        dispatch({ type: APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_REQUEST });
-        const reqParam ={}
-        const method = API_METHODS.GET;
-        const endPoint = BASE_URL + END_POINT.getPreAppointmentQuestions(data);
-        try {
-            const response = await ApiHandler({ endPoint, method, reqParam });
-            if (response?.data?.status === 200) {
-                if (response.data?.data) {
-                    dispatch({
-                        type: APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_SUCCESS,
-                        payload: response.data,
-                    });
-                }
-                else {
-                    dispatch({ type: APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_FAIL, payload: response.data });
-                }
-            } else {
-                dispatch({ type: APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_FAIL, payload: response.data });
-            }
-        } catch (err) {
-            if (err.response?.status === 401) {
-                dispatch({ type: APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_FAIL, payload: err.response.data });
-            } else {
-                dispatch({ type: APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_FAIL, payload: err });
-            }
+  return async (dispatch, getState) => {
+    dispatch({ type: APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_REQUEST });
+    const reqParam = {}
+    const method = API_METHODS.GET;
+    const endPoint = BASE_URL + END_POINT.getPreAppointmentQuestions(data);
+    try {
+      const response = await ApiHandler({ endPoint, method, reqParam });
+      if (response?.data?.status === 200) {
+        if (response.data?.data) {
+          dispatch({
+            type: APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_SUCCESS,
+            payload: response.data,
+          });
         }
-    };
+        else {
+          dispatch({ type: APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_FAIL, payload: response.data });
+        }
+      } else {
+        dispatch({ type: APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_FAIL, payload: response.data });
+      }
+    } catch (err) {
+      if (err.response?.status === 401) {
+        dispatch({ type: APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_FAIL, payload: err.response.data });
+      } else {
+        dispatch({ type: APPOINTMENT.GET_PRE_APPOINTMENT_QUESTIONS_FAIL, payload: err });
+      }
+    }
+  };
+};
+
+export const CancelAppointmentFromDoctor = data => {
+  return async (dispatch, getState) => {
+    dispatch({ type: APPOINTMENT.CANCEL_APPOINTMENT_REQUEST });
+    const reqParam =
+    {
+      "id": data.id,
+      "doctorId": data.doctorId,
+      "clinicId": data.clinicId,
+      "patientId": data.patientId,
+      "reason": data.reason,
+      "status": 5,
+      "languageType": data.languageType,
+    }
+    const method = API_METHODS.POST;
+    const endPoint = BASE_URL + END_POINT.cancelAppointment;
+    try {
+      const response = await ApiHandler({ endPoint, method, reqParam });
+      if (response?.data?.status === 200) {
+        if (response.data?.data) {
+          dispatch({
+            type: APPOINTMENT.CANCEL_APPOINTMENT_SUCCESS,
+            payload: response.data,
+          });
+        }
+        else {
+          dispatch({ type: APPOINTMENT.CANCEL_APPOINTMENT_FAIL, payload: response.data });
+        }
+      } else {
+        dispatch({ type: APPOINTMENT.CANCEL_APPOINTMENT_FAIL, payload: response.data });
+      }
+    } catch (err) {
+      if (err.response?.status === 401) {
+        dispatch({ type: APPOINTMENT.CANCEL_APPOINTMENT_FAIL, payload: err.response.data });
+      } else {
+        dispatch({ type: APPOINTMENT.CANCEL_APPOINTMENT_FAIL, payload: err });
+      }
+    }
+  };
+};
+
+
+export const ClearAppointmentReducer = data => {
+  return async (dispatch, getState) => {
+    dispatch({ type: APPOINTMENT.STATUS_CLEAR });
+  };
 };
 

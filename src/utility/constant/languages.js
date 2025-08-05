@@ -227,6 +227,11 @@ export const Languages = {
     AR: 'سجل الدردشة والمكالمات',
     FN: 'Historique des discussions et des appels',
   },
+  PrescriptionUploaded: {
+    EN: 'Prescription Uploaded',
+    AR: 'تم تحميل الوصفة الطبية',
+    FN: 'Ordonnance téléchargée',
+  },
 
   SelectCountry: {
     EN: 'Select Country',
