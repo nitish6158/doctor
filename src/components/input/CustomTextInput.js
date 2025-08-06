@@ -39,6 +39,8 @@ export const CustomTextInput = ({
   marginVertical = '2%',
   customstyles = {},
   scrollRef,
+  deleteIconEnable = false,
+  onPressDelete = () => { },
   ...rest
 }) => {
   const inputWrapperRef = useRef(null);
@@ -141,6 +143,14 @@ export const CustomTextInput = ({
           <TouchableOpacity onPress={() => setSecureText(!secureText)}>
             <Image
               source={secureText ? Images.icon_eye_close : Images.icon_eye_open}
+              style={styles.eyeIcon}
+            />
+          </TouchableOpacity>
+        )}
+        {deleteIconEnable && (
+          <TouchableOpacity onPress={onPressDelete}>
+            <Image
+              source={Images.icon_delete}
               style={styles.eyeIcon}
             />
           </TouchableOpacity>

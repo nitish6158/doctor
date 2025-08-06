@@ -211,3 +211,14 @@ export const askNotificationPermissionOnce = async () => {
 
   await AsyncStorage.setItem('notifPermissionAsked', 'true'); // Mark as asked
 };
+
+export const getCurrencySymbol = (currencyCode) => {
+    const currencyMap = {
+        USD: '$',
+        SAR: '﷼',
+        EUR: '€',
+        AED: 'د.إ'
+    };
+    // Fallback to USD if empty or unknown
+    return currencyMap[currencyCode?.toUpperCase()] || currencyMap['USD'];
+};

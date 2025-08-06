@@ -384,6 +384,16 @@ export const Languages = {
     AR: 'رقم الهوية الوطنية أو رقم الإقامة غير صالح.',
     FN: 'Numéro d’identification ou numéro Iqama invalide.',
   },
+  Enter: {
+    EN: 'Enter',
+    AR: 'أدخل',
+    FN: 'Entrer',
+  },
+  AddExpertise: {
+    EN: 'Add Expertise',
+    AR: 'أضف الخبرة',
+    FN: 'Ajouter une expertise',
+  },
 
   SignDownloadContract: {
     EN: 'Please download the contract, sign it manually, and then upload it.',
@@ -2319,6 +2329,43 @@ export const Languages = {
     AR: 'إلغاء المواعيد',
     FN: 'Annuler les rendez-vous',
   },
+  MyExpertise: {
+    EN: 'My Expertise',
+    AR: 'خبرتي',
+    FN: 'Mon expertise',
+  },
+  MySubscription: {
+    EN: 'My Subscription',
+    AR: 'اشتراكي',
+    FN: 'Mon abonnement',
+  },
+  SelectPlan: {
+    EN: 'Select Plan',
+    AR: 'اختر الخطة',
+    FN: 'Sélectionner un plan',
+  },
+  UnlockAccess: {
+    EN: 'Unlock Access',
+    AR: 'افتح الوصول',
+    FN: 'Déverrouiller l’accès',
+  },
+  WhatTreatmentsOrProcedures: {
+    EN: 'What Treatments or\nProcedures Do You\nProvide?',
+    AR: 'ما العلاجات أو\nالإجراءات التي تقوم\nبتقديمها؟',
+    FN: 'Quels traitements ou\nprocédures proposez-vous\n?',
+  },
+  Expertise: {
+    EN: 'Expertise',
+    AR: 'الخبرة',
+    FN: 'Expertise',
+  },
+  Cardiology: {
+    EN: 'Cardiology',
+    AR: 'طب القلب',
+    FN: 'Cardiologie',
+  },
+
+
   PleaseEnterValidReasonForCancellation: {
     EN: 'Please Enter Valid Reason For Cancellation',
     AR: 'يرجى إدخال سبب صالح للإلغاء',

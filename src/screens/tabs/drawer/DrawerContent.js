@@ -87,6 +87,18 @@ const DrawerContent = (props) => {
       isProtected: true,
     },
     {
+      icon: Images.icon_question,
+      label: t('MySubscription'),
+      screenName: 'SubscriptionScreen',
+      isProtected: true,
+    },
+    {
+      icon: Images.icon_question,
+      label: t('MyExpertise'),
+      screenName: 'ExpertiseScreen',
+      isProtected: true,
+    },
+    {
       icon: Images.icon_rolemanagement,
       label: t('setAccess'),
       screenName: 'AccessScreen',

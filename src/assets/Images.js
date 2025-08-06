@@ -25,6 +25,9 @@ export const Images = {
   makepayment: require('./images/makepayment.png'),
   otpVerification: require('./images/otpVerification.png'),
   appointmentNotFound: require('./images/appointmentNotFound.png'),
+  subscription: require('./images/subscription.png'),
+  expertise: require('./images/expertise.png'),
+
   back_Icon: require('./icons/Back_Icon.png'),
   // icons
   blockuser: require('./icons/blockuser.png'),
