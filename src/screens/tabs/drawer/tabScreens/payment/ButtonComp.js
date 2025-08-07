@@ -1,4 +1,5 @@
 import { ActivityIndicator, StyleSheet, Text, TouchableOpacity } from 'react-native';
+import { Colors } from '../../../../../assets';
 
 const ButtonComp = ({
     text = 'DONE',
@@ -18,7 +19,7 @@ const ButtonComp = ({
             }}
             disabled={disabled}
         >
-            {isLoading ? <ActivityIndicator size={'small'} /> : <Text style={[styles.textStyle,{color:fontColor}]}>{text}</Text>}
+            {isLoading ? <ActivityIndicator size={'small'} color={Colors.white}/> : <Text style={[styles.textStyle,{color:fontColor}]}>{text}</Text>}
         </TouchableOpacity>
     );
 };

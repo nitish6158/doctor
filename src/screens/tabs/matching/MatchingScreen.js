@@ -496,6 +496,7 @@ const MatchingScreen = (props) => {
             "payerEmail": props?.userData?.email,
             "subscriptionId": selectedPlan.id,
             "subscriptionDuration": selectedPlan.subscriptionDuration,
+            "userType": "DOCTORSUBSCRIPTION",
         }
         // console.log("buy", reqParam)
         await props.PerchaseAction(reqParam)

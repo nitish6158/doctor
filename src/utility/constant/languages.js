@@ -394,6 +394,28 @@ export const Languages = {
     AR: 'أضف الخبرة',
     FN: 'Ajouter une expertise',
   },
+  SubscriptionPrompt: {
+    EN: "You're Approved! Subscribe to unlock full access.",
+    AR: "تمت الموافقة على ملفك الشخصي! اشترك للوصول الكامل.",
+    FN: "Votre profil est approuvé ! Abonnez-vous pour un accès complet.",
+  },
+
+  SubscribeNow: {
+    EN: "Subscribe Now",
+    AR: "اشترك الآن",
+    FN: "Abonnez-vous maintenant",
+  },
+  SubscriptionExpiredCombined: {
+    EN: "Subscription expired. Renew to continue access.",
+    AR: "انتهى الاشتراك. جدد للوصول.",
+    FN: "Abonnement expiré. Renouvelez pour continuer.",
+  },
+  RenewNow: {
+    EN: "Renew Now",
+    AR: "جدد الآن",
+    FN: "Renouvelez maintenant",
+  },
+
 
   SignDownloadContract: {
     EN: 'Please download the contract, sign it manually, and then upload it.',
@@ -1097,6 +1119,23 @@ export const Languages = {
     AR: 'لم يتم العثور على بيانات',
     FN: 'Aucune donnée trouvée',
   },
+  UnlockWithSubscription: {
+    EN: 'Unlock with Subscription',
+    AR: 'افتح مع الاشتراك',
+    FN: 'Débloquez avec un abonnement',
+  },
+  Application: {
+    EN: 'Application',
+    AR: 'التطبيق',
+    FN: 'Application',
+  },
+  Matching: {
+    EN: 'Matching',
+    AR: 'مطابقة',
+    FN: 'Correspondance',
+  },
+
+
   PaymentSuccess: {
     EN: 'Payment Success',
     AR: 'تم الدفع بنجاح',

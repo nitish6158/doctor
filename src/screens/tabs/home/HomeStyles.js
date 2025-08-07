@@ -295,6 +295,11 @@ export const HomeStyles = StyleSheet.create({
     height: (wp * 30) / 100,
     resizeMode: 'contain',
   },
+  subsImage: {
+    width: (wp * 40) / 100,
+    height: (wp * 40) / 100,
+    resizeMode: 'contain',
+  },
   cardImage2: {
     width: (wp * 27) / 100,
     height: (wp * 30) / 100,
@@ -314,6 +319,15 @@ export const HomeStyles = StyleSheet.create({
     color: Colors.black,
     textAlign: 'center',
     width: '70%',
+    marginVertical: '3%',
+  },
+  substext: {
+    fontFamily: Fonts.SemiBold,
+    fontSize: ResponsiveFont(22),
+    lineHeight: ResponsiveFont(28),
+    color: Colors.black,
+    textAlign: 'center',
+    width: '90%',
     marginVertical: '3%',
   },
   text7: {
@@ -411,5 +425,20 @@ export const HomeStyles = StyleSheet.create({
   },
   startFrmoBottom: {
     justifyContent: 'flex-end',
+  },
+  buttonSubs: {
+    width: '85%',
+    backgroundColor: Colors.lightblue3,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
+    borderRadius: wp * 5 / 100,
+    paddingHorizontal: '2.5%',
+    paddingVertical: '4%',
+  },
+  buttonTextSubs: {
+    fontFamily: Fonts.SemiBold,
+    fontSize: ResponsiveFont(18),
+    color: Colors.blue,
   },
 });

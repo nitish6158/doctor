@@ -113,27 +113,28 @@ const BottomTabNavigator = ({ navigation }) => {
                 activeOpacity={0.8}
                 onPress={() => {
                   if (isDisabled) return;
-
                   if (userData?.doctorClinicProfileCompleted) {
                     if (isProtected && !allowAccess(route.name)) {
                       if (!userData?.doctorStaff) {
-                        // Alert.alert(t('tabAccessRestricted'));
                         setSubHeading(t('ProfileUnderReview'))
                         setModalVisible(true)
                       } else {
-                        // Alert.alert(t('accessDeniedProfileUnderReview'));
                         setSubHeading(t('NoPermissionForThisTab'))
                         setModalVisible(true)
                       }
                       return;
                     }
                   } else {
-                    // Alert.alert(t('tabAccessRestricted'));
                     setSubHeading(t('ProfileUnderReview'))
                     setModalVisible(true)
                     return;
                   }
-                  props.onPress();
+                  if (userData?.suscribed) {
+                    props.onPress();
+                  } else {
+                    setSubHeading(t('UnlockWithSubscription'))
+                    setModalVisible(true)
+                  }
                 }}
                 style={[
                   styles.tabButton,

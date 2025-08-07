@@ -46,6 +46,7 @@ import { RejectedProfile } from './components/RejectedProfile';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { askNotificationPermissionOnce, capitalize } from '../../../utility/Helperfunction';
+import { SubscriptionCase } from './components/SubscriptionCase';
 const HomeScreen = props => {
   const t = useTranslation();
   const [buttonHeaderHeight, setButtonHeaderHeight] = useState(0);
@@ -160,14 +161,31 @@ const HomeScreen = props => {
       (selectedClinicId === 0 && props.isVerified === 1)
     ) {
       return (
-        <DashboardSection
-          countObject={props.countObject}
-          navigation={props.navigation}
-          t={t}
-          doctorStaff={props?.userData?.doctorStaff}
-          doctorStaffResponse={props?.userData?.doctorStaffResponse}
-          setModalVisible={setModalVisible}
-        />
+        <>
+          {props?.userData?.suscribed ?
+            <DashboardSection
+              countObject={props.countObject}
+              navigation={props.navigation}
+              t={t}
+              doctorStaff={props?.userData?.doctorStaff}
+              doctorStaffResponse={props?.userData?.doctorStaffResponse}
+              setModalVisible={setModalVisible}
+            />
+            :
+            <SubscriptionCase
+              t={t}
+              image={Images.subscription}
+              massage={props?.userData?.appSubscriptionToDate ? 'SubscriptionExpiredCombined' : 'SubscriptionPrompt'}
+              buttonText={props?.userData?.appSubscriptionToDate ? 'RenewNow' : 'SubscribeNow'}
+              onpress={() => {
+                props?.navigation?.navigate('SubscriptionScreen', {
+                  hideCurrentSubscription: true,
+                })
+              }}
+            />
+          }
+        </>
+
       );
     }
     if (props.isVerified === 5 && selectedClinicId === 0) {
