@@ -12,7 +12,7 @@ export const LowBalanceModal = ({
     setAmount,
     onClose,
     onPressPaypal,
-    isLoading,
+    isLoading = false,
     editable = true,
     heading = false,
     walletBalance,

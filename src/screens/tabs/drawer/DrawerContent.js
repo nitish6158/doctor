@@ -151,7 +151,6 @@ const DrawerContent = (props) => {
     await props.LogoutAction();
     await props.ClearMatchingReducer();
     setLogoutModalVisible(false);
-    // props.navigation.navigate('OnboardingScreen', {fromLanguageScreen: false});
   };
   const [profileImage, setProfileImage] = useState(props?.profileImageUrl);
 
@@ -228,19 +227,21 @@ const DrawerContent = (props) => {
                   item?.isProtected &&
                   !allowAccess(item?.screenName)
                 ) {
-                  // ToastMsg(t('AccessDeniedFeature'), 'bottom')
-                  // showToastModal(t('AccessDeniedFeature'));
                   if (props?.userData?.doctorStaff) {
-                    // Alert.alert(t('tabAccessRestricted'));
                     setSubHeading(t('NoPermissionForThisTab'))
                     setAlertModalVisible(true)
                   } else {
-                    // Alert.alert(t('AccessDeniedFeature'));
                     setSubHeading(t('AccessDeniedFeature'))
                     setAlertModalVisible(true)
                   }
                 } else if (item.screenName != '') {
-                  props.navigation.navigate(item.screenName);
+
+                  if (props?.userData?.suscribed) {
+                    props.navigation.navigate(item.screenName);
+                  } else {
+                    setSubHeading(t('UnlockWithSubscription'))
+                    setAlertModalVisible(true)
+                  }
                 }
               }}
               style={DrawerContentStyles.menuItem}>

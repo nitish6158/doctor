@@ -19,10 +19,10 @@ export const GetTransactionAction = data => {
             "clinicId": data.clinicId,
             "doctorId": data.doctorId,
             "patientId": data.patientId,
-            "userType": "DOCTORSUBSCRIPTION",
+            "userType": data.userType,
             "fromDate": data.fromDate,
             "toDate": data.toDate,
-              "languageType": data.appLanguage,
+            "languageType": data.appLanguage,
 
         }
         const method = API_METHODS.POST;
@@ -56,12 +56,12 @@ export const PerchaseAction = data => {
     return async (dispatch, getState) => {
         dispatch({ type: PAYMENT.PURCHASE_REQUEST });
         const reqParam = {
-            "doctorId": data.doctorId,
+            "id": data.doctorId,
             "walletAmountUsed": data.walletAmountUsed,
             "payerEmail": data.payerEmail,
             "subscriptionId": data.subscriptionId,
             "subscriptionDuration": data.subscriptionDuration,
-            "userType": "DOCTOR",
+            "userType": data.userType,
             "transactionId": "",
         };
         const method = API_METHODS.POST;
@@ -104,7 +104,7 @@ export const CreateOrderAction = data => {
             const response = await ApiHandler({ endPoint, method, reqParam });
             if (response?.data?.status === 200) {
                 if (response.data?.data) {
-                    console.log("RESPONSE",response)
+                    console.log("RESPONSE", response)
                     dispatch({
                         type: PAYMENT.CREATE_ORDER_SUCCESS,
                         payload: response.data,
@@ -142,7 +142,7 @@ export const CaptureOrderAction = data => {
         try {
             const response = await ApiHandler({ endPoint, method, reqParam });
             if (response?.data?.status === 200) {
-                console.log("Response of the captureorder",response)
+                console.log("Response of the captureorder", response)
                 dispatch({
                     type: PAYMENT.CAPTURE_ORDER_SUCCESS,
                     payload: response.data,
