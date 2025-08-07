@@ -16,6 +16,7 @@ import aboutUsReducer from './aboutUsReducer';
 import staffReducer from './staffReducer';
 import paymentReducer from './paymentReducer';
 import notificationReducer from './notificationReducer';
+import expertiseReducer from './expertiseReducer';
 const rootReducer = combineReducers({
   authReducer, 
   bankReducer,
@@ -33,6 +34,7 @@ const rootReducer = combineReducers({
   staffReducer,
   paymentReducer,
   notificationReducer,
+  expertiseReducer
 });
 
 export default rootReducer;

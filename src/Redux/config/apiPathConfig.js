@@ -71,5 +71,7 @@ export const END_POINT = {
   captureOrder: '/doctor/addWalletNew',
   NotificatioHistory: "/doctor/getHistoryNotification",
   deleteNotification: id => `/doctor/clearNotification?id=${id}`,
-}
 
+  addExpertise:'/doctor/addDoctorExpertise',
+  getExpertise:data=>`/doctor/doctorExpertiseByDoctorId?doctorId=${data.id}&languageType=${data.appLanguage}`
+}

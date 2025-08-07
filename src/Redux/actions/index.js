@@ -73,6 +73,7 @@ import { GetCountsAction } from "./HomeActions";
 import { AboutUsAction } from "./AboutUsAction";
 import { AddStaffAction, GetStaffAction, ClearStaffStatus, BlockStaffAction } from "./StaffAction";
 import { NotificationHistoryAction, DeleteNotification, ClearNotificationReducer } from "./NotificationAction";
+import { AddExpertiseAction ,GetExpertiseAction} from "./ExpertiseAction";
 export {
     LanguageAction,
     UpdateIsVerifiedAction,
@@ -133,5 +134,7 @@ export {
     GetTransactionAction,
     PerchaseAction,
     ClearPaymentStatus,
+    AddExpertiseAction,
+    GetExpertiseAction
 }
 
