@@ -69,7 +69,10 @@ export const AvailabilityModal = ({
                                 type == "payment" ?
                                   Images.sucessQuestion
                                   :
-                                  Images.icon_availability
+                                  type == "expertise" ?
+                                    Images.sucessQuestion
+                                    :
+                                    Images.icon_availability
 
               } style={{
                 width: (wp * 22) / 100,

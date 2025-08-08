@@ -13,6 +13,7 @@ import {
   END_POINT,
   ApiHandler,
   BASE_URL,
+  EXPERTISE
 } from '../../config';
 
 
@@ -28,6 +29,7 @@ export const LogoutAction = data => {
     dispatch({ type: QUESTIONS.CLEAR_RESPONSE_STATUS });
     dispatch({ type: STAFF.CLEAR_STAFF_STATUS });
     dispatch({ type: PAYMENT.CLEAR_PAYMENT_STATUS });
+    dispatch({ type: EXPERTISE.CLEAR });
   };
 };
 

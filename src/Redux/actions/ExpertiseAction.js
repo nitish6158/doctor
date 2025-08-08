@@ -55,12 +55,12 @@ export const GetExpertiseAction = data => {
     const endPoint = BASE_URL + END_POINT.getExpertise(data);
     try {
       const response = await ApiHandler({endPoint, method, reqParam});
-      console.log(response, 'vaishnaviiiiiii');
       if (response?.data?.status === 200) {
         if (response?.data?.data) {
+          console.log("TESTTTTTT",response.data.data)
           dispatch({
             type: EXPERTISE.GET_EXPERTISE_SUCCESS,
-            payload: response?.data?.data,
+            payload: response?.data,
           });
         } else {
           dispatch({
@@ -81,5 +81,11 @@ export const GetExpertiseAction = data => {
         dispatch({type: EXPERTISE.GET_EXPERTISE_FAIL, payload: err});
       }
     }
+  };
+};
+
+export const ClearExpertieseReducerAction = data => {
+  return async (dispatch, getState) => {
+    dispatch({ type: EXPERTISE.CLEAR_EXPERTISE_REDUCER });
   };
 };

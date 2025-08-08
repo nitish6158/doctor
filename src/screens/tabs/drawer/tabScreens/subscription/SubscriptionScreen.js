@@ -29,7 +29,7 @@ import {
 } from '../../../../../Redux/actions';
 import { WindowWidth as wp, Colors } from '../../../../../assets';
 import { htmlparse } from '../../../../../utility/Validator';
-import { getCurrencySymbol } from '../../../../../utility/Helperfunction';
+import { getCurrencySymbol, htmlToPlainText } from '../../../../../utility/Helperfunction';
 import { useFocusEffect } from '@react-navigation/native';
 import WebView from 'react-native-webview';
 import queryString from 'query-string';
@@ -245,10 +245,18 @@ const SubscriptionScreen = (props) => {
                     />
                     <View style={SubscriptionStyles.detailCont}>
                         <Text style={SubscriptionStyles.planName}>{item?.subscriptionName}</Text>
-                        <Text style={SubscriptionStyles.planDis}>{item?.description?.replace(htmlparse, '')}</Text>
+                        <Text style={SubscriptionStyles.planDis}>{htmlToPlainText(item?.description)}</Text>
                     </View>
                 </View>
-                <Text style={SubscriptionStyles.planPrice}>{getCurrencySymbol(item?.currency)}{item?.price}<Text style={SubscriptionStyles.planDur}>/{item?.subscriptionDuration}</Text></Text>
+                <Text
+                    style={SubscriptionStyles.planPrice}
+                    numberOfLines={3}
+                >{getCurrencySymbol(item?.currency)}{item?.price}
+                    <Text
+                        style={SubscriptionStyles.planDur}
+                    >/{item?.subscriptionDuration}
+                    </Text>
+                </Text>
             </TouchableOpacity>
         )
     }
@@ -310,33 +318,35 @@ const SubscriptionScreen = (props) => {
                                     style={SubscriptionStyles.template}
                                 />
                             </View>
-
-                            {(props?.loading || props?.trasactionDataLoading) ? (
-                                <Loader visible={props.loading} />
-                            ) : (
+                            {props?.planData?.subscriptionEntityResponseList?.length > 0 ? (
                                 <>
                                     <View style={SubscriptionStyles.cardContainer}>
                                         <Text style={SubscriptionStyles.slotText}>{t('SelectPlan')}</Text>
                                     </View>
-                                    {props?.planData?.subscriptionEntityResponseList?.length > 0 ? (
-                                        <FlatList
-                                            data={props?.planData?.subscriptionEntityResponseList}
-                                            renderItem={renderPlans}
-                                            keyExtractor={item => item.id}
-                                            contentContainerStyle={SubscriptionStyles.listContainer}
-                                            showsVerticalScrollIndicator={false}
-                                            ListFooterComponent={selectedPlan && renderFooter}
+                                    <FlatList
+                                        data={props?.planData?.subscriptionEntityResponseList}
+                                        renderItem={renderPlans}
+                                        keyExtractor={item => item.id}
+                                        contentContainerStyle={SubscriptionStyles.listContainer}
+                                        showsVerticalScrollIndicator={false}
+                                        ListFooterComponent={selectedPlan && renderFooter}
+                                    />
+                                </>
+                            ) : (
+                                <>
+                                    {!props.loading && <View style={SubscriptionStyles.NoDataFoundContainer}>
+                                        <Image
+                                            source={Images.nodatafound}
+                                            style={SubscriptionStyles.NoDataFound}
                                         />
-                                    ) : (
-                                        <View style={SubscriptionStyles.NoDataFoundContainer}>
-                                            <Image
-                                                source={Images.nodatafound}
-                                                style={SubscriptionStyles.NoDataFound}
-                                            />
-                                        </View>
-                                    )}
+                                    </View>
+                                    }
                                 </>
                             )}
+                            {
+                                props?.loading &&
+                                <Loader visible={props.loading} />
+                            }
                         </View>
                     </View>
                 }

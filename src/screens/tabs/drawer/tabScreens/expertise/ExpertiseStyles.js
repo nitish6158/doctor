@@ -48,7 +48,7 @@ export const ExpertiseStyles = StyleSheet.create({
         paddingVertical: '2%'
     },
     bottomView: {
-        flex: 8.5,
+        flex: 9.5,
     },
     NoDataFound: {
         width: wp * 40 / 100,

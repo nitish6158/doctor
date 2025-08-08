@@ -11,7 +11,7 @@ const initialState = {
 
 const expertiseReducer = (state = initialState, action) => {
   switch (action.type) {
-      case EXPERTISE.ADD_EXPERTISE_REQUEST:
+    case EXPERTISE.ADD_EXPERTISE_REQUEST:
       return Object.assign({}, state, {
         addExpertiseResponseCode: null,
         errMsg: null,
@@ -32,12 +32,11 @@ const expertiseReducer = (state = initialState, action) => {
         loading: false,
         addExpertiseData: null,
       });
-      case EXPERTISE.GET_EXPERTISE_REQUEST:
+    case EXPERTISE.GET_EXPERTISE_REQUEST:
       return Object.assign({}, state, {
         getExpertiseResponseCode: null,
         errMsg: null,
         loading: true,
-        getExpertiseData: null,
       });
     case EXPERTISE.GET_EXPERTISE_SUCCESS:
       return Object.assign({}, state, {
@@ -53,6 +52,24 @@ const expertiseReducer = (state = initialState, action) => {
         loading: false,
         getExpertiseData: null,
       });
+    case EXPERTISE.CLEAR_EXPERTISE_REDUCER:
+      return Object.assign({}, state, {
+        addExpertiseResponseCode: null,
+        getExpertiseResponseCode: null,
+        errMsg: null,
+        loading: false,
+        addExpertiseData: null,
+      });
+    case EXPERTISE.CLEAR:
+      return Object.assign({}, state, {
+        addExpertiseResponseCode: null,
+        getExpertiseResponseCode: null,
+        errMsg: null,
+        loading: false,
+        addExpertiseData: null,
+        getExpertiseData: null,
+      });
+
 
     default:
       return state;

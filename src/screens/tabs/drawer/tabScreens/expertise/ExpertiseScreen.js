@@ -1,5 +1,5 @@
 //import liraries
-import React, {Component, useState, useEffect} from 'react';
+import React, { Component, useState, useEffect } from 'react';
 import {
   View,
   ScrollView,
@@ -11,62 +11,51 @@ import {
   I18nManager,
 } from 'react-native';
 import AppWrapper from '../../../../../components/AppWrapper';
-import {Images} from '../../../../../assets';
-import {ExpertiseStyles} from './ExpertiseStyles';
-import {Loader} from '../../../../../components/modal';
-import {useTranslation} from '../../../../../components/customhooks';
-import {CustomTextInput} from '../../../../../components/input';
+import { Images } from '../../../../../assets';
+import { ExpertiseStyles } from './ExpertiseStyles';
+import { AvailabilityModal, BlockUserModal, Loader } from '../../../../../components/modal';
+import { useTranslation } from '../../../../../components/customhooks';
+import { CustomTextInput } from '../../../../../components/input';
 import {
   AddExpertiseAction,
+  ClearExpertieseReducerAction,
   GetExpertiseAction,
 } from '../../../../../Redux/actions';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
+import { ToastMsg } from '../../../../../components/Toast';
 
 const ExpertiseScreen = props => {
   const t = useTranslation();
-  // const [expertiseArray, setExpertiseArray] = useState([t('Cardiology')]);
   const [expertiseArray, setExpertiseArray] = useState([]);
 
-  useEffect(() => {
-    props.GetExpertiseAction({
-      id: props.userData?.id,
-      appLanguage: props.appLanguage || 'en',
-    });
-  }, []);
+  const [conformationModalVisible, setConformationModalVisible] = useState(false);
+  const [selectedExpertise, setSelectedExpertise] = useState(null)
 
-  // Set expertise array when data is fetched
-  useEffect(() => {
-    if (
-      props.getExpertiseData &&
-      Array.isArray(props.getExpertiseData.expertiseName)
-    ) {
-      setExpertiseArray(props.getExpertiseData.expertiseName);
-    }
-  }, [props.getExpertiseData]);
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [headingForModal, setHeadingForModal] = useState("")
+  const [modalType, setModalType] = useState('');
+  const [lastAction, setLastAction] = useState(null); // 'add' | 'delete'
 
-  
 
   const handleInputChange = (text, index) => {
+    if (expertiseArray[index] === text) return;
     const newArray = [...expertiseArray];
     newArray[index] = text;
     setExpertiseArray(newArray);
   };
 
-  const handleDelete = index => {
-    const newArray = [...expertiseArray];
-    newArray.splice(index, 1);
-    setExpertiseArray(newArray);
-  };
-
-  const renderExperties = ({item, index}) => {
+  const renderExperties = ({ item, index }) => {
     return (
       <View style={ExpertiseStyles.inputCont}>
         <CustomTextInput
           placeholder={t('Enter')}
           value={item}
           onChangeText={text => handleInputChange(text, index)}
-          deleteIconEnable={true}
-          onPressDelete={() => handleDelete(index)}
+          deleteIconEnable={item}
+          onPressDelete={() => {
+            setSelectedExpertise(item);
+            setConformationModalVisible(true)
+          }}
           width="100%"
           icon={false}
         />
@@ -82,36 +71,95 @@ const ExpertiseScreen = props => {
     </TouchableOpacity>
   );
 
-  const handleAddExpertise = () => {
-    const expertiseData = {
+  const submitExpertiseToServer = updatedArray => {
+    const payload = {
       id: props?.userData?.id,
       doctorId: props?.userData?.id,
       languageType: props?.appLanguage || 'en',
-      expertiseName: expertiseArray,
+      expertiseName: updatedArray,
     };
-    props.AddExpertiseAction(expertiseData);
+    props.AddExpertiseAction(payload);
   };
+
+const showAvailabilityModal = (heading, type) => {
+  setHeadingForModal(heading);
+  setIsModalOpen(true);
+  setModalType(type);
+
+  setTimeout(() => {
+    setIsModalOpen(false);
+  }, 1000);
+};
+
+
+
+  const handleAddExpertise = () => {
+    const trimmedExpertise = expertiseArray.map(item => item.trim());
+    const originalExpertise = (props.getExpertiseData?.expertiseName || []).map(item => item.trim());
+
+    if (JSON.stringify(trimmedExpertise) === JSON.stringify(originalExpertise)) {
+      ToastMsg(t("NoChangesToUpdate"), 'bottom');
+      return;
+    }
+
+    const hasEmptyNewEntry = trimmedExpertise.some((item, index) => {
+      const isNew = !originalExpertise.includes(item) && index >= originalExpertise.length;
+      return isNew && item === '';
+    });
+
+    if (hasEmptyNewEntry) {
+      ToastMsg(t("PleaseFillNewExpertise"), 'bottom');
+      return;
+    }
+
+    if (trimmedExpertise.some(item => item === '')) {
+      ToastMsg(t("PleaseFillAllFields"), 'bottom');
+      return;
+    }
+
+    setLastAction('add'); // <-- mark action
+    submitExpertiseToServer(trimmedExpertise);
+  };
+
+
+
   useEffect(() => {
-    if (props.addExpertiseData?.status === 200) {
-      ToastAndroid.show('Expertise updated successfully!', ToastAndroid.SHORT);
-      // Optionally refresh the list
+    props.GetExpertiseAction({
+      id: props.userData?.id,
+      appLanguage: props.appLanguage || 'en',
+    });
+  }, []);
+
+  useEffect(() => {
+    if (props.getExpertiseData && Array.isArray(props.getExpertiseData.expertiseName)) {
+      const expertise = props.getExpertiseData.expertiseName;
+      setExpertiseArray(expertise.length > 0 ? expertise : ['']);
+    } else {
+      // No data from backend or reducer — show one empty input
+      setExpertiseArray(['']);
+    }
+  }, [props.getExpertiseData]);
+
+
+  useEffect(() => {
+    if (props.addExpertiseResponseCode === 200) {
+      if (lastAction === 'add') {
+        showAvailabilityModal(t("ExpertiseUpdated"), 'expertise');
+      } else if (lastAction === 'delete') {
+        showAvailabilityModal(t("ExpertiseDeleted"), 'questionerDelete');
+      }
+
+      props.ClearExpertieseReducerAction();
+
       props.GetExpertiseAction({
         id: props.userData?.id,
         appLanguage: props.appLanguage || 'en',
       });
-    }
-  }, [props.addExpertiseData]);
 
-  useEffect(() => {
-    if (
-      props.addExpertiseData &&
-      Array.isArray(props.addExpertiseData.expertiseName)
-    ) {
-      setExpertiseArray(props.addExpertiseData.expertiseName);
+      setLastAction(null);
     }
-  }, [props.addExpertiseData]);
+  }, [props.addExpertiseResponseCode]);
 
-  
 
   return (
     <AppWrapper>
@@ -169,9 +217,7 @@ const ExpertiseScreen = props => {
               <View style={ExpertiseStyles.heading2}>
                 <Text style={ExpertiseStyles.slotText2}>{t('Expertise')}</Text>
                 <TouchableOpacity
-                  onPress={() => {
-                    setExpertiseArray([...expertiseArray, '']);
-                  }}>
+                  onPress={() => setExpertiseArray([...expertiseArray, ''])}>
                   <Image
                     source={Images.icon_plus}
                     style={ExpertiseStyles.iconStyle}
@@ -186,16 +232,39 @@ const ExpertiseScreen = props => {
                 showsVerticalScrollIndicator={false}
                 scrollEnabled={false}
                 ListFooterComponent={
-                  expertiseArray.length > 0 &&
-                  expertiseArray.every(item => item.trim() !== '')
-                    ? renderFooter()
-                    : null
+                  renderFooter()
                 }
               />
             </View>
           </ScrollView>
         </View>
         {props.loading && <Loader />}
+        <BlockUserModal
+          isModalOpen={conformationModalVisible}
+          heading={"DeleteExpertiseConfirmation"}
+          image={Images.deleteCover}
+          onClose={() => {
+            setConformationModalVisible(false);
+            setSelectedExpertise(null);
+          }}
+          onConfirmBlock={() => {
+            const updatedArray = [...expertiseArray];
+            updatedArray.splice(expertiseArray.indexOf(selectedExpertise), 1);
+            setExpertiseArray(updatedArray);
+            setLastAction('delete'); // <-- mark action
+            submitExpertiseToServer(updatedArray);
+            setConformationModalVisible(false);
+          }}
+
+          selectedUser={selectedExpertise}
+        />
+        <AvailabilityModal
+          icon='success'
+          heading={headingForModal}
+          isModalOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          type={modalType}
+        />
       </ImageBackground>
     </AppWrapper>
   );
@@ -206,13 +275,15 @@ const mapStateToProps = state => ({
   userId: state.authReducer.userId,
   appLanguage: state.authReducer.appLanguage,
   addExpertiseData: state.expertiseReducer.addExpertiseData,
-  getExpertiseData: state.expertiseReducer.getExpertiseData,
-  loading: state.expertiseReducer.loading, // add this
+  addExpertiseResponseCode: state.expertiseReducer.addExpertiseResponseCode,
+  getExpertiseData: state.expertiseReducer.getExpertiseData || [],
+  loading: state.expertiseReducer.loading,
 });
 
 const mapDispatchToProps = {
   AddExpertiseAction,
   GetExpertiseAction,
+  ClearExpertieseReducerAction
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(ExpertiseScreen);

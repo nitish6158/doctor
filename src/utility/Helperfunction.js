@@ -222,3 +222,33 @@ export const getCurrencySymbol = (currencyCode) => {
     // Fallback to USD if empty or unknown
     return currencyMap[currencyCode?.toUpperCase()] || currencyMap['USD'];
 };
+
+// utils/htmlToText.js
+
+export const htmlToPlainText = (html) => {
+  if (!html) return '';
+
+  // Replace &nbsp; with space
+  let text = html.replace(/&nbsp;/g, ' ');
+
+  // Convert list items to bullets
+  text = text.replace(/<li>\s*(.*?)\s*<\/li>/gi, '• $1');
+
+  // Add line breaks before <ul> and <li> items
+  text = text.replace(/<\/ul>/gi, '\n');
+  text = text.replace(/<ul>/gi, '');
+  
+  // Replace <br> and <p> with newlines
+  text = text.replace(/<br\s*\/?>/gi, '\n');
+  text = text.replace(/<\/p>/gi, '\n');
+  text = text.replace(/<p>/gi, '');
+
+  // Strip any remaining HTML tags
+  text = text.replace(/<[^>]*>/g, '');
+
+  // Remove excessive blank lines
+  text = text.replace(/\n{3,}/g, '\n\n');
+
+  // Trim leading/trailing whitespace
+  return text.trim();
+};

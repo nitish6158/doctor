@@ -92,11 +92,11 @@ export const SubscriptionStyles = StyleSheet.create({
     firstPart: {
         flexDirection: 'row',
         alignItems: 'center',
-        width: '65%',
+        maxWidth: '60%',
     },
     detailCont: {
-        width: '90%',
-        paddingHorizontal: '5%'
+        width: '100%',
+        marginLeft: '5%',
     },
     iconStyle: {
         resizeMode: 'contain',
@@ -120,16 +120,14 @@ export const SubscriptionStyles = StyleSheet.create({
     },
     planPrice: {
         fontFamily: Fonts.Bold,
-        fontSize: ResponsiveFont(24),
+        fontSize: ResponsiveFont(18),
         color: Colors.font_blue,
-        width: '35%'
+        maxWidth: '40%',
     },
     planDur: {
         fontFamily: Fonts.Bold,
         fontSize: ResponsiveFont(12),
         color: Colors.black,
-        alignItems: 'center',
-        textAlign: 'center'
     },
     cardContainer: {
         width: '100%',

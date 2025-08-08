@@ -21,27 +21,26 @@ const CurrentSubscription = ({
     return (
       <View
         style={[SubscriptionStyles.subsCard, {
-          borderWidth: wp * 0.5 / 100,
-          borderColor: Colors.light_blue2,
-          // borderWidth: item?.id === selectedPlan?.id ? 1 : wp * 0.5 / 100,
-          // borderColor: item?.id === selectedPlan?.id ? Colors.blue : Colors.light_blue2,
+          // borderWidth: wp * 0.5 / 100,
+          // borderColor: Colors.light_blue2,
+          borderWidth: item?.suscribed ? 1 : wp * 0.5 / 100,
+          borderColor: item?.suscribed ? Colors.blue : Colors.light_blue2,
         }]}>
         <View style={SubscriptionStyles.firstPart}>
           <Image
             style={SubscriptionStyles.iconStyle}
             source={
-              Images.icon_checkbox
-              // item?.id === selectedPlan?.id
-              //     ? Images.icon_checkbox_enable
-              //     : Images.icon_checkbox
+              item?.suscribed
+                ? Images.icon_checkbox_enable
+                : Images.icon_checkbox
             }
           />
           <View style={SubscriptionStyles.detailCont}>
-            <Text style={SubscriptionStyles.planName}>{item?.subscriptionName}</Text>
-            <Text style={SubscriptionStyles.planDis}>{item?.description?.replace(htmlparse, '')}</Text>
+            <Text style={SubscriptionStyles.planName}>{item?.subscriptionEntityResponse?.subscriptionName}</Text>
+            <Text style={SubscriptionStyles.planDis}>{item?.subscriptionEntityResponse?.description?.replace(htmlparse, '')}</Text>
           </View>
         </View>
-        <Text style={SubscriptionStyles.planPrice}>{getCurrencySymbol(item?.currency)}{item?.price}<Text style={SubscriptionStyles.planDur}>/{item?.subscriptionDuration}</Text></Text>
+        <Text style={SubscriptionStyles.planPrice}>{getCurrencySymbol(item?.subscriptionEntityResponse?.currency)}{item?.subscriptionEntityResponse?.price}<Text style={SubscriptionStyles.planDur}>/{item?.subscriptionEntityResponse?.subscriptionDuration}</Text></Text>
       </View>
     )
   }

@@ -399,6 +399,42 @@ export const Languages = {
     AR: "تمت الموافقة على ملفك الشخصي! اشترك للوصول الكامل.",
     FN: "Votre profil est approuvé ! Abonnez-vous pour un accès complet.",
   },
+  ExpertiseAdded: {
+    EN: 'Expertise Added',
+    AR: 'تمت إضافة الخبرة',
+    FN: 'Expertise ajoutée',
+  },
+  ExpertiseDeleted: {
+    EN: 'Expertise Deleted',
+    AR: 'تم حذف الخبرة',
+    FN: 'Expertise supprimée',
+  },
+  NoChangesToUpdate: {
+    EN: 'No Changes to Update',
+    AR: 'لا توجد تغييرات للتحديث',
+    FN: 'Aucun changement à mettre à jour',
+  },
+  PleaseFillNewExpertise: {
+    EN: 'Please Fill the New Expertise',
+    AR: 'يرجى إدخال الخبرة الجديدة',
+    FN: 'Veuillez renseigner la nouvelle expertise',
+  },
+  PleaseFillAllFields: {
+    EN: 'Please Fill All Fields',
+    AR: 'يرجى ملء جميع الحقول',
+    FN: 'Veuillez remplir tous les champs',
+  },
+  ExpertiseDeleted: {
+    EN: 'Expertise Deleted',
+    AR: 'تم حذف الخبرة',
+    FN: 'Compétence supprimée',
+  },
+  ExpertiseUpdated: {
+    EN: 'Expertise Updated',
+    AR: 'تم تحديث الخبرة',
+    FN: 'Compétence mise à jour',
+  },
+
 
   SubscribeNow: {
     EN: "Subscribe Now",
@@ -1133,6 +1169,11 @@ export const Languages = {
     EN: 'Matching',
     AR: 'مطابقة',
     FN: 'Correspondance',
+  },
+  DeleteExpertiseConfirmation: {
+    EN: 'Delete this expertise?',
+    AR: 'هل تريد حذف هذه الخبرة؟',
+    FN: 'Supprimer cette expertise ?',
   },
 
 
