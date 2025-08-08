@@ -39,9 +39,9 @@ const DrawerContent = (props) => {
       isProtected: true,
     },
     {
-      icon: Images.icon_select_contry_active,
-      label: t('MyBankDetails'),
-      screenName: 'BankFormScreen',
+      icon: Images.expertise_icon,
+      label: t('MyExpertise'),
+      screenName: 'ExpertiseScreen',
       isProtected: true,
     },
     {
@@ -51,15 +51,15 @@ const DrawerContent = (props) => {
       isProtected: true,
     },
     {
-      icon: Images.icon_star,
-      label: t('MyRating'),
-      screenName: 'RatingScreen',
+      icon: Images.icon_question,
+      label: t('myQuestions'),
+      screenName: 'MyquestionsScreen',
       isProtected: true,
     },
     {
-      icon: Images.icon_contract,
-      label: t('MyContract'),
-      screenName: 'ContractScreen',
+      icon: Images.subscription_icon,
+      label: t('MySubscription'),
+      screenName: 'SubscriptionScreen',
       isProtected: true,
     },
     {
@@ -75,39 +75,39 @@ const DrawerContent = (props) => {
     //   isProtected: true,
     // },
     {
-      icon: Images.icon_language,
-      label: t('Language'),
-      screenName: 'LanguageScreen',
-      isProtected: false,
-    },
-    {
-      icon: Images.icon_question,
-      label: t('myQuestions'),
-      screenName: 'MyquestionsScreen',
-      isProtected: true,
-    },
-    {
-      icon: Images.icon_question,
-      label: t('MySubscription'),
-      screenName: 'SubscriptionScreen',
-      isProtected: true,
-    },
-    {
-      icon: Images.icon_question,
-      label: t('MyExpertise'),
-      screenName: 'ExpertiseScreen',
-      isProtected: true,
-    },
-    {
       icon: Images.icon_rolemanagement,
       label: t('setAccess'),
       screenName: 'AccessScreen',
       isProtected: true,
     },
     {
+      icon: Images.icon_star,
+      label: t('MyRating'),
+      screenName: 'RatingScreen',
+      isProtected: true,
+    },
+    {
       icon: Images.icon_lock,
       label: t('Security'),
       screenName: 'ChangePasswordScreen',
+      isProtected: false,
+    },
+    {
+      icon: Images.icon_select_contry_active,
+      label: t('MyBankDetails'),
+      screenName: 'BankFormScreen',
+      isProtected: true,
+    },
+    {
+      icon: Images.icon_contract,
+      label: t('MyContract'),
+      screenName: 'ContractScreen',
+      isProtected: true,
+    },
+    {
+      icon: Images.icon_language,
+      label: t('Language'),
+      screenName: 'LanguageScreen',
       isProtected: false,
     },
     {

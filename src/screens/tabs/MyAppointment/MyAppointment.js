@@ -208,52 +208,35 @@ const MyAppointment = props => {
               : '';
           }}
           activeOpacity={selectedStatus === 1 ? 0.5 : 1}
-          style={[styles.topView, ]}>
-          <View>
-            <Image
-              // source={
-              //   imageError
-              //     ? Images.patientIcon
-              //     : { uri: FILE_BASE_URL + item?.patientResponse?.image }
-              // }
-              source={
-                item?.patientResponse?.image &&
-                  item?.patientResponse?.image != ''
-                  ? { uri: FILE_BASE_URL + item?.patientResponse?.image }
-                  : Images.patientIcon
-              }
-              onError={() => setImageError(true)}
-              style={styles.image}
-            // resizeMode='contain'
-            />
-          </View>
+          style={[styles.topView,]}>
+          <Image
+            source={
+              item?.patientResponse?.image &&
+                item?.patientResponse?.image != ''
+                ? { uri: FILE_BASE_URL + item?.patientResponse?.image }
+                : Images.patientIcon
+            }
+            onError={() => setImageError(true)}
+            style={styles.image}
+          />
           <View style={styles.infoContainer}>
-            <View style={[styles.flexdrctnRow, styles.nameView]}>
-              <Text style={styles.doctor}>
-                {item.patientResponse?.fullName}
-              </Text>
+            <Text style={styles.doctor}>
+              {item.patientResponse?.fullName}
+            </Text>
+            <Text style={styles.msgTxt}>ID{item.id}</Text>
+
+            <View style={styles.upcoming}>
+              <Text style={styles.upcomingTxt}>{item.appointmentMode}</Text>
             </View>
 
-            <Text style={styles.msgTxt}>ID{item.id}</Text>
-            {item.appointmentType == 'Online' && (
-              <View style={styles.upcoming}>
-                <Text style={styles.upcomingTxt}>{item.appointmentMode}</Text>
-              </View>
-            )}
-            <View style={styles.flexdrctnRow}>
-              <Text style={[styles.time, { marginRight: 5 }]}>
-                {format(Date.now(), 'yyyy-MM-dd') == item.appointmentDate
-                  ? 'Today'
-                  : item.appointmentDate}
-              </Text>
-              <Text style={styles.time}>
-                |{' '}
-                {moment(item?.appointmentStartingTime, 'HH:mm:ss').format(
-                  'h:mm A',
-                )}
-              </Text>
-              <Text style={styles.time}> {item.appointmentTime}</Text>
-            </View>
+            <Text style={styles.time}>
+              {format(Date.now(), 'yyyy-MM-dd') === item.appointmentDate
+                ? 'Today'
+                : item.appointmentDate}{' '}
+              {" | "} {moment(item?.appointmentStartingTime, 'HH:mm:ss').format('h:mm A')} {item.appointmentTime}
+            </Text>
+
+
             {item.appointmentType == 'Offline' && (
               <View style={styles.flexdrctnRow}>
                 <Image
@@ -261,7 +244,7 @@ const MyAppointment = props => {
                   resizeMode="contain"
                   style={styles.adress}
                 />
-                <Text style={[styles.doctor, { fontSize: fontScale(14) }]}>
+                <Text style={styles.locationName}>
                   {item.doctorResponse?.address}
                 </Text>
               </View>
@@ -269,6 +252,7 @@ const MyAppointment = props => {
           </View>
         </TouchableOpacity>
         <View style={styles.midLine} />
+
         {selectedStatus == 1 && (
           <>
             {joinButtonVisible ? (

@@ -119,6 +119,8 @@ export const Images = {
   icon_contract: require('./icons/contract.png'),
   icon_payment: require('./icons/payment.png'),
   icon_language: require('./icons/language.png'),
+  subscription_icon: require('./icons/subscription_icon.png'),
+  expertise_icon: require('./icons/expertise_icon.png'),
   icon_lock: require('./icons/lock.png'),
   icon_about: require('./icons/about.png'),
   icon_profile_background: require('./icons/profile_background.png'),

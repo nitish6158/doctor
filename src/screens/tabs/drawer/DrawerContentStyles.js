@@ -20,7 +20,6 @@ export const DrawerContentStyles = StyleSheet.create({
         // width: "100%",
         // backgroundColor: 'red',
         marginVertical: '2%',
-
     },
     logoutButton: {
         flexDirection: 'row',

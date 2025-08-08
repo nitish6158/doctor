@@ -8,7 +8,7 @@ import {
   radiusScale,
   horizontalMarginScale,
 } from '../../../utility/DimensionConstant';
-import { WindowHeight as hp , WindowWidth as wp,ResponsiveFont, Colors, Fonts } from '../../../assets';
+import { WindowHeight as hp, WindowWidth as wp, ResponsiveFont, Colors, Fonts } from '../../../assets';
 
 const styles = StyleSheet.create({
   bg: {
@@ -24,12 +24,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     width: '80%',
     marginTop: verticalMarginScale(10),
-    // backgroundColor:"red"
   },
   headertemp: {
-    // flex: 1,
-    paddingBottom:wp*10/100,
-    // backgroundColor:'red'
+    paddingBottom: wp * 10 / 100,
   },
   header5: {
     position: 'relative',
@@ -134,27 +131,35 @@ const styles = StyleSheet.create({
     backgroundColor: '#E5ECFF',
     marginVertical: verticalMarginScale(15),
   },
-  reasion:{
-    fontFamily:Fonts.Bold,
-    fontSize:ResponsiveFont(14),
-    color:Colors.blue
+  reasion: {
+    fontFamily: Fonts.Bold,
+    fontSize: ResponsiveFont(14),
+    color: Colors.blue
   },
   image: {
-    width: horizontalScale(109),
+    width: '37%',
     height: verticalScale(109),
     borderRadius: radiusScale(14),
-    marginRight: horizontalScale(15),
   },
   infoContainer: {
-    width: '60%',
+    width: '63%',
     height: verticalScale(109),
-
     justifyContent: 'space-between',
+    marginLeft: horizontalScale(4),
   },
   doctor: {
     fontSize: fontScale(16),
     fontFamily: Fonts.Bold,
     lineHeight: 17.6,
+    width: '90%',
+    marginVertical: '2%'
+  },
+  locationName: {
+    fontSize: ResponsiveFont(14),
+    fontFamily: Fonts.Bold,
+    lineHeight: 17.6,
+    width: '90%',
+    marginVertical: '2%'
   },
   mid: {
     flexDirection: 'row',
@@ -168,6 +173,9 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.Regular,
     lineHeight: 13.2,
     color: Colors.gray,
+    width: '90%',
+    marginVertical: '2%'
+
   },
   upcoming: {
     width: horizontalScale(68),
@@ -177,6 +185,7 @@ const styles = StyleSheet.create({
     borderColor: '#0099FF',
     justifyContent: 'center',
     alignItems: 'center',
+    marginVertical: '2%'
   },
   upcomingTxt: {
     fontSize: fontScale(10),
@@ -190,8 +199,8 @@ const styles = StyleSheet.create({
     fontSize: fontScale(12),
     fontFamily: Fonts.Regular,
     lineHeight: 13.2,
-    color: '#555B6C',
-    // marginVertical: verticalMarginScale(10),
+    color: Colors.light_gray2,
+    marginVertical: '2%'
   },
   msgContainer: {
     justifyContent: 'center',
@@ -268,7 +277,7 @@ const styles = StyleSheet.create({
   adress: {
     height: verticalScale(18),
     width: horizontalScale(18),
-    marginRight: horizontalScale(5),
+    marginTop: horizontalScale(5),
   },
   otpContainer: {
     flexDirection: 'row',
@@ -288,8 +297,17 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.font_blue, // Blue
     marginHorizontal: horizontalScale(2),
   },
-  flexdrctnRow: { flexDirection: 'row' },
-  nameView: { alignItems: 'center', justifyContent: 'space-between' },
+  flexdrctnRow: {
+    flexDirection: 'row',
+    width: '95%',
+    alignItems: 'flex-start',
+    justifyContent:'center'
+  },
+  nameView: {
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: 'gray'
+  },
   modalContainer: {
     flex: 1,
     backgroundColor: 'rgba(0, 153, 255, 0.5)',
@@ -379,7 +397,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    // backgroundColor:'red',
   },
   pdfIcon: {
     width: horizontalScale(60),
