@@ -39,10 +39,12 @@ import { usePdfDownloader, useApi } from '../../../../../components/customhooks'
 import { FILE_BASE_URL } from '../../../../../Redux/config';
 import { BankFormStyles } from '../bankDetailsForm/BankFormStyles';
 import {
+  AddExpertiseAction,
   AddLocationAction,
   BankFormAction,
   ClearBankStatus,
   ClearContractStatus,
+  ClearExpertieseReducerAction,
   ClearUpdateUerStatus,
   ImageAction,
   SendContract,
@@ -138,6 +140,9 @@ const AccountScreen = (props) => {
   const [pdfUrl, setPdfUrl] = useState(null)
   const [selectedSector, setSelectedSector] = useState(props?.userData?.sector);
   const localizedAccountTypes = Languages?.BankAccountTypes?.map(item => item[props.appLanguage]);
+
+  const [expertise1, setExpetise1] = useState("");
+  const [expertise2, setExpetise2] = useState("");
 
   //
   const [fullName, setFullName] = useState(props?.userData?.bankDetailsResponse?.doctorName);
@@ -596,7 +601,6 @@ const AccountScreen = (props) => {
       // "mrnImage": mrnImage,
       "mrnImage": "",
       "appLanguage": props.appLanguage?.toLowerCase(),
-
     }
     // console.log(reqParams)
     await props.UpdateUserProfileAction(reqParams);
@@ -666,7 +670,9 @@ const AccountScreen = (props) => {
 
     if (clinicCompleted && noLocation) {
       AutoAddNewLocation();
-      ClearStatusLocation()
+      AutoAddNewExpertise();
+      ClearStatusLocation();
+      props.ClearExpertieseReducerAction();
     }
 
     successModalTimer.current = setTimeout(() => {
@@ -683,8 +689,10 @@ const AccountScreen = (props) => {
     clearTimeout(successModalTimer.current);
 
     props.navigation.reset({
-      index: 0,
-      routes: [{ name: 'DrawerNavigator' }],
+      index: 1,
+      routes: [
+        { name: 'DrawerNavigator' },
+      ],
     });
 
     if (
@@ -874,6 +882,11 @@ const AccountScreen = (props) => {
         ToastMsg(t('ChooseYourSector'), 'bottom');
         return false;
       }
+      if (expertise1 == '' || !expertise1 || expertise2 == '' || !expertise2) {
+        ToastMsg(t('EnterTwoExpertise'), 'bottom');
+        return false;
+      }
+
       if (!!!cv) {
         ToastMsg(t('PleaseUploadCV'), 'bottom');
         return false;
@@ -916,6 +929,18 @@ const AccountScreen = (props) => {
     }
     await props.AddLocationAction(reqParam);
 
+  }
+  const AutoAddNewExpertise = async () => {
+    const payload = {
+      id: props?.userData?.id,
+      doctorId: props?.userData?.id,
+      languageType: props?.appLanguage || 'en',
+      expertiseName: [
+        expertise1,
+        expertise2,
+      ],
+    };
+    props.AddExpertiseAction(payload);
   }
 
   const handleDateSelected = (dob) => {
@@ -1250,6 +1275,34 @@ const AccountScreen = (props) => {
                       ))}
                     </View>
 
+                    <View style={AccountStyle.cardContainer}>
+                      <Text style={AccountStyle.slotText}>{t('EnterYourTwoExpertise')}</Text>
+                    </View>
+
+                    <CustomTextInput
+                      heading={t('Expertise1')}
+                      placeholder={t('Enter')}
+                      value={expertise1}
+                      onChangeText={setExpetise1}
+                      width='95%'
+                      autocapitalize="sentence"
+                      required={true}
+                      scrollRef={scrollRef}
+                      icon={false}
+
+                    />
+                    <CustomTextInput
+                      heading={t('Expertise2')}
+                      placeholder={t('Enter')}
+                      value={expertise2}
+                      onChangeText={setExpetise2}
+                      width='95%'
+                      autocapitalize="sentence"
+                      required={true}
+                      scrollRef={scrollRef}
+                      icon={false}
+                    />
+
                     {(!props.userData?.doctorClinicProfileCompleted) &&
                       <>
                         <UploadFileButton
@@ -1320,8 +1373,29 @@ const AccountScreen = (props) => {
 
                 {selectedStep == "Bank" &&
                   <>
+                    <CustomTextInput
+                      heading={t('PayPalEmailAddress')}
+                      placeholder={t('EnterPayPalEmail')}
+                      value={paypalEmail}
+                      onChangeText={setPaypalEmail}
+                      type="email"
+                      width="95%"
+                      required={true}
+                      paypaltext={t('NeedPayPalAccount')}
+                      isPaypal={true}
+                      onPressCreateAccount={() => Linking.openURL(PAYPAL_URL)}
+                    />
+
+                    <View
+                      style={AccountStyle.saprator}
+                    />
+
+                    <View style={AccountStyle.cardContainer}>
+                      <Text style={AccountStyle.slotText}>{t('BankInformation')}</Text>
+                    </View>
+
                     <CustomDropdown
-                      heading={t('SelectCountry')}
+                      heading={t('SelectBankCountry')}
                       placeholder={t('Select')}
                       selectedValue={country}
                       onValueChange={setCountry}
@@ -1342,18 +1416,7 @@ const AccountScreen = (props) => {
                       required={true}
                       scrollRef={scrollRef}
                     />
-                    <CustomTextInput
-                      heading={t('PayPalEmailAddress')}
-                      placeholder={t('EnterPayPalEmail')}
-                      value={paypalEmail}
-                      onChangeText={setPaypalEmail}
-                      type="email"
-                      width="95%"
-                      required={true}
-                      paypaltext={t('NeedPayPalAccount')}
-                      isPaypal={true}
-                      onPressCreateAccount={() => Linking.openURL(PAYPAL_URL)}
-                    />
+
                     <CustomTextInput
                       heading={t('AccountNumber')}
                       placeholder={t('EnterAccountNumber')}
@@ -1642,7 +1705,10 @@ const mapDispatchToProps = {
   ImageAction,
   UpdateUserInfo,
   AddLocationAction,
-  ClearLocationStatus
+  ClearLocationStatus,
+  AddExpertiseAction,
+  ClearExpertieseReducerAction,
+
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(AccountScreen);

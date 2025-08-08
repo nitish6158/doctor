@@ -298,6 +298,20 @@ export const AccountStyle = StyleSheet.create({
     marginLeft: '2%',
     maxWidth: "80%",
   },
-
+  saprator: {
+    borderColor: Colors.light_blue2,
+    marginTop: 8,
+    borderWidth: 0.5,
+    width: '95%'
+  },
+  cardContainer: {
+    width: '100%',
+    padding: '2.5%'
+  },
+  slotText: {
+    fontFamily: Fonts.SemiBold,
+    fontSize: ResponsiveFont(18),
+    color: Colors.blue,
+  },
 });
 

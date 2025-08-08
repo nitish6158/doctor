@@ -303,7 +303,6 @@ export const Languages = {
     AR: 'تاريخ الإلغاء',
     FN: 'Date annulée',
   },
-
   DownloadContractInfo: {
     EN: 'You can download your contract from here',
     AR: 'يمكنك تنزيل عقدك من هنا',
@@ -341,13 +340,11 @@ export const Languages = {
     AR: 'رقم الحساب المصرفي الدولي',
     FN: 'Numéro de compte bancaire international',
   },
-
   EnterAccountNumber: {
     EN: 'Enter Bank Account No.',
     AR: 'أدخل رقم الحساب المصرفي',
     FN: 'Entrez le numéro de compte bancaire',
   },
-
   BankName: {
     EN: 'Bank Name',
     AR: 'اسم البنك',
@@ -434,8 +431,21 @@ export const Languages = {
     AR: 'تم تحديث الخبرة',
     FN: 'Compétence mise à jour',
   },
-
-
+  SelectBankCountry: {
+    EN: 'Select Bank Country',
+    AR: 'اختر دولة البنك',
+    FN: 'Sélectionnez le pays de la banque',
+  },
+  BankInformation: {
+    EN: 'Bank Information',
+    AR: 'معلومات البنك',
+    FN: 'Informations bancaires',
+  },
+  EnterYourTwoExpertise: {
+    EN: 'Enter your 2 expertise',
+    AR: 'أدخل خبرتين لك',
+    FN: 'Entrez vos 2 expertises',
+  },
   SubscribeNow: {
     EN: "Subscribe Now",
     AR: "اشترك الآن",
@@ -451,8 +461,16 @@ export const Languages = {
     AR: "جدد الآن",
     FN: "Renouvelez maintenant",
   },
-
-
+  Expertise1: {
+    EN: 'Expertise 1',
+    AR: 'الخبرة 1',
+    FN: 'Expertise 1',
+  },
+  Expertise2: {
+    EN: 'Expertise 2',
+    AR: 'الخبرة 2',
+    FN: 'Expertise 2',
+  },
   SignDownloadContract: {
     EN: 'Please download the contract, sign it manually, and then upload it.',
     AR: 'يرجى تنزيل العقد، توقيعه يدويًا، ثم تحميله.',
@@ -2744,6 +2762,11 @@ export const Languages = {
     EN: 'Remember Me',
     AR: 'تذكرني',
     FN: 'Se souvenir de moi',
+  },
+  EnterTwoExpertise: {
+    EN: 'Please enter both expertise fields.',
+    AR: 'يرجى إدخال مجالي الخبرة.',
+    FN: 'Veuillez saisir les deux domaines d’expertise.',
   },
 
   appointments: {
