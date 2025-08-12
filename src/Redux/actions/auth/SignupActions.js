@@ -145,3 +145,34 @@ export const UpdateUserProfileAction = data => {
     }
   };
 };
+export const GetCitiesByCountry = data => {
+  return async (dispatch, getState) => {
+    dispatch({ type: AUTH.GET_CITY_BY_COUNTRY_REQUEST });
+    const reqParam = {
+    };
+
+    const method = API_METHODS.GET;
+    const endPoint = BASE_URL + END_POINT.getCitiesByCountry(data);
+    try {
+      const response = await ApiHandler({ endPoint, method, reqParam });
+      if (response?.data?.status === 200) {
+        if (response?.data?.data) {
+          dispatch({
+            type: AUTH.GET_CITY_BY_COUNTRY_SUCCESS,
+            payload: response.data,
+          });
+        } else {
+          dispatch({ type: AUTH.GET_CITY_BY_COUNTRY_FAIL, payload: response.data });
+        }
+      } else {
+        dispatch({ type: AUTH.GET_CITY_BY_COUNTRY_FAIL, payload: response.data });
+      }
+    } catch (err) {
+      if (err.response?.status === 401) {
+        dispatch({ type: AUTH.GET_CITY_BY_COUNTRY_FAIL, payload: err.response.data });
+      } else {
+        dispatch({ type: AUTH.GET_CITY_BY_COUNTRY_FAIL, payload: err });
+      }
+    }
+  };
+};

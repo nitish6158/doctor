@@ -1,6 +1,7 @@
-import { PAYMENT } from '../config/types';
+import {PAYMENT} from '../config/types';
 const initialState = {
   transactionResponseCode: null,
+  activeSubscriptionTransactionResponseCode: null,
   perchasePlanResponseCode: null,
   createOrderResponseCode: null,
   captureOrderResponseCode: null,
@@ -10,10 +11,10 @@ const initialState = {
   createOrderData: null,
   captureOrderData: null,
   trasactionData: null,
-}
+  activeSubscriptionTrasactionData: null,
+};
 const paymentReducer = (state = initialState, action) => {
   switch (action.type) {
-
     case PAYMENT.TRANSACTION_REQUEST:
       return Object.assign({}, state, {
         transactionResponseCode: null,
@@ -34,6 +35,27 @@ const paymentReducer = (state = initialState, action) => {
         errMsg: action?.payload?.message,
         loading: false,
         trasactionData: null,
+      });
+    case PAYMENT.ACTIVE_SUBSCRIPTION_TRANSACTION_REQUEST:
+      return Object.assign({}, state, {
+        activeSubscriptionTransactionResponseCode: null,
+        errMsg: null,
+        loading: true,
+        activeSubscriptionTrasactionData: null,
+      });
+    case PAYMENT.ACTIVE_SUBSCRIPTION_TRANSACTION_SUCCESS:
+      return Object.assign({}, state, {
+        activeSubscriptionTransactionResponseCode: action?.payload?.status,
+        errMsg: action?.payload?.message,
+        loading: false,
+        activeSubscriptionTrasactionData: action?.payload?.data,
+      });
+    case PAYMENT.ACTIVE_SUBSCRIPTION_TRANSACTION_FAIL:
+      return Object.assign({}, state, {
+        activeSubscriptionTransactionResponseCode: action?.payload?.status,
+        errMsg: action?.payload?.message,
+        loading: false,
+        activeSubscriptionTrasactionData: null,
       });
     case PAYMENT.PURCHASE_REQUEST:
       return Object.assign({}, state, {
@@ -119,4 +141,3 @@ const paymentReducer = (state = initialState, action) => {
 };
 
 export default paymentReducer;
-

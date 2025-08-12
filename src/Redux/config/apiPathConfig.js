@@ -9,6 +9,7 @@ export const PAYPAL_URL = 'https://www.paypal.com/signup';
 export const END_POINT = {
   login: '/authController/login',
   signup: '/doctor/doctorProfileRegister',
+  getCitiesByCountry:data=>`/doctor/getCitiesByCountryId?countryId=${data.countryId}&type=${data.type}`,
   changePassword: '/authController/changeUserPassword',
   forgotpassword: '/authController/forgotPassword',
   fileUpload: '/authController/uploadPost',
@@ -67,6 +68,7 @@ export const END_POINT = {
 
   perchasePlan: "/doctor/processPayment",
   transactionHistory: "/doctor/getAllTransactionList",
+  activeSubscriptionTransactionHistory:'',
   createOrder: data => `/doctor/create-order?currency=${data.currency}&amount=${data.amount}`,
   captureOrder: '/doctor/addWalletNew',
   NotificatioHistory: "/doctor/getHistoryNotification",
