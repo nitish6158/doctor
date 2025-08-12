@@ -1,10 +1,13 @@
-import { AUTH } from "../../config/types";
-import { I18nManager } from "react-native";
-import { setCalendarLocale, configureCalendarLocales } from "../../../utility/constant";
+import {AUTH} from '../../config/types';
+import {I18nManager} from 'react-native';
+import {
+  setCalendarLocale,
+  configureCalendarLocales,
+} from '../../../utility/constant';
 configureCalendarLocales(); // ensure all locales are available early
 const initialState = {
   appLanguage: I18nManager.isRTL ? 'AR' : 'EN',
-  appName:'Medicine',
+  appName: 'Medicine',
   profileImageUrl: null,
   loginStatus: false,
   globalClinic: {
@@ -16,6 +19,7 @@ const initialState = {
   isJobAdded: null,
   responseCode: null,
   updateUseResponseCode: null,
+  getCitiesByCountryResponseCode: null,
   responseCodeLogin: null,
   changePasswordResponseCode: null,
   errMsg: null,
@@ -30,6 +34,7 @@ const initialState = {
   updateLoading: false,
 
   userData: null,
+  getCitiesByCountryData: null,
   userId: null,
   userName: null,
   email: null,
@@ -47,12 +52,10 @@ const initialState = {
   individualRequestLoading: false,
   individualRequestData: null,
   individualRequestStatus: null,
-
 };
 
 const authReducer = (state = initialState, action) => {
   switch (action.type) {
-
     case AUTH.SET_LANGUAGE:
       setCalendarLocale(action.payload);
       return {
@@ -147,7 +150,6 @@ const authReducer = (state = initialState, action) => {
         isJobAdded: action?.payload?.data?.isJobAdded,
 
         profileImageUrl: action?.payload?.data?.image,
-
       });
     case AUTH.LOGIN_FAIL:
       return Object.assign({}, state, {
@@ -231,7 +233,6 @@ const authReducer = (state = initialState, action) => {
         selectedClinicName: 'self',
         profileImageUrl: null,
         individualRequestStatus: null,
-
       });
 
     case AUTH.UPDATE_USER_REQUEST:
@@ -273,6 +274,28 @@ const authReducer = (state = initialState, action) => {
         updateUseResponseCode: action?.payload?.status,
         errMsg: action?.payload?.message,
         loading: false,
+      });
+
+    case AUTH.GET_CITY_BY_COUNTRY_REQUEST:
+      return Object.assign({}, state, {
+        getCitiesByCountryResponseCode: null,
+        errMsg: null,
+        loading: true,
+        getCitiesByCountryData: null,
+      });
+    case AUTH.GET_CITY_BY_COUNTRY_SUCCESS:
+      return Object.assign({}, state, {
+        getCitiesByCountryResponseCode: action?.payload?.status,
+        errMsg: action?.payload?.message,
+        loading: false,
+        getCitiesByCountryData: action?.payload?.data,
+      });
+    case AUTH.GET_CITY_BY_COUNTRY_FAIL:
+      return Object.assign({}, state, {
+        getCitiesByCountryResponseCode: action?.payload?.status,
+        errMsg: action?.payload?.message,
+        loading: false,
+        getCitiesByCountryData: null,
       });
 
     case AUTH.CHANGE_PASSWORD_REQUEST:
@@ -320,7 +343,6 @@ const authReducer = (state = initialState, action) => {
         individualRequestStatus: action?.payload?.status,
       });
 
-
     case AUTH.CLEAR_RESPONSE_STATUS_CHANGE_PASSWORD:
       return Object.assign({}, state, {
         changePasswordResponseCode: null,
@@ -337,7 +359,6 @@ const authReducer = (state = initialState, action) => {
         responseCodeLogin: null,
         errMsg: null,
         loading: false,
-
       });
 
     case AUTH.CLEAR_RESPONSE_STATUS:
@@ -353,4 +374,3 @@ const authReducer = (state = initialState, action) => {
 };
 
 export default authReducer;
-
