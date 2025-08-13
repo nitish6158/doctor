@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect, useRef } from 'react';
+import React, {useState, useCallback, useEffect, useRef} from 'react';
 import {
   View,
   ScrollView,
@@ -8,8 +8,8 @@ import {
   ImageBackground,
   Text,
 } from 'react-native';
-import { CustomButton } from '../../../components/button';
-import { connect } from 'react-redux';
+import {CustomButton} from '../../../components/button';
+import {connect} from 'react-redux';
 import moment from 'moment';
 import {
   AddAvailabilityAction,
@@ -25,7 +25,7 @@ import {
   RestoreSlotAction,
   RestoreDateAction,
 } from '../../../Redux/actions';
-import { WindowWidth as wp } from '../../../assets';
+import {WindowWidth as wp} from '../../../assets';
 import {
   AvailabilityModal,
   DeleteSlotModal,
@@ -37,19 +37,19 @@ import {
   LocationWarningModal,
 } from '../../../components/modal';
 
-import { useTranslation } from '../../../components/customhooks';
-import { FloatingBackgroundCard } from '../../../components/card';
-import { ToggleButton } from '../../../components/button';
+import {useTranslation} from '../../../components/customhooks';
+import {FloatingBackgroundCard} from '../../../components/card';
+import {ToggleButton} from '../../../components/button';
 
-import { AgendaStyles } from './AgendaStyles';
-import { Images, Colors } from '../../../assets';
+import {AgendaStyles} from './AgendaStyles';
+import {Images, Colors} from '../../../assets';
 
 import TopBar from './components/TopBar';
 import MyAvailability from './components/MyAvailability';
 import TeamAvailability from './components/TeamAvailability';
 import AddAvailabilitySection from './components/AddAvailabilitySection';
 
-import { useAgendaEffects } from './components/useAgendaEffects';
+import {useAgendaEffects} from './components/useAgendaEffects';
 import {
   formatDateDDMMYYYY,
   add15Minutes,
@@ -57,37 +57,50 @@ import {
   formatMonthYear,
   generateWeekDates,
 } from './components/calendarHelpers';
-import { useFocusEffect } from '@react-navigation/native';
+import {useFocusEffect} from '@react-navigation/native';
 import AppWrapper from '../../../components/AppWrapper';
 
-const MyAgenda = (props) => {
+const MyAgenda = props => {
   const t = useTranslation();
   const inputRef = useRef(null);
 
   const today = new Date().toISOString().split('T')[0];
   const TIME_DURATION = 15;
   // State Management
+  const [bookingLimitAutoSlots, setBookingLimitAutoSlots] = useState('');
   const [autoFillStartTime, setAutoFillStartTime] = useState('');
   const [fillSlotTime, setFillSlotTime] = useState('15');
   const [autoFillEndTime, setAutoFillEndTime] = useState('');
-  const [autoFillType, setAutoFillType] = useState('online')
-  const [autoFillLocation, setAutoFillLocation] = useState('')
-  const [autoFillLocationId, setAutoFillLocationId] = useState('')
+  const [autoFillType, setAutoFillType] = useState('online');
+  const [autoFillLocation, setAutoFillLocation] = useState('');
+  const [autoFillLocationId, setAutoFillLocationId] = useState('');
   const [showAutoFillCard, setShowAutoFillCard] = useState(false);
 
-  const [isLocationModalVisible, setIsLocationModalVisible] = useState(false)
-  const [isMyAvailabilityTabActive, setIsMyAvailabilityTabActive] = useState(true);
-  const [addAvailabilityInProgress, setAddAvailabilityInProgress] = useState(false);
-  const [blockAvailabilityInProgress, setBlockAvailabilityInProgress] = useState(false);
+  const [isLocationModalVisible, setIsLocationModalVisible] = useState(false);
+  const [isMyAvailabilityTabActive, setIsMyAvailabilityTabActive] =
+    useState(true);
+  const [addAvailabilityInProgress, setAddAvailabilityInProgress] =
+    useState(false);
+  const [blockAvailabilityInProgress, setBlockAvailabilityInProgress] =
+    useState(false);
 
   const [selectedDate, setSelectedDate] = useState(today);
-  const [addAvailabilitySelectedDate, setAddAvailabilitySelectedDate] = useState(today);
-  const [selectedDateForTeamAvailability, setSelectedDateForTeamAvailability] = useState(today);
+  const [addAvailabilitySelectedDate, setAddAvailabilitySelectedDate] =
+    useState(today);
+  const [selectedDateForTeamAvailability, setSelectedDateForTeamAvailability] =
+    useState(today);
   const [calendarKey, setCalendarKey] = useState(0);
 
   const [isRepeat, setIsRepeat] = useState(1);
   const [selectedDates, setSelectedDates] = useState([today]);
-  const [markedDates, setMarkedDates] = useState({ [today]: { selected: true, selectedColor: Colors.blue } });
+  const [markedDates, setMarkedDates] = useState({
+    [today]: {selected: true, selectedColor: Colors.blue},
+  });
+
+  const [selectedExpertise, setSelectedExpertise] = useState('');
+  const [selectedExpertiseForList, setSelectedExpertiseForList] = useState(
+    props?.getExpertiseData?.[0] || '',
+  );
 
   const [weekInitialized, setWeekInitialized] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -104,8 +117,10 @@ const MyAgenda = (props) => {
   const [isBlockByDate, setIsBlockByDate] = useState(true);
 
   const formattedToday = formatDateDDMMYYYY(today);
-  const [selectedBlockStartDate, setSelectedBlockStartDate] = useState(formattedToday);
-  const [selectedBlockEndDate, setSelectedBlockEndDate] = useState(formattedToday);
+  const [selectedBlockStartDate, setSelectedBlockStartDate] =
+    useState(formattedToday);
+  const [selectedBlockEndDate, setSelectedBlockEndDate] =
+    useState(formattedToday);
 
   const [slots, setSlots] = useState([
     {
@@ -115,7 +130,7 @@ const MyAgenda = (props) => {
       location: '',
       locationId: 0,
       bookingLimit: 1,
-    }
+    },
   ]);
 
   const [clinic, setClinic] = useState({
@@ -133,7 +148,7 @@ const MyAgenda = (props) => {
   const [isPrevMonthDisabled, setIsPrevMonthDisabled] = useState(false);
 
   // Handlers
-  const handleMonthChange = (month) => {
+  const handleMonthChange = month => {
     const today = new Date();
     const selectedMonth = new Date(month.year, month.month - 1);
 
@@ -146,33 +161,63 @@ const MyAgenda = (props) => {
   };
 
   const handleAddAvailability = async () => {
+    if (!selectedExpertise) {
+      return showToastModal(t('PleaseSelectExpertise'));
+    }
+    console.log(slots);
     const now = moment();
-
     const dateArray = selectedDates.map(date => formatDateDDMMYYYY(date));
-    const timeSlots = slots.map(slot => ({
-      fromTime: slot.fromTime,
-      toTime: slot.toTime,
-      type: slot.type.toUpperCase(),
-      location: slot.type === 'offline' ? slot.location : '',
-      locationId: slot.type === 'offline' ? slot.locationId : 0,
-      bookingLimit: 1,
-    }));
 
-    const invalidSlot = timeSlots.find(
-      slot => !slot.fromTime || !slot.toTime ||
-        (slot.type === 'OFFLINE' && !slot.location && !slot.locationId)
-    );
-    if (invalidSlot) return showToastModal(t('CompleteTimeSlotsFirst'));
-    if (!timeSlots.length) return showToastModal(t('AddTimeSlotsFirst'));
+    const timeSlots = [];
+    for (let i = 0; i < slots.length; i++) {
+      const slot = slots[i];
+      const slotTypeUpper = slot.type?.toUpperCase?.() || 'ONLINE';
+      if (!slot.fromTime || !slot.toTime) {
+        return showToastModal(t('CompleteTimeSlotsFirst'));
+      }
+      if (slotTypeUpper === 'OFFLINE' && !slot.location) {
+        return showToastModal(t('PleaseSelectLocationForOffline'));
+      }
+      let bookingLimit = 1;
+      if (slotTypeUpper === 'OFFLINE') {
+        if (!slot.bookingLimit || !/^\d+$/.test(slot.bookingLimit)) {
+          return showToastModal(t('PleaseEnterValidBookingLimit'));
+        }
+        const limitNum = parseInt(slot.bookingLimit, 10);
+        if (limitNum < 1 || limitNum > 20) {
+          return showToastModal(t('BookingLimitMustBeBetween1And99'));
+        }
+        bookingLimit = limitNum;
+      }
 
-    // ✅ Check for past times
+      timeSlots.push({
+        fromTime: slot.fromTime,
+        toTime: slot.toTime,
+        type: slotTypeUpper,
+        location: slotTypeUpper === 'OFFLINE' ? slot.location : '',
+        locationId: slotTypeUpper === 'OFFLINE' ? slot.locationId : 0,
+        bookingLimit,
+      });
+    }
+
+    if (!timeSlots.length) {
+      return showToastModal(t('AddTimeSlotsFirst'));
+    }
+
     for (let date of selectedDates) {
-      for (let slot of slots) {
-        const fromDateTime = moment(`${date} ${slot.fromTime}`, 'YYYY-MM-DD HH:mm');
+      for (let slot of timeSlots) {
+        const fromDateTime = moment(
+          `${date} ${slot.fromTime}`,
+          'YYYY-MM-DD HH:mm',
+        );
         const toDateTime = moment(`${date} ${slot.toTime}`, 'YYYY-MM-DD HH:mm');
 
         if (fromDateTime.isBefore(now) || toDateTime.isBefore(now)) {
-          return showToastModal(`${t('CannotSelectPastTime')}: ${moment(date).format('DD-MM-YYYY')} ${slot.fromTime}`);
+          return showToastModal(
+            `${t('CannotSelectPastTime')}: ${moment(date).format(
+              'DD-MM-YYYY',
+            )} ${slot.fromTime}`,
+          );
         }
       }
     }
@@ -184,36 +229,40 @@ const MyAgenda = (props) => {
       dateArray,
       timeSlots,
       createdByClinic: clinic.id !== 0 ? 1 : 0,
-      appLanguage: props.appLanguage?.toLowerCase()
+      expertise: selectedExpertise,
+      appLanguage: props.appLanguage?.toLowerCase(),
     };
 
     console.log(req);
     await props.AddAvailabilityAction(req);
   };
 
-
   const handleDiscard = () => {
     setAddAvailabilityInProgress(false);
     setIsRepeat(1);
-    setSlots([{ fromTime: '', toTime: '', type: 'online', location: '', locationId: 0 }]);
-    setReason('')
+    setSlots([
+      {fromTime: '', toTime: '', type: 'online', location: '', locationId: 0},
+    ]);
+    setReason('');
   };
 
-  const showToastModal = (msg) => {
+  const showToastModal = msg => {
     setModalMessage(msg);
     setModalVisible(true);
   };
 
   const fetchMyAvailability = async () => {
     const date = formatDateDDMMYYYY(selectedDate);
-    let languageType = props?.appLanguage?.toUpperCase() == 'FN'
-      ? 'FR'
-      : props?.appLanguage?.toUpperCase()
+    let languageType =
+      props?.appLanguage?.toUpperCase() == 'FN'
+        ? 'FR'
+        : props?.appLanguage?.toUpperCase();
     await props.getAvailabilityAction({
       doctorId: props.userId,
       clinicId: props.GlobalSelectedClinicId,
       date,
-      languageType: props.appLanguage?.toLowerCase()
+      languageType: props.appLanguage?.toLowerCase(),
+      expertise: selectedExpertiseForList,
     });
   };
 
@@ -223,7 +272,7 @@ const MyAgenda = (props) => {
       doctorId: props.userId,
       clinicId: clinicForTeam.id,
       date,
-      appLanguage: props.appLanguage?.toLowerCase()
+      appLanguage: props.appLanguage?.toLowerCase(),
     });
   };
 
@@ -239,7 +288,7 @@ const MyAgenda = (props) => {
   // Effects
   useFocusEffect(
     useCallback(() => {
-      setIsMyAvailabilityTabActive(true)
+      setIsMyAvailabilityTabActive(true);
       setAddAvailabilityInProgress(false);
       setBlockAvailabilityInProgress(false);
       setSelectedDate(today);
@@ -249,7 +298,7 @@ const MyAgenda = (props) => {
 
       setIsRepeat(1);
       setSelectedDates([today]);
-      setMarkedDates({ [today]: { selected: true, selectedColor: Colors.blue } });
+      setMarkedDates({[today]: {selected: true, selectedColor: Colors.blue}});
 
       setWeekInitialized(false);
       setSelectedSlot(null);
@@ -265,7 +314,9 @@ const MyAgenda = (props) => {
 
       setSelectedBlockStartDate(formatDateDDMMYYYY(today));
       setSelectedBlockEndDate(formatDateDDMMYYYY(today));
-      setSlots([{ fromTime: '', toTime: '', type: 'online', location: '', locationId: 0 }]);
+      setSlots([
+        {fromTime: '', toTime: '', type: 'online', location: '', locationId: 0},
+      ]);
 
       setModalVisible(false);
       setModalMessage('');
@@ -281,7 +332,7 @@ const MyAgenda = (props) => {
       return () => {
         // (optional) Cleanup if needed
       };
-    }, [props.GlobalSelectedClinicId, props.GlobalSelectedClinicName])
+    }, [props.GlobalSelectedClinicId, props.GlobalSelectedClinicName]),
   );
 
   useAgendaEffects({
@@ -295,6 +346,7 @@ const MyAgenda = (props) => {
     weekInitialized,
     isMyAvailabilityTabActive,
     fetchMyAvailability,
+    selectedExpertiseForList,
     addAvailabilityInProgress,
     blockAvailabilityInProgress,
     props,
@@ -320,7 +372,8 @@ const MyAgenda = (props) => {
     setRemoveSlotModalVisible,
     setBlockSlotModalVisible,
     selectedDateForTeamAvailability,
-    responseCodeOfBlockAvailabilityByDate: props.responseCodeOfBlockAvailabilityByDate
+    responseCodeOfBlockAvailabilityByDate:
+      props.responseCodeOfBlockAvailabilityByDate,
   });
 
   return (
@@ -328,8 +381,7 @@ const MyAgenda = (props) => {
       <ImageBackground
         source={Images.backgroundImage}
         style={AgendaStyles.background}
-        resizeMode="cover"
-      >
+        resizeMode="cover">
         <TopBar
           onBack={() => props.navigation.goBack()}
           onDiscard={handleDiscard}
@@ -339,15 +391,15 @@ const MyAgenda = (props) => {
         <View style={AgendaStyles.bottomView}>
           <KeyboardAvoidingView
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-            style={AgendaStyles.keyBoardcontainer}
-          >
+            style={AgendaStyles.keyBoardcontainer}>
             <ScrollView
               style={AgendaStyles.scrollveiwContainer}
-              contentContainerStyle={{ flexGrow: 1, paddingBottom: '50%' }}
+              contentContainerStyle={{flexGrow: 1, paddingBottom: '50%'}}
               showsVerticalScrollIndicator={false}
               nestedScrollEnabled
-              refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-            >
+              refreshControl={
+                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+              }>
               {props.userData?.clinicResponseList?.length > 0 &&
                 !addAvailabilityInProgress &&
                 props.GlobalSelectedClinicId !== 0 && (
@@ -357,14 +409,16 @@ const MyAgenda = (props) => {
                       onToggle={setIsMyAvailabilityTabActive}
                       leftText={t('MyAvailability')}
                       rightText={t('TeamAvailability')}
-                      width='95%'
+                      width="95%"
                     />
                   </View>
                 )}
 
               {addAvailabilityInProgress && (
                 <View>
-                  <Text style={AgendaStyles.availabilityStyle}>{t('AddAvailability')}</Text>
+                  <Text style={AgendaStyles.availabilityStyle}>
+                    {t('AddAvailability')}
+                  </Text>
                 </View>
               )}
 
@@ -380,28 +434,28 @@ const MyAgenda = (props) => {
                     addAvailabilitySelectedDate={addAvailabilitySelectedDate}
                     markedDates={markedDates}
                     isRepeat={isRepeat}
-                    onRepeatChange={(value) => {
+                    onRepeatChange={value => {
                       setIsRepeat(value);
                       if (value === 3) {
-                        setShowAutoFillCard(false)
-                        const weekDates = generateWeekDates(addAvailabilitySelectedDate);
+                        setShowAutoFillCard(false);
+                        const weekDates = generateWeekDates(
+                          addAvailabilitySelectedDate,
+                        );
                         setSelectedDates(weekDates);
                         setMarkedDates(updateMarkedDates(weekDates));
                       } else if (value === 1) {
-                        setShowAutoFillCard(false)
+                        setShowAutoFillCard(false);
                         setSelectedDates([addAvailabilitySelectedDate]);
-                        setMarkedDates(updateMarkedDates([addAvailabilitySelectedDate]));
-                      }
-                      else if (value === 4) {
-                        setShowAutoFillCard(true)
-                      }
-                      else if (value == 1) {
-                        setShowAutoFillCard(false)
-
+                        setMarkedDates(
+                          updateMarkedDates([addAvailabilitySelectedDate]),
+                        );
+                      } else if (value === 4) {
+                        setShowAutoFillCard(true);
+                      } else if (value == 1) {
+                        setShowAutoFillCard(false);
                       }
                     }}
-
-                    handleAddAvailabilityDaySelect={(day) => {
+                    handleAddAvailabilityDaySelect={day => {
                       const dateStr = day.dateString;
                       setAddAvailabilitySelectedDate(dateStr);
                       if (isRepeat === 1) {
@@ -421,10 +475,10 @@ const MyAgenda = (props) => {
                         });
                       }
                     }}
-
+                    getExpertiseData={props.getExpertiseData}
                     handleMonthChange={handleMonthChange}
                     isPrevMonthDisabled={isPrevMonthDisabled}
-                    calenderTheme={{ arrowColor: Colors.blue, }}
+                    calenderTheme={{arrowColor: Colors.blue}}
                     clinicName={props.GlobalSelectedClinicName}
                     slots={slots}
                     setSlots={setSlots}
@@ -441,6 +495,8 @@ const MyAgenda = (props) => {
                     add15Minutes={add15Minutes}
                     handleAddAvailability={handleAddAvailability}
                     userData={props.userData}
+                    bookingLimitAutoSlots={bookingLimitAutoSlots}
+                    setBookingLimitAutoSlots={setBookingLimitAutoSlots}
                     autoFillStartTime={autoFillStartTime}
                     setAutoFillStartTime={setAutoFillStartTime}
                     inputRef={inputRef}
@@ -456,8 +512,9 @@ const MyAgenda = (props) => {
                     setAutoFillLocationId={setAutoFillLocationId}
                     showAutoFillCard={showAutoFillCard}
                     setShowAutoFillCard={setShowAutoFillCard}
+                    selectedExpertise={selectedExpertise}
+                    setSelectedExpertise={setSelectedExpertise}
                     makeAutoCreateSlots={() => {
-
                       if (!fillSlotTime || fillSlotTime == '') {
                         return showToastModal(t('EnterDuration'));
                       }
@@ -470,10 +527,31 @@ const MyAgenda = (props) => {
                       if (!autoFillStartTime || !autoFillEndTime) {
                         return showToastModal(t('PleaseSelectStartAndEndTime'));
                       }
+
+                      let bookingLimitValue = 1;
+                      if (autoFillType === 'offline') {
+                        if (
+                          !bookingLimitAutoSlots ||
+                          !/^\d+$/.test(bookingLimitAutoSlots)
+                        ) {
+                          return showToastModal(
+                            t('PleaseEnterValidBookingLimit'),
+                          );
+                        }
+                        bookingLimitValue = parseInt(bookingLimitAutoSlots, 10);
+                        if (bookingLimitValue < 1 || bookingLimitValue > 20) {
+                          return showToastModal(
+                            t('BookingLimitMustBeBetween1And99'),
+                          );
+                        }
+                      }
+
                       const start = moment(autoFillStartTime, 'HH:mm');
                       const end = moment(autoFillEndTime, 'HH:mm');
                       if (!start.isBefore(end)) {
-                        return showToastModal(t('StartTimeMustBeBeforeEndTime'));
+                        return showToastModal(
+                          t('StartTimeMustBeBeforeEndTime'),
+                        );
                       }
                       const generatedSlots = [];
                       let current = start.clone();
@@ -485,9 +563,11 @@ const MyAgenda = (props) => {
                           fromTime,
                           toTime: toTime.format('HH:mm'),
                           type: autoFillType,
-                          location: autoFillType === 'offline' ? autoFillLocation : '',
-                          locationId: autoFillType === 'offline' ? autoFillLocationId : 0,
-                          bookingLimit: 1
+                          location:
+                            autoFillType === 'offline' ? autoFillLocation : '',
+                          locationId:
+                            autoFillType === 'offline' ? autoFillLocationId : 0,
+                          bookingLimit: bookingLimitValue,
                         });
                         current = toTime;
                       }
@@ -496,7 +576,7 @@ const MyAgenda = (props) => {
                       }
                       setSlots(generatedSlots);
                       showToastModal(t('SlotsCreatedSuccessfully'));
-                      setShowAutoFillCard(false)
+                      setShowAutoFillCard(false);
                     }}
                   />
                 ) : (
@@ -506,10 +586,14 @@ const MyAgenda = (props) => {
                     selectedDate={selectedDate}
                     appLanguage={props.appLanguage}
                     userId={props.userId}
-                    onDaySelect={(day) => {
+                    onDaySelect={day => {
                       setSelectedDate(day.dateString);
-                      setSelectedBlockStartDate(formatDateDDMMYYYY(day.dateString));
-                      setSelectedBlockEndDate(formatDateDDMMYYYY(day.dateString));
+                      setSelectedBlockStartDate(
+                        formatDateDDMMYYYY(day.dateString),
+                      );
+                      setSelectedBlockEndDate(
+                        formatDateDDMMYYYY(day.dateString),
+                      );
                       setBlockStartTime('');
                       setBlockEndTime('');
                       setReason('');
@@ -519,26 +603,26 @@ const MyAgenda = (props) => {
                     }}
                     isPrevMonthDisabled={isPrevMonthDisabled}
                     handleMonthChange={handleMonthChange}
-                    calenderTheme={{ arrowColor: Colors.blue }}
+                    calenderTheme={{arrowColor: Colors.blue}}
                     myAvailabilityData={props.myAvailabilityData}
-                    onPressRestoreByDate={async (obj) => {
+                    onPressRestoreByDate={async obj => {
                       await props.RestoreDateAction(obj);
                       // console.log(obj)
                     }}
-                    onDeletePress={(slot) => {
+                    onDeletePress={slot => {
                       setSelectedSlot(slot);
                       setRemoveSlotModalVisible(true);
                     }}
-                    onBlockPress={(slot) => {
+                    onBlockPress={slot => {
                       setSelectedSlot(slot);
                       setBlockSlotModalVisible(true);
                       // console.log(slot)
                     }}
-                    onEditPress={(slot) => {
+                    onEditPress={slot => {
                       setSelectedSlot(slot);
                       setEditModalOpen(true);
                     }}
-                    onRestorePress={async (data) => {
+                    onRestorePress={async data => {
                       await props.RestoreSlotAction(data.timeSlotId);
                     }}
                     selectedSlot={selectedSlot}
@@ -546,7 +630,12 @@ const MyAgenda = (props) => {
                     onPressAddAvailability={() => {
                       setAddAvailabilityInProgress(true);
                     }}
-                    onPressBlockAvailability={() => setBlockAvailabilityInProgress(true)}
+                    onPressBlockAvailability={() =>
+                      setBlockAvailabilityInProgress(true)
+                    }
+                    selectedExpertiseForList={selectedExpertiseForList}
+                    setSelectedExpertiseForList={setSelectedExpertiseForList}
+                    getExpertiseData={props.getExpertiseData}
                   />
                 )
               ) : (
@@ -557,62 +646,61 @@ const MyAgenda = (props) => {
                   onClinicChange={setClinicForTeam}
                   clinicOptions={props.userData?.clinicResponseList || []}
                   selectedDate={selectedDateForTeamAvailability}
-                  onDaySelect={(day) => setSelectedDateForTeamAvailability(day.dateString)}
+                  onDaySelect={day =>
+                    setSelectedDateForTeamAvailability(day.dateString)
+                  }
                   isPrevMonthDisabled={isPrevMonthDisabled}
                   handleMonthChange={handleMonthChange}
-                  calenderTheme={{ arrowColor: Colors.blue }}
+                  calenderTheme={{arrowColor: Colors.blue}}
                   teamAvailabilityList={props.teamAvailabilityListData}
                 />
               )}
             </ScrollView>
 
-            {
-              isMyAvailabilityTabActive && !addAvailabilityInProgress &&
+            {isMyAvailabilityTabActive && !addAvailabilityInProgress && (
               <>
-                {
-                  (props.myAvailabilityData?.onlineSlots?.length > 0 ||
-                    props.myAvailabilityData?.offlineSlots?.length > 0)
-                    ?
-                    (
-                      <View style={AgendaStyles.availabilityButton5}>
-                        <CustomButton
-                          title={t('BlockAvailability')}
-                          textStyle={[AgendaStyles.buttonText, { color: Colors.blue }]}
-                          width="48%"
-                          onPress={() => setBlockAvailabilityInProgress(true)}
-                          backgroundColor={Colors.lightblue6}
-                          // paddingVertical='0%'
-                          height={wp * 13 / 100}
-                        />
-                        <CustomButton
-                          title={t('AddAvailability')}
-                          width="48%"
-                          textStyle={AgendaStyles.buttonText}
-                          onPress={() => setAddAvailabilityInProgress(true)}
-                          // paddingVertical='0%'
-                          height={wp * 13 / 100}
-                        />
-                      </View>
-                    ) : (
-                      <View style={AgendaStyles.availabilityButton5}>
-                        <CustomButton
-                          title={t('AddAvailability')}
-                          width="100%"
-                          textStyle={{
-                            fontFamily: 'Fonts.Medium',
-                            fontSize: 16,
-                            color: Colors.white
-                          }}
-                          onPress={() => setAddAvailabilityInProgress(true)}
-                          // paddingVertical='0%'
-                          height={wp * 13 / 100}
-                        />
-                      </View>
-                    )
-                }
+                {props.myAvailabilityData?.onlineSlots?.length > 0 ||
+                props.myAvailabilityData?.offlineSlots?.length > 0 ? (
+                  <View style={AgendaStyles.availabilityButton5}>
+                    <CustomButton
+                      title={t('BlockAvailability')}
+                      textStyle={[
+                        AgendaStyles.buttonText,
+                        {color: Colors.blue},
+                      ]}
+                      width="48%"
+                      onPress={() => setBlockAvailabilityInProgress(true)}
+                      backgroundColor={Colors.lightblue6}
+                      // paddingVertical='0%'
+                      height={(wp * 13) / 100}
+                    />
+                    <CustomButton
+                      title={t('AddAvailability')}
+                      width="48%"
+                      textStyle={AgendaStyles.buttonText}
+                      onPress={() => setAddAvailabilityInProgress(true)}
+                      // paddingVertical='0%'
+                      height={(wp * 13) / 100}
+                    />
+                  </View>
+                ) : (
+                  <View style={AgendaStyles.availabilityButton5}>
+                    <CustomButton
+                      title={t('AddAvailability')}
+                      width="100%"
+                      textStyle={{
+                        fontFamily: 'Fonts.Medium',
+                        fontSize: 16,
+                        color: Colors.white,
+                      }}
+                      onPress={() => setAddAvailabilityInProgress(true)}
+                      // paddingVertical='0%'
+                      height={(wp * 13) / 100}
+                    />
+                  </View>
+                )}
               </>
-            }
-
+            )}
           </KeyboardAvoidingView>
         </View>
 
@@ -629,7 +717,7 @@ const MyAgenda = (props) => {
             setRemoveSlotModalVisible(false);
             setSelectedSlot(null);
           }}
-          onConfirmDelete={async (slot) => {
+          onConfirmDelete={async slot => {
             await props.DeleteSlotAction({
               ...slot,
               doctorId: props.userId,
@@ -646,7 +734,7 @@ const MyAgenda = (props) => {
             setIsLocationModalVisible(false);
           }}
           onConfirm={() => {
-            props?.navigation?.navigate('LocationScreen')
+            props?.navigation?.navigate('LocationScreen');
             setIsLocationModalVisible(false);
           }}
         />
@@ -656,13 +744,13 @@ const MyAgenda = (props) => {
             setBlockSlotModalVisible(false);
             setSelectedSlot(null);
           }}
-          onConfirmDelete={async (slot) => {
+          onConfirmDelete={async slot => {
             await props.BlockAvailabilityByTimeSlotIDAction({
               date: slot.date,
               clinicId: slot.clinicId,
               doctorId: props.userId,
               timeSlotId: slot.timeSlotId,
-              reason: ""
+              reason: '',
             });
             setBlockSlotModalVisible(false);
           }}
@@ -676,7 +764,7 @@ const MyAgenda = (props) => {
             setSelectedSlot(null);
           }}
           selectedSlot={selectedSlot}
-          onPressUpdateSlot={async (slot) => {
+          onPressUpdateSlot={async slot => {
             await props.EditSlotAction({
               ...slot,
               doctorId: props.userId,
@@ -688,9 +776,9 @@ const MyAgenda = (props) => {
         <BlockAvailabilityModal
           visible={blockAvailabilityInProgress}
           onCloseBlockAvailabilityModal={() => {
-            setBlockAvailabilityInProgress(false)
-            setReason('')
-            setSelectedSlot(null,)
+            setBlockAvailabilityInProgress(false);
+            setReason('');
+            setSelectedSlot(null);
           }}
           selectedSlot={selectedSlot}
           reason={reason}
@@ -709,10 +797,10 @@ const MyAgenda = (props) => {
           setBlockEndTime={setBlockEndTime}
           blockEndTime={blockEndTime}
           setReason={setReason}
-          handleBlockDate={async (obj) => {
+          handleBlockDate={async obj => {
             await props.BlockAvailabilityByDateAction(obj);
           }}
-          onBlockPress={async (obj) => {
+          onBlockPress={async obj => {
             await props.BlockAvailabilityByTimeSlotIDAction(obj);
           }}
         />
@@ -729,24 +817,31 @@ const MyAgenda = (props) => {
   );
 };
 
-const mapStateToProps = (state) => ({
+const mapStateToProps = state => ({
   userId: state.authReducer.userId,
   myAvailabilityData: state.availabilityReducer.myAvailabilityData,
   errMsg: state.availabilityReducer.errMsg,
   loading: state.availabilityReducer.loading,
-  responseCodeOfAddAvailability: state.availabilityReducer.responseCodeOfAddAvailability,
-  responseCodeOfBlockAvailabilityByDate: state.availabilityReducer.responseCodeOfBlockAvailabilityByDate,
-  responseCodeOfBlockAvailabilityByTimeSlotId: state.availabilityReducer.responseCodeOfBlockAvailabilityByTimeSlotId,
+  responseCodeOfAddAvailability:
+    state.availabilityReducer.responseCodeOfAddAvailability,
+  responseCodeOfBlockAvailabilityByDate:
+    state.availabilityReducer.responseCodeOfBlockAvailabilityByDate,
+  responseCodeOfBlockAvailabilityByTimeSlotId:
+    state.availabilityReducer.responseCodeOfBlockAvailabilityByTimeSlotId,
   responseCodeOfEditSlot: state.availabilityReducer.responseCodeOfEditSlot,
   responseCodeOfDeleteSlot: state.availabilityReducer.responseCodeOfDeleteSlot,
-  responseCodeOfRestoreSlot: state.availabilityReducer.responseCodeOfRestoreSlot,
-  responseCodeOfRestoreDate: state.availabilityReducer.responseCodeOfRestoreDate,
+  responseCodeOfRestoreSlot:
+    state.availabilityReducer.responseCodeOfRestoreSlot,
+  responseCodeOfRestoreDate:
+    state.availabilityReducer.responseCodeOfRestoreDate,
   teamAvailabilityListData: state.availabilityReducer.teamAvailabilityListData,
   userData: state.authReducer.userData,
   GlobalSelectedClinicId: state.authReducer.selectedClinicId,
   GlobalSelectedClinicName: state.authReducer.selectedClinicName,
   GlobalClinic: state.authReducer.globalClinic,
   appLanguage: state.authReducer.appLanguage,
+  getExpertiseData:
+    state.expertiseReducer.getExpertiseData?.expertiseName || [],
 });
 
 const mapDispatchToProps = {

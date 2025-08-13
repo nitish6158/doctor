@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, {useEffect, useState, useCallback} from 'react';
 import {
   View,
   ScrollView,
@@ -20,33 +20,37 @@ import {
   WindowWidth as wp,
   Images,
 } from '../../../assets';
-import { HomeStyles } from './HomeStyles';
-import { CustomButton } from '../../../components/button';
-import { FloatingBackgroundCard } from '../../../components/card';
-import { connect } from 'react-redux';
-import { useTranslation } from '../../../components/customhooks';
-import { useFocusEffect } from '@react-navigation/native';
-import { BankModal, CustomAlertModal, Loader } from '../../../components/modal';
+import {HomeStyles} from './HomeStyles';
+import {CustomButton} from '../../../components/button';
+import {FloatingBackgroundCard} from '../../../components/card';
+import {connect} from 'react-redux';
+import {useTranslation} from '../../../components/customhooks';
+import {useFocusEffect} from '@react-navigation/native';
+import {BankModal, CustomAlertModal, Loader} from '../../../components/modal';
 import {
   UpdateUserInfo,
   UpdateClinicIdAction,
   SendIndividualRequest,
   GetCountsAction,
   ClearStatusOfRequestIndividual,
+  GetExpertiseAction,
 } from '../../../Redux/actions';
-import { FILE_BASE_URL } from '../../../Redux/config';
+import {FILE_BASE_URL} from '../../../Redux/config';
 import ClinicDropdownItem from './components/ClinicDropdownItem';
-import { CompleteProfileView } from './components/CompleteProfileView';
-import { DashboardSection } from './components/DashboardSection';
-import { RequestAccountView } from './components/RequestAccountView';
-import { UnderReviewView } from './components/UnderReviewView';
+import {CompleteProfileView} from './components/CompleteProfileView';
+import {DashboardSection} from './components/DashboardSection';
+import {RequestAccountView} from './components/RequestAccountView';
+import {UnderReviewView} from './components/UnderReviewView';
 import AppWrapper from '../../../components/AppWrapper';
-import { PendingProfile } from './components/PendingProfile';
-import { RejectedProfile } from './components/RejectedProfile';
+import {PendingProfile} from './components/PendingProfile';
+import {RejectedProfile} from './components/RejectedProfile';
 
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { askNotificationPermissionOnce, capitalize } from '../../../utility/Helperfunction';
-import { SubscriptionCase } from './components/SubscriptionCase';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {
+  askNotificationPermissionOnce,
+  capitalize,
+} from '../../../utility/Helperfunction';
+import {SubscriptionCase} from './components/SubscriptionCase';
 const HomeScreen = props => {
   const t = useTranslation();
   const [buttonHeaderHeight, setButtonHeaderHeight] = useState(0);
@@ -65,7 +69,7 @@ const HomeScreen = props => {
     ...(props.userData?.clinicResponseList?.filter(
       item => item?.id !== selectedClinicId,
     ) || []),
-    { id: 0, clinicName: t('Self') },
+    {id: 0, clinicName: t('Self')},
   ]);
   const openMenu = () => {
     setMenuVisible(true);
@@ -96,8 +100,7 @@ const HomeScreen = props => {
     }, []),
   );
 
-
-  const renderClinicName = ({ item }) => (
+  const renderClinicName = ({item}) => (
     <ClinicDropdownItem
       item={item}
       selectedClinicId={selectedClinicId}
@@ -137,6 +140,10 @@ const HomeScreen = props => {
     if (props?.userData?.clinicResponseList?.length > 0) {
       getConsultationCounts(props.GlobalSelectedClinicId);
     }
+    props.GetExpertiseAction({
+      id: props.userData?.id,
+      appLanguage: props.appLanguage || 'en',
+    });
   }, []);
   const clearStatus = async () => {
     await props.ClearStatusOfRequestIndividual();
@@ -162,7 +169,7 @@ const HomeScreen = props => {
     ) {
       return (
         <>
-          {props?.userData?.suscribed ?
+          {props?.userData?.suscribed ? (
             <DashboardSection
               countObject={props.countObject}
               navigation={props.navigation}
@@ -171,21 +178,28 @@ const HomeScreen = props => {
               doctorStaffResponse={props?.userData?.doctorStaffResponse}
               setModalVisible={setModalVisible}
             />
-            :
+          ) : (
             <SubscriptionCase
               t={t}
               image={Images.subscription}
-              massage={props?.userData?.appSubscriptionToDate ? 'SubscriptionExpiredCombined' : 'SubscriptionPrompt'}
-              buttonText={props?.userData?.appSubscriptionToDate ? 'RenewNow' : 'SubscribeNow'}
+              massage={
+                props?.userData?.appSubscriptionToDate
+                  ? 'SubscriptionExpiredCombined'
+                  : 'SubscriptionPrompt'
+              }
+              buttonText={
+                props?.userData?.appSubscriptionToDate
+                  ? 'RenewNow'
+                  : 'SubscribeNow'
+              }
               onpress={() => {
                 props?.navigation?.navigate('SubscriptionScreen', {
                   hideCurrentSubscription: true,
-                })
+                });
               }}
             />
-          }
+          )}
         </>
-
       );
     }
     if (props.isVerified === 5 && selectedClinicId === 0) {
@@ -264,20 +278,17 @@ const HomeScreen = props => {
     );
   };
 
-
-
-
   return (
     <AppWrapper>
       <ImageBackground
         source={Images.backgroundImage}
         style={HomeStyles.background}
         resizeMode="cover">
-        <View style={{ flex: 1 }}>
+        <View style={{flex: 1}}>
           <View
             style={HomeStyles.buttonHeader}
             onLayout={event => {
-              const { height } = event.nativeEvent.layout;
+              const {height} = event.nativeEvent.layout;
               setButtonHeaderHeight(height);
             }}>
             <View
@@ -312,15 +323,15 @@ const HomeScreen = props => {
                     </TouchableOpacity>
                   )}
                 </View>
-                <View style={{ flexDirection: 'row' }}>
+                <View style={{flexDirection: 'row'}}>
                   <TouchableOpacity
                     onPress={() => {
                       if (props?.userData?.doctorStaff) {
                         if (props?.userData?.doctorStaffResponse?.history) {
-                          props.navigation.navigate('ChatCallHistoryScreen')
+                          props.navigation.navigate('ChatCallHistoryScreen');
                         } else {
-                          setSubHeading(t('NoPermissionForThisTab'))
-                          setModalVisible(true)
+                          setSubHeading(t('NoPermissionForThisTab'));
+                          setModalVisible(true);
                         }
                       } else if (
                         (props.userData?.clinicResponseList?.length > 0 &&
@@ -329,8 +340,8 @@ const HomeScreen = props => {
                       ) {
                         props.navigation.navigate('ChatCallHistoryScreen');
                       } else {
-                        setSubHeading(t('ProfileUnderReview'))
-                        setModalVisible(true)
+                        setSubHeading(t('ProfileUnderReview'));
+                        setModalVisible(true);
                       }
                     }}
                     style={HomeStyles.chatButtonContainer}>
@@ -343,11 +354,13 @@ const HomeScreen = props => {
                     style={HomeStyles.notificationButtonContainer}
                     onPress={() => {
                       if (props?.userData?.doctorStaff) {
-                        if (props?.userData?.doctorStaffResponse?.notifications) {
-                          props.navigation.navigate('NotificationScreen')
+                        if (
+                          props?.userData?.doctorStaffResponse?.notifications
+                        ) {
+                          props.navigation.navigate('NotificationScreen');
                         } else {
-                          setSubHeading(t('NoPermissionForThisTab'))
-                          setModalVisible(true)
+                          setSubHeading(t('NoPermissionForThisTab'));
+                          setModalVisible(true);
                         }
                       } else if (
                         (props.userData?.clinicResponseList?.length > 0 &&
@@ -356,11 +369,10 @@ const HomeScreen = props => {
                       ) {
                         props.navigation.navigate('NotificationScreen');
                       } else {
-                        setSubHeading(t('ProfileUnderReview'))
-                        setModalVisible(true)
+                        setSubHeading(t('ProfileUnderReview'));
+                        setModalVisible(true);
                       }
-                    }}
-                  >
+                    }}>
                     <Image
                       source={Images.icon_notification}
                       style={HomeStyles.iconStyle}
@@ -385,12 +397,10 @@ const HomeScreen = props => {
             }>
             <View style={HomeStyles.textHeader}>
               <Text style={HomeStyles.textHeaderContent}>
-                {t('HiGreeting')}{" "}
-                {props.userData?.doctorStaff ?
-                  capitalize(props?.userData?.doctorStaffResponse?.userName)
-                  :
-                  capitalize(props?.userData?.firstName)
-                }
+                {t('HiGreeting')}{' '}
+                {props.userData?.doctorStaff
+                  ? capitalize(props?.userData?.doctorStaffResponse?.userName)
+                  : capitalize(props?.userData?.firstName)}
                 {'!'}
                 {'\n'}
                 {t('HaveANiceDay')}
@@ -402,15 +412,14 @@ const HomeScreen = props => {
                   {/* <View style={HomeStyles.imageCurve}> */}
                   <Image
                     source={
-                      props?.userData?.image &&
-                        props?.userData?.image != ''
-                        ? { uri: userProfilePicture }
+                      props?.userData?.image && props?.userData?.image != ''
+                        ? {uri: userProfilePicture}
                         : Images.Thumbnail
                     }
                     style={HomeStyles.doctorImageNew}
                     onLoadStart={() => setImageInProgress(true)}
                     onLoadEnd={() => setImageInProgress(false)}
-                    resizeMode='cover'
+                    resizeMode="cover"
                   />
                   {imageInProgress && (
                     <ActivityIndicator
@@ -437,7 +446,7 @@ const HomeScreen = props => {
               <View style={HomeStyles.textContainer}>
                 {props?.userData && (
                   <Text
-                    style={[HomeStyles.doctorName, { flexWrap: 'wrap' }]}
+                    style={[HomeStyles.doctorName, {flexWrap: 'wrap'}]}
                     numberOfLines={2}>
                     {`${t('DoctorTitle')} ${capitalize(
                       props?.userData?.firstName,
@@ -452,9 +461,9 @@ const HomeScreen = props => {
               </View>
             </View>
 
-            <View style={[{ flex: 1 }, HomeStyles.startFrmoBottom]}>
+            <View style={[{flex: 1}, HomeStyles.startFrmoBottom]}>
               {!props.userData?.doctorClinicProfileCompleted &&
-                props.GlobalSelectedClinicId !== 0 ? (
+              props.GlobalSelectedClinicId !== 0 ? (
                 <CompleteProfileView t={t} onPress={handleContractDetails} />
               ) : (
                 renderBottomContent()
@@ -474,15 +483,18 @@ const HomeScreen = props => {
                 onPress={() => setMenuVisible(false)}
               />
             )}
-
           </ScrollView>
           {/* </Pressable> */}
           {props.userData?.clinicResponseList?.length > 0 && menuVisible && (
-            <View style={[HomeStyles.cardView, {
-              zIndex: 2,
-              position: 'absolute',
-              top: buttonHeaderHeight
-            }]}>
+            <View
+              style={[
+                HomeStyles.cardView,
+                {
+                  zIndex: 2,
+                  position: 'absolute',
+                  top: buttonHeaderHeight,
+                },
+              ]}>
               <FlatList
                 // data={[
                 //   { id: 0, clinicName: t('Self') },
@@ -491,7 +503,7 @@ const HomeScreen = props => {
                 //   ) || []),
                 // ]}
                 data={[
-                  { id: 0, clinicName: t('Self') },
+                  {id: 0, clinicName: t('Self')},
                   ...(props.userData?.clinicResponseList?.filter(
                     item => item?.id !== selectedClinicId,
                   ) || []),
@@ -517,7 +529,6 @@ const HomeScreen = props => {
             heading={t('AccessDenied')}
             subheading={subHeading}
           />
-
         </View>
       </ImageBackground>
     </AppWrapper>
@@ -550,6 +561,7 @@ const mapDispatchToProps = {
   SendIndividualRequest,
   GetCountsAction,
   ClearStatusOfRequestIndividual,
+  GetExpertiseAction,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(HomeScreen);
 
@@ -814,7 +826,6 @@ const json = [
     code: '+33',
     loginClinicType: true,
   },
-
 ];
 
 const temp = [
@@ -1078,4 +1089,4 @@ const temp = [
     code: '+33',
     loginClinicType: true,
   },
-]
+];

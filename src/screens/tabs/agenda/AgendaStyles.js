@@ -498,7 +498,6 @@ export const AgendaStyles = StyleSheet.create({
         color: Colors.black,
     },
     durationBox: {
-        backgroundColor: 'red',
         width: '24%'
     },
     inputWrapper: {
@@ -529,7 +528,13 @@ export const AgendaStyles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'flex-start',
         flexWrap: 'wrap',
-        paddingVertical: '3%',
+    },
+    modeContainerformode: {
+        width: '50%',
+        flexDirection: 'row',
+        justifyContent: 'flex-start',
+        flexWrap: 'wrap',
+        backgroundColor:"yellow"
     },
     modeContainer3: {
         // width: '90%',
@@ -633,6 +638,10 @@ export const AgendaStyles = StyleSheet.create({
     heading3: {
         width: '100%',
         margin: '2.5%'
+    },
+    heading23: {
+        width: '100%',
+        marginHorizontal: '2.5%'
     },
     dropdownButton: {
         flexDirection: 'row',

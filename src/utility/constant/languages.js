@@ -245,8 +245,6 @@ export const Languages = {
     FN: 'Adresse',
   },
 
-
-
   SignUpSuccessful: {
     EN: 'Sign Up Successful',
     AR: 'تم التسجيل بنجاح',
@@ -393,8 +391,8 @@ export const Languages = {
   },
   SubscriptionPrompt: {
     EN: "You're Approved! Subscribe to unlock full access.",
-    AR: "تمت الموافقة على ملفك الشخصي! اشترك للوصول الكامل.",
-    FN: "Votre profil est approuvé ! Abonnez-vous pour un accès complet.",
+    AR: 'تمت الموافقة على ملفك الشخصي! اشترك للوصول الكامل.',
+    FN: 'Votre profil est approuvé ! Abonnez-vous pour un accès complet.',
   },
   ExpertiseAdded: {
     EN: 'Expertise Added',
@@ -447,19 +445,19 @@ export const Languages = {
     FN: 'Entrez vos 2 expertises',
   },
   SubscribeNow: {
-    EN: "Subscribe Now",
-    AR: "اشترك الآن",
-    FN: "Abonnez-vous maintenant",
+    EN: 'Subscribe Now',
+    AR: 'اشترك الآن',
+    FN: 'Abonnez-vous maintenant',
   },
   SubscriptionExpiredCombined: {
-    EN: "Subscription expired. Renew to continue access.",
-    AR: "انتهى الاشتراك. جدد للوصول.",
-    FN: "Abonnement expiré. Renouvelez pour continuer.",
+    EN: 'Subscription expired. Renew to continue access.',
+    AR: 'انتهى الاشتراك. جدد للوصول.',
+    FN: 'Abonnement expiré. Renouvelez pour continuer.',
   },
   RenewNow: {
-    EN: "Renew Now",
-    AR: "جدد الآن",
-    FN: "Renouvelez maintenant",
+    EN: 'Renew Now',
+    AR: 'جدد الآن',
+    FN: 'Renouvelez maintenant',
   },
   Expertise1: {
     EN: 'Expertise 1',
@@ -482,7 +480,6 @@ export const Languages = {
     AR: 'تحميل العقد',
     FN: 'Télécharger le contrat',
   },
-
 
   UploadContract: {
     EN: 'Upload Contract',
@@ -629,6 +626,36 @@ export const Languages = {
     FN: 'Bonne journée !',
   },
 
+  BookingLimit: {
+    EN: 'Booking Limit',
+    AR: 'حد الحجز',
+    FN: 'Limite de réservation',
+  },
+  PleaseSelectExpertise: {
+    EN: 'Please select expertise',
+    AR: 'يرجى اختيار الخبرة',
+    FN: 'Veuillez sélectionner une expertise',
+  },
+  PleaseSelectLocationForOffline: {
+    EN: 'Please select location for offline',
+    AR: 'يرجى اختيار الموقع للحضور شخصيًا',
+    FN: 'Veuillez sélectionner un lieu pour la consultation en personne',
+  },
+  PleaseSelectLocationForOffline: {
+    EN: 'Please select a location for offline',
+    AR: 'يرجى اختيار موقع للجلسات غير المتصلة',
+    FN: 'Veuillez sélectionner un lieu pour hors ligne',
+  },
+  BookingLimitMustBeBetween1And99: {
+    EN: 'Booking limit must be between 1 and 20',
+    AR: 'يجب أن يكون حد الحجز بين 1 و 20',
+    FN: 'La limite de réservation doit être comprise entre 1 et 20',
+  },
+  PleaseEnterValidBookingLimit: {
+    EN: 'Please enter a valid booking limit',
+    AR: 'يرجى إدخال حد حجز صالح',
+    FN: 'Veuillez entrer une limite de réservation valide',
+  },
   SendRequestForIndividualAccount: {
     EN: 'Send a Request for an Individual Account',
     AR: 'أرسل طلبًا للحصول على حساب فردي',
@@ -854,7 +881,6 @@ export const Languages = {
     AR: 'أدخل بريدًا إلكترونيًا صالحًا مرتبطًا بحسابك في PayPal',
     FN: 'Entrez une adresse e-mail valide associée à votre compte PayPal',
   },
-
 
   PleasePassword: {
     EN: 'Please enter your password',
@@ -1193,7 +1219,6 @@ export const Languages = {
     AR: 'هل تريد حذف هذه الخبرة؟',
     FN: 'Supprimer cette expertise ?',
   },
-
 
   PaymentSuccess: {
     EN: 'Payment Success',
@@ -2348,7 +2373,6 @@ export const Languages = {
     FN: 'Entrez l’adresse de la banque',
   },
 
-
   EnterCurrentPassword: {
     EN: 'Please enter current password',
     AR: 'يرجى إدخال كلمة المرور الحالية',
@@ -2462,7 +2486,6 @@ export const Languages = {
     AR: 'طب القلب',
     FN: 'Cardiologie',
   },
-
 
   PleaseEnterValidReasonForCancellation: {
     EN: 'Please Enter Valid Reason For Cancellation',
@@ -2891,26 +2914,24 @@ export const Languages = {
 
   BankAccountTypes: [
     {
-      EN: "Savings Account",
-      AR: "حساب توفير",
-      FN: "Compte d’épargne",
+      EN: 'Savings Account',
+      AR: 'حساب توفير',
+      FN: 'Compte d’épargne',
     },
     {
-      EN: "Current Account",
-      AR: "حساب جاري",
-      FN: "Compte courant",
+      EN: 'Current Account',
+      AR: 'حساب جاري',
+      FN: 'Compte courant',
     },
     {
-      EN: "Business Account",
-      AR: "حساب أعمال",
-      FN: "Compte professionnel",
+      EN: 'Business Account',
+      AR: 'حساب أعمال',
+      FN: 'Compte professionnel',
     },
     {
-      EN: "Other",
-      AR: "أخرى",
-      FN: "Autre",
-    }
-  ]
-
-
+      EN: 'Other',
+      AR: 'أخرى',
+      FN: 'Autre',
+    },
+  ],
 };

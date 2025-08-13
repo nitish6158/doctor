@@ -26,7 +26,7 @@ export const END_POINT = {
   getClinics: data => `/doctor/findAllClinicByDoctorId?doctorId=${data.doctorId}&languageType=${data.appLanguage}`,
   addAvailability: '/doctor/add_Availability',
   // getAvailability: '/doctor/getAllDoctorAvailability',
-  getAvailability: '/doctor/viewAllDoctorAvailability',
+  getAvailability: '/doctor/viewAllDoctorAvailabilityIST',
   blockAvailabilityByDate: '/doctor/blockDoctorAvailabilityByDate',
   blockAvailabilityByDateAndClinic: '/doctor/blockClinicDoctorAvailabilityByDate',
   blockAvailabilityByTime: '/doctor/blockDoctorAvailabilityByDateAndSlot',

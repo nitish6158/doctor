@@ -12,6 +12,7 @@ export const useAgendaEffects = ({
   weekInitialized,
   isMyAvailabilityTabActive,
   fetchMyAvailability,
+  selectedExpertiseForList,
   addAvailabilityInProgress,
   blockAvailabilityInProgress,
   props,
@@ -71,7 +72,6 @@ export const useAgendaEffects = ({
 
   useEffect(() => {
     if (isMyAvailabilityTabActive) {
-      console.log("Availability hit hui he auto with clinic id", props.GlobalSelectedClinicId)
       fetchMyAvailability();
     }
     if (
@@ -113,7 +113,8 @@ export const useAgendaEffects = ({
     responseCodeOfBlockAvailabilityByDate,
     props.responseCodeOfBlockAvailabilityByTime,
     props.responseCodeOfEditSlot,
-    props.GlobalSelectedClinicId
+    props.GlobalSelectedClinicId,
+    selectedExpertiseForList
   ]);
 
   useEffect(() => {

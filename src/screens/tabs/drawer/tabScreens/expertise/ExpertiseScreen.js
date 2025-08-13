@@ -276,7 +276,7 @@ const mapStateToProps = state => ({
   appLanguage: state.authReducer.appLanguage,
   addExpertiseData: state.expertiseReducer.addExpertiseData,
   addExpertiseResponseCode: state.expertiseReducer.addExpertiseResponseCode,
-  getExpertiseData: state.expertiseReducer.getExpertiseData || [],
+  getExpertiseData: state.expertiseReducer.getExpertiseData?.expertiseName || [],
   loading: state.expertiseReducer.loading,
 });
 
