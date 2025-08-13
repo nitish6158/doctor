@@ -286,14 +286,14 @@ const authReducer = (state = initialState, action) => {
     case AUTH.GET_CITY_BY_COUNTRY_SUCCESS:
       return Object.assign({}, state, {
         getCitiesByCountryResponseCode: action?.payload?.status,
-        errMsg: action?.payload?.message,
+        // errMsg: action?.payload?.message,
         loading: false,
         getCitiesByCountryData: action?.payload?.data,
       });
     case AUTH.GET_CITY_BY_COUNTRY_FAIL:
       return Object.assign({}, state, {
         getCitiesByCountryResponseCode: action?.payload?.status,
-        errMsg: action?.payload?.message,
+        // errMsg: action?.payload?.message,
         loading: false,
         getCitiesByCountryData: null,
       });

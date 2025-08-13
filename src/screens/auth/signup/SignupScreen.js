@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+import React, {useState, useMemo, useEffect, useRef} from 'react';
 import {
   View,
   Text,
@@ -11,24 +11,25 @@ import {
   Platform,
   Keyboard,
   Linking,
+  Pressable,
 } from 'react-native';
-import { SignupStyles } from './SignupStyles';
+import {SignupStyles} from './SignupStyles';
 import {
   AddressInput,
   CustomTextInput,
   MobileNumberInput,
 } from '../../../components/input';
-import { LoginStyles } from '../login/LoginStyles';
-import { ResponsiveFont, Colors, Images } from '../../../assets';
-import { CustomButton, UploadFileButton } from '../../../components/button';
-import { ProgressBar } from 'react-native-paper';
-import { CustomDropdown } from '../../../components/dropdown';
-import { SuccessModal, Loader, Cameragallery } from '../../../components/modal';
-import { connect } from 'react-redux';
-import { useTranslation } from '../../../components/customhooks';
-import { ToastMsg } from '../../../components/Toast';
-import { END_POINT } from '../../../Redux/config';
-import { getRequest } from '../../../Redux/config';
+import {LoginStyles} from '../login/LoginStyles';
+import {ResponsiveFont, Colors, Images} from '../../../assets';
+import {CustomButton, UploadFileButton} from '../../../components/button';
+import {ProgressBar} from 'react-native-paper';
+import {CustomDropdown} from '../../../components/dropdown';
+import {SuccessModal, Loader, Cameragallery} from '../../../components/modal';
+import {connect} from 'react-redux';
+import {useTranslation} from '../../../components/customhooks';
+import {ToastMsg} from '../../../components/Toast';
+import {END_POINT} from '../../../Redux/config';
+import {getRequest} from '../../../Redux/config';
 import {
   validateFirstName,
   validateLastName,
@@ -36,17 +37,18 @@ import {
   validatePhoneNumber,
   validatePassword,
 } from '../../../utility/Validator';
-import { useFileUpload } from '../../../components/customhooks';
+import {useFileUpload} from '../../../components/customhooks';
 import {
   PRIVACY_POLICY,
   TERM_CONDITIONS,
   SERVER_URL,
 } from '../../../Redux/config';
-import { useMediaSelectorAndUploader } from '../../../components/customhooks';
+import {useMediaSelectorAndUploader} from '../../../components/customhooks';
 // import { SignupAction, ClearStatusSignup } from '../../../Redux/actions/auth';
-import { SignupAction, ClearStatusSignup } from '../../../Redux/actions';
-import { firebapushnotification } from '../../../components/firebase/FirebasePushNotification';
+import {SignupAction, ClearStatusSignup} from '../../../Redux/actions';
+import {firebapushnotification} from '../../../components/firebase/FirebasePushNotification';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {GetCitiesByCountry} from '../../../Redux/actions/auth/SignupActions';
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
   lineHeight: ResponsiveFont(49),
@@ -107,7 +109,7 @@ const SignupScreen = props => {
   // );
   const [selectedCode, setSelectedCode] = useState(null);
   // default to first from API
-  const { uploadFile, loading, fileUrl, error } = useFileUpload(
+  const {uploadFile, loading, fileUrl, error} = useFileUpload(
     END_POINT.fileUpload,
   );
   const [uploadedFile, setUploadedFile] = useState(null);
@@ -115,6 +117,8 @@ const SignupScreen = props => {
   const [profile, setProfile] = useState('');
   const [specialization, setSpecialization] = useState('');
   const [country, setCountry] = useState('');
+  const [countryId, setCountryId] = useState('');
+  const [selectedCity, setSelectCity] = useState('');
   const [address, setAddress] = useState('');
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [isModal, setIsmodal] = useState(false);
@@ -122,14 +126,14 @@ const SignupScreen = props => {
   const [selectedSector, setSelectedSector] = useState('');
 
   const genderOptions = [
-    { label: t('Male'), icon: Images.male },
-    { label: t('Female'), icon: Images.female },
-    { label: t('Other'), icon: Images.other },
+    {label: t('Male'), icon: Images.male},
+    {label: t('Female'), icon: Images.female},
+    {label: t('Other'), icon: Images.other},
   ];
   const sectorOptions = [
-    { label: t('private'), icon: Images.Online_Icon },
-    { label: t('public'), icon: Images.Online_Icon },
-    { label: t('both'), icon: Images.Online_Icon },
+    {label: t('private'), icon: Images.Online_Icon},
+    {label: t('public'), icon: Images.Online_Icon},
+    {label: t('both'), icon: Images.Online_Icon},
   ];
   const handleGoBack = () => {
     props.navigation.goBack();
@@ -157,7 +161,7 @@ const SignupScreen = props => {
   }, []);
 
   const handleSubmit = async () => {
-    Keyboard.dismiss()
+    Keyboard.dismiss();
     if (!uploadedFile) {
       ToastMsg(t('PleaseUploadCV'), 'bottom');
       return false;
@@ -174,13 +178,10 @@ const SignupScreen = props => {
       ToastMsg(t('PleaseSelectProfile'), 'bottom');
       return false;
     }
-    if ((
-      profile === 'Other'
-      ||
-      profile === 'أخرى'
-      ||
-      profile === 'Autre'
-    ) && otherProfile == '') {
+    if (
+      (profile === 'Other' || profile === 'أخرى' || profile === 'Autre') &&
+      otherProfile == ''
+    ) {
       ToastMsg(t('EnterProfileName'), 'bottom');
       return false;
     }
@@ -189,13 +190,12 @@ const SignupScreen = props => {
       ToastMsg(t('SelectSpecialization'), 'bottom');
       return false;
     }
-    if ((
-      specialization === 'Other'
-      ||
-      specialization === 'أخرى'
-      ||
-      specialization === 'Autre'
-    ) && otherSpeciality == '') {
+    if (
+      (specialization === 'Other' ||
+        specialization === 'أخرى' ||
+        specialization === 'Autre') &&
+      otherSpeciality == ''
+    ) {
       ToastMsg(t('EnterSpecialization'), 'bottom');
       return false;
     }
@@ -215,20 +215,18 @@ const SignupScreen = props => {
       return false;
     }
     const cleanedPhone = phone.replace(/^0+/, ''); // remove leading zeros
-    const selectedProfile = (
-      profile === 'Other'
-      ||
-      profile === 'أخرى'
-      ||
-      profile === 'Autre'
-    ) && otherProfile ? otherProfile : profile;
-    const selectedSpeciality = (
-      specialization === 'Other'
-      ||
-      specialization === 'أخرى'
-      ||
-      specialization === 'Autre'
-    ) && otherSpeciality ? otherSpeciality : specialization;
+    const selectedProfile =
+      (profile === 'Other' || profile === 'أخرى' || profile === 'Autre') &&
+      otherProfile
+        ? otherProfile
+        : profile;
+    const selectedSpeciality =
+      (specialization === 'Other' ||
+        specialization === 'أخرى' ||
+        specialization === 'Autre') &&
+      otherSpeciality
+        ? otherSpeciality
+        : specialization;
     const reqParams = {
       userName: userName,
       password: password,
@@ -240,6 +238,7 @@ const SignupScreen = props => {
       cv: uploadedFile,
       specialization: selectedSpeciality,
       country: country,
+      city: selectedCity,
       address: address,
       language: props.appLanguage?.toLowerCase(),
       gender: selectedGender,
@@ -247,7 +246,7 @@ const SignupScreen = props => {
       code: selectedCode?.code,
       mrnDoc: uploadMedicalDocument,
       // mrnImage: uploadPicMRN,
-      mrnImage: "",
+      mrnImage: '',
       sector: selectedSector,
       appLanguage: props.appLanguage?.toLowerCase(),
       deviceToken,
@@ -258,7 +257,7 @@ const SignupScreen = props => {
   };
 
   const handleNext = () => {
-    Keyboard.dismiss()
+    Keyboard.dismiss();
 
     if (!firstName) {
       ToastMsg(t('PleaseFirstName'), 'bottom');
@@ -289,6 +288,11 @@ const SignupScreen = props => {
 
     if (country == '') {
       ToastMsg(t('PleaseSelectCountry'), 'bottom');
+      return false;
+    }
+
+    if (selectedCity == '') {
+      ToastMsg(t('PleaseSelectYourCity'), 'bottom');
       return false;
     }
 
@@ -338,10 +342,9 @@ const SignupScreen = props => {
     clearTimeout(autoDismissTimer.current); // Clear if user closed manually
     props.navigation.reset({
       index: 0,
-      routes: [{ name: 'DrawerNavigator' }],
+      routes: [{name: 'DrawerNavigator'}],
     });
   };
-
 
   const ClearReducer = async () => {
     await props.ClearStatusSignup();
@@ -396,6 +399,12 @@ const SignupScreen = props => {
     fetchDoctorCountry();
   }, []);
 
+  useEffect(() => {
+    if (countryId) {
+      fetchCities();
+    }
+  }, [country]);
+
   const fetchDoctorProfile = async () => {
     try {
       const data = await getRequest(END_POINT.getDoctorProfile(lang)); // No params needed
@@ -403,6 +412,12 @@ const SignupScreen = props => {
     } catch (err) {
       console.warn('Error fetching Profile :', err);
     }
+  };
+  const fetchCities = async () => {
+    await props.GetCitiesByCountry({
+      type: props.appLanguage?.toLowerCase(),
+      countryId: countryId,
+    });
   };
   const fetchDoctorSpecialization = async () => {
     try {
@@ -482,7 +497,7 @@ const SignupScreen = props => {
               <TouchableOpacity
                 onPress={() => setStep(1)}
                 style={SignupStyles.headingName}>
-                <Text style={{ ...SignupStyles.pageName, color: Colors.blue }}>
+                <Text style={{...SignupStyles.pageName, color: Colors.blue}}>
                   {t('personnel')}
                 </Text>
               </TouchableOpacity>
@@ -542,17 +557,39 @@ const SignupScreen = props => {
                   // onValueChange={setCountry}
                   onValueChange={value => {
                     setCountry(value);
+                    setSelectCity('');
                     const selected = countryArr.find(
                       item => item.name === value,
                     );
                     if (selected?.code) {
                       setSelectedCode(selected);
+                      setCountryId(selected?.id);
                     }
                   }}
                   options={countryArr}
                   width="100%"
                   type="country"
                   required={true}
+                />
+                <CustomDropdown
+                  heading={t('SelectCity')}
+                  placeholder={t('Select')}
+                  selectedValue={selectedCity}
+                  // onValueChange={setCountry}
+                  onValueChange={value => {
+                    setSelectCity(value);
+                  }}
+                  options={props.getCitiesByCountryData}
+                  width="100%"
+                  type="city"
+                  required={true}
+                  containerstyle={{
+                    marginTop: '2%',
+                  }}
+                  isRestric={country == ''}
+                  onPressForRestric={() => {
+                    ToastMsg(t('SelectCountryFirst'), 'bottom');
+                  }}
                 />
                 <MobileNumberInput
                   heading={t('mobileNo')}
@@ -575,8 +612,8 @@ const SignupScreen = props => {
                   width="100%"
                   required={true}
                 />
-                <View style={{ marginVertical: '1%' }}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <View style={{marginVertical: '1%'}}>
+                  <View style={{flexDirection: 'row', alignItems: 'center'}}>
                     <Text style={SignupStyles.label}>{t('SelectGender')}</Text>
                     <Text style={SignupStyles.label3}>*</Text>
                   </View>
@@ -588,7 +625,7 @@ const SignupScreen = props => {
                         style={[
                           SignupStyles.selectGender,
                           selectedGender === option.label &&
-                          SignupStyles.selectedGender,
+                            SignupStyles.selectedGender,
                         ]}
                         onPress={() => setSelectedGender(option.label)}>
                         <Image source={option.icon} style={SignupStyles.icon} />
@@ -612,7 +649,7 @@ const SignupScreen = props => {
                   fileurl={uploadedFile}
                   required={true}
                   onclear={() => {
-                    setUploadedFile(null)
+                    setUploadedFile(null);
                   }}
                 />
                 <UploadFileButton
@@ -623,7 +660,7 @@ const SignupScreen = props => {
                   fileurl={uploadMedicalDocument}
                   required={true}
                   onclear={() => {
-                    setUploadMedicalDocument(null)
+                    setUploadMedicalDocument(null);
                   }}
                 />
                 {/* <UploadFileButton
@@ -652,40 +689,37 @@ const SignupScreen = props => {
                     // backgroundColor: 'red'
                   }}
                 />
-                {(
-                  profile === 'Other'
-                  ||
-                  profile === 'أخرى'
-                  ||
-                  profile === 'Autre'
-                ) && (
-                    <CustomTextInput
-                      heading={t('ProfileName')}
-                      placeholder={t('EnterProfileName')}
-                      value={otherProfile}
-                      onChangeText={setOtherProfile}
-                      type="text"
-                      width="100%"
-                      required={true}
-                      marginVertical={'0%'}
-                      customstyles={
-                        {
-                          // backgroundColor: 'green',
-                          marginTop: '3%'
-                        }
-                      }
-                    />
-                  )}
+                {(profile === 'Other' ||
+                  profile === 'أخرى' ||
+                  profile === 'Autre') && (
+                  <CustomTextInput
+                    heading={t('ProfileName')}
+                    placeholder={t('EnterProfileName')}
+                    value={otherProfile}
+                    onChangeText={setOtherProfile}
+                    type="text"
+                    width="100%"
+                    required={true}
+                    marginVertical={'0%'}
+                    customstyles={{
+                      // backgroundColor: 'green',
+                      marginTop: '3%',
+                    }}
+                  />
+                )}
                 <CustomDropdown
                   heading={t('SelectSpecialization')}
                   placeholder={t('Select')}
                   selectedValue={specialization}
                   onValueChange={setSpecialization}
-                  options={[...(specializationArr || []), {
-                    specializationName: t('other'),
-                    image: "",
-                    specializationContent: "",
-                  }]}
+                  options={[
+                    ...(specializationArr || []),
+                    {
+                      specializationName: t('other'),
+                      image: '',
+                      specializationContent: '',
+                    },
+                  ]}
                   width="100%"
                   type="specialization"
                   required={true}
@@ -694,32 +728,26 @@ const SignupScreen = props => {
                     // backgroundColor: 'red'
                   }}
                 />
-                {(
-                  specialization === 'Other'
-                  ||
-                  specialization === 'أخرى'
-                  ||
-                  specialization === 'Autre'
-                ) && (
-                    <CustomTextInput
-                      heading={t('specialization')}
-                      placeholder={t('EnterSpecialization')}
-                      value={otherSpeciality}
-                      onChangeText={setOtherSpeciality}
-                      type="text"
-                      width="100%"
-                      required={true}
-                      marginVertical={'0%'}
-                      customstyles={
-                        {
-                          // backgroundColor: 'green',
-                          marginTop: '3%'
-                        }
-                      }
-                    />
-                  )}
-                <View style={{ marginVertical: '1%' }}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                {(specialization === 'Other' ||
+                  specialization === 'أخرى' ||
+                  specialization === 'Autre') && (
+                  <CustomTextInput
+                    heading={t('specialization')}
+                    placeholder={t('EnterSpecialization')}
+                    value={otherSpeciality}
+                    onChangeText={setOtherSpeciality}
+                    type="text"
+                    width="100%"
+                    required={true}
+                    marginVertical={'0%'}
+                    customstyles={{
+                      // backgroundColor: 'green',
+                      marginTop: '3%',
+                    }}
+                  />
+                )}
+                <View style={{marginVertical: '1%'}}>
+                  <View style={{flexDirection: 'row', alignItems: 'center'}}>
                     <Text style={SignupStyles.label}>{t('SelectSector1')}</Text>
                     <Text style={SignupStyles.label3}>*</Text>
                   </View>
@@ -731,7 +759,7 @@ const SignupScreen = props => {
                         style={[
                           SignupStyles.selectGender,
                           selectedSector === option.label &&
-                          SignupStyles.selectedGender,
+                            SignupStyles.selectedGender,
                         ]}
                         onPress={() => setSelectedSector(option.label)}>
                         <Image source={option.icon} style={SignupStyles.icon} />
@@ -860,7 +888,7 @@ const SignupScreen = props => {
                   backgroundColor: '#f0f0f0',
                   borderRadius: 8,
                 }}>
-                <Text style={{ fontWeight: 'bold' }}>Response Data:</Text>
+                <Text style={{fontWeight: 'bold'}}>Response Data:</Text>
                 <Text>{JSON.stringify(responseData, null, 2)}</Text>
               </View>
             )}
@@ -879,11 +907,13 @@ const mapStateToProps = state => {
     responseCode: state.authReducer.responseCode,
     appLanguage: state.authReducer.appLanguage,
     data: state.authReducer.data,
+    getCitiesByCountryData: state.authReducer.getCitiesByCountryData,
   };
 };
 
 const mapDispatchToProps = {
   SignupAction,
   ClearStatusSignup,
+  GetCitiesByCountry,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(SignupScreen);

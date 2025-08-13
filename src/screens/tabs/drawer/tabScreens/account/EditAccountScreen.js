@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import {
   View,
   Text,
@@ -9,15 +9,14 @@ import {
   Image,
   ScrollView,
   Alert,
-  ActivityIndicator
-
+  ActivityIndicator,
 } from 'react-native';
-import { I18nManager } from 'react-native';
-import { Images } from '../../../../../assets';
-import { Loader, SuccessModal } from '../../../../../components/modal';
-import { AccountStyle } from './AccountStyles';
-import { FloatingBackgroundCard } from '../../../../../components/card';
-import { Cameragallery } from '../../../../../components/modal';
+import {I18nManager} from 'react-native';
+import {Images} from '../../../../../assets';
+import {Loader, SuccessModal} from '../../../../../components/modal';
+import {AccountStyle} from './AccountStyles';
+import {FloatingBackgroundCard} from '../../../../../components/card';
+import {Cameragallery} from '../../../../../components/modal';
 import {
   CustomButton,
   MultiStepToggle,
@@ -28,16 +27,19 @@ import {
   MobileNumberInput,
   AddressInput,
   DateOfBirth,
-  DateOfBirthPicker
+  DateOfBirthPicker,
 } from '../../../../../components/input';
-import { WindowHeight as hp, WindowWidth as wp } from '../../../../../assets';
-import { CustomDropdown, MultiSelectDropdown } from '../../../../../components/dropdown';
-import { useTranslation } from '../../../../../components/customhooks';
-import { END_POINT } from '../../../../../Redux/config';
-import { SignupStyles } from '../../../../auth/signup/SignupStyles';
-import { Colors, ResponsiveFont } from '../../../../../assets';
-import { usePdfDownloader, } from '../../../../../components/customhooks';
-import { FILE_BASE_URL } from '../../../../../Redux/config';
+import {WindowHeight as hp, WindowWidth as wp} from '../../../../../assets';
+import {
+  CustomDropdown,
+  MultiSelectDropdown,
+} from '../../../../../components/dropdown';
+import {useTranslation} from '../../../../../components/customhooks';
+import {END_POINT} from '../../../../../Redux/config';
+import {SignupStyles} from '../../../../auth/signup/SignupStyles';
+import {Colors, ResponsiveFont} from '../../../../../assets';
+import {usePdfDownloader} from '../../../../../components/customhooks';
+import {FILE_BASE_URL} from '../../../../../Redux/config';
 import {
   ClearContractStatus,
   ClearUpdateUerStatus,
@@ -46,90 +48,98 @@ import {
   UpdateUserInfo,
   UpdateUserProfileAction,
 } from '../../../../../Redux/actions';
-import { connect } from 'react-redux';
-import { getRequest } from '../../../../../Redux/config';
-import { useMediaSelectorAndUploader } from '../../../../../components/customhooks';
-import { ToastMsg } from '../../../../../components/Toast';
+import {connect} from 'react-redux';
+import {getRequest} from '../../../../../Redux/config';
+import {useMediaSelectorAndUploader} from '../../../../../components/customhooks';
+import {ToastMsg} from '../../../../../components/Toast';
 import {
   validateFirstName,
   validateLastName,
   validateEmail,
 } from '../../../../../utility/Validator';
-import { useFileUpload } from '../../../../../components/customhooks';
+import {useFileUpload} from '../../../../../components/customhooks';
 import AppWrapper from '../../../../../components/AppWrapper';
 import KeyboardAwareWrapper from './KeyboardAwareWrapper';
+import {GetCitiesByCountry} from '../../../../../Redux/actions/auth/SignupActions';
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
   // lineHeight: ResponsiveFont(49),
-}
-const EditAccountScreen = (props) => {
+};
+const EditAccountScreen = props => {
   const t = useTranslation();
   const scrollRef = useRef(null);
   const [imageInProgress, setImageInProgress] = useState(false);
 
-  const [successModalVisible, setSuccessModalVisible] = useState(false)
+  const [successModalVisible, setSuccessModalVisible] = useState(false);
   const genderOptions = [
-    { label: t('Male'), icon: Images.male },
-    { label: t('Female'), icon: Images.female },
-    { label: t('Other'), icon: Images.other },
+    {label: t('Male'), icon: Images.male},
+    {label: t('Female'), icon: Images.female},
+    {label: t('Other'), icon: Images.other},
   ];
   const sectorOptions = [
-    { label: 'Private', icon: Images.Online_Icon },
-    { label: 'Public', icon: Images.Online_Icon },
-    { label: 'Both', icon: Images.Online_Icon },
+    {label: 'Private', icon: Images.Online_Icon},
+    {label: 'Public', icon: Images.Online_Icon},
+    {label: 'Both', icon: Images.Online_Icon},
   ];
   const [apiStatus, setApiStatus] = useState({
-    user: null
+    user: null,
   });
   const [selectedStep, setSelectedStep] = useState('Personnal');
-  const lang = props?.appLanguage?.toLowerCase()
-  const [specializationArr, setSpecializationArr] = useState(null)
-  const [profileArr, setProfileArr] = useState(null)
-  const [languageArr, setLanguageArr] = useState(null)
-  const [countryArr, setCountryArr] = useState([])
+  const lang = props?.appLanguage?.toLowerCase();
+  const [specializationArr, setSpecializationArr] = useState(null);
+  const [profileArr, setProfileArr] = useState(null);
+  const [languageArr, setLanguageArr] = useState(null);
+  const [countryArr, setCountryArr] = useState([]);
   const [firstName, setFirstName] = useState(props?.userData?.firstName);
   const [lastName, setLastName] = useState(props?.userData?.lastName);
   const [email, setEmail] = useState(props?.userData?.email);
+  const [country, setCountry] = useState(props?.userData?.country);
+  const [selectedCity, setSelectCity] = useState(props?.userData?.city);
+  const [countryId, setCountryId] = useState('');
+
   const [phone, setPhone] = useState(props?.userData?.mobileNo);
   const [dob, setDob] = useState(props.userData?.dateOfBirth);
-  const [selectedCode, setSelectedCode] = useState({
-    "code": props?.userData?.code,
-    "name": 'something',
-  } || {});
-  const { uploadFile, loading, fileUrl, error } = useFileUpload(END_POINT.fileUpload);
+  const [selectedCode, setSelectedCode] = useState(
+    {
+      code: props?.userData?.code,
+      name: 'something',
+    } || {},
+  );
+  const {uploadFile, loading, fileUrl, error} = useFileUpload(
+    END_POINT.fileUpload,
+  );
   const [profile, setProfile] = useState(props?.userData?.profile);
   const [otherProfile, setOtherProfile] = useState('');
-  const [specialization, setSpecialization] = useState(props?.userData?.specialization);
+  const [specialization, setSpecialization] = useState(
+    props?.userData?.specialization,
+  );
   const [otherSpeciality, setOtherSpeciality] = useState('');
 
-  const [country, setCountry] = useState(props?.userData?.country);
   const [fees, setFees] = useState(props?.userData?.fees);
-  const [experience, setExperience] = useState(props?.userData?.experience)
+  const [experience, setExperience] = useState(props?.userData?.experience);
   const [language, setLanguage] = useState(props?.userData?.knowLanguages);
   const [description, setDescription] = useState(props?.userData?.description);
   const [selectedGender, setSelectedGender] = useState(props?.userData?.gender);
   const [profileImage, setProfileImage] = useState(props?.profileImageUrl);
   const [selectedSector, setSelectedSector] = useState(props?.userData?.sector);
   const [address, setAddress] = useState(props?.userData?.address);
-  const [mediamodal, setmediamodal] = useState(false)
+  const [mediamodal, setmediamodal] = useState(false);
 
-  const { handleImageUpload,
-    isUploading
-  } = useMediaSelectorAndUploader(
-    (uploadedUrl) => {
+  const {handleImageUpload, isUploading} = useMediaSelectorAndUploader(
+    uploadedUrl => {
       setProfileImage(uploadedUrl);
-      setmediamodal(false)
+      setmediamodal(false);
       // setProfileImageInReducer(uploadedUrl);
     },
-    () => { }
+    () => {},
   );
   const {
     downloadFile,
     loading: downloadLoading,
     error: downloadError,
-    success
+    success,
   } = usePdfDownloader();
-  const setProfileImageInReducer = async (data) => {
+  const setProfileImageInReducer = async data => {
     await props.ImageAction(data);
   };
   const handleUploadPicture = async () => {
@@ -141,42 +151,44 @@ const EditAccountScreen = (props) => {
       const data = await getRequest(END_POINT.getDoctorProfile(lang));
       setProfileArr(data?.data);
     } catch (err) {
-      console.warn("Error fetching Profile :", err);
+      console.warn('Error fetching Profile :', err);
     }
   };
   const fetchLangueges = async () => {
     try {
       const data = await getRequest(END_POINT.getLanguages);
       if (data && data?.data) {
-        setLanguageArr(data.data)
+        setLanguageArr(data.data);
       }
     } catch (err) {
-      console.warn("Error fetching Languegaes :", err);
+      console.warn('Error fetching Languegaes :', err);
     }
   };
   const fetchDoctorSpecialization = async () => {
     try {
       const data = await getRequest(END_POINT.specilization(lang));
       if (data && data?.data) {
-        setSpecializationArr(data.data)
+        setSpecializationArr(data.data);
       }
     } catch (err) {
-      console.warn("Error fetching specializations:", err);
+      console.warn('Error fetching specializations:', err);
     }
   };
   const fetchDoctorCountry = async () => {
     try {
-      const data = await getRequest(END_POINT.getCountry(props?.appLanguage?.toLowerCase()));
+      const data = await getRequest(
+        END_POINT.getCountry(props?.appLanguage?.toLowerCase()),
+      );
       if (data && data?.data) {
-        setCountryArr(data?.data)
+        setCountryArr(data?.data);
       }
     } catch (err) {
-      console.warn("Error fetching specializations:", err);
+      console.warn('Error fetching specializations:', err);
     }
   };
   const ClearAllStatus = async () => {
-    await props.ClearUpdateUerStatus()
-  }
+    await props.ClearUpdateUerStatus();
+  };
   const handleFinishSetup = async () => {
     if (!firstName) {
       ToastMsg(t('PleaseFirstName'), 'bottom');
@@ -202,6 +214,11 @@ const EditAccountScreen = (props) => {
       ToastMsg(t('ValidEmailId'), 'bottom');
       return false;
     }
+    if (selectedCity == '') {
+      ToastMsg(t('PleaseSelectYourCity'), 'bottom');
+      return false;
+    }
+
     if (!phone) {
       ToastMsg(t('PleaseMobileNumber'), 'bottom');
       return false;
@@ -223,13 +240,10 @@ const EditAccountScreen = (props) => {
       return false;
     }
 
-    if ((
-      profile === 'Other'
-      ||
-      profile === 'أخرى'
-      ||
-      profile === 'Autre'
-    ) && otherProfile == '') {
+    if (
+      (profile === 'Other' || profile === 'أخرى' || profile === 'Autre') &&
+      otherProfile == ''
+    ) {
       ToastMsg(t('EnterProfileName'), 'bottom');
       return false;
     }
@@ -238,23 +252,21 @@ const EditAccountScreen = (props) => {
       ToastMsg(t('SelectSpecialization'), 'bottom');
       return false;
     }
-    if ((
-      specialization === 'Other'
-      ||
-      specialization === 'أخرى'
-      ||
-      specialization === 'Autre'
-    ) && otherSpeciality == '') {
+    if (
+      (specialization === 'Other' ||
+        specialization === 'أخرى' ||
+        specialization === 'Autre') &&
+      otherSpeciality == ''
+    ) {
       ToastMsg(t('EnterSpecialization'), 'bottom');
       return false;
     }
 
     if (
-      !(props.userData?.clinicResponseList?.length > 0
-        ||
+      !(
+        props.userData?.clinicResponseList?.length > 0 ||
         props.userData?.locationResponseList?.length > 0
-      )
-      &&
+      ) &&
       (fees == '' || !fees)
     ) {
       ToastMsg(t('EnterYourFees'), 'bottom');
@@ -277,90 +289,89 @@ const EditAccountScreen = (props) => {
       ToastMsg(t('ChooseYourSector'), 'bottom');
       return false;
     }
-    handleActions()
+    handleActions();
   };
   const handleActions = async () => {
-    setApiStatus({ user: null, bank: null, contract: null });
+    setApiStatus({user: null, bank: null, contract: null});
     handleUserDetail();
-  }
+  };
   const handleUserDetail = async () => {
-    const selectedProfile = (
-      profile === 'Other'
-      ||
-      profile === 'أخرى'
-      ||
-      profile === 'Autre'
-    ) && otherProfile ? otherProfile : profile;
-    const selectedSpeciality = (
-      specialization === 'Other'
-      ||
-      specialization === 'أخرى'
-      ||
-      specialization === 'Autre'
-    ) && otherSpeciality ? otherSpeciality : specialization;
+    const selectedProfile =
+      (profile === 'Other' || profile === 'أخرى' || profile === 'Autre') &&
+      otherProfile
+        ? otherProfile
+        : profile;
+    const selectedSpeciality =
+      (specialization === 'Other' ||
+        specialization === 'أخرى' ||
+        specialization === 'Autre') &&
+      otherSpeciality
+        ? otherSpeciality
+        : specialization;
     const reqParams = {
-      "firstName": firstName,
-      "lastName": lastName,
-      "dateOfBirth": dob,
-      "profile": selectedProfile,
-      "specialization": selectedSpeciality,
-      "country": country,
-      "address": address,
-      "gender": selectedGender,
-      "code": selectedCode?.code,
-      "experience": experience,
-      "description": description,
-      "image": profileImage,
-      "fees": fees,
-      "email": email,
-      "mobileNo": phone,
-      "knowLanguages": language,
-      "sector": selectedSector,
-      "clinicFees": "",
-      "clinicId": 0,
-      "mrnDoc": props?.userData?.mrnDoc,
-      "mrnImage": props?.userData?.mrnImage,
-      "cv": props?.userData?.cv,
-      "language": props.appLanguage?.toLowerCase(),
-      "id": props.userId,
-      "appLanguage": props.appLanguage?.toLowerCase(),
-
-    }
+      firstName: firstName,
+      lastName: lastName,
+      dateOfBirth: dob,
+      profile: selectedProfile,
+      specialization: selectedSpeciality,
+      country: country,
+      city: selectedCity,
+      address: address,
+      gender: selectedGender,
+      code: selectedCode?.code,
+      experience: experience,
+      description: description,
+      image: profileImage,
+      fees: fees,
+      email: email,
+      mobileNo: phone,
+      knowLanguages: language,
+      sector: selectedSector,
+      clinicFees: '',
+      clinicId: 0,
+      mrnDoc: props?.userData?.mrnDoc,
+      mrnImage: props?.userData?.mrnImage,
+      cv: props?.userData?.cv,
+      language: props.appLanguage?.toLowerCase(),
+      id: props.userId,
+      appLanguage: props.appLanguage?.toLowerCase(),
+    };
     // console.log(reqParams)
     await props.UpdateUserProfileAction(reqParams);
-  }
+  };
   const handleSuccess = () => {
-    setSuccessModalVisible(true)
+    setSuccessModalVisible(true);
     setTimeout(() => {
-      setSuccessModalVisible(false)
-      props.navigation.navigate("DrawerNavigator")
+      setSuccessModalVisible(false);
+      props.navigation.navigate('DrawerNavigator');
       if (!props.loading) {
-        ClearAllStatus()
+        ClearAllStatus();
       }
-    }, 1500)
-  }
+    }, 1500);
+  };
   const handleFailer = () => {
     if (
-      props?.updateUseResponseCode != 200
-      && props?.errMsg
-      && props?.errMsg != null
-      && !props.loading
+      props?.updateUseResponseCode != 200 &&
+      props?.errMsg &&
+      props?.errMsg != null &&
+      !props.loading
     ) {
-      ToastMsg(props?.errMsg, 'bottom')
+      ToastMsg(props?.errMsg, 'bottom');
     }
     if (!props.loading) {
-      ClearAllStatus()
+      ClearAllStatus();
     }
-  }
+  };
   const updateUserData = async () => {
     const req = {
       doctorId: props?.userId,
-      doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0,
-      appLanguage: props.appLanguage?.toLowerCase()
-
-    }
+      doctorStaffId: props?.userData?.doctorStaff
+        ? props?.userData?.doctorStaffResponse?.id
+        : 0,
+      appLanguage: props.appLanguage?.toLowerCase(),
+    };
     await props.UpdateUserInfo(req);
-  }
+  };
   const handleNextPage = () => {
     if (selectedStep == 'Personnal') {
       if (!firstName) {
@@ -387,6 +398,10 @@ const EditAccountScreen = (props) => {
         ToastMsg(t('ValidEmailId'), 'bottom');
         return false;
       }
+      if (selectedCity == '') {
+        ToastMsg(t('PleaseSelectYourCity'), 'bottom');
+        return false;
+      }
       if (!phone) {
         ToastMsg(t('PleaseMobileNumber'), 'bottom');
         return false;
@@ -403,12 +418,12 @@ const EditAccountScreen = (props) => {
         ToastMsg(t('EnterAddress'), 'bottom');
         return false;
       }
-      setSelectedStep("Professional");
+      setSelectedStep('Professional');
     }
-  }
+  };
 
   useEffect(() => {
-    const { user } = apiStatus;
+    const {user} = apiStatus;
     const allLoaded = [user].every(status => status !== null);
     const allSuccessful = user === 200;
 
@@ -425,9 +440,7 @@ const EditAccountScreen = (props) => {
     setApiStatus({
       user: props.updateUseResponseCode,
     });
-  }, [
-    props.updateUseResponseCode,
-  ]);
+  }, [props.updateUseResponseCode]);
 
   useEffect(() => {
     fetchDoctorProfile();
@@ -437,16 +450,34 @@ const EditAccountScreen = (props) => {
   }, []);
 
   useEffect(() => {
-    updateUserData()
-  }, [props.updateUseResponseCode])
+    if (countryId) {
+      fetchCities(countryId);
+    } else {
+      const selected = countryArr.find(item => item.name === country);
+      if (selected?.id) {
+        setCountryId(selected?.id);
+      }
+    }
+  }, [countryId, countryArr]);
+
+  const fetchCities = async () => {
+    await props.GetCitiesByCountry({
+      type: props.appLanguage?.toLowerCase(),
+      countryId: countryId,
+    });
+  };
+
+  useEffect(() => {
+    updateUserData();
+  }, [props.updateUseResponseCode]);
 
   useEffect(() => {
     if (scrollRef.current) {
-      scrollRef.current.scrollTo({ y: 0, animated: false });
+      scrollRef.current.scrollTo({y: 0, animated: false});
     }
   }, [selectedStep]);
 
-  const handleDateSelected = (dob) => {
+  const handleDateSelected = dob => {
     console.log('Selected DOB:', dob);
     setDob(dob);
   };
@@ -456,8 +487,7 @@ const EditAccountScreen = (props) => {
       <ImageBackground
         source={Images.backgroundImage}
         style={AccountStyle.background}
-        resizeMode="cover"
-      >
+        resizeMode="cover">
         <View style={AccountStyle.header}>
           <View style={AccountStyle.header5}>
             <TouchableOpacity
@@ -472,10 +502,10 @@ const EditAccountScreen = (props) => {
                   {
                     transform: [
                       {
-                        scaleX: I18nManager.isRTL ? -1 : 1
-                      }
-                    ]
-                  }
+                        scaleX: I18nManager.isRTL ? -1 : 1,
+                      },
+                    ],
+                  },
                 ]}
               />
             </TouchableOpacity>
@@ -485,20 +515,18 @@ const EditAccountScreen = (props) => {
           </View>
         </View>
         <FloatingBackgroundCard customStyles={AccountStyle.floatingCard}>
-          <View style={{ flex: 1, width: "100%", alignItems: 'center' }}>
+          <View style={{flex: 1, width: '100%', alignItems: 'center'}}>
             <View style={AccountStyle.blankSpace}></View>
 
             <View style={AccountStyle.workingSpace}>
               <MultiStepToggle
                 currentStep={selectedStep}
-                onToggle={(index) => setSelectedStep(index)}
-                steps={["Personnal", "Professional"]}
-                width='91%'
+                onToggle={index => setSelectedStep(index)}
+                steps={['Personnal', 'Professional']}
+                width="91%"
               />
               <KeyboardAwareWrapper scrollRef={scrollRef}>
-
-                {
-                  selectedStep == 'Personnal' &&
+                {selectedStep == 'Personnal' && (
                   <>
                     <CustomTextInput
                       heading={t('firstName')}
@@ -507,7 +535,7 @@ const EditAccountScreen = (props) => {
                       onChangeText={setFirstName}
                       type="text"
                       scrollRef={scrollRef}
-                      width='95%'
+                      width="95%"
                       required={true}
                     />
                     <CustomTextInput
@@ -517,7 +545,7 @@ const EditAccountScreen = (props) => {
                       onChangeText={setLastName}
                       type="text"
                       scrollRef={scrollRef}
-                      width='95%'
+                      width="95%"
                       required={true}
                     />
                     <CustomTextInput
@@ -527,9 +555,50 @@ const EditAccountScreen = (props) => {
                       onChangeText={setEmail}
                       type="email"
                       scrollRef={scrollRef}
-                      width='95%'
+                      width="95%"
                       editable={false}
                       required={true}
+                    />
+                    <CustomDropdown
+                      heading={t('SelectCountry')}
+                      placeholder={t('Select')}
+                      selectedValue={country}
+                      // onValueChange={setCountry}
+                      options={countryArr}
+                      scrollRef={scrollRef}
+                      width="95%"
+                      type="country"
+                      required={true}
+                      onValueChange={value => {
+                        setCountry(value);
+                        setSelectCity('');
+                        const selected = countryArr.find(
+                          item => item.name === value,
+                        );
+                        if (selected?.code) {
+                          setCountryId(selected?.id);
+                        }
+                      }}
+                      containerstyle={{
+                        marginVertical: '2%',
+                      }}
+                    />
+                    <CustomDropdown
+                      heading={t('SelectCity')}
+                      placeholder={t('Select')}
+                      selectedValue={selectedCity}
+                      // onValueChange={setCountry}
+                      onValueChange={value => {
+                        setSelectCity(value);
+                      }}
+                      options={props.getCitiesByCountryData}
+                      width="95%"
+                      type="city"
+                      required={true}
+                      containerstyle={{
+                        marginVertical: '2%',
+                      }}
+                      scrollRef={scrollRef}
                     />
                     <MobileNumberInput
                       heading={t('mobileNo')}
@@ -542,20 +611,21 @@ const EditAccountScreen = (props) => {
                       codeDisable={false}
                       dropdown={true}
                       required={true}
-                      width='95%'
+                      width="95%"
                     />
                     <DateOfBirthPicker
                       value={dob}
                       onDateSelected={handleDateSelected}
                       required={true}
-                      width='95%'
+                      width="95%"
                     />
-                    <View style={{ marginVertical: '1%' }}>
-                      <View style={{
-                        flexDirection: 'row',
-                        alignItems: 'center',
-                        justifyContent: 'space-between'
-                      }}>
+                    <View style={{marginVertical: '1%'}}>
+                      <View
+                        style={{
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                        }}>
                         <Text style={SignupStyles.label}>
                           {t('SelectGender')}
                           <Text style={SignupStyles.heading2}>*</Text>
@@ -573,40 +643,35 @@ const EditAccountScreen = (props) => {
                             key={index}
                             style={[
                               SignupStyles.selectGender,
-                              selectedGender === option.label && SignupStyles.selectedGender,
+                              selectedGender === option.label &&
+                                SignupStyles.selectedGender,
                             ]}
                             onPress={() => setSelectedGender(option.label)}>
-                            <Image source={option.icon} style={SignupStyles.icon} />
-                            <Text style={SignupStyles.genderText}>{option.label}</Text>
+                            <Image
+                              source={option.icon}
+                              style={SignupStyles.icon}
+                            />
+                            <Text style={SignupStyles.genderText}>
+                              {option.label}
+                            </Text>
                           </TouchableOpacity>
                         ))}
                       </View>
                     </View>
-                    <CustomDropdown
-                      heading={t('SelectCountry')}
-                      placeholder={t('Select')}
-                      selectedValue={country}
-                      onValueChange={setCountry}
-                      options={countryArr}
-                      scrollRef={scrollRef}
-                      width='95%'
-                      type="country"
-                      required={true}
-                    />
+
                     <CustomTextInput
                       heading={t('Address')}
                       placeholder={t('EnterAddress')}
                       value={address}
                       onChangeText={setAddress}
                       scrollRef={scrollRef}
-                      width='95%'
+                      width="95%"
                       required={true}
                       icon={false}
                     />
                   </>
-                }
-                {
-                  selectedStep == 'Professional' &&
+                )}
+                {selectedStep == 'Professional' && (
                   <>
                     <CustomDropdown
                       heading={t('SelectProfile')}
@@ -616,42 +681,41 @@ const EditAccountScreen = (props) => {
                       // options={profileArr}
                       options={[...(profileArr || []), t('other')]}
                       scrollRef={scrollRef}
-                      width='95%'
+                      width="95%"
                       type="profile"
                       containerstyle={{
-                        marginTop: wp * 2 / 100
+                        marginTop: (wp * 2) / 100,
                       }}
                       required={true}
                     />
-                    {(
-                      profile === 'Other'
-                      ||
-                      profile === 'أخرى'
-                      ||
-                      profile === 'Autre'
-                    ) && (
-                        <CustomTextInput
-                          heading={t('ProfileName')}
-                          placeholder={t('EnterProfileName')}
-                          value={otherProfile}
-                          onChangeText={setOtherProfile}
-                          type="text"
-                          scrollRef={scrollRef}
-                          width='95%'
-                          required={true}
-                        />
-                      )}
+                    {(profile === 'Other' ||
+                      profile === 'أخرى' ||
+                      profile === 'Autre') && (
+                      <CustomTextInput
+                        heading={t('ProfileName')}
+                        placeholder={t('EnterProfileName')}
+                        value={otherProfile}
+                        onChangeText={setOtherProfile}
+                        type="text"
+                        scrollRef={scrollRef}
+                        width="95%"
+                        required={true}
+                      />
+                    )}
                     <CustomDropdown
                       heading={t('SelectSpecialization')}
                       placeholder={t('Select')}
                       selectedValue={specialization}
                       onValueChange={setSpecialization}
-                      options={[...(specializationArr || []), {
-                        specializationName: t('other'),
-                        image: "",
-                        specializationContent: "",
-                      }]}
-                      width='95%'
+                      options={[
+                        ...(specializationArr || []),
+                        {
+                          specializationName: t('other'),
+                          image: '',
+                          specializationContent: '',
+                        },
+                      ]}
+                      width="95%"
                       type="specialization"
                       required={true}
                       containerstyle={{
@@ -659,34 +723,28 @@ const EditAccountScreen = (props) => {
                         // backgroundColor: 'red'
                       }}
                     />
-                    {(
-                      specialization === 'Other'
-                      ||
-                      specialization === 'أخرى'
-                      ||
-                      specialization === 'Autre'
-                    ) && (
-                        <CustomTextInput
-                          heading={t('specialization')}
-                          placeholder={t('EnterSpecialization')}
-                          value={otherSpeciality}
-                          onChangeText={setOtherSpeciality}
-                          type="text"
-                          width='95%'
-                          required={true}
-                          marginVertical={'0%'}
-                          customstyles={
-                            {
-                              // backgroundColor: 'green',
-                              marginTop: '3%'
-                            }
-                          }
-                        />
-                      )}
-                    {!(props.userData?.clinicResponseList?.length > 0
-                      ||
+                    {(specialization === 'Other' ||
+                      specialization === 'أخرى' ||
+                      specialization === 'Autre') && (
+                      <CustomTextInput
+                        heading={t('specialization')}
+                        placeholder={t('EnterSpecialization')}
+                        value={otherSpeciality}
+                        onChangeText={setOtherSpeciality}
+                        type="text"
+                        width="95%"
+                        required={true}
+                        marginVertical={'0%'}
+                        customstyles={{
+                          // backgroundColor: 'green',
+                          marginTop: '3%',
+                        }}
+                      />
+                    )}
+                    {!(
+                      props.userData?.clinicResponseList?.length > 0 ||
                       props.userData?.locationResponseList?.length > 0
-                    ) &&
+                    ) && (
                       <CustomTextInput
                         heading={t('Fees')}
                         placeholder={t('EnterFees')}
@@ -694,11 +752,11 @@ const EditAccountScreen = (props) => {
                         onChangeText={setFees}
                         type="fees"
                         scrollRef={scrollRef}
-                        width='95%'
+                        width="95%"
                         isEditable={false}
                         required={true}
                       />
-                    }
+                    )}
                     <CustomTextInput
                       heading={t('YearsOfExperience')}
                       placeholder={t('EnterExperience')}
@@ -706,7 +764,7 @@ const EditAccountScreen = (props) => {
                       onChangeText={setExperience}
                       type="experience"
                       scrollRef={scrollRef}
-                      width='95%'
+                      width="95%"
                       isEditable={false}
                       maxLength={5}
                       required={true}
@@ -716,22 +774,21 @@ const EditAccountScreen = (props) => {
                       placeholder="Choose languages"
                       options={languageArr}
                       selectedItems={language}
-                      onSelectionChange={(selectedArray) => {
+                      onSelectionChange={selectedArray => {
                         setLanguage(selectedArray);
                       }}
                       required={true}
-                      width='95%'
+                      width="95%"
                     />
                     <CustomTextInput
                       heading={t('ProfileDescription')}
                       placeholder={t('EnterDescription')}
                       value={description}
                       onChangeText={setDescription}
-                      width='95%'
+                      width="95%"
                       autocapitalize="sentence"
                       required={true}
                       icon={false}
-
                     />
                     <View style={AccountStyle.genderContainer}>
                       {sectorOptions.map((option, index) => (
@@ -739,106 +796,121 @@ const EditAccountScreen = (props) => {
                           key={index}
                           style={[
                             SignupStyles.selectGender,
-                            selectedSector === option.label && SignupStyles.selectedGender,
+                            selectedSector === option.label &&
+                              SignupStyles.selectedGender,
                           ]}
                           onPress={() => setSelectedSector(option.label)}>
-                          <Image source={option.icon} style={SignupStyles.icon} />
-                          <Text style={SignupStyles.genderText}>{option.label}</Text>
+                          <Image
+                            source={option.icon}
+                            style={SignupStyles.icon}
+                          />
+                          <Text style={SignupStyles.genderText}>
+                            {option.label}
+                          </Text>
                         </TouchableOpacity>
                       ))}
                     </View>
                     <DownloadButton
                       heading={t('CV')}
                       title={t('CVPDF')}
-                      onPress={() => downloadFile(FILE_BASE_URL + "" + props?.userData?.cv)}
-                      width='95%'
+                      onPress={() =>
+                        downloadFile(FILE_BASE_URL + '' + props?.userData?.cv)
+                      }
+                      width="95%"
                       textStyle={AccountStyle.textStyle}
                       disabled={downloadLoading}
                       paddingVertical="0%"
                     />
                   </>
-                }
+                )}
               </KeyboardAwareWrapper>
               <View style={AccountStyle.buttonContainer}>
-                {
-                  (selectedStep == "Personnal") ?
-                    <CustomButton
-                      title={t('Next')}
-                      onPress={() =>
-                        handleNextPage()
-                      }
-                      backgroundColor={Colors.blue}
-                      textColor={Colors.white}
-                      textStyle={NexttextStyle}
-                      width='90%'
-                      paddingVertical='0%'
-                    />
-                    :
-                    <CustomButton
-                      title={t('FinishSetup')}
-                      onPress={handleFinishSetup}
-                      backgroundColor={Colors.blue}
-                      textColor={Colors.white}
-                      textStyle={NexttextStyle}
-                      width='90%'
-                    />
-                }
+                {selectedStep == 'Personnal' ? (
+                  <CustomButton
+                    title={t('Next')}
+                    onPress={() => handleNextPage()}
+                    backgroundColor={Colors.blue}
+                    textColor={Colors.white}
+                    textStyle={NexttextStyle}
+                    width="90%"
+                    paddingVertical="0%"
+                  />
+                ) : (
+                  <CustomButton
+                    title={t('FinishSetup')}
+                    onPress={handleFinishSetup}
+                    backgroundColor={Colors.blue}
+                    textColor={Colors.white}
+                    textStyle={NexttextStyle}
+                    width="90%"
+                  />
+                )}
               </View>
-
             </View>
 
             <View style={AccountStyle.header1}>
-              <View style={{ position: 'relative', }}>
+              <View style={{position: 'relative'}}>
                 <Image
                   source={
-                    profileImage && profileImage != "" ?
-                      {
-                        uri: FILE_BASE_URL + profileImage
-                      }
-                      :
-                      Images.Thumbnail
+                    profileImage && profileImage != ''
+                      ? {
+                          uri: FILE_BASE_URL + profileImage,
+                        }
+                      : Images.Thumbnail
                   }
                   onLoadStart={() => setImageInProgress(true)}
                   onLoadEnd={() => setImageInProgress(false)}
                   style={AccountStyle.profilePic}
                 />
-                {imageInProgress && <ActivityIndicator
-                  size="large"
-                  color={Colors.blue}
-                  style={[
-                    AccountStyle.profilePic,
-                    {
-                      position: 'absolute',
-                      top: 0,
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                    },
-                  ]}
-                />}
+                {imageInProgress && (
+                  <ActivityIndicator
+                    size="large"
+                    color={Colors.blue}
+                    style={[
+                      AccountStyle.profilePic,
+                      {
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                      },
+                    ]}
+                  />
+                )}
                 <TouchableOpacity
-                  onPress={() => { handleUploadPicture(true) }}
-                  style={AccountStyle.editImageIcon}
-
-                >
-                  <Image source={Images.editProfile} style={AccountStyle.inputIcon} />
+                  onPress={() => {
+                    handleUploadPicture(true);
+                  }}
+                  style={AccountStyle.editImageIcon}>
+                  <Image
+                    source={Images.editProfile}
+                    style={AccountStyle.inputIcon}
+                  />
                 </TouchableOpacity>
               </View>
               <Text style={AccountStyle.profileName}>
-                {`${props?.userData?.firstName?.charAt(0).toUpperCase() + props?.userData?.firstName?.slice(1).toLowerCase()} ${props?.userData?.lastName?.charAt(0).toUpperCase() + props?.userData?.lastName?.slice(1).toLowerCase()}`}
+                {`${
+                  props?.userData?.firstName?.charAt(0).toUpperCase() +
+                  props?.userData?.firstName?.slice(1).toLowerCase()
+                } ${
+                  props?.userData?.lastName?.charAt(0).toUpperCase() +
+                  props?.userData?.lastName?.slice(1).toLowerCase()
+                }`}
               </Text>
             </View>
           </View>
         </FloatingBackgroundCard>
 
         <Loader
-          visible={isUploading
-            || loading
-            || downloadLoading
-            || props.loading
-            || props.userProfileUpdateLoading
+          visible={
+            isUploading ||
+            loading ||
+            downloadLoading ||
+            props.loading ||
+            props.userProfileUpdateLoading
           }
         />
         <SuccessModal
@@ -846,16 +918,16 @@ const EditAccountScreen = (props) => {
           subHeading={t('ProfileUpdatedSuccessfully')}
           isModalOpen={successModalVisible}
           onClose={() => {
-            setSuccessModalVisible(false)
+            setSuccessModalVisible(false);
           }}
         />
         <Cameragallery
           mediamodal={mediamodal}
           Camerapopen={() => {
-            handleImageUpload(true)
+            handleImageUpload(true);
           }}
           Galleryopen={() => {
-            handleImageUpload(false)
+            handleImageUpload(false);
           }}
           Canclemedia={() => {
             setmediamodal(false);
@@ -876,6 +948,7 @@ const mapStateToProps = state => {
     appLanguage: state.authReducer.appLanguage,
     updateUseResponseCode: state.authReducer.updateUseResponseCode,
     profileImageUrl: state.authReducer.profileImageUrl,
+    getCitiesByCountryData: state.authReducer.getCitiesByCountryData,
   };
 };
 const mapDispatchToProps = {
@@ -884,7 +957,7 @@ const mapDispatchToProps = {
   UpdateUserInfo,
   ClearContractStatus,
   ClearUpdateUerStatus,
-
+  GetCitiesByCountry,
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(EditAccountScreen);

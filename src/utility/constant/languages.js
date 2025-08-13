@@ -671,13 +671,16 @@ export const Languages = {
     AR: 'إلغاء',
     FN: 'Annuler',
   },
-
+  SelectCity: {
+    EN: 'Select City',
+    AR: 'اختر المدينة',
+    FN: 'Sélectionner la ville',
+  },
   Join: {
     EN: 'Join',
     AR: 'انضمام',
     FN: 'Rejoindre',
   },
-
   MyAppointments: {
     EN: 'My Appointments',
     AR: 'مواعيدي',
@@ -688,7 +691,16 @@ export const Languages = {
     AR: 'عرض التفاصيل',
     FN: 'Voir le détail',
   },
-
+  PleaseSelectYourCity: {
+    EN: 'Please select your city',
+    AR: 'يرجى اختيار مدينتك',
+    FN: 'Veuillez sélectionner votre ville',
+  },
+SelectCountryFirst: {
+  EN: 'Select a country before choosing a city.',
+  AR: 'اختر دولة قبل اختيار مدينة.',
+  FN: 'Sélectionnez un pays avant de choisir une ville.',
+},
   MyMatching: {
     EN: 'My Matching',
     AR: 'تطابقي',

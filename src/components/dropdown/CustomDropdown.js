@@ -1,12 +1,30 @@
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Modal, Image, FlatList, Pressable, Keyboard } from 'react-native';
-import { Picker } from '@react-native-picker/picker';
-import { Colors, Fonts, ResponsiveFont, WindowWidth as wp, WindowHeight as hp, opacityOfButton, Images } from '../../assets';
-import { FILE_BASE_URL } from '../../Redux/config';
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  Modal,
+  Image,
+  FlatList,
+  Pressable,
+  Keyboard,
+} from 'react-native';
+import {Picker} from '@react-native-picker/picker';
+import {
+  Colors,
+  Fonts,
+  ResponsiveFont,
+  WindowWidth as wp,
+  WindowHeight as hp,
+  opacityOfButton,
+  Images,
+} from '../../assets';
+import {FILE_BASE_URL} from '../../Redux/config';
 
 export const CustomDropdown = ({
-  heading = "Select",
-  placeholder = "Select",
+  heading = 'Select',
+  placeholder = 'Select',
   options = [],
   selectedValue,
   onValueChange,
@@ -25,7 +43,9 @@ export const CustomDropdown = ({
   headingLine = true,
   borderWidth = 1,
   extraStyle,
-  iconInable = true
+  iconInable = true,
+  isRestric = false,
+  onPressForRestric = () => {},
 }) => {
   const [modalVisible, setModalVisible] = useState(false);
   const getIcons = () => {
@@ -58,150 +78,143 @@ export const CustomDropdown = ({
           type === 'profile'
             ? item
             : type === 'specialization'
-              ? item?.specializationName
-              : type === 'country'
-                ? item?.name
-                : type === 'clinic'
-                  ? item
-                  : item
+            ? item?.specializationName
+            : type === 'country'
+            ? item?.name
+            : type === 'clinic'
+            ? item
+            : item,
         );
         setModalVisible(false);
-      }}
+      }}>
+      <Text style={styles.optionStyle}>
+        {type === 'location'
+          ? item?.locationName
+          : type === 'profile'
+          ? item
+          : type === 'specialization'
+          ? item?.specializationName
+          : type === 'country'
+          ? item?.name
+          : type === 'city'
+          ? item?.cityName
+          : type === 'phone'
+          ? `${item?.code} ${item?.name}`
+          : type === 'clinic'
+          ? item?.clinicName
+          : item}
+      </Text>
 
-    >
-      <Text style={styles.optionStyle}>{
-        type === 'location'
-          ?
-          item?.locationName
-          :
-          type === 'profile'
-            ?
-            item
-            :
-            type === 'specialization'
-              ?
-              item?.specializationName
-              :
-              type === 'country'
-                ?
-                item?.name
-                :
-                type === 'phone'
-                  ?
-                  `${item?.code} ${item?.name}`
-                  :
-                  type === 'clinic'
-                    ?
-                    item?.clinicName
-                    :
-                    item
-      }</Text>
-
-      {((options?.length === 1) || (options?.length - 1 !== index)) &&
-        <View
-          style={styles.saprator}
-        />
-      }
+      {(options?.length === 1 || options?.length - 1 !== index) && (
+        <View style={styles.saprator} />
+      )}
     </Pressable>
-  )
+  );
 
   return (
     <View style={containerstyle}>
-      {headingLine &&
-        <View style={{ flexDirection: "row", alignItems: 'center' }}>
+      {headingLine && (
+        <View style={{flexDirection: 'row', alignItems: 'center'}}>
           <Text style={styles.heading}>{heading}</Text>
-          {required &&
-            <Text style={styles.heading3}>*</Text>
-          }
+          {required && <Text style={styles.heading3}>*</Text>}
         </View>
-      }
+      )}
       <TouchableOpacity
-        style={
-          [
-            styles.dropdownButton,
-            { backgroundColor, borderRadius, width, height, borderColor, borderWidth },
-            style,
-          ]
-        }
+        style={[
+          styles.dropdownButton,
+          {
+            backgroundColor,
+            borderRadius,
+            width,
+            height,
+            borderColor,
+            borderWidth,
+          },
+          style,
+        ]}
         onPress={() => {
           if (editable) {
-            Keyboard.dismiss()
-            setModalVisible(true)
+            Keyboard.dismiss();
+            if (isRestric) {
+              onPressForRestric()
+            } else {
+              setModalVisible(true);
+            }
           }
-        }
-        }
-        activeOpacity={1}
-      >
+        }}
+        activeOpacity={1}>
         <View style={[styles.dropsownTextContainer, extraStyle]}>
-
-          {type == "phone" ?
+          {type == 'phone' ? (
             <Image
               source={{
-                uri: FILE_BASE_URL +
-                  (
-                    selectedValue?.logo ||
-                    (options?.find(opt => opt.code === selectedValue?.code)?.logo ?? "")
-                  ),
+                uri:
+                  FILE_BASE_URL +
+                  (selectedValue?.logo ||
+                    (options?.find(opt => opt.code === selectedValue?.code)
+                      ?.logo ??
+                      '')),
               }}
               style={styles.flag}
-            /> :
+            />
+          ) : (
             <Image source={getIcons()} style={styles.icon} />
-          }
-          {type == "phone" ?
-            <Text style={[styles.dropdownText, { color: textColor }, textStyle]}>
+          )}
+          {type == 'phone' ? (
+            <Text style={[styles.dropdownText, {color: textColor}, textStyle]}>
               {selectedValue?.code || placeholder}
             </Text>
-            :
+          ) : (
             <Text
               numberOfLines={1}
               ellipsizeMode="tail"
-              style={[styles.dropdownText, { color: textColor }, textStyle]}>
-              {
-                type === 'clinic'
-                  ? selectedValue?.clinicName
-                  || placeholder
-
-                  : selectedValue
-                  || placeholder
-              }
+              style={[styles.dropdownText, {color: textColor}, textStyle]}>
+              {type === 'clinic'
+                ? selectedValue?.clinicName || placeholder
+                : type === 'city'
+                ? selectedValue?.cityName || placeholder
+                : selectedValue || placeholder}
             </Text>
-          }
+          )}
         </View>
-        {iconInable &&
+        {iconInable && (
           <>
-            {!(type == "phone") && <Image source={Images.icon_dropdown} style={styles.icon5} />}
+            {!(type == 'phone') && (
+              <Image source={Images.icon_dropdown} style={styles.icon5} />
+            )}
           </>
-        }
+        )}
       </TouchableOpacity>
       <Modal
         visible={modalVisible}
         transparent={true}
-        animationType='fade'
+        animationType="fade"
         onRequestClose={() => setModalVisible(false)}
         presentationStyle="overFullScreen"
-        statusBarTranslucent={true}
-      >
+        statusBarTranslucent={true}>
         <Pressable
           style={styles.modalContainer}
-          onPress={() => setModalVisible(false)}
-        >
-          <View style={{
-            alignSelf: 'center',
-            marginBottom: '2%',
-            backgroundColor: Colors.white,
-            padding: '4%',
-            borderRadius: '50%',
-          }} >
-            <Image source={Images.icon_cross} style={{
-              width: wp * 5 / 100,
-              height: wp * 5 / 100,
-              resizeMode: 'contain'
-            }} />
+          onPress={() => setModalVisible(false)}>
+          <View
+            style={{
+              alignSelf: 'center',
+              marginBottom: '2%',
+              backgroundColor: Colors.white,
+              padding: '4%',
+              borderRadius: '50%',
+            }}>
+            <Image
+              source={Images.icon_cross}
+              style={{
+                width: (wp * 5) / 100,
+                height: (wp * 5) / 100,
+                resizeMode: 'contain',
+              }}
+            />
           </View>
           <View style={styles.pickerContainer}>
             <FlatList
               data={options}
-              renderItem={({ item, index }) => renderOptions(item, index)}
+              renderItem={({item, index}) => renderOptions(item, index)}
               scrollEnabled={true}
               nestedScrollEnabled={true}
               showsVerticalScrollIndicator={false}
@@ -223,16 +236,14 @@ const styles = StyleSheet.create({
     // borderRightWidth: 1,
     // borderBottomWidth: 1,
 
-
     // borderWidth: 1,
-    paddingHorizontal: wp * 2.5 / 100,
-    marginVertical: hp * 0.5 / 100,
+    paddingHorizontal: (wp * 2.5) / 100,
+    marginVertical: (hp * 0.5) / 100,
   },
   dropsownTextContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     width: '60%',
-
   },
   dropdownText: {
     fontFamily: Fonts.Regular,
@@ -240,9 +251,7 @@ const styles = StyleSheet.create({
     lineHeight: ResponsiveFont(18),
     marginLeft: '7%',
     // backgroundColor:'red',
-    width: wp * 70 / 100,
-
-
+    width: (wp * 70) / 100,
   },
   modalContainer: {
     flex: 1,
@@ -253,30 +262,30 @@ const styles = StyleSheet.create({
   pickerContainer: {
     width: '100%',
     backgroundColor: Colors.white,
-    borderTopRightRadius: wp * 7 / 100,
-    borderTopLeftRadius: wp * 7 / 100,
-    paddingHorizontal: wp * 5 / 100,
-    paddingTop: wp * 5 / 100,
+    borderTopRightRadius: (wp * 7) / 100,
+    borderTopLeftRadius: (wp * 7) / 100,
+    paddingHorizontal: (wp * 5) / 100,
+    paddingTop: (wp * 5) / 100,
     maxHeight: '50%',
-    paddingBottom: hp * 5 / 100,
+    paddingBottom: (hp * 5) / 100,
   },
   heading: {
     fontFamily: Fonts.Bold,
     fontSize: ResponsiveFont(13),
     lineHeight: ResponsiveFont(17.5),
-    color: Colors.black
+    color: Colors.black,
   },
   heading2: {
     fontFamily: Fonts.Bold,
     fontSize: ResponsiveFont(20),
     lineHeight: ResponsiveFont(17.5),
-    color: Colors.black
+    color: Colors.black,
   },
   heading3: {
     fontFamily: Fonts.Bold,
     fontSize: ResponsiveFont(20),
     lineHeight: ResponsiveFont(17.5),
-    color: Colors.red2
+    color: Colors.red2,
   },
   optionContainer: {
     width: '100%',
@@ -318,7 +327,6 @@ const styles = StyleSheet.create({
   flag: {
     width: (wp * 8) / 100,
     height: (wp * 8) / 100,
-    borderRadius: wp * 30 / 100,
+    borderRadius: (wp * 30) / 100,
   },
 });
-
