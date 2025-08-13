@@ -1,22 +1,22 @@
-import React, { useEffect } from 'react';
+import React, {useEffect} from 'react';
 import {
   View,
   Text,
   TouchableOpacity,
   Image,
   TextInput,
-  Pressable
+  Pressable,
 } from 'react-native';
-import { LocaleConfig } from 'react-native-calendars';
-import { Calendar } from 'react-native-calendars';
-import { AgendaStyles } from '../AgendaStyles';
-import { Images, Colors } from '../../../../assets';
-import { CustomButton } from '../../../../components/button';
-import { ListingCard } from '../../../../components/card';
-import { TimePicker } from '../../../../components/input';
-import { useTranslation } from '../../../../components/customhooks';
-import { CustomDropdown } from '../../../../components/dropdown';
-import { toArabicNumerals } from './calendarHelpers';
+import {LocaleConfig} from 'react-native-calendars';
+import {Calendar} from 'react-native-calendars';
+import {AgendaStyles} from '../AgendaStyles';
+import {Images, Colors} from '../../../../assets';
+import {CustomButton} from '../../../../components/button';
+import {ListingCard} from '../../../../components/card';
+import {CustomTextInput, TimePicker} from '../../../../components/input';
+import {useTranslation} from '../../../../components/customhooks';
+import {CustomDropdown} from '../../../../components/dropdown';
+import {toArabicNumerals} from './calendarHelpers';
 
 const AddAvailabilitySection = ({
   appLanguage,
@@ -53,14 +53,20 @@ const AddAvailabilitySection = ({
   slots,
   setSlots,
   updateSlot,
+  bookingLimitAutoSlots,
+  setBookingLimitAutoSlots,
   add15Minutes,
   handleAddAvailability,
+  getExpertiseData = [],
+  selectedExpertise,
+  setSelectedExpertise,
   userData,
 }) => {
   const t = useTranslation();
-  const locale = appLanguage === 'AR' ? 'ar-EG' : appLanguage === 'FN' ? 'fr-FR' : 'en-US';
-  const renderHeader = (date) => {
-    const options = { month: 'long', year: 'numeric' };
+  const locale =
+    appLanguage === 'AR' ? 'ar-EG' : appLanguage === 'FN' ? 'fr-FR' : 'en-US';
+  const renderHeader = date => {
+    const options = {month: 'long', year: 'numeric'};
     return (
       <Text style={AgendaStyles.monthName}>
         {new Date(date).toLocaleDateString(locale, options)}
@@ -68,14 +74,12 @@ const AddAvailabilitySection = ({
     );
   };
 
-  const renderArrow = (direction) => {
+  const renderArrow = direction => {
     const isRTL = appLanguage === 'AR';
     const symbol = direction === 'left' ? '<<' : '>>';
-    const visual = isRTL
-      ? direction === 'left' ? '>>' : '<<'
-      : symbol;
+    const visual = isRTL ? (direction === 'left' ? '>>' : '<<') : symbol;
     const alignStyle = {
-      transform: [{ scaleX: isRTL ? -1 : 1 }],
+      transform: [{scaleX: isRTL ? -1 : 1}],
       fontSize: 20,
       paddingHorizontal: 10,
     };
@@ -88,8 +92,11 @@ const AddAvailabilitySection = ({
 
   return (
     <>
-      <View style={{ width: '100%', direction: appLanguage === 'AR' ? 'rtl' : 'ltr' }}>
-
+      <View
+        style={{
+          width: '100%',
+          direction: appLanguage === 'AR' ? 'rtl' : 'ltr',
+        }}>
         {/* <Calendar
           style={AgendaStyles.calenderStyle}
           theme={calenderTheme}
@@ -115,7 +122,7 @@ const AddAvailabilitySection = ({
           renderArrow={renderArrow}
           minDate={new Date().toISOString().split('T')[0]}
           disableArrowLeft={isPrevMonthDisabled}
-          dayComponent={({ date, state }) => {
+          dayComponent={({date, state}) => {
             const isArabic = appLanguage === 'AR';
             const dayNumber = isArabic ? toArabicNumerals(date.day) : date.day;
 
@@ -127,13 +134,10 @@ const AddAvailabilitySection = ({
             const isActiveDay = isSelected
               ? Colors.blue
               : isToday
-                ? Colors.lightblue6
-                : 'transparent';
-            const textColor = isSelected || isToday
-              ? 'white'
-              : isDisabled
-                ? 'gray'
-                : 'black';
+              ? Colors.lightblue6
+              : 'transparent';
+            const textColor =
+              isSelected || isToday ? 'white' : isDisabled ? 'gray' : 'black';
 
             return (
               <TouchableOpacity
@@ -151,32 +155,34 @@ const AddAvailabilitySection = ({
                   justifyContent: 'center',
                   width: 40,
                   height: 40,
-                }}
-              >
-                <Text style={{
-                  color: textColor,
-                  fontWeight: 'bold',
                 }}>
+                <Text
+                  style={{
+                    color: textColor,
+                    fontWeight: 'bold',
+                  }}>
                   {dayNumber}
                 </Text>
               </TouchableOpacity>
             );
           }}
         />
-
       </View>
-      {userData?.clinicResponseList?.length > 0 &&
+      {userData?.clinicResponseList?.length > 0 && (
         <View style={AgendaStyles.dropdownButton}>
           <View style={AgendaStyles.dropsownTextContainer}>
-            <Image source={Images.icon_select_contry_deactive} style={AgendaStyles.icon} />
+            <Image
+              source={Images.icon_select_contry_deactive}
+              style={AgendaStyles.icon}
+            />
             <Text style={AgendaStyles.dropdownText}>{clinicName}</Text>
           </View>
         </View>
-      }
+      )}
       <View style={AgendaStyles.heading3}>
         <Text style={AgendaStyles.slotText2}>{t('SelectRepeat')}</Text>
         <View style={AgendaStyles.modeContainer}>
-          {['NoRepeat', 'Date', 'Week',].map((label, index) => {
+          {['NoRepeat', 'Date', 'Week'].map((label, index) => {
             const repeatValue = index + 1;
             return (
               <TouchableOpacity
@@ -184,23 +190,22 @@ const AddAvailabilitySection = ({
                 style={[
                   AgendaStyles.modeButton2,
                   {
-                    backgroundColor: isRepeat === repeatValue ? Colors.blue : Colors.white,
+                    backgroundColor:
+                      isRepeat === repeatValue ? Colors.blue : Colors.white,
                     marginLeft: index === 0 ? 0 : '2%',
-                  }
+                  },
                 ]}
                 onPress={() => {
-                  onRepeatChange(repeatValue)
-                }
-                }
-              >
+                  onRepeatChange(repeatValue);
+                }}>
                 <Text
                   style={[
                     AgendaStyles.modeText2,
                     {
-                      color: isRepeat === repeatValue ? Colors.white : Colors.blue
-                    }
-                  ]}
-                >
+                      color:
+                        isRepeat === repeatValue ? Colors.white : Colors.blue,
+                    },
+                  ]}>
                   {t(label)}
                 </Text>
               </TouchableOpacity>
@@ -211,39 +216,48 @@ const AddAvailabilitySection = ({
               AgendaStyles.modeButton2,
               {
                 backgroundColor: showAutoFillCard ? Colors.blue : Colors.white,
-                marginTop: '2%'
-              }
+                marginTop: '2%',
+              },
             ]}
             onPress={() => {
-              setShowAutoFillCard(!showAutoFillCard)
-            }
-            }
-          >
+              setShowAutoFillCard(!showAutoFillCard);
+            }}>
             <Text
               style={[
                 AgendaStyles.modeText2,
                 {
-                  color: showAutoFillCard ? Colors.white : Colors.blue
-                }
-              ]}
-            >
+                  color: showAutoFillCard ? Colors.white : Colors.blue,
+                },
+              ]}>
               {t('FillSlots')}
             </Text>
           </TouchableOpacity>
         </View>
+        <CustomDropdown
+          heading={t('Expertise')}
+          placeholder={t('Select')}
+          selectedValue={selectedExpertise}
+          onValueChange={item => setSelectedExpertise(item)}
+          options={getExpertiseData}
+          width="95%"
+          type="expertise"
+          required={true}
+          containerstyle={{
+            marginTop: '5%',
+          }}
+        />
       </View>
-      {showAutoFillCard ?
+      {showAutoFillCard ? (
         <>
           <View style={AgendaStyles.heading2}>
             <Text style={AgendaStyles.slotText2}>{t('SelectTimeRange')}</Text>
             <Pressable
               onPress={() => inputRef.current?.focus()}
-              style={AgendaStyles.inputWrapper}
-            >
+              style={AgendaStyles.inputWrapper}>
               <TextInput
                 ref={inputRef}
                 value={fillSlotTime}
-                onChangeText={(text) => {
+                onChangeText={text => {
                   if (/^\d*$/.test(text)) {
                     setFillSlotTime(text);
                   }
@@ -252,7 +266,7 @@ const AddAvailabilitySection = ({
                 keyboardType="number-pad"
                 style={[
                   AgendaStyles.inputWithSuffix,
-                  { paddingRight: 30, paddingLeft: 10 },
+                  {paddingRight: 30, paddingLeft: 10},
                 ]}
               />
 
@@ -266,7 +280,7 @@ const AddAvailabilitySection = ({
                     fontSize: 15,
                     color: Colors.blue,
                     top: '50%',
-                    transform: [{ translateY: -10 }],
+                    transform: [{translateY: -10}],
                   }}
                   pointerEvents="none" // Ensures tap passes through to Pressable
                 >
@@ -278,53 +292,49 @@ const AddAvailabilitySection = ({
                 <Text style={AgendaStyles.suffixText}>{t('min')}</Text>
               )}
             </Pressable>
-
           </View>
-          <ListingCard customStyles={{ width: '95%', alignSelf: "center" }}>
+          <ListingCard customStyles={{width: '95%', alignSelf: 'center'}}>
             <View style={AgendaStyles.cardContainer}>
               <View style={AgendaStyles.modeContainer}>
-                {['online', 'offline'].map((type) => (
+                {['online', 'offline'].map(type => (
                   <TouchableOpacity
                     key={type}
                     style={[
                       AgendaStyles.modeButton,
                       {
-                        backgroundColor: autoFillType === type ? Colors.blue : Colors.white
-                      }
+                        backgroundColor:
+                          autoFillType === type ? Colors.blue : Colors.white,
+                      },
                     ]}
                     onPress={() => {
                       if (
-                        type == 'offline'
-                        &&
-                        GlobalSelectedClinicId == 0
-                        &&
+                        type == 'offline' &&
+                        GlobalSelectedClinicId == 0 &&
                         (!locationArr || locationArr?.length == 0)
                       ) {
-                        setIsLocationModalVisible(true)
+                        setIsLocationModalVisible(true);
                         return;
                       } else if (
-                        type == 'offline'
-                        &&
+                        type == 'offline' &&
                         GlobalSelectedClinicId !== 0
                       ) {
-                        setAutoFillType(type)
-                        setAutoFillLocation(GlobalClinic?.address)
-                        setAutoFillLocationId(0)
+                        setAutoFillType(type);
+                        setAutoFillLocation(GlobalClinic?.address);
+                        setAutoFillLocationId(0);
                         return;
                       }
-                      setAutoFillType(type)
-                      setAutoFillLocation("")
-                      setAutoFillLocationId(0)
-                    }}
-                  >
+                      setAutoFillType(type);
+                      setAutoFillLocation('');
+                      setAutoFillLocationId(0);
+                    }}>
                     <Text
                       style={[
                         AgendaStyles.modeText,
                         {
-                          color: autoFillType === type ? Colors.white : Colors.blue
-                        }
-                      ]}
-                    >
+                          color:
+                            autoFillType === type ? Colors.white : Colors.blue,
+                        },
+                      ]}>
                       {t(type.charAt(0).toUpperCase() + type.slice(1))}
                     </Text>
                   </TouchableOpacity>
@@ -334,8 +344,8 @@ const AddAvailabilitySection = ({
               <View style={AgendaStyles.slotContainer}>
                 <TimePicker
                   value={autoFillStartTime}
-                  onChange={(time) => {
-                    setAutoFillStartTime(time)
+                  onChange={time => {
+                    setAutoFillStartTime(time);
                   }}
                   label={t('StartTime')}
                   disablePastTime={true}
@@ -344,8 +354,8 @@ const AddAvailabilitySection = ({
 
                 <TimePicker
                   value={autoFillEndTime}
-                  onChange={(time) => {
-                    setAutoFillEndTime(time)
+                  onChange={time => {
+                    setAutoFillEndTime(time);
                   }}
                   label={t('EndTime')}
                   minTime={autoFillStartTime}
@@ -353,19 +363,36 @@ const AddAvailabilitySection = ({
                   selectedDate={addAvailabilitySelectedDate}
                 />
               </View>
-
-              {(autoFillType === 'offline' && GlobalSelectedClinicId == 0) && (
+              {autoFillType == 'offline' && (
+                <CustomTextInput
+                  heading={t('BookingLimit')}
+                  placeholder={t('Enter')}
+                  value={bookingLimitAutoSlots}
+                  onChangeText={item => {
+                    if (/^\d*$/.test(item) && item.length <= 2) {
+                      setBookingLimitAutoSlots(item);
+                    }
+                  }}
+                  type="text"
+                  width="100%"
+                  required={true}
+                  icon={false}
+                  maxLength={2}
+                  keyboardType="number-pad"
+                />
+              )}
+              {autoFillType === 'offline' && GlobalSelectedClinicId == 0 && (
                 <View style={AgendaStyles.addressContainer4}>
                   <CustomDropdown
                     heading={t('Address')}
                     placeholder={t('Select')}
                     selectedValue={autoFillLocation}
-                    onValueChange={(item) => {
-                      setAutoFillLocation(item?.address)
-                      setAutoFillLocationId(item.id)
+                    onValueChange={item => {
+                      setAutoFillLocation(item?.address);
+                      setAutoFillLocationId(item.id);
                     }}
                     options={locationArr}
-                    width='100%'
+                    width="100%"
                     type="location"
                     required={true}
                     iconInable={GlobalSelectedClinicId == 0}
@@ -384,93 +411,97 @@ const AddAvailabilitySection = ({
             />
           </View>
         </>
-        :
+      ) : (
         <>
           <View style={AgendaStyles.heading2}>
             <Text style={AgendaStyles.slotText2}>{t('TimeSlot')}</Text>
             <TouchableOpacity
               onPress={() => {
-                setSlots([...slots, {
-                  fromTime: '',
-                  toTime: '',
-                  type: 'online',
-                  location: '',
-                  locationId: 0,
-                }]);
-              }}
-            >
+                setSlots([
+                  ...slots,
+                  {
+                    fromTime: '',
+                    toTime: '',
+                    type: 'online',
+                    location: '',
+                    locationId: 0,
+                  },
+                ]);
+              }}>
               <Image source={Images.icon_plus} style={AgendaStyles.iconStyle} />
             </TouchableOpacity>
           </View>
 
-          <View style={{ width: '100%', alignItems: 'center' }}>
+          <View style={{width: '100%', alignItems: 'center'}}>
             {slots.map((slot, index) => (
-              <ListingCard key={index} customStyles={{ width: '95%' }}>
+              <ListingCard key={index} customStyles={{width: '95%'}}>
                 <View style={AgendaStyles.cardContainer}>
                   <View style={AgendaStyles.heading}>
-                    <Text style={AgendaStyles.slotText}>{`${t('TimeSlot')} ${index + 1}`}</Text>
-                    <TouchableOpacity onPress={() => {
-                      const updated = [...slots];
-                      updated.splice(index, 1);
-                      setSlots(updated);
-                    }}>
-                      <Image source={Images.icon_delete} style={AgendaStyles.iconStyle} />
+                    <Text style={AgendaStyles.slotText}>{`${t('TimeSlot')} ${
+                      index + 1
+                    }`}</Text>
+                    <TouchableOpacity
+                      onPress={() => {
+                        const updated = [...slots];
+                        updated.splice(index, 1);
+                        setSlots(updated);
+                      }}>
+                      <Image
+                        source={Images.icon_delete}
+                        style={AgendaStyles.iconStyle}
+                      />
                     </TouchableOpacity>
                   </View>
 
                   <View style={AgendaStyles.modeContainer}>
-                    {['online', 'offline'].map((type) => (
+                    {['online', 'offline'].map(type => (
                       <TouchableOpacity
                         key={type}
                         style={[
                           AgendaStyles.modeButton,
                           {
-                            backgroundColor: slot.type === type ? Colors.blue : Colors.white,
+                            backgroundColor:
+                              slot.type === type ? Colors.blue : Colors.white,
                           },
-                          type === 'online' && { marginHorizontal: 0 },
-
+                          type === 'online' && {marginHorizontal: 0},
                         ]}
                         onPress={() => {
                           if (
-                            type == 'offline'
-                            &&
-                            GlobalSelectedClinicId == 0
-                            &&
+                            type == 'offline' &&
+                            GlobalSelectedClinicId == 0 &&
                             (!locationArr || locationArr?.length == 0)
                           ) {
-                            setIsLocationModalVisible(true)
+                            setIsLocationModalVisible(true);
                             return;
                           } else if (
-                            type == 'offline'
-                            &&
+                            type == 'offline' &&
                             GlobalSelectedClinicId !== 0
                           ) {
-                            updateSlot(index, 'type', type)
+                            updateSlot(index, 'type', type);
                             updateSlot(index, 'location', {
                               id: 0,
-                              locationName: "",
-                              buildingName: "",
+                              locationName: '',
+                              buildingName: '',
                               address: GlobalClinic?.address,
-                            })
+                            });
                             return;
                           }
-                          updateSlot(index, 'type', type)
+                          updateSlot(index, 'type', type);
                           updateSlot(index, 'location', {
                             id: 0,
-                            locationName: "",
-                            buildingName: "",
-                            address: "",
-                          })
-                        }}
-                      >
+                            locationName: '',
+                            buildingName: '',
+                            address: '',
+                          });
+                        }}>
                         <Text
                           style={[
                             AgendaStyles.modeText,
                             {
-                              color: slot.type === type ? Colors.white : Colors.blue
-                            }
-                          ]}
-                        >
+                              color:
+                                slot.type === type ? Colors.white : Colors.blue,
+                            },
+                          ]}>
                           {t(type.charAt(0).toUpperCase() + type.slice(1))}
                         </Text>
                       </TouchableOpacity>
@@ -480,7 +511,7 @@ const AddAvailabilitySection = ({
                   <View style={AgendaStyles.slotContainer}>
                     <TimePicker
                       value={slot.fromTime}
-                      onChange={(time) => {
+                      onChange={time => {
                         updateSlot(index, 'fromTime', time);
                         const calculatedToTime = add15Minutes(time);
                         updateSlot(index, 'toTime', calculatedToTime);
@@ -492,7 +523,7 @@ const AddAvailabilitySection = ({
 
                     <TimePicker
                       value={slot.toTime}
-                      onChange={(time) => updateSlot(index, 'toTime', time)}
+                      onChange={time => updateSlot(index, 'toTime', time)}
                       label={t('ToTime')}
                       minTime={slot.fromTime}
                       disablePastTime={true}
@@ -500,15 +531,37 @@ const AddAvailabilitySection = ({
                     />
                   </View>
 
-                  {(slot.type === 'offline') && (
+                  {slot.type === 'offline' && (
                     <View style={AgendaStyles.addressContainer4}>
+                      <CustomTextInput
+                        heading={t('BookingLimit')}
+                        placeholder={t('Enter')}
+                        value={
+                          slot.bookingLimit != null
+                            ? String(slot.bookingLimit)
+                            : ''
+                        }
+                        onChangeText={item => {
+                          if (/^\d*$/.test(item) && item.length <= 2) {
+                            updateSlot(index, 'bookingLimit', item);
+                          }
+                        }}
+                        type="text"
+                        width="100%"
+                        required={true}
+                        icon={false}
+                        maxLength={2}
+                        keyboardType="number-pad"
+                      />
                       <CustomDropdown
                         heading={t('Address')}
                         placeholder={t('Select')}
                         selectedValue={slot.location}
-                        onValueChange={(item) => updateSlot(index, 'location', item)}
+                        onValueChange={item =>
+                          updateSlot(index, 'location', item)
+                        }
                         options={locationArr}
-                        width='100%'
+                        width="100%"
                         type="location"
                         required={true}
                         iconInable={GlobalSelectedClinicId == 0}
@@ -519,7 +572,7 @@ const AddAvailabilitySection = ({
                 </View>
               </ListingCard>
             ))}
-          </View >
+          </View>
 
           <View style={AgendaStyles.availabilityButton2}>
             <CustomButton
@@ -529,7 +582,7 @@ const AddAvailabilitySection = ({
             />
           </View>
         </>
-      }
+      )}
     </>
   );
 };

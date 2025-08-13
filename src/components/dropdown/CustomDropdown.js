@@ -44,6 +44,8 @@ export const CustomDropdown = ({
         return Images.icon_user_doctor_deactive;
       case 'accountType':
         return Images.icon_accountType;
+      case 'expertise':
+        return Images.expertise_icon;
       default:
         return Images.user_icon_deactive;
     }
