@@ -696,11 +696,41 @@ export const Languages = {
     AR: 'يرجى اختيار مدينتك',
     FN: 'Veuillez sélectionner votre ville',
   },
-SelectCountryFirst: {
-  EN: 'Select a country before choosing a city.',
-  AR: 'اختر دولة قبل اختيار مدينة.',
-  FN: 'Sélectionnez un pays avant de choisir une ville.',
-},
+  SelectCountryFirst: {
+    EN: 'Select a country before choosing a city.',
+    AR: 'اختر دولة قبل اختيار مدينة.',
+    FN: 'Sélectionnez un pays avant de choisir une ville.',
+  },
+  ChoosePreferredCities: {
+    EN: 'Choose your preferred cities',
+    AR: 'اختر مدنك المفضلة',
+    FN: 'Choisissez vos villes préférées',
+  },
+  SelectContractType: {
+    EN: 'Select Contract Type',
+    AR: 'اختر نوع العقد',
+    FN: 'Sélectionnez le type de contrat',
+  },
+  SelectJobType: {
+    EN: 'Select Job Type',
+    AR: 'اختر نوع الوظيفة',
+    FN: "Sélectionnez le type d'emploi",
+  },
+  ContractType: {
+    EN: 'Contract Type',
+    AR: 'نوع العقد',
+    FN: 'Type de contrat',
+  },
+  JobType: {
+    EN: 'Job Type',
+    AR: 'نوع الوظيفة',
+    FN: 'Type d’emploi',
+  },
+  Choose: {
+    EN: 'Choose',
+    AR: 'اختر',
+    FN: 'Choisir',
+  },
   MyMatching: {
     EN: 'My Matching',
     AR: 'تطابقي',
@@ -2869,7 +2899,11 @@ SelectCountryFirst: {
     AR: 'الوصول',
     FN: 'Accès',
   },
-
+  AvailabilityPeriod: {
+    EN: 'Availability Period',
+    AR: 'فترة التوفر',
+    FN: 'Période de disponibilité',
+  },
   security: {
     EN: 'Security',
     AR: 'الأمان',
@@ -2944,6 +2978,40 @@ SelectCountryFirst: {
       EN: 'Other',
       AR: 'أخرى',
       FN: 'Autre',
+    },
+  ],
+  JobTypesArray: [
+    {
+      EN: 'Short Term Job',
+      AR: 'وظيفة قصيرة المدى',
+      FN: 'Emploi de courte durée',
+    },
+    {
+      EN: 'Fixed Job',
+      AR: 'وظيفة ثابتة',
+      FN: 'Emploi fixe',
+    },
+  ],
+  ContractTypesArray: [
+    {
+      EN: 'Full Time',
+      AR: 'دوام كامل',
+      FN: 'Temps plein',
+    },
+    {
+      EN: 'Part Time',
+      AR: 'دوام جزئي',
+      FN: 'Temps partiel',
+    },
+    {
+      EN: 'Freelance',
+      AR: 'عمل حر',
+      FN: 'Indépendant',
+    },
+    {
+      EN: 'On Call',
+      AR: 'عند الطلب',
+      FN: 'Sur appel',
     },
   ],
 };

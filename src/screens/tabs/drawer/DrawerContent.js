@@ -35,7 +35,7 @@ const DrawerContent = (props) => {
       label: t('MyAccount'),
       // screenName: 'EditAccountScreen',
       // screenName: 'AccountScreen',
-      screenName: !props.userData?.doctorClinicProfileCompleted ? 'EditAccountScreen' : 'AccountScreen',
+      screenName: props.userData?.doctorClinicProfileCompleted ? 'EditAccountScreen' : 'AccountScreen',
       isProtected: true,
     },
     {
