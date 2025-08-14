@@ -27,6 +27,8 @@ export const Images = {
   appointmentNotFound: require('./images/appointmentNotFound.png'),
   subscription: require('./images/subscription.png'),
   expertise: require('./images/expertise.png'),
+  patientMale: require('./images/patientMale.png'),
+  patientFeMale: require('./images/patientFeMale.png'),
 
   back_Icon: require('./icons/Back_Icon.png'),
   // icons
@@ -174,5 +176,13 @@ export const Images = {
   Address: require('./icons/Frame.png'),
   pdfIcon: require('./icons/pdfIcon.png'),
   patientIcon: require('./icons/patientIcon.png'),
+  adder: require('./icons/adder.png'),
+  contactPhone: require('./icons/contactPhone.png'),
+  contactEmail: require('./icons/contactEmail.png'),
+
+  penAccess: require('./icons/penAccess.png'),
+  plusAccess: require('./icons/plusAccess.png'),
+  statusAccess: require('./icons/statusAccess.png'),
+  viewAccess: require('./icons/viewAccess.png'),
 
 };

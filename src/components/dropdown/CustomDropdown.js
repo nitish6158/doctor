@@ -52,6 +52,8 @@ export const CustomDropdown = ({
     switch (type) {
       case 'profile':
         return Images.user_icon_deactive;
+      case 'Staff':
+        return Images.user_icon_deactive;
       case 'country':
         return Images.icon_select_contry_deactive;
       case 'phone':
@@ -92,6 +94,8 @@ export const CustomDropdown = ({
           ? item?.locationName
           : type === 'profile'
           ? item
+          : type === 'Staff'
+          ? item?.roleName
           : type === 'specialization'
           ? item?.specializationName
           : type === 'country'
@@ -136,7 +140,7 @@ export const CustomDropdown = ({
           if (editable) {
             Keyboard.dismiss();
             if (isRestric) {
-              onPressForRestric()
+              onPressForRestric();
             } else {
               setModalVisible(true);
             }
@@ -172,6 +176,8 @@ export const CustomDropdown = ({
                 ? selectedValue?.clinicName || placeholder
                 : type === 'city'
                 ? selectedValue?.cityName || placeholder
+                : type === 'Staff'
+                ? selectedValue?.roleName || placeholder
                 : selectedValue || placeholder}
             </Text>
           )}

@@ -15,6 +15,7 @@ export const Colors = {
   shadowBlue: "#EDF8FF",
   borderColor: '#B3D4F5',
   borderColor2: '#C6D3E7',
+  contact:'#8A8A8A',
   blue: '#0099FF',
   hideBlue: '#0099FFCC',
   light_blue: '#39AEFA',
@@ -40,6 +41,8 @@ export const Colors = {
   red5: '#FF5533',
   red6: '#FFE8E7',
   primary: '#1A73E8',
+  boxBack:"#E4F4FF",
+  disable:'#B2B2B2'
 };
 
 

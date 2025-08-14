@@ -1566,6 +1566,17 @@ export const Languages = {
     AR: 'أضف التوفر',
     FN: 'Ajouter la disponibilité',
   },
+  Add: {
+    EN: 'Add',
+    AR: 'إضافة',
+    FN: 'Ajouter',
+  },
+  addAction: {
+    EN: 'Add',
+    AR: 'إضافة',
+    FN: 'Ajouter',
+  },
+
   BlockedAvailabilityForDate: {
     EN: 'You have blocked availability for this date',
     AR: 'لقد قمت بحظر التوفر لهذه التاريخ',
@@ -1684,6 +1695,11 @@ export const Languages = {
   },
 
   Edit: {
+    EN: 'Edit',
+    AR: 'تعديل',
+    FN: 'Modifier',
+  },
+  updateAction: {
     EN: 'Edit',
     AR: 'تعديل',
     FN: 'Modifier',
@@ -2001,10 +2017,26 @@ export const Languages = {
     AR: 'اختر الموقع',
     FN: "Sélectionner l'emplacement",
   },
+  AddStaff: {
+    EN: 'Add Staff',
+    AR: 'إضافة موظف',
+    FN: 'Ajouter du personnel',
+  },
+  UserName: {
+    EN: 'User Name',
+    AR: 'اسم المستخدم',
+    FN: "Nom d'utilisateur",
+  },
+
   UpdateSlot: {
     EN: 'Update Slot',
     AR: 'تحديث الفترة الزمنية',
     FN: 'Mettre à jour le créneau',
+  },
+  UpdateStaff: {
+    EN: 'Update Staff',
+    AR: 'تحديث الموظف',
+    FN: 'Mettre à jour le personnel',
   },
   StartEndTimeRequired: {
     EN: 'Start and End time are required',
@@ -2237,6 +2269,17 @@ export const Languages = {
     AR: 'يرجى إدخال رقم الحساب البنكي',
     FN: 'Veuillez entrer le numéro de compte bancaire',
   },
+  AddRole: {
+    EN: 'Add Role',
+    AR: 'إضافة دور',
+    FN: 'Ajouter un rôle',
+  },
+  UpdateRole: {
+    EN: 'Update Role',
+    AR: 'تحديث الدور',
+    FN: 'Mettre à jour le rôle',
+  },
+
   EnterBankAccountType: {
     EN: 'Please enter bank account type',
     AR: 'يرجى إدخال نوع الحساب البنكي',
@@ -2946,7 +2989,46 @@ export const Languages = {
     AR: 'هل تريد حذف هذا الإشعار؟',
     FN: 'Supprimer cette notification ?',
   },
-
+  Edit: {
+    EN: 'Edit',
+    AR: 'تعديل',
+    FN: 'Modifier',
+  },
+  View: {
+    EN: 'View',
+    AR: 'عرض',
+    FN: 'Voir',
+  },
+  viewAction: {
+    EN: 'View',
+    AR: 'عرض',
+    FN: 'Voir',
+  },
+  RoleName: {
+    EN: 'Role Name',
+    AR: 'اسم الدور',
+    FN: 'Nom du rôle',
+  },
+  Status: {
+    EN: 'Status',
+    AR: 'الحالة',
+    FN: 'Statut',
+  },
+  deleteAction: {
+    EN: 'Status',
+    AR: 'الحالة',
+    FN: 'Statut',
+  },
+  Role: {
+    EN: 'Role',
+    AR: 'الدور',
+    FN: 'Rôle',
+  },
+  Staff: {
+    EN: 'Staff',
+    AR: 'الموظفون',
+    FN: 'Personnel',
+  },
   join: {
     EN: 'Join',
     AR: 'انضم',

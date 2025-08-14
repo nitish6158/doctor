@@ -4,7 +4,7 @@ import {
   ResponsiveFont,
   Fonts,
 } from '../../../../../assets';
-import { StyleSheet } from 'react-native';
+import {StyleSheet} from 'react-native';
 
 export const AccessStyles = StyleSheet.create({
   background: {
@@ -20,6 +20,16 @@ export const AccessStyles = StyleSheet.create({
   },
   bottomView: {
     flex: 8.5,
+  },
+  floaterContainer: {
+    flex: 1,
+    width: '100%',
+    alignSelf: 'center',
+    alignItems: 'center',
+    borderTopRightRadius: 30,
+    borderTopLeftRadius: 30,
+    backgroundColor: Colors.white,
+    paddingVertical: '2%',
   },
   tabNameContainer: {
     width: '65%',
@@ -43,7 +53,7 @@ export const AccessStyles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginVertical: '1.5%',
-    width: wp * 95 / 100,
+    width: (wp * 95) / 100,
     borderWidth: 1.5,
     borderColor: Colors.borderColor,
     paddingVertical: (wp * 3.3) / 100,
@@ -65,7 +75,6 @@ export const AccessStyles = StyleSheet.create({
     alignItems: 'center',
     width: '100%',
     flex: 1,
-
   },
   accessIcon: {
     width: (wp * 45) / 100,
@@ -76,24 +85,154 @@ export const AccessStyles = StyleSheet.create({
     fontSize: ResponsiveFont(18),
     color: Colors.black,
     textAlign: 'center',
-    width: '70%'
+    width: '70%',
   },
   card: {
-    width: wp * 95 / 100,
+    width: (wp * 95) / 100,
+  },
+  listingcard: {
+    width: (wp * 95) / 100,
+    alignItems: 'center',
+    borderRadius: (wp * 3) / 100,
+    borderColor: Colors.light_blue2,
+    backgroundColor: Colors.white,
+    borderWidth: (wp * 0.5) / 100,
+    marginVertical: (wp * 1.5) / 100,
+  },
+  cardUpper: {
+    width: '100%',
+    flexDirection: 'row',
+  },
+  cardUpper2: {
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: '2%',
+  },
+  cardUpper3: {
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: '4%',
+  },
+  cardContactCont: {
+    width: '48%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: '2%',
+  },
+  contactIcon: {
+    width: (wp * 6) / 100,
+    height: (wp * 6) / 100,
+    resizeMode: 'contain',
+  },
+  contactValue: {
+    fontFamily: Fonts.Medium,
+    fontSize: ResponsiveFont(12),
+    color: Colors.contact,
+    marginLeft: '2%',
+  },
+  cardDetailHolder: {
+    width: '80%',
+    paddingVertical: '2%',
+    paddingHorizontal: '2%',
+    // backgroundColor:"red"
+  },
+  cardSwitchHolder: {
+    width: '20%',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  cardHeading: {
+    fontFamily: Fonts.SemiBold,
+    fontSize: ResponsiveFont(16),
+    color: Colors.black,
+  },
+  cardHeading3: {
+    fontFamily: Fonts.SemiBold,
+    fontSize: ResponsiveFont(16),
+    color: Colors.black,
+    marginHorizontal: '2%',
+  },
+  cardDiscription: {
+    fontFamily: Fonts.SemiBold,
+    fontSize: ResponsiveFont(12),
+    color: Colors.light_gray2,
+  },
+  saprator: {
+    borderBottomWidth: (wp * 0.5) / 100,
+    borderColor: Colors.light_blue2,
+    marginVertical: 2,
+    width: '95%',
+  },
+  sapratorVertical: {
+    borderLeftWidth: (wp * 0.25) / 100,
+    borderRightWidth: (wp * 0.25) / 100,
+    borderColor: Colors.light_blue2,
+  },
+  viewEditCont: {
+    width: (wp * 95) / 100,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    padding: '2%',
+  },
+  viewEditCont4: {
+    width: (wp * 95) / 100,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    padding:'2%'
+  },
+  box: {
+    backgroundColor: Colors.boxBack,
+    borderRadius: (wp * 2) / 100,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical:'2%',
+    paddingHorizontal:'4%'
+  },
+  statusIcon: {
+    width: (wp * 4) / 100,
+    height: (wp * 4) / 100,
+    resizeMode: 'contain',
+  },
+  viewEditButtonArea: {
+    width: '48%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    // backgroundColor:"yellow",
+    paddingVertical: '2%',
+  },
+  buttonText: {
+    fontFamily: Fonts.Bold,
+    fontSize: ResponsiveFont(12),
+    color: Colors.black,
+    textAlign: 'center',
   },
   buttonContainer: {
     position: 'absolute',
     bottom: 0,
     paddingVertical: '5%',
     width: '100%',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   header: {
     flex: 1,
   },
+  adder: {
+    width: (wp * 12) / 100,
+    height: (wp * 12) / 100,
+    resizeMode: 'contain',
+  },
+  adderCont: {
+    position: 'absolute',
+    bottom: 100,
+    right: 20,
+    zIndex: 999,
+  },
+
   header5: {
     position: 'relative',
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   backIconContainer: {
     position: 'absolute',
@@ -104,8 +243,8 @@ export const AccessStyles = StyleSheet.create({
     zIndex: 10,
   },
   backIcon: {
-    width: wp * 5 / 100,
-    height: wp * 5 / 100,
+    width: (wp * 5) / 100,
+    height: (wp * 5) / 100,
     resizeMode: 'contain',
   },
   centerContainer: {

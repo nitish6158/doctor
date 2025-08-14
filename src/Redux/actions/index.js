@@ -1,141 +1,155 @@
-import { LanguageAction, UpdateIsVerifiedAction } from "./auth/LanguageAction";
+import {LanguageAction, UpdateIsVerifiedAction} from './auth/LanguageAction';
 import {
-    LoginAction,
-    LogoutAction,
-    UpdateUserInfo,
-    ClearErrorStatus
-} from "./auth/LoginActions";
+  LoginAction,
+  LogoutAction,
+  UpdateUserInfo,
+  ClearErrorStatus,
+} from './auth/LoginActions';
 import {
-    SignupAction,
-    ClearStatusSignup,
-    UpdateUserProfileAction,
-    ClearUpdateUerStatus,
-} from "./auth/SignupActions";
+  SignupAction,
+  ClearStatusSignup,
+  UpdateUserProfileAction,
+  ClearUpdateUerStatus,
+} from './auth/SignupActions';
 import {
-    ChangePassowordAction,
-    ClearStatusChangePassword
-} from "./auth/ChangePasswordAction";
+  ChangePassowordAction,
+  ClearStatusChangePassword,
+} from './auth/ChangePasswordAction';
 import {
-    ForgotPasswordAction,
-    ClearErrorStatusForgotPassword
-} from "./auth/ForgotPasswordAction";
+  ForgotPasswordAction,
+  ClearErrorStatusForgotPassword,
+} from './auth/ForgotPasswordAction';
+import {BankFormAction, ClearBankStatus} from './BankFormAction';
+import {SendContract, ClearContractStatus} from './SendContract';
+import {GetAllClinicAction} from './getAllClinicAction';
 import {
-    BankFormAction,
-    ClearBankStatus
-} from "./BankFormAction";
+  AddAvailabilityAction,
+  getAvailabilityAction,
+  ClearAgendaStatus,
+  BlockAvailabilityByDateAction,
+  BlockAvailabilityByFutureTimeAction,
+  BlockAvailabilityByTimeSlotIDAction,
+  TeamAvailabilityListAction,
+  EditSlotAction,
+  DeleteSlotAction,
+  RestoreDateAction,
+  RestoreSlotAction,
+} from './AvailabilityAction';
+import {UpdateClinicIdAction} from './updateClinicIdAction';
 import {
-    SendContract,
-    ClearContractStatus
-} from "./SendContract";
+  SendIndividualRequest,
+  ClearStatusOfRequestIndividual,
+} from './auth/SendIndividualRequest';
 import {
-    GetAllClinicAction
-} from "./getAllClinicAction";
+  addMatchingAction,
+  getMyJobData,
+  getMyMatchingAction,
+  ClearStatusMatching,
+  ClearMatchingReducer,
+  UpdateIsJobAddedAction,
+  getAllPlans,
+} from './MatchingAction';
+import {AddLocationAction, GetLocationAction} from './LocationAction';
+import {AddQuestionerAction, ClearStatusQuestion} from './AddQuestionerAction';
 import {
-    AddAvailabilityAction,
-    getAvailabilityAction,
-    ClearAgendaStatus,
-    BlockAvailabilityByDateAction,
-    BlockAvailabilityByFutureTimeAction,
-    BlockAvailabilityByTimeSlotIDAction,
-    TeamAvailabilityListAction,
-    EditSlotAction,
-    DeleteSlotAction,
-    RestoreDateAction,
-    RestoreSlotAction
-} from "./AvailabilityAction";
-import { UpdateClinicIdAction } from "./updateClinicIdAction";
-import { SendIndividualRequest, ClearStatusOfRequestIndividual } from "./auth/SendIndividualRequest";
+  PerchaseAction,
+  ClearPaymentStatus,
+  CaptureOrderAction,
+  CreateOrderAction,
+  GetTransactionAction,
+} from './PaymentActions';
+import {GetAllRatingAction} from './getAllRatingAction';
+import {ImageAction} from './auth/ImageAction';
+import {AppointmentData} from './AppointmentAction';
+import {GetCountsAction} from './HomeActions';
+import {AboutUsAction} from './AboutUsAction';
 import {
-    addMatchingAction,
-    getMyJobData,
-    getMyMatchingAction,
-    ClearStatusMatching,
-    ClearMatchingReducer,
-    UpdateIsJobAddedAction,
-    getAllPlans
-} from "./MatchingAction";
+  AddStaffAction,
+  GetStaffAction,
+  ClearStaffStatus,
+  BlockStaffAction,
+  CreateRoleAction,
+  CreateStaffAction,
+  FetchCreatedRoleAction,
+  FetchCreatedStaffAction,
+  FetchAllModulesAction,
+} from './StaffAction';
 import {
-    AddLocationAction,
-    GetLocationAction
-} from "./LocationAction";
-import { AddQuestionerAction, ClearStatusQuestion } from "./AddQuestionerAction";
+  NotificationHistoryAction,
+  DeleteNotification,
+  ClearNotificationReducer,
+} from './NotificationAction';
 import {
-    PerchaseAction,
-    ClearPaymentStatus,
-    CaptureOrderAction,
-    CreateOrderAction,
-    GetTransactionAction,
-} from "./PaymentActions";
-import { GetAllRatingAction } from "./getAllRatingAction";
-import { ImageAction } from "./auth/ImageAction";
-import { AppointmentData } from "./AppointmentAction";
-import { GetCountsAction } from "./HomeActions";
-import { AboutUsAction } from "./AboutUsAction";
-import { AddStaffAction, GetStaffAction, ClearStaffStatus, BlockStaffAction } from "./StaffAction";
-import { NotificationHistoryAction, DeleteNotification, ClearNotificationReducer } from "./NotificationAction";
-import { AddExpertiseAction, GetExpertiseAction, ClearExpertieseReducerAction } from "./ExpertiseAction";
+  AddExpertiseAction,
+  GetExpertiseAction,
+  ClearExpertieseReducerAction,
+} from './ExpertiseAction';
 export {
-    LanguageAction,
-    UpdateIsVerifiedAction,
-    LoginAction,
-    SignupAction,
-    ChangePassowordAction,
-    ClearStatusChangePassword,
-    ForgotPasswordAction,
-    ClearErrorStatus,
-    LogoutAction,
-    ClearErrorStatusForgotPassword,
-    ClearStatusSignup,
-    UpdateUserProfileAction,
-    UpdateUserInfo,
-    BankFormAction,
-    SendContract,
-    ClearContractStatus,
-    ClearBankStatus,
-    GetAllClinicAction,
-    AddAvailabilityAction,
-    getAvailabilityAction,
-    UpdateClinicIdAction,
-    addMatchingAction,
-    getMyJobData,
-    getMyMatchingAction,
-    ClearStatusMatching,
-    ClearMatchingReducer,
-    ClearAgendaStatus,
-    BlockAvailabilityByDateAction,
-    BlockAvailabilityByTimeSlotIDAction,
-    TeamAvailabilityListAction,
-    EditSlotAction,
-    DeleteSlotAction,
-    RestoreDateAction,
-    RestoreSlotAction,
-    AddLocationAction,
-    GetLocationAction,
-    BlockAvailabilityByFutureTimeAction,
-    ClearUpdateUerStatus,
-    GetAllRatingAction,
-    ImageAction,
-    UpdateIsJobAddedAction,
-    getAllPlans,
-    AppointmentData,
-    SendIndividualRequest,
-    ClearStatusOfRequestIndividual,
-    AddQuestionerAction,
-    ClearStatusQuestion,
-    GetCountsAction,
-    AboutUsAction,
-    AddStaffAction,
-    BlockStaffAction,
-    GetStaffAction,
-    ClearStaffStatus,
-    NotificationHistoryAction,
-    CaptureOrderAction,
-    CreateOrderAction,
-    GetTransactionAction,
-    PerchaseAction,
-    ClearPaymentStatus,
-    AddExpertiseAction,
-    GetExpertiseAction,
-    ClearExpertieseReducerAction,
-}
-
+  LanguageAction,
+  UpdateIsVerifiedAction,
+  LoginAction,
+  SignupAction,
+  ChangePassowordAction,
+  ClearStatusChangePassword,
+  ForgotPasswordAction,
+  ClearErrorStatus,
+  LogoutAction,
+  ClearErrorStatusForgotPassword,
+  ClearStatusSignup,
+  UpdateUserProfileAction,
+  UpdateUserInfo,
+  BankFormAction,
+  SendContract,
+  ClearContractStatus,
+  ClearBankStatus,
+  GetAllClinicAction,
+  AddAvailabilityAction,
+  getAvailabilityAction,
+  UpdateClinicIdAction,
+  addMatchingAction,
+  getMyJobData,
+  getMyMatchingAction,
+  ClearStatusMatching,
+  ClearMatchingReducer,
+  ClearAgendaStatus,
+  BlockAvailabilityByDateAction,
+  BlockAvailabilityByTimeSlotIDAction,
+  TeamAvailabilityListAction,
+  EditSlotAction,
+  DeleteSlotAction,
+  RestoreDateAction,
+  RestoreSlotAction,
+  AddLocationAction,
+  GetLocationAction,
+  BlockAvailabilityByFutureTimeAction,
+  ClearUpdateUerStatus,
+  GetAllRatingAction,
+  ImageAction,
+  UpdateIsJobAddedAction,
+  getAllPlans,
+  AppointmentData,
+  SendIndividualRequest,
+  ClearStatusOfRequestIndividual,
+  AddQuestionerAction,
+  ClearStatusQuestion,
+  GetCountsAction,
+  AboutUsAction,
+  AddStaffAction,
+  BlockStaffAction,
+  GetStaffAction,
+  ClearStaffStatus,
+  CreateRoleAction,
+  CreateStaffAction,
+  FetchCreatedRoleAction,
+  FetchCreatedStaffAction,
+  FetchAllModulesAction,
+  NotificationHistoryAction,
+  CaptureOrderAction,
+  CreateOrderAction,
+  GetTransactionAction,
+  PerchaseAction,
+  ClearPaymentStatus,
+  AddExpertiseAction,
+  GetExpertiseAction,
+  ClearExpertieseReducerAction,
+};

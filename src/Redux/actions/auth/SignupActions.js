@@ -34,7 +34,7 @@ export const SignupAction = data => {
       doctorClinicProfileCompleted: true,
       deviceToken: data.deviceToken,
       deviceType: data.deviceType,
-      city: data.city,
+      city: data.city?.cityName,
     };
 
     const method = API_METHODS.POST;
@@ -107,7 +107,7 @@ export const UpdateUserProfileAction = data => {
       language: data.language,
       languageType: data.appLanguage,
       doctorClinicProfileCompleted: true,
-      city: data.city,
+      city: data.city?.cityName,
     };
 
     const method = API_METHODS.POST;

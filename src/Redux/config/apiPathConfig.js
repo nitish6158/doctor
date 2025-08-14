@@ -64,7 +64,13 @@ export const END_POINT = {
   addStaff: '/admin/addDoctorStaff',
   blockStaff: data => `/admin/blockDoctorRole?id=${data.userId}&status=${data.status}`,
   getStaff: '/admin/getAllDoctorStaff',
-  deleteStaff: '',
+  deleteStaff: 'admin/getAllAdmin',
+
+  createStaff:'/admin/addAdmin',
+  createRole:'/admin/role/add_role',
+  getcreatedStaff:'/admin/getAllAdmin',
+  getcreatedRole:'/admin/role/get_all_role',
+  getAllModules:data=>`/admin/module/get_all_module?type=doctorModule&languageType=${data}`,
 
   perchasePlan: "/doctor/processPayment",
   transactionHistory: "/doctor/getAllTransactionList",
@@ -77,3 +83,15 @@ export const END_POINT = {
   addExpertise:'/doctor/addDoctorExpertise',
   getExpertise:data=>`/doctor/doctorExpertiseByDoctorId?doctorId=${data.id}&languageType=${data.appLanguage}`
 }
+
+
+
+
+// staff add :
+// http://72.167.33.207:4001/admin-Service/swagger-ui/index.html#/admin-controller/addAdmin
+
+// get staff:
+// http://72.167.33.207:4001/admin-Service/swagger-ui/index.html#/admin-controller/getAllAdmin
+
+// block role:
+// http://72.167.33.207:4001/admin-Service/swagger-ui/index.html#/role-controller/blockRole
