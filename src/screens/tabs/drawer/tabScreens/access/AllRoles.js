@@ -28,12 +28,10 @@ const AllRoles = ({loading = false, allRolesData, onPressViewEditRole}) => {
           </View>
           <View style={AccessStyles.cardSwitchHolder}>
             <Switch
-              value={item?.allModuleSelected}
+              value={item?.status === 1}
               onValueChange={() => {}}
               trackColor={{false: Colors.grey, true: Colors.blue}}
-              thumbColor={
-                item?.allModuleSelected ? Colors.white : Colors.light_gray
-              }
+              thumbColor={item?.status ? Colors.white : Colors.light_gray}
             />
           </View>
         </View>

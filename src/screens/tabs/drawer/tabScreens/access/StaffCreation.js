@@ -69,16 +69,18 @@ const StaffCreation = ({
         width="95%"
         editable={selectedStaffForViewEditType == 'edit'}
       />
-      <CustomTextInput
-        heading={t('password')}
-        placeholder={t('enterPassword')}
-        value={password}
-        onChangeText={setPassword}
-        type="password"
-        width="95%"
-        required={true}
-        editable={selectedStaffForViewEditType == 'edit'}
-      />
+      {!selectedStaffForViewEdit && (
+        <CustomTextInput
+          heading={t('password')}
+          placeholder={t('enterPassword')}
+          value={password}
+          onChangeText={setPassword}
+          type="password"
+          width="95%"
+          required={true}
+          editable={selectedStaffForViewEditType == 'edit'}
+        />
+      )}
       <CustomDropdown
         heading={t('SelectProfile')}
         placeholder={t('Select')}
@@ -89,10 +91,17 @@ const StaffCreation = ({
         required={true}
         options={profileArray || []}
         editable={selectedStaffForViewEditType == 'edit'}
+        containerstyle={{
+          marginVertical:'2%'
+        }}
       />
       {selectedStaffForViewEditType == 'edit' && (
         <CustomButton
-          title={!selectedStaffForViewEditType == 'edit' ? t('AddStaff') : t('UpdateStaff')}
+          title={
+            !selectedStaffForViewEditType == 'edit'
+              ? t('AddStaff')
+              : t('UpdateStaff')
+          }
           onPress={() => {
             handleAddUpdateStaff();
           }}

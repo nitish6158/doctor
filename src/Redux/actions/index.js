@@ -64,8 +64,6 @@ import {AppointmentData} from './AppointmentAction';
 import {GetCountsAction} from './HomeActions';
 import {AboutUsAction} from './AboutUsAction';
 import {
-  AddStaffAction,
-  GetStaffAction,
   ClearStaffStatus,
   BlockStaffAction,
   CreateRoleAction,
@@ -135,9 +133,7 @@ export {
   ClearStatusQuestion,
   GetCountsAction,
   AboutUsAction,
-  AddStaffAction,
   BlockStaffAction,
-  GetStaffAction,
   ClearStaffStatus,
   CreateRoleAction,
   CreateStaffAction,
