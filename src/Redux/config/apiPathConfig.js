@@ -71,6 +71,8 @@ export const END_POINT = {
   getcreatedStaff:'/admin/getAllAdmin',
   getcreatedRole:'/admin/role/get_all_role',
   getAllModules:data=>`/admin/module/get_all_module?type=doctorModule&languageType=${data}`,
+  blockRole: data => `/admin/role/blockRole?id=${data.id}&status=${data.status}`,
+
 
   perchasePlan: "/doctor/processPayment",
   transactionHistory: "/doctor/getAllTransactionList",

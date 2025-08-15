@@ -13,7 +13,7 @@ import {ToggleButton} from '../../../../../components/button';
 import {AccessStyles} from './AccessStyles';
 import {Loader} from '../../../../../components/modal';
 import {Switch} from 'react-native-paper';
-const AllRoles = ({loading = false, allRolesData}) => {
+const AllRoles = ({loading = false, allRolesData, onPressViewEditRole}) => {
   const t = useTranslation();
 
   const renderRoles = ({item}) => {
@@ -40,7 +40,11 @@ const AllRoles = ({loading = false, allRolesData}) => {
 
         <View style={AccessStyles.saprator} />
         <View style={AccessStyles.viewEditCont}>
-          <TouchableOpacity style={AccessStyles.viewEditButtonArea}>
+          <TouchableOpacity
+            onPress={() => {
+              onPressViewEditRole(item, 'edit');
+            }}
+            style={AccessStyles.viewEditButtonArea}>
             <Text
               style={[AccessStyles.buttonText, {fontFamily: Fonts.SemiBold}]}>
               {t('Edit')}
@@ -49,7 +53,11 @@ const AllRoles = ({loading = false, allRolesData}) => {
 
           <View style={AccessStyles.sapratorVertical} />
 
-          <TouchableOpacity style={AccessStyles.viewEditButtonArea}>
+          <TouchableOpacity
+            onPress={() => {
+              onPressViewEditRole(item, 'view');
+            }}
+            style={AccessStyles.viewEditButtonArea}>
             <Text style={[AccessStyles.buttonText, {color: Colors.blue}]}>
               {t('View')}
             </Text>

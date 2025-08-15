@@ -73,6 +73,7 @@ import {
   FetchCreatedRoleAction,
   FetchCreatedStaffAction,
   FetchAllModulesAction,
+  BlockRoleAction,
 } from './StaffAction';
 import {
   NotificationHistoryAction,
@@ -143,6 +144,7 @@ export {
   FetchCreatedRoleAction,
   FetchCreatedStaffAction,
   FetchAllModulesAction,
+  BlockRoleAction,
   NotificationHistoryAction,
   CaptureOrderAction,
   CreateOrderAction,

@@ -378,3 +378,37 @@ export const FetchAllModulesAction = lang => {
     }
   };
 };
+
+export const BlockRoleAction = data => {
+  return async (dispatch, getState) => {
+    dispatch({type: STAFF.BLOCK_ROLE_REQUEST});
+    const reqParam = {
+      userId: data.id,
+      status: data.status,
+    };
+
+    const method = API_METHODS.GET;
+    const endPoint = BASE_URL + END_POINT.blockRole(reqParam);
+    try {
+      const response = await ApiHandler({endPoint, method, reqParam});
+      if (response?.data?.status === 200) {
+        if (response.data?.data) {
+          dispatch({
+            type: STAFF.BLOCK_ROLE_SUCCESS,
+            payload: response.data,
+          });
+        } else {
+          dispatch({type: STAFF.BLOCK_ROLE_FAIL, payload: response.data});
+        }
+      } else {
+        dispatch({type: STAFF.BLOCK_ROLE_FAIL, payload: response.data});
+      }
+    } catch (err) {
+      if (err.response?.status === 401) {
+        dispatch({type: STAFF.BLOCK_ROLE_FAIL, payload: err.response.data});
+      } else {
+        dispatch({type: STAFF.BLOCK_ROLE_FAIL, payload: err});
+      }
+    }
+  };
+};

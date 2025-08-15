@@ -83,6 +83,8 @@ export const CustomDropdown = ({
             ? item?.specializationName
             : type === 'country'
             ? item?.name
+            : type === 'Staff'
+            ? item?.roleName
             : type === 'clinic'
             ? item
             : item,
@@ -176,8 +178,6 @@ export const CustomDropdown = ({
                 ? selectedValue?.clinicName || placeholder
                 : type === 'city'
                 ? selectedValue?.cityName || placeholder
-                : type === 'Staff'
-                ? selectedValue?.roleName || placeholder
                 : selectedValue || placeholder}
             </Text>
           )}

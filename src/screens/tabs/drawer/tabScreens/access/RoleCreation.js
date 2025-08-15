@@ -6,7 +6,6 @@ import {
   Image,
   Modal,
   TouchableOpacity,
-  Pressable,
 } from 'react-native';
 import {Images, WindowWidth as wp, Colors, Fonts} from '../../../../../assets';
 import {useTranslation} from '../../../../../components/customhooks';
@@ -27,6 +26,8 @@ const RoleCreation = ({
   loading = false,
   modules,
   setModules,
+  selectedRoleForViewEdit,
+  selectedRoleForViewEditType,
 }) => {
   const t = useTranslation();
 
@@ -52,9 +53,14 @@ const RoleCreation = ({
           {actions.map(action => {
             const isSelected = item[action] === 1;
             return (
-              <Pressable
+              <TouchableOpacity
                 key={action}
-                onPress={() => toggleAction(item.id, action)}
+                onPress={() => {
+                  if (selectedRoleForViewEditType == 'edit') {
+                    toggleAction(item.id, action);
+                  }
+                }}
+                activeOpacity={selectedRoleForViewEditType == 'edit' ? 0.2 : 1}
                 style={[
                   AccessStyles.box,
                   {
@@ -87,7 +93,7 @@ const RoleCreation = ({
                   ]}>
                   {t(action)}
                 </Text>
-              </Pressable>
+              </TouchableOpacity>
             );
           })}
         </View>
@@ -97,7 +103,9 @@ const RoleCreation = ({
 
   const renderFooter = () => (
     <CustomButton
-      title={!isEditingRole ? t('AddRole') : t('UpdateRole')}
+      title={
+        !selectedRoleForViewEditType == 'edit' ? t('AddRole') : t('UpdateRole')
+      }
       onPress={handleAddUpdateRolePress}
       backgroundColor={Colors.blue}
       textColor={Colors.white}
@@ -116,6 +124,7 @@ const RoleCreation = ({
         type="text"
         width="95%"
         required={true}
+        editable={selectedRoleForViewEditType == 'edit'}
       />
 
       <CustomTextInput
@@ -126,7 +135,12 @@ const RoleCreation = ({
         type="text"
         width="95%"
         required={true}
+        editable={selectedRoleForViewEditType == 'edit'}
       />
+
+      <View style={AccessStyles.slotTextCont}>
+        <Text style={AccessStyles.slotText2}>{t('SelectPermissions')}</Text>
+      </View>
 
       <>
         {loading ? (
@@ -141,7 +155,11 @@ const RoleCreation = ({
                   keyExtractor={item => item.id}
                   contentContainerStyle={AccessStyles.listContainer}
                   showsVerticalScrollIndicator={false}
-                  ListFooterComponent={renderFooter()}
+                  ListFooterComponent={
+                    selectedRoleForViewEditType == 'edit'
+                      ? renderFooter()
+                      : null
+                  }
                 />
               </>
             ) : (

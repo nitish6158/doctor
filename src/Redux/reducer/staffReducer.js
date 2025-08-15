@@ -27,6 +27,9 @@ const initialState = {
 
   getModulesResponseCode: null,
   getModulesData: null,
+
+  blockRoleResponseCode: null,
+  blockRoleData: null,
 };
 
 const staffReducer = (state = initialState, action) => {
@@ -232,6 +235,29 @@ const staffReducer = (state = initialState, action) => {
         getModulesData: null,
       });
 
+    // BLOCK ROLE
+    case STAFF.BLOCK_ROLE_REQUEST:
+      return Object.assign({}, state, {
+        blockRoleResponseCode: null,
+        errMsg: null,
+        loading: true,
+        blockRoleData: null,
+      });
+    case STAFF.BLOCK_ROLE_SUCCESS:
+      return Object.assign({}, state, {
+        blockRoleResponseCode: action?.payload?.status,
+        errMsg: action?.payload?.message,
+        loading: false,
+        blockRoleData: action?.payload?.data,
+      });
+    case STAFF.BLOCK_ROLE_FAIL:
+      return Object.assign({}, state, {
+        blockRoleResponseCode: action?.payload?.status,
+        errMsg: action?.payload?.message,
+        loading: false,
+        blockRoleData: null,
+      });
+
     case STAFF.CLEAR_STAFF_STATUS:
       return Object.assign({}, state, {
         addStaffResponseCode: null,
@@ -247,6 +273,7 @@ const staffReducer = (state = initialState, action) => {
         getCreatedRoleResponseCode: null,
         getCreatedStaffResponseCode: null,
         getModulesResponseCode: null,
+        blockRoleResponseCode: null,
       });
 
     default:

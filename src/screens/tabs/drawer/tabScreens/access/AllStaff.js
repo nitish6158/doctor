@@ -13,7 +13,11 @@ import {ToggleButton} from '../../../../../components/button';
 import {AccessStyles} from './AccessStyles';
 import {Loader} from '../../../../../components/modal';
 import {Switch} from 'react-native-paper';
-const AllStaff = ({allStaffData = [], loading = false}) => {
+const AllStaff = ({
+  allStaffData = [],
+  loading = false,
+  onPressViewEditStaff,
+}) => {
   const t = useTranslation();
   const renderRoles = ({item}) => {
     return (
@@ -54,7 +58,11 @@ const AllStaff = ({allStaffData = [], loading = false}) => {
 
         <View style={AccessStyles.saprator} />
         <View style={AccessStyles.viewEditCont}>
-          <TouchableOpacity style={AccessStyles.viewEditButtonArea}>
+          <TouchableOpacity
+            onPress={() => {
+              onPressViewEditStaff(item, 'edit');
+            }}
+            style={AccessStyles.viewEditButtonArea}>
             <Text
               style={[AccessStyles.buttonText, {fontFamily: Fonts.SemiBold}]}>
               {t('Edit')}
@@ -63,7 +71,11 @@ const AllStaff = ({allStaffData = [], loading = false}) => {
 
           <View style={AccessStyles.sapratorVertical} />
 
-          <TouchableOpacity style={AccessStyles.viewEditButtonArea}>
+          <TouchableOpacity
+            onPress={() => {
+              onPressViewEditStaff(item, 'view');
+            }}
+            style={AccessStyles.viewEditButtonArea}>
             <Text style={[AccessStyles.buttonText, {color: Colors.blue}]}>
               {t('View')}
             </Text>

@@ -29,7 +29,8 @@ const StaffCreation = ({
   setProfile,
   profileArray,
   handleAddUpdateStaff,
-  isEditingStaff,
+  selectedStaffForViewEdit,
+  selectedStaffForViewEditType,
 }) => {
   const t = useTranslation();
 
@@ -43,6 +44,7 @@ const StaffCreation = ({
         type="text"
         width="95%"
         required={true}
+        editable={selectedStaffForViewEditType == 'edit'}
       />
       <CustomTextInput
         heading={t('email')}
@@ -52,6 +54,7 @@ const StaffCreation = ({
         type="email"
         width="95%"
         required={true}
+        editable={selectedStaffForViewEditType == 'edit'}
       />
       <MobileNumberInput
         heading={t('mobileNo')}
@@ -64,6 +67,7 @@ const StaffCreation = ({
         required={true}
         dropdown={true}
         width="95%"
+        editable={selectedStaffForViewEditType == 'edit'}
       />
       <CustomTextInput
         heading={t('password')}
@@ -73,6 +77,7 @@ const StaffCreation = ({
         type="password"
         width="95%"
         required={true}
+        editable={selectedStaffForViewEditType == 'edit'}
       />
       <CustomDropdown
         heading={t('SelectProfile')}
@@ -83,17 +88,20 @@ const StaffCreation = ({
         type="Staff"
         required={true}
         options={profileArray || []}
+        editable={selectedStaffForViewEditType == 'edit'}
       />
-      <CustomButton
-        title={isEditingStaff ? t('AddStaff') : t('UpdateStaff')}
-        onPress={() => {
-          handleAddUpdateStaff();
-        }}
-        backgroundColor={Colors.blue}
-        textColor={Colors.white}
-        width="95%"
-        marginVertical="7%"
-      />
+      {selectedStaffForViewEditType == 'edit' && (
+        <CustomButton
+          title={!selectedStaffForViewEditType == 'edit' ? t('AddStaff') : t('UpdateStaff')}
+          onPress={() => {
+            handleAddUpdateStaff();
+          }}
+          backgroundColor={Colors.blue}
+          textColor={Colors.white}
+          width="95%"
+          marginVertical="7%"
+        />
+      )}
     </>
   );
 };

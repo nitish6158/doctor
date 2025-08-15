@@ -46,6 +46,7 @@ import {
   CreateStaffAction,
   FetchCreatedRoleAction,
   FetchCreatedStaffAction,
+  FetchAllModulesAction,
 } from '../../../../../Redux/actions';
 import {connect} from 'react-redux';
 import {MobileNumberInput} from '../../../../../components/input';
@@ -71,68 +72,185 @@ const AccessScreen = props => {
       name: 'something',
     } || {},
   );
-  const [editingStaffId, setEditingStaffId] = useState(0);
   const [modalMassage, setModalMassage] = useState(t('AccessAdded'));
+  const [isAccessModalVisible, setIsAccessModalVisible] = useState(false);
+  const [blockUserModalVisible, setBlockUserModalVisible] = useState(false);
+  const [selectedUser, setSelectedUser] = useState(null);
+
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [profile, setProfile] = useState('');
-  const [isEditing, setIsEditing] = useState(false);
-  const [isAccessModalVisible, setIsAccessModalVisible] = useState(false);
-  const [blockUserModalVisible, setBlockUserModalVisible] = useState(false);
-  const [selectedUser, setSelectedUser] = useState(null);
+  const [roleId, setRoleId] = useState(0);
+
   const [roleName, setRoleName] = useState('');
   const [discription, setDiscription] = useState('');
-  const [modules, setModules] = useState(
-    tempDataForModules.map(m => ({
-      ...m,
-      addAction: m.addAction || 0,
-      updateAction: m.updateAction || 0,
-      deleteAction: m.deleteAction || 0,
-      viewAction: m.viewAction || 0,
-      downloadAction: m.downloadAction || 0,
-      isAllActionSelect: 0,
-    })),
-  );
+  const [modules, setModules] = useState(null);
 
-  const permissionKeys = [
-    'appointments',
-    'agenda',
-    'matching',
-    'account',
-    'bank',
-    'location',
-    'contract',
-    'payments',
-    'notifications',
-    'questions',
-    'access',
-    'security',
-    'history',
-  ];
+  const [selectedRoleForViewEdit, setSelectedRoleForViewEdit] = useState(null);
+  const [selectedRoleForViewEditType, setSelectedRoleForViewEditType] =
+    useState('edit');
+  const [selectedStaffForViewEdit, setSelectedStaffForViewEdit] =
+    useState(null);
+  const [selectedStaffForViewEditType, setSelectedStaffForViewEditType] =
+    useState('edit');
 
-  const permissionLabels = key => t(key); // use t() only when displaying, not internally
+  useEffect(() => {
+    fetchAllModules(); // responsible for getting the value of props.getModulesData
+    fetchAllExistingRoles(); // responsible for getting the value of props.getModulesData
+    fetchAllExistingStaff(); // responsible for getting the value of props.getModulesData
+    fetchDoctorCountry(); // for gettting  value in the countryArr
+  }, []);
 
-  const [staffData, setStaffData] = useState({
-    appointments: false,
-    agenda: false,
-    matching: false,
-    account: false,
-    bank: false,
-    location: false,
-    contract: false,
-    payments: false,
-    notifications: false,
-    questions: false,
-    access: false,
-    security: false,
-    chat: false,
-    call: false,
-    history: false,
-  });
+  useEffect(() => {
+    if (props.getModulesData) {
+      setModules(
+        props.getModulesData.map(m => ({
+          ...m,
+          addAction: m.addAction || 0,
+          updateAction: m.updateAction || 0,
+          deleteAction: m.deleteAction || 0,
+          viewAction: m.viewAction || 0,
+          downloadAction: m.downloadAction || 0,
+          isAllActionSelect: 0,
+        })),
+      );
+    }
+  }, [props.getModulesData]);
 
-  const handleRole = async () => {
-    console.log(staffData);
+  const fetchAllModules = async () => {
+    await props.FetchAllModulesAction(props.appLanguage?.toLowerCase());
+  };
+
+  const fetchAllExistingRoles = async () => {
+    const reqParam = {
+      pageIndex: 0,
+      pageSize: 500,
+      searchText: '',
+      status: 1,
+      direction: '',
+      filterByFieldName: '',
+      clinicId: 0,
+      doctorId: props?.userId,
+      languageType: props.appLanguage?.toLowerCase(),
+    };
+    await props.FetchCreatedRoleAction(reqParam);
+  };
+
+  const fetchAllExistingStaff = async () => {
+    const reqParam = {
+      pageIndex: 0,
+      pageSize: 500,
+      searchText: '',
+      direction: '',
+      filterByFieldName: '',
+      clinicId: 0,
+      doctorId: props?.userId,
+      languageType: props.appLanguage?.toLowerCase(),
+    };
+    await props.FetchCreatedStaffAction(reqParam);
+  };
+
+  const fetchDoctorCountry = async () => {
+    try {
+      const data = await getRequest(
+        END_POINT.getCountry(props?.appLanguage?.toLowerCase()),
+      );
+      if (data && data?.data) {
+        setCountryArr(data?.data);
+      }
+    } catch (err) {
+      console.warn('Error fetching specializations:', err);
+    }
+  };
+
+  const BlockUser = async data => {
+    const payload = {
+      id: data.id,
+      status: data.status === 1 ? 0 : 1, // Toggle status
+    };
+    await props.BlockStaffAction(payload);
+  };
+
+  const onPressViewEditRole = (item, type) => {
+    setSelectedRoleForViewEdit(item);
+    setSelectedRoleForViewEditType(type);
+    setIsRoleCraationTabActive(true);
+    setRoleName(item.roleName), setDiscription(item.roleDescription);
+    setModules(item?.moduleRequestList);
+  };
+
+  const onPressViewEditStaff = (item, type) => {
+    setSelectedStaffForViewEdit(item);
+    setSelectedStaffForViewEditType(type);
+    setFullName(item.userName);
+    setEmail(item.email);
+    setPhone(item.mobileNo);
+    setPassword(item.password);
+    setProfile(item.profile);
+    setRoleId(item.roleId);
+    setIsStaffCreationTabActive(true);
+  };
+
+  const handleAddUpdateRolePress = async () => {
+    if (!roleName) {
+      ToastMsg(t('PleaseEnterRoleName'), 'bottom');
+      return false;
+    }
+
+    if (!discription) {
+      ToastMsg(t('EnterDescription'), 'bottom');
+      return false;
+    }
+
+    const moduleRequestList = modules.map(m => ({
+      id: m.id || 0,
+      moduleAction: 0,
+      moduleName: m.moduleName,
+      parentModuleName: m.parentModuleName,
+      moduleCode: m.moduleCode,
+      addAction: m.addAction,
+      updateAction: m.updateAction,
+      deleteAction: m.deleteAction,
+      viewAction: m.viewAction,
+      downloadAction: m.downloadAction,
+      isAllActionSelect:
+        m.addAction && m.updateAction && m.deleteAction && m.viewAction
+          ? true
+          : false,
+    }));
+
+    if (!moduleRequestList || moduleRequestList?.length == 0) {
+      ToastMsg(t('SelectAtLeastOnePermission'), 'bottom');
+      return false;
+    }
+
+    if (!selectedRoleForViewEdit) {
+      setModalMassage(t('NewRoleCreated'));
+    } else {
+      setModalMassage(t('RoleUpdated'));
+    }
+
+    const reqParam = {
+      id: selectedRoleForViewEdit ? selectedRoleForViewEdit?.id : 0, // if creating new role than 0 or if editing an existing one than give id
+      clinicId: 0,
+      doctorId: props?.userId,
+      roleName,
+      roleDescription: discription,
+      moduleRequestList,
+      languageType: props?.appLanguage?.toLowerCase(),
+      allModuleSelected: moduleRequestList.every(
+        m => m.isAllActionSelect === true,
+      )
+        ? true
+        : false,
+    };
+
+    console.log(reqParam);
+    await props.CreateRoleAction(reqParam);
+  };
+
+  const handleAddUpdateStaffPress = async () => {
     if (!fullName) {
       ToastMsg('Please Enter Full Name', 'bottom');
       return false;
@@ -149,58 +267,34 @@ const AccessScreen = props => {
       ToastMsg(t('ValidEmailId'), 'bottom');
       return false;
     }
-    if (!password && editingStaffId === 0) {
+    if (!password) {
       ToastMsg(t('PleasePassword'), 'bottom');
       return false;
     }
+    if (profile == '') {
+      ToastMsg(t('SelectProfile'), 'bottom');
+      return false;
+    }
 
-    const finalPayload = {
-      id: editingStaffId || 0,
+    if (!selectedStaffForViewEdit) {
+      setModalMassage(t('NewStaffCreated'));
+    } else {
+      setModalMassage(t('StaffDetailsUpdated'));
+    }
+
+    const reqParam = {
+      id: selectedStaffForViewEdit ? selectedStaffForViewEdit?.id : 0, // to create a new role send it as zero or existing than send it as the selected one for edit
       userName: fullName,
-      email,
-      password: editingStaffId === 0 ? password : 'Test@123',
+      password: password,
+      email: email,
       doctorId: props?.userId,
       mobileNo: phone,
-      appLanguage: props.appLanguage?.toLowerCase(),
-      ...staffData,
+      profile: profile,
+      languageType: props?.appLanguage?.toLowerCase(),
+      roleId: roleId, // selected profile's role id from  props?.getCreatedRoleData
+      clinicId: 0,
     };
-
-    if (editingStaffId == 0) {
-      setModalMassage(t('AccessAdded'));
-    } else {
-      setModalMassage(t('AccessUpdated'));
-    }
-
-    try {
-      await props.AddStaffAction(finalPayload);
-    } catch (err) {
-      console.log('Add staff error:', err);
-    }
-  };
-
-  const getStaffMembers = async () => {
-    await props.GetStaffAction({
-      pageIndex: 0,
-      pageSize: 500,
-      searchText: '',
-      status: 0,
-      direction: '',
-      filterByFieldName: '',
-      doctorId: props?.userId,
-      languageType: props.appLanguage?.toLowerCase(),
-    });
-  };
-  const fetchDoctorCountry = async () => {
-    try {
-      const data = await getRequest(
-        END_POINT.getCountry(props?.appLanguage?.toLowerCase()),
-      );
-      if (data && data?.data) {
-        setCountryArr(data?.data);
-      }
-    } catch (err) {
-      console.warn('Error fetching specializations:', err);
-    }
+    await props.CreateStaffAction(reqParam);
   };
 
   const ClearReducer = async () => {
@@ -208,50 +302,74 @@ const AccessScreen = props => {
   };
 
   const setInitialState = () => {
+    setIsRoleTabActive(true);
+    setIsRoleCraationTabActive(false);
+    setIsStaffCreationTabActive(false);
+    setModalMassage(t('AccessAdded'));
+
     setFullName('');
-    setEditingStaffId(0);
     setEmail('');
     setPassword('');
-    setPhone('');
-    setStaffData({
-      appointments: false,
-      agenda: false,
-      matching: false,
-      account: false,
-      bank: false,
-      location: false,
-      contract: false,
-      payments: false,
-      notifications: false,
-      questions: false,
-      access: false,
-      security: false,
-      chat: false,
-      call: false,
-    });
-    setIsEditing(false);
-    setModalMassage(t('AccessAdded'));
+    setProfile('');
+    setRoleId(0);
+
+    setIsAccessModalVisible(false);
+    setRoleName('');
+    setDiscription('');
+    setModules(
+      props.getModulesData.map(m => ({
+        ...m,
+        addAction: m.addAction || 0,
+        updateAction: m.updateAction || 0,
+        deleteAction: m.deleteAction || 0,
+        viewAction: m.viewAction || 0,
+        downloadAction: m.downloadAction || 0,
+        isAllActionSelect: 0,
+      })),
+    );
+    setSelectedRoleForViewEdit(null);
+    setSelectedRoleForViewEditType('edit');
+    setSelectedStaffForViewEdit(null);
+    setSelectedStaffForViewEditType('edit');
   };
 
   useEffect(() => {
-    if (props?.addStaffResponseCode && props?.addStaffResponseCode === 200) {
+    if (
+      props?.createRoleResponseCode &&
+      props?.createRoleResponseCode === 200
+    ) {
       setIsAccessModalVisible(true);
       setTimeout(() => {
         setInitialState();
-        setIsAccessModalVisible(false);
-        setModalMassage(t('AccessAdded'));
-        getStaffMembers();
+        fetchAllExistingRoles();
       }, 1500);
       ClearReducer();
-    } else if (props?.addStaffResponseCode && props?.errMsg !== null) {
+    } else if (props?.createRoleResponseCode && props?.errMsg !== null) {
       ToastMsg(props?.errMsg, 'bottom');
       ClearReducer();
     }
-  }, [props?.addStaffResponseCode]);
+  }, [props?.createRoleResponseCode]);
+
+  useEffect(() => {
+    if (
+      props?.createStaffResponseCode &&
+      props?.createStaffResponseCode === 200
+    ) {
+      setIsAccessModalVisible(true);
+      setTimeout(() => {
+        setInitialState();
+        fetchAllExistingStaff();
+      }, 1500);
+      ClearReducer();
+    } else if (props?.createStaffResponseCode && props?.errMsg !== null) {
+      ToastMsg(props?.errMsg, 'bottom');
+      ClearReducer();
+    }
+  }, [props?.createStaffResponseCode]);
 
   useEffect(() => {
     if (props.blockStaffResponseCode === 200) {
-      getStaffMembers();
+      fetchAllExistingStaff();
       props.ClearStaffStatus(); // Clean state
     } else if (props.blockStaffResponseCode && props.errMsg) {
       ToastMsg(props.errMsg, 'bottom');
@@ -260,197 +378,14 @@ const AccessScreen = props => {
   }, [props.blockStaffResponseCode]);
 
   useEffect(() => {
-    fetchDoctorCountry();
-    // if (!props.getStaffData) {
-    getStaffMembers();
-    // }
-  }, []);
-
-  const togglePermission = (key, value) => {
-    setStaffData(prev => ({
-      ...prev,
-      [key]: value,
-    }));
-  };
-  const updateField = (key, value) => {
-    setStaffData(prev => ({
-      ...prev,
-      [key]: value,
-    }));
-  };
-
-  const BlockUser = async data => {
-    const payload = {
-      id: data.id,
-      status: data.status === 1 ? 0 : 1, // Toggle status
-    };
-    await props.BlockStaffAction(payload);
-  };
-  const Tempdata = [
-    {
-      id: 10001,
-      clinicId: 0,
-      doctorId: 122,
-      roleName: 'wardBoy',
-      roleDescription: 'Ward boy can do whatever the patient wants',
-      moduleRequestList: [
-        {
-          id: 111,
-          moduleAction: 0,
-          moduleName: 'Dashboard View',
-          parentModuleName: 'Dashboard',
-          moduleCode: 'DB-01',
-          addAction: 0,
-          updateAction: 0,
-          deleteAction: 0,
-          viewAction: 1,
-          downloadAction: 0,
-          isAllActionSelect: 0,
-        },
-        {
-          id: 112,
-          moduleAction: 0,
-          moduleName: 'Patient Records View',
-          parentModuleName: 'Patient Records',
-          moduleCode: 'PR-01',
-          addAction: 0,
-          updateAction: 0,
-          deleteAction: 0,
-          viewAction: 1,
-          downloadAction: 0,
-          isAllActionSelect: 0,
-        },
-      ],
-      allModuleSelected: true,
-    },
-    {
-      id: 10002,
-      clinicId: 1,
-      doctorId: 123,
-      roleName: 'nurse',
-      roleDescription: 'Nurse can update patient details and assist doctors',
-      moduleRequestList: [
-        {
-          id: 121,
-          moduleAction: 1,
-          moduleName: 'Medication Management',
-          parentModuleName: 'Pharmacy',
-          moduleCode: 'MM-02',
-          addAction: 1,
-          updateAction: 1,
-          deleteAction: 0,
-          viewAction: 1,
-          downloadAction: 0,
-          isAllActionSelect: 0,
-        },
-        {
-          id: 122,
-          moduleAction: 0,
-          moduleName: 'Appointment Scheduling',
-          parentModuleName: 'Appointments',
-          moduleCode: 'AS-02',
-          addAction: 1,
-          updateAction: 1,
-          deleteAction: 1,
-          viewAction: 1,
-          downloadAction: 0,
-          isAllActionSelect: 1,
-        },
-      ],
-      allModuleSelected: false,
-    },
-    {
-      id: 10003,
-      clinicId: 2,
-      doctorId: 124,
-      roleName: 'admin',
-      roleDescription: 'Admin has full control over all modules',
-      moduleRequestList: [
-        {
-          id: 131,
-          moduleAction: 1,
-          moduleName: 'Staff Management',
-          parentModuleName: 'Administration',
-          moduleCode: 'SM-03',
-          addAction: 1,
-          updateAction: 1,
-          deleteAction: 1,
-          viewAction: 1,
-          downloadAction: 1,
-          isAllActionSelect: 1,
-        },
-        {
-          id: 132,
-          moduleAction: 1,
-          moduleName: 'Financial Reports',
-          parentModuleName: 'Finance',
-          moduleCode: 'FR-03',
-          addAction: 0,
-          updateAction: 1,
-          deleteAction: 0,
-          viewAction: 1,
-          downloadAction: 1,
-          isAllActionSelect: 0,
-        },
-      ],
-      allModuleSelected: true,
-    },
-  ];
-
-  const tempStaffData = [
-    {
-      id: 3431,
-      userName: 'shyam sundar',
-      password: 'Test@123',
-      email: 'shyamsundar@gmail.com',
-      doctorId: 1321,
-      mobileNo: '9994234232432',
-      profile: 'wardBoy',
-      roleId: 1,
-    },
-    {
-      id: 34422,
-      userName: 'rupali sundar',
-      password: 'Test@123',
-      email: 'rupalisundar@gmail.com',
-      doctorId: 13431,
-      mobileNo: '9994234232432243',
-      profile: 'nurce',
-      roleId: 2,
-    },
-  ];
-
-  const handleAddUpdateRolePress = () => {
-    const moduleRequestList = modules.map(m => ({
-      id: m.id || 0,
-      moduleAction: 0,
-      moduleName: m.moduleName,
-      parentModuleName: m.parentModuleName,
-      moduleCode: m.moduleCode,
-      addAction: m.addAction,
-      updateAction: m.updateAction,
-      deleteAction: m.deleteAction,
-      viewAction: m.viewAction,
-      downloadAction: m.downloadAction,
-      isAllActionSelect:
-        m.addAction && m.updateAction && m.deleteAction && m.viewAction ? 1 : 0,
-    }));
-
-    const reqParam = {
-      id: 0, // from edit data if needed
-      clinicId: 0,
-      doctorId: 0,
-      roleName,
-      roleDescription: discription,
-      moduleRequestList,
-      languageType: 'en',
-      allModuleSelected: moduleRequestList.every(m => m.isAllActionSelect === 1)
-        ? 1
-        : 0,
-    };
-
-    console.log(reqParam);
-  };
+    if (props.blockRoleResponseCode === 200) {
+      fetchAllExistingRoles();
+      props.ClearStaffStatus(); // Clean state
+    } else if (props.blockRoleResponseCode && props.errMsg) {
+      ToastMsg(props.errMsg, 'bottom');
+      props.ClearStaffStatus();
+    }
+  }, [props.blockRoleResponseCode]);
 
   return (
     <AppWrapper>
@@ -463,9 +398,12 @@ const AccessScreen = props => {
             <TouchableOpacity
               style={AccessStyles.backIconContainer}
               onPress={() => {
-                if (isStaffCreationTabActive || isRoleCraationTabActive) {
-                  setIsStaffCreationTabActive(false);
-                  setIsRoleCraationTabActive(false);
+                if (isStaffCreationTabActive) {
+                  setInitialState();
+                  setIsRoleTabActive(false);
+                } else if (isRoleCraationTabActive) {
+                  setInitialState();
+                  setIsRoleTabActive(true);
                 } else {
                   props.navigation.goBack();
                 }
@@ -508,12 +446,14 @@ const AccessScreen = props => {
                     // allRolesData={props?.getCreatedRoleData}
                     allRolesData={Tempdata}
                     loading={props.loading}
+                    onPressViewEditRole={onPressViewEditRole}
                   />
                 ) : (
                   <AllStaff
                     // allStaffData={props?.getCreatedStaffData}
                     allStaffData={tempStaffData}
                     loading={props.loading}
+                    onPressViewEditStaff={onPressViewEditStaff}
                   />
                 )}
               </>
@@ -526,11 +466,17 @@ const AccessScreen = props => {
                 setDiscription={setDiscription}
                 handleAddUpdateRolePress={handleAddUpdateRolePress}
                 isEditingRole={false}
-                moduleList={tempDataForModules}
-                // moduleList={props.getModulesResponseCode}
+                moduleList={
+                  selectedRoleForViewEdit?.moduleRequestList
+                    ? selectedRoleForViewEdit?.moduleRequestList
+                    : tempDataForModules
+                }
+                // moduleList={selectedRoleForViewEdit ? selectedRoleForViewEdit :props.getModulesData}
                 loading={props.loading}
                 modules={modules}
                 setModules={setModules}
+                selectedRoleForViewEdit={selectedRoleForViewEdit}
+                selectedRoleForViewEditType={selectedRoleForViewEditType}
               />
             )}
             {isStaffCreationTabActive && (
@@ -549,8 +495,10 @@ const AccessScreen = props => {
                 profile={profile}
                 setProfile={setProfile}
                 profileArray={Tempdata}
-                handleAddUpdateStaff={() => {}}
-                isEditingStaff={false}
+                // profileArray={selectedStaffForViewEdit ? selectedStaffForViewEdit :props?.getCreatedRoleData}
+                handleAddUpdateStaff={handleAddUpdateStaffPress}
+                selectedStaffForViewEdit={selectedStaffForViewEdit}
+                selectedStaffForViewEditType={selectedStaffForViewEditType}
               />
             )}
             {!isRoleCraationTabActive && !isStaffCreationTabActive && (
@@ -558,8 +506,31 @@ const AccessScreen = props => {
                 style={AccessStyles.adderCont}
                 onPress={() => {
                   if (isRoleTabActive) {
+                    setSelectedRoleForViewEdit(null);
+                    setSelectedRoleForViewEditType('edit');
+                    setRoleName('');
+                    setDiscription('');
+                    setModules(
+                      props.getModulesData.map(m => ({
+                        ...m,
+                        addAction: m.addAction || 0,
+                        updateAction: m.updateAction || 0,
+                        deleteAction: m.deleteAction || 0,
+                        viewAction: m.viewAction || 0,
+                        downloadAction: m.downloadAction || 0,
+                        isAllActionSelect: 0,
+                      })),
+                    );
                     setIsRoleCraationTabActive(true);
                   } else {
+                    setSelectedStaffForViewEdit(null);
+                    setSelectedStaffForViewEditType('edit');
+                    setFullName('');
+                    setEmail('');
+                    setPhone('');
+                    setPassword('');
+                    setProfile('');
+                    setRoleId(0);
                     setIsStaffCreationTabActive(true);
                   }
                 }}>
@@ -610,21 +581,18 @@ const mapStateToProps = state => {
   return {
     userId: state.authReducer.userId,
     loading: state.staffReducer.loading,
-    addStaffResponseCode: state.staffReducer.addStaffResponseCode,
 
     createRoleResponseCode: state.staffReducer.createRoleResponseCode,
-    createRoleData: state.staffReducer.createRoleData,
     createStaffResponseCode: state.staffReducer.createStaffResponseCode,
-    createStaffData: state.staffReducer.createStaffData,
-    getCreatedRoleResponseCode: state.staffReducer.getCreatedRoleResponseCode,
     getCreatedRoleData: state.staffReducer.getCreatedRoleData,
-    getCreatedStaffResponseCode: state.staffReducer.getCreatedStaffResponseCode,
     getCreatedStaffData: state.staffReducer.getCreatedStaffData,
-    getModulesResponseCode: state.staffReducer.getModulesResponseCode,
+    getModulesData: state.staffReducer.getModulesData,
 
     blockStaffResponseCode: state.staffReducer.blockStaffResponseCode,
+    blockRoleResponseCode: state.staffReducer.blockRoleResponseCode,
+
     errMsg: state.staffReducer.errMsg,
-    getStaffData: state.staffReducer.getStaffData?.doctorStaffResponseList,
+
     userData: state.authReducer.userData,
     appLanguage: state.authReducer.appLanguage,
   };
@@ -639,6 +607,7 @@ const mapDispatchToProps = {
   CreateStaffAction,
   FetchCreatedRoleAction,
   FetchCreatedStaffAction,
+  FetchAllModulesAction,
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(AccessScreen);
@@ -915,5 +884,139 @@ const tempDataForModules = [
     entryDate: null,
     type: 'doctorModule',
     languageType: 'en',
+  },
+];
+
+const Tempdata = [
+  {
+    id: 10001,
+    clinicId: 0,
+    doctorId: 122,
+    roleName: 'wardBoy',
+    roleDescription: 'Ward boy can do whatever the patient wants',
+    moduleRequestList: [
+      {
+        id: 111,
+        moduleAction: 0,
+        moduleName: 'Dashboard View',
+        parentModuleName: 'Dashboard',
+        moduleCode: 'DB-01',
+        addAction: 0,
+        updateAction: 0,
+        deleteAction: 0,
+        viewAction: 1,
+        downloadAction: 0,
+        isAllActionSelect: 0,
+      },
+      {
+        id: 112,
+        moduleAction: 0,
+        moduleName: 'Patient Records View',
+        parentModuleName: 'Patient Records',
+        moduleCode: 'PR-01',
+        addAction: 0,
+        updateAction: 0,
+        deleteAction: 0,
+        viewAction: 1,
+        downloadAction: 0,
+        isAllActionSelect: 0,
+      },
+    ],
+    allModuleSelected: true,
+  },
+  {
+    id: 10002,
+    clinicId: 1,
+    doctorId: 123,
+    roleName: 'nurse',
+    roleDescription: 'Nurse can update patient details and assist doctors',
+    moduleRequestList: [
+      {
+        id: 121,
+        moduleAction: 1,
+        moduleName: 'Medication Management',
+        parentModuleName: 'Pharmacy',
+        moduleCode: 'MM-02',
+        addAction: 1,
+        updateAction: 1,
+        deleteAction: 0,
+        viewAction: 1,
+        downloadAction: 0,
+        isAllActionSelect: 0,
+      },
+      {
+        id: 122,
+        moduleAction: 0,
+        moduleName: 'Appointment Scheduling',
+        parentModuleName: 'Appointments',
+        moduleCode: 'AS-02',
+        addAction: 1,
+        updateAction: 1,
+        deleteAction: 1,
+        viewAction: 1,
+        downloadAction: 0,
+        isAllActionSelect: 1,
+      },
+    ],
+    allModuleSelected: false,
+  },
+  {
+    id: 10003,
+    clinicId: 2,
+    doctorId: 124,
+    roleName: 'admin',
+    roleDescription: 'Admin has full control over all modules',
+    moduleRequestList: [
+      {
+        id: 131,
+        moduleAction: 1,
+        moduleName: 'Staff Management',
+        parentModuleName: 'Administration',
+        moduleCode: 'SM-03',
+        addAction: 1,
+        updateAction: 1,
+        deleteAction: 1,
+        viewAction: 1,
+        downloadAction: 1,
+        isAllActionSelect: 1,
+      },
+      {
+        id: 132,
+        moduleAction: 1,
+        moduleName: 'Financial Reports',
+        parentModuleName: 'Finance',
+        moduleCode: 'FR-03',
+        addAction: 0,
+        updateAction: 1,
+        deleteAction: 0,
+        viewAction: 1,
+        downloadAction: 1,
+        isAllActionSelect: 0,
+      },
+    ],
+    allModuleSelected: true,
+  },
+];
+
+const tempStaffData = [
+  {
+    id: 3431,
+    userName: 'shyam sundar',
+    password: 'Test@123',
+    email: 'shyamsundar@gmail.com',
+    doctorId: 1321,
+    mobileNo: '9994234232432',
+    profile: 'wardBoy',
+    roleId: 1,
+  },
+  {
+    id: 34422,
+    userName: 'rupali sundar',
+    password: 'Test@123',
+    email: 'rupalisundar@gmail.com',
+    doctorId: 13431,
+    mobileNo: '9994234232432243',
+    profile: 'nurce',
+    roleId: 2,
   },
 ];

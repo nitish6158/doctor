@@ -46,6 +46,17 @@ export const Languages = {
     AR: 'إلى حسابك',
     FN: 'à votre compte',
   },
+  PleaseEnterRoleName: {
+    EN: 'Please enter role name',
+    AR: 'يرجى إدخال اسم الدور',
+    FN: 'Veuillez entrer le nom du rôle',
+  },
+  SelectAtLeastOnePermission: {
+    EN: 'Select at least one permission',
+    AR: 'اختر إذنًا واحدًا على الأقل',
+    FN: 'Sélectionnez au moins une autorisation',
+  },
+
   NewtoMedicineApp: {
     EN: 'New to Medicine App?',
     AR: 'جديد في تطبيق الطب؟',
@@ -327,6 +338,11 @@ export const Languages = {
     EN: 'Access Permission',
     AR: 'إذن الوصول',
     FN: 'Autorisation d’accès',
+  },
+  SelectPermissions: {
+    EN: 'Select Permissions',
+    AR: 'حدد الأذونات',
+    FN: 'Sélectionner les autorisations',
   },
   NoStaffRoleAssigned: {
     EN: "You haven't added a role to your staff.",

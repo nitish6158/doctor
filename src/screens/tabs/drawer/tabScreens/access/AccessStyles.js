@@ -180,15 +180,15 @@ export const AccessStyles = StyleSheet.create({
     width: (wp * 95) / 100,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    padding:'2%'
+    padding: '2%',
   },
   box: {
     backgroundColor: Colors.boxBack,
     borderRadius: (wp * 2) / 100,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical:'2%',
-    paddingHorizontal:'4%'
+    paddingVertical: '2%',
+    paddingHorizontal: '4%',
   },
   statusIcon: {
     width: (wp * 4) / 100,
@@ -255,5 +255,24 @@ export const AccessStyles = StyleSheet.create({
     fontFamily: Fonts.Medium,
     fontSize: ResponsiveFont(22),
     color: Colors.white,
+  },
+  NoDataFoundContainer: {
+    paddingVertical: '45%',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  NoDataFound: {
+    width: (wp * 40) / 100,
+    height: (wp * 40) / 100,
+    resizeMode: 'contain',
+  },
+  slotTextCont:{
+    width:"95%"
+  },
+  slotText2: {
+   fontFamily: Fonts.Bold,
+    fontSize: ResponsiveFont(13),
+    lineHeight: ResponsiveFont(17.5),
+    color: Colors.black
   },
 });
