@@ -10,6 +10,7 @@ const initialState = {
   appName: 'Medicine',
   profileImageUrl: null,
   loginStatus: false,
+  permissions: null,
   globalClinic: {
     id: 0,
     clinicName: 'self',
@@ -137,6 +138,7 @@ const authReducer = (state = initialState, action) => {
         status: action?.payload?.data?.status,
         authToken: action?.payload?.data?.token,
         userId: action?.payload?.data?.id,
+        permissions: action.payload.permissions,
         userName: action?.payload?.data?.userName,
         email: action?.payload?.data?.email,
         mobileNumber: action?.payload?.data?.mobileNo,
@@ -211,6 +213,7 @@ const authReducer = (state = initialState, action) => {
         authToken: null,
         userData: null,
         userId: null,
+          permissions: null,
         userName: null,
         individual: null,
         email: null,

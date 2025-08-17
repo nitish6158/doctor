@@ -198,7 +198,7 @@ const PaymentScreen = props => {
   const updateUserData = useCallback(async () => {
     const req = {
       doctorId: props?.userId,
-      doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.doctorStaffResponse?.id : 0,
+      doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.adminResponsePayload?.id : 0,
       appLanguage: props.appLanguage?.toLowerCase()
 
     }

@@ -113,7 +113,7 @@ const HomeScreen = props => {
     const req = {
       doctorId: props?.userId,
       doctorStaffId: props?.userData?.doctorStaff
-        ? props?.userData?.doctorStaffResponse?.id
+        ? props?.userData?.adminResponsePayload?.id
         : 0,
       appLanguage: props.appLanguage?.toLowerCase(),
     };
@@ -177,6 +177,8 @@ const HomeScreen = props => {
               doctorStaff={props?.userData?.doctorStaff}
               doctorStaffResponse={props?.userData?.doctorStaffResponse}
               setModalVisible={setModalVisible}
+              setSubHeading={setSubHeading}
+              permissions={props.permissions}
             />
           ) : (
             <SubscriptionCase
@@ -327,7 +329,10 @@ const HomeScreen = props => {
                   <TouchableOpacity
                     onPress={() => {
                       if (props?.userData?.doctorStaff) {
-                        if (props?.userData?.doctorStaffResponse?.history) {
+                        if (
+                          props.permissions?.['mychatcallhistory']?.view ===
+                          true
+                        ) {
                           props.navigation.navigate('ChatCallHistoryScreen');
                         } else {
                           setSubHeading(t('NoPermissionForThisTab'));
@@ -355,7 +360,7 @@ const HomeScreen = props => {
                     onPress={() => {
                       if (props?.userData?.doctorStaff) {
                         if (
-                          props?.userData?.doctorStaffResponse?.notifications
+                          props.permissions?.['mynotifications']?.view === true
                         ) {
                           props.navigation.navigate('NotificationScreen');
                         } else {
@@ -399,7 +404,7 @@ const HomeScreen = props => {
               <Text style={HomeStyles.textHeaderContent}>
                 {t('HiGreeting')}{' '}
                 {props.userData?.doctorStaff
-                  ? capitalize(props?.userData?.doctorStaffResponse?.userName)
+                  ? capitalize(props?.userData?.adminResponsePayload?.userName)
                   : capitalize(props?.userData?.firstName)}
                 {'!'}
                 {'\n'}
@@ -552,6 +557,7 @@ const mapStateToProps = state => {
     individualRequestStatus: state.authReducer.individualRequestStatus,
     countObject: state.HomeReducer.data,
     countLoading: state.HomeReducer.loading,
+    permissions: state.authReducer.permissions,
   };
 };
 

@@ -1,20 +1,20 @@
 // DashboardSection.js
 import React from 'react';
-import { View, Text, Image } from 'react-native';
-import { CustomButton } from '../../../../components/button';
-import { Images } from '../../../../assets';
-import { HomeStyles } from '../HomeStyles';
+import {View, Text, Image} from 'react-native';
+import {CustomButton} from '../../../../components/button';
+import {Images} from '../../../../assets';
+import {HomeStyles} from '../HomeStyles';
 
-export const DashboardSection = (
-  {
-    countObject,
-    navigation,
-    t,
-    doctorStaff,
-    doctorStaffResponse,
-    setModalVisible,
-
-  }) => (
+export const DashboardSection = ({
+  countObject,
+  navigation,
+  t,
+  doctorStaff,
+  doctorStaffResponse,
+  setModalVisible,
+  permissions,
+  setSubHeading,
+}) => (
   <View style={HomeStyles.customStylesforFloting}>
     <View style={HomeStyles.dashboardtextContainer}>
       <Text style={HomeStyles.dashboardtext}>{t('Dashboard')}</Text>
@@ -28,7 +28,10 @@ export const DashboardSection = (
           subTotal: countObject?.completed || 0,
           subLabel: 'Completed',
           navigateTo: 'MyAppointment',
-          access: doctorStaff && doctorStaff === true ? doctorStaffResponse?.appointments : true,
+          access:
+            doctorStaff && doctorStaff === true
+              ? permissions?.['appointment']?.view === true
+              : true,
         },
         {
           icon: Images.icon_chat2,
@@ -37,7 +40,10 @@ export const DashboardSection = (
           subTotal: 0,
           subLabel: 'New',
           navigateTo: 'ChatCallHistoryScreen',
-          access: doctorStaff && doctorStaff === true ? doctorStaffResponse?.appointments : true,
+          access:
+            doctorStaff && doctorStaff === true
+              ? permissions?.['mychatcallhistory']?.view === true
+              : true,
         },
       ].map((item, idx) => (
         <View key={idx} style={HomeStyles.dashboardBox}>
@@ -48,12 +54,12 @@ export const DashboardSection = (
             <Text style={HomeStyles.boxHeadingText}>{t(item.label)}</Text>
           </View>
           <View style={HomeStyles.dashboardUnderBox}>
-            <View style={[HomeStyles.totalArea, { width: '39.5%' }]}>
+            <View style={[HomeStyles.totalArea, {width: '39.5%'}]}>
               <Text style={HomeStyles.totalText}>{t('Total')}</Text>
               <Text style={HomeStyles.totalValue}>{item.total}</Text>
             </View>
             <View style={HomeStyles.column}></View>
-            <View style={[HomeStyles.totalArea, { width: '59.5%' }]}>
+            <View style={[HomeStyles.totalArea, {width: '59.5%'}]}>
               <Text style={HomeStyles.totalText}>{t(item.subLabel)}</Text>
               <Text style={HomeStyles.totalValue}>{item.subTotal}</Text>
             </View>
@@ -66,9 +72,10 @@ export const DashboardSection = (
             type={'home'}
             onPress={() => {
               if (item?.access) {
-                navigation.navigate(item.navigateTo)
+                navigation.navigate(item.navigateTo);
               } else {
-                setModalVisible(true)
+                setSubHeading(t('NoPermissionForThisTab'));
+                setModalVisible(true);
               }
             }}
           />

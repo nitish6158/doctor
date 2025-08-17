@@ -366,7 +366,7 @@ const EditAccountScreen = props => {
     const req = {
       doctorId: props?.userId,
       doctorStaffId: props?.userData?.doctorStaff
-        ? props?.userData?.doctorStaffResponse?.id
+        ? props?.userData?.adminResponsePayload?.id
         : 0,
       appLanguage: props.appLanguage?.toLowerCase(),
     };

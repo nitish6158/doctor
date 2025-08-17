@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, {useState} from 'react';
 import {
   View,
   Text,
@@ -7,25 +7,30 @@ import {
   FlatList,
   ImageBackground,
   Alert,
-  Platform
+  Platform,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { DrawerContentStyles } from './DrawerContentStyles';
-import { Images } from '../../../assets';
-import { CustomAlertModal, Loader, LogoutModal, SuccessFailModal } from '../../../components/modal';
-import { useTranslation } from '../../../components/customhooks';
-import { connect } from 'react-redux';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {DrawerContentStyles} from './DrawerContentStyles';
+import {Images} from '../../../assets';
+import {
+  CustomAlertModal,
+  Loader,
+  LogoutModal,
+  SuccessFailModal,
+} from '../../../components/modal';
+import {useTranslation} from '../../../components/customhooks';
+import {connect} from 'react-redux';
 import {
   ClearMatchingReducer,
   ImageAction,
   LogoutAction,
 } from '../../../Redux/actions';
-import { ToastMsg } from '../../../components/Toast';
-import { FILE_BASE_URL } from '../../../Redux/config';
-import { useMediaSelectorAndUploader } from '../../../components/customhooks';
-import { Cameragallery } from '../../../components/modal';
+import {ToastMsg} from '../../../components/Toast';
+import {FILE_BASE_URL} from '../../../Redux/config';
+import {useMediaSelectorAndUploader} from '../../../components/customhooks';
+import {Cameragallery} from '../../../components/modal';
 
-const DrawerContent = (props) => {
+const DrawerContent = props => {
   const insets = useSafeAreaInsets();
   const statusBarHeight = Platform.OS === 'android' ? insets.top : 0;
   const t = useTranslation();
@@ -33,9 +38,11 @@ const DrawerContent = (props) => {
     {
       icon: Images.user_icon_active,
       label: t('MyAccount'),
-      // screenName: 'EditAccountScreen',
+      screenName: 'EditAccountScreen',
       // screenName: 'AccountScreen',
-      screenName: props.userData?.doctorClinicProfileCompleted ? 'EditAccountScreen' : 'AccountScreen',
+      // screenName: props.userData?.doctorClinicProfileCompleted
+      //   ? 'EditAccountScreen'
+      //   : 'AccountScreen',
       isProtected: true,
     },
     {
@@ -154,7 +161,7 @@ const DrawerContent = (props) => {
   };
   const [profileImage, setProfileImage] = useState(props?.profileImageUrl);
 
-  const { handleImageUpload, isUploading } = useMediaSelectorAndUploader(
+  const {handleImageUpload, isUploading} = useMediaSelectorAndUploader(
     uploadedUrl => {
       setProfileImage(uploadedUrl);
       // setProfileImageInReducer(uploadedUrl);
@@ -170,26 +177,30 @@ const DrawerContent = (props) => {
   const allowAccess = name => {
     if (props?.userData?.doctorStaff) {
       const screenAccessMap = {
-        EditAccountScreen: 'account',
-        BankFormScreen: 'bank',
-        LocationScreen: 'location',
-        RatingScreen: 'rating',
-        ContractScreen: 'contract',
-        PaymentScreen: 'payments',
-        NotificationScreen: 'notifications',
-        MyquestionsScreen: 'questions',
-        AccessScreen: 'access',
+        EditAccountScreen: 'myaccount',
+        ExpertiseScreen: 'myexpertise',
+        LocationScreen: 'mylocation',
+        MyquestionsScreen: 'myquestions',
+        SubscriptionScreen: 'mysubscription',
+        PaymentScreen: 'mypayment',
+        AccessScreen: 'setaccess',
+        RatingScreen: 'myrating',
         ChangePasswordScreen: 'security',
-        AboutScreen: 'matching',
+        BankFormScreen: 'mybankdetails',
+        ContractScreen: 'mycontract',
       };
+
       const accessKey = screenAccessMap[name];
-      if (accessKey !== undefined) {
-        return !!props?.userData.doctorStaffResponse?.[accessKey];
-      }
-      return true;
+
+      // return accessKey
+      //   ? !!props?.userData.doctorStaffResponse?.[accessKey]
+      //   : true;
+       return props.permissions?.[accessKey]?.view === true
+
     } else {
-      if (!props.userData?.doctorClinicProfileCompleted)
-        return false
+      if (name === 'ChangePasswordScreen') return true;
+
+      if (!props.userData?.doctorClinicProfileCompleted) return false;
       if (props.GlobalSelectedClinicId && props.GlobalSelectedClinicId !== 0)
         return true;
       if (props.GlobalSelectedClinicId == 0 && props.isVerified !== 1)
@@ -204,77 +215,83 @@ const DrawerContent = (props) => {
     setModalMessage(msg);
     setModalVisible(true);
   };
-  const renderItem = ({ item }) =>
+  const renderItem = ({item}) =>
     item?.isLogout ? (
       <View style={DrawerContentStyles.buttonContainer}>
         <TouchableOpacity
           style={DrawerContentStyles.logoutButton}
           onPress={handleLogoutPress}>
           <Text style={DrawerContentStyles.logoutText}>{t('Logout')}</Text>
-          <Image source={item.icon} style={DrawerContentStyles.logoutIconstyle} />
+          <Image
+            source={item.icon}
+            style={DrawerContentStyles.logoutIconstyle}
+          />
         </TouchableOpacity>
       </View>
     ) : !props?.userData?.contractDoctor &&
-      item?.screenName == 'ContractScreen' ? null :
-
-      props?.GlobalSelectedClinicId !== 0 &&
-        item?.screenName == 'LocationScreen' ? null :
-        (
-          <View style={DrawerContentStyles.menuItemcontainer}>
-            <TouchableOpacity
-              onPress={() => {
-                if (
-                  item?.isProtected &&
-                  !allowAccess(item?.screenName)
-                ) {
-                  if (props?.userData?.doctorStaff) {
-                    setSubHeading(t('NoPermissionForThisTab'))
-                    setAlertModalVisible(true)
-                  } else {
-                    setSubHeading(t('AccessDeniedFeature'))
-                    setAlertModalVisible(true)
-                  }
-                } else if (item.screenName != '') {
-
-                  if (props?.userData?.suscribed) {
-                    props.navigation.navigate(item.screenName);
-                  } else {
-                    setSubHeading(t('UnlockWithSubscription'))
-                    setAlertModalVisible(true)
-                  }
-                }
-              }}
-              style={DrawerContentStyles.menuItem}>
-              <View style={DrawerContentStyles.iconContainer}>
-                <Image
-                  source={item.icon}
-                  style={DrawerContentStyles.iconstyle}
-                  resizeMode="contain"
-                />
-              </View>
-              <Text style={DrawerContentStyles.menuText}>{item.label}</Text>
-            </TouchableOpacity>
+      item?.screenName ==
+        'ContractScreen' ? null : props?.GlobalSelectedClinicId !== 0 &&
+      item?.screenName == 'LocationScreen' ? null : (
+      <View style={DrawerContentStyles.menuItemcontainer}>
+        <TouchableOpacity
+          onPress={() => {
+            if (
+              ['PolicyScreen', 'AboutScreen', 'LanguageScreen'].includes(
+                item.screenName,
+              )
+            ) {
+              props.navigation.navigate(item.screenName);
+              return;
+            }
+console.log(item?.isProtected)
+            if (item?.isProtected && !allowAccess(item?.screenName)) {
+              if (props?.userData?.doctorStaff) {
+                setSubHeading(t('NoPermissionForThisTab'));
+                setAlertModalVisible(true);
+              } else {
+                setSubHeading(t('AccessDeniedFeature'));
+                setAlertModalVisible(true);
+              }
+            } else if (item.screenName != '') {
+              if (props?.userData?.suscribed) {
+                props.navigation.navigate(item.screenName);
+              } else {
+                setSubHeading(t('UnlockWithSubscription'));
+                setAlertModalVisible(true);
+              }
+            }
+          }}
+          style={DrawerContentStyles.menuItem}>
+          <View style={DrawerContentStyles.iconContainer}>
+            <Image
+              source={item.icon}
+              style={DrawerContentStyles.iconstyle}
+              resizeMode="contain"
+            />
           </View>
-        );
+          <Text style={DrawerContentStyles.menuText}>{item.label}</Text>
+        </TouchableOpacity>
+      </View>
+    );
   return (
     <ImageBackground
       source={Images.login_background}
       style={DrawerContentStyles.background}
       resizeMode="cover">
-      <View style={{ marginTop: statusBarHeight }} />
+      <View style={{marginTop: statusBarHeight}} />
       <View style={DrawerContentStyles.container}>
         <View style={DrawerContentStyles.topView}>
           <ImageBackground
             source={Images.icon_profileBackground}
             style={DrawerContentStyles.profileCover}
             resizeMode="contain">
-            <View style={{ position: 'relative' }}>
+            <View style={{position: 'relative'}}>
               <Image
                 source={
                   props?.userData?.image && props?.userData?.image != ''
                     ? {
-                      uri: FILE_BASE_URL + profileImage,
-                    }
+                        uri: FILE_BASE_URL + profileImage,
+                      }
                     : Images.Thumbnail
                 }
                 style={DrawerContentStyles.profilePic}
@@ -282,9 +299,17 @@ const DrawerContent = (props) => {
             </View>
           </ImageBackground>
           <View style={DrawerContentStyles.textContainer}>
-            <Text style={DrawerContentStyles.profileName}>{t('DoctorTitle')}</Text>
-            <Text style={DrawerContentStyles.profileName}> {props.firstName}</Text>
-            <Text style={DrawerContentStyles.profileName}> {props.lastName}</Text>
+            <Text style={DrawerContentStyles.profileName}>
+              {t('DoctorTitle')}
+            </Text>
+            <Text style={DrawerContentStyles.profileName}>
+              {' '}
+              {props.firstName}
+            </Text>
+            <Text style={DrawerContentStyles.profileName}>
+              {' '}
+              {props.lastName}
+            </Text>
           </View>
         </View>
 
@@ -333,7 +358,6 @@ const DrawerContent = (props) => {
   );
 };
 
-
 const mapStateToProps = state => {
   return {
     userName: state.authReducer.userName,
@@ -341,6 +365,7 @@ const mapStateToProps = state => {
     lastName: state.authReducer.lastName,
     isVerified: state.authReducer.isVerified,
     userData: state.authReducer?.userData,
+    permissions: state.authReducer.permissions,
     profileImageUrl: state.authReducer.profileImageUrl,
     GlobalSelectedClinicId: state.authReducer.selectedClinicId,
     GlobalSelectedClinicName: state.authReducer.selectedClinicName,
