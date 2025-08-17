@@ -74,7 +74,7 @@ export const DashboardSection = ({
               if (item?.access) {
                 navigation.navigate(item.navigateTo);
               } else {
-                setSubHeading(t('NoPermissionForThisTab'));
+                setSubHeading(t('NoPermissionForThisAction'));
                 setModalVisible(true);
               }
             }}

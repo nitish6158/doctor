@@ -2290,6 +2290,32 @@ export const Languages = {
     AR: 'إضافة دور',
     FN: 'Ajouter un rôle',
   },
+  StaffDetailsUpdated: {
+    EN: 'Staff Details Updated',
+    AR: 'تم تحديث تفاصيل الموظف',
+    FN: 'Détails du personnel mis à jour',
+  },
+  NewStaffCreated: {
+    EN: 'New Staff Created',
+    AR: 'تم إنشاء موظف جديد',
+    FN: 'Nouveau membre du personnel créé',
+  },
+  NewRoleCreated: {
+    EN: 'New Role Created',
+    AR: 'تم إنشاء دور جديد',
+    FN: 'Nouveau rôle créé',
+  },
+  RoleUpdated: {
+    EN: 'Role Updated',
+    AR: 'تم تحديث الدور',
+    FN: 'Rôle mis à jour',
+  },
+  NoPermissionForThisAction: {
+  EN: 'No permission for this action',
+  AR: 'لا يوجد إذن لهذا الإجراء',
+  FN: "Aucune autorisation pour cette action",
+},
+
   UpdateRole: {
     EN: 'Update Role',
     AR: 'تحديث الدور',

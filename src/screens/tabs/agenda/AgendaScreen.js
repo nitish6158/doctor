@@ -35,6 +35,7 @@ import {
   SuccessFailModal,
   BlockSlotModal,
   LocationWarningModal,
+  CustomAlertModal,
 } from '../../../components/modal';
 
 import {useTranslation} from '../../../components/customhooks';
@@ -143,6 +144,7 @@ const MyAgenda = props => {
   });
 
   const [modalVisible, setModalVisible] = useState(false);
+  const [alertModalVisible, setAlertModalVisible] = useState(false);
   const [modalMessage, setModalMessage] = useState('');
 
   const [isPrevMonthDisabled, setIsPrevMonthDisabled] = useState(false);
@@ -494,6 +496,7 @@ const MyAgenda = props => {
                     }}
                     add15Minutes={add15Minutes}
                     handleAddAvailability={handleAddAvailability}
+                    permissions={props.permissions}
                     userData={props.userData}
                     bookingLimitAutoSlots={bookingLimitAutoSlots}
                     setBookingLimitAutoSlots={setBookingLimitAutoSlots}
@@ -585,6 +588,7 @@ const MyAgenda = props => {
                     calendarKey={calendarKey}
                     selectedDate={selectedDate}
                     appLanguage={props.appLanguage}
+                    permissions={props.permissions}
                     userId={props.userId}
                     onDaySelect={day => {
                       setSelectedDate(day.dateString);
@@ -669,7 +673,21 @@ const MyAgenda = props => {
                         {color: Colors.blue},
                       ]}
                       width="48%"
-                      onPress={() => setBlockAvailabilityInProgress(true)}
+                      // onPress={() => setBlockAvailabilityInProgress(true)}
+                      onPress={() => {
+                        if (props?.userData?.doctorStaff) {
+                          if (
+                            props.permissions?.['agenda']?.deleteAction === 1
+                          ) {
+                            setBlockAvailabilityInProgress(true);
+                          } else {
+                            setAlertModalVisible(true);
+                            return;
+                          }
+                        } else {
+                          setBlockAvailabilityInProgress(true);
+                        }
+                      }}
                       backgroundColor={Colors.lightblue6}
                       // paddingVertical='0%'
                       height={(wp * 13) / 100}
@@ -678,7 +696,18 @@ const MyAgenda = props => {
                       title={t('AddAvailability')}
                       width="48%"
                       textStyle={AgendaStyles.buttonText}
-                      onPress={() => setAddAvailabilityInProgress(true)}
+                      onPress={() => {
+                        if (props?.userData?.doctorStaff) {
+                          if (props.permissions?.['agenda']?.addAction === 1) {
+                            setAddAvailabilityInProgress(true);
+                          } else {
+                            setAlertModalVisible(true);
+                            return;
+                          }
+                        } else {
+                          setAddAvailabilityInProgress(true);
+                        }
+                      }}
                       // paddingVertical='0%'
                       height={(wp * 13) / 100}
                     />
@@ -693,7 +722,18 @@ const MyAgenda = props => {
                         fontSize: 16,
                         color: Colors.white,
                       }}
-                      onPress={() => setAddAvailabilityInProgress(true)}
+                      onPress={() => {
+                        if (props?.userData?.doctorStaff) {
+                          if (props.permissions?.['agenda']?.addAction === 1) {
+                            setAddAvailabilityInProgress(true);
+                          } else {
+                            setAlertModalVisible(true);
+                            return;
+                          }
+                        } else {
+                          setAddAvailabilityInProgress(true);
+                        }
+                      }}
                       // paddingVertical='0%'
                       height={(wp * 13) / 100}
                     />
@@ -811,6 +851,13 @@ const MyAgenda = props => {
           massage={modalMessage}
         />
 
+        <CustomAlertModal
+          visible={alertModalVisible}
+          onClose={() => setAlertModalVisible(false)}
+          heading={t('AccessDenied')}
+          subheading={t('NoPermissionForThisAction')}
+        />
+
         <Loader visible={props.loading} />
       </ImageBackground>
     </AppWrapper>
@@ -842,6 +889,7 @@ const mapStateToProps = state => ({
   appLanguage: state.authReducer.appLanguage,
   getExpertiseData:
     state.expertiseReducer.getExpertiseData?.expertiseName || [],
+  permissions: state.authReducer.permissions,
 });
 
 const mapDispatchToProps = {
