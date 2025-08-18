@@ -1,4 +1,5 @@
-import {APP_RATING} from '../config';
+import { APP_RATING } from '../config/types';
+
 const initialState = {
   addRatingResponseCode: null,
   errMsg: null,
