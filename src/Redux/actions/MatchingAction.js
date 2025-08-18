@@ -9,7 +9,7 @@ import {
 
 export const addMatchingAction = data => {
   return async (dispatch, getState) => {
-    dispatch({type: MATCHING.ADD_MATCHING_REQUEST});
+    dispatch({ type: MATCHING.ADD_MATCHING_REQUEST });
     const reqParam = {
       id: data.id,
       country: data.country,
@@ -42,7 +42,7 @@ export const addMatchingAction = data => {
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.addMatching;
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       if (response?.data?.status === 200) {
         if (response.data?.data) {
           dispatch({
@@ -54,10 +54,10 @@ export const addMatchingAction = data => {
             payload: 1,
           });
         } else {
-          dispatch({type: MATCHING.ADD_MATCHING_FAIL, payload: response.data});
+          dispatch({ type: MATCHING.ADD_MATCHING_FAIL, payload: response.data });
         }
       } else {
-        dispatch({type: MATCHING.ADD_MATCHING_FAIL, payload: response.data});
+        dispatch({ type: MATCHING.ADD_MATCHING_FAIL, payload: response.data });
       }
     } catch (err) {
       if (err.response?.status === 401) {
@@ -66,7 +66,7 @@ export const addMatchingAction = data => {
           payload: err.response.data,
         });
       } else {
-        dispatch({type: MATCHING.ADD_MATCHING_FAIL, payload: err});
+        dispatch({ type: MATCHING.ADD_MATCHING_FAIL, payload: err });
       }
     }
   };
@@ -74,12 +74,12 @@ export const addMatchingAction = data => {
 
 export const getMyJobData = data => {
   return async (dispatch, getState) => {
-    dispatch({type: MATCHING.GET_JOB_DATA_REQUEST});
+    dispatch({ type: MATCHING.GET_JOB_DATA_REQUEST });
     const reqParam = {};
     const method = API_METHODS.GET;
     const endPoint = BASE_URL + END_POINT.myJobData(data);
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       if (response?.data?.status === 200) {
         if (response.data?.data) {
           dispatch({
@@ -87,10 +87,10 @@ export const getMyJobData = data => {
             payload: response.data,
           });
         } else {
-          dispatch({type: MATCHING.GET_JOB_DATA_FAIL, payload: response.data});
+          dispatch({ type: MATCHING.GET_JOB_DATA_FAIL, payload: response.data });
         }
       } else {
-        dispatch({type: MATCHING.GET_JOB_DATA_FAIL, payload: response.data});
+        dispatch({ type: MATCHING.GET_JOB_DATA_FAIL, payload: response.data });
       }
     } catch (err) {
       if (err.response?.status === 401) {
@@ -99,7 +99,7 @@ export const getMyJobData = data => {
           payload: err.response.data,
         });
       } else {
-        dispatch({type: MATCHING.GET_JOB_DATA_FAIL, payload: err});
+        dispatch({ type: MATCHING.GET_JOB_DATA_FAIL, payload: err });
       }
     }
   };
@@ -107,7 +107,7 @@ export const getMyJobData = data => {
 
 export const getMyMatchingAction = data => {
   return async (dispatch, getState) => {
-    dispatch({type: MATCHING.MY_MATCHING_REQUEST});
+    dispatch({ type: MATCHING.MY_MATCHING_REQUEST });
     const reqParam = {
       pageIndex: data.pageIndex,
       pageSize: data.pageSize,
@@ -124,14 +124,17 @@ export const getMyMatchingAction = data => {
       profie: data.profile,
       languageType: data?.languageType,
       doctorId: data.doctorId,
+      "city": data.city,
+      "contractType": data.contractType,
+      "lookingFor": data.lookingFor,
+      "availableFromDate": data.availableFromDate,
+      "availableToDate": data.availableToDate,
     };
-    {
-    }
 
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.myMatchings;
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       if (response?.data?.status === 200) {
         if (response.data?.data) {
           dispatch({
@@ -139,16 +142,16 @@ export const getMyMatchingAction = data => {
             payload: response.data,
           });
         } else {
-          dispatch({type: MATCHING.MY_MATCHING_FAIL, payload: response.data});
+          dispatch({ type: MATCHING.MY_MATCHING_FAIL, payload: response.data });
         }
       } else {
-        dispatch({type: MATCHING.MY_MATCHING_FAIL, payload: response.data});
+        dispatch({ type: MATCHING.MY_MATCHING_FAIL, payload: response.data });
       }
     } catch (err) {
       if (err.response?.status === 401) {
-        dispatch({type: MATCHING.MY_MATCHING_FAIL, payload: err.response.data});
+        dispatch({ type: MATCHING.MY_MATCHING_FAIL, payload: err.response.data });
       } else {
-        dispatch({type: MATCHING.MY_MATCHING_FAIL, payload: err});
+        dispatch({ type: MATCHING.MY_MATCHING_FAIL, payload: err });
       }
     }
   };
@@ -156,13 +159,13 @@ export const getMyMatchingAction = data => {
 
 export const ClearStatusMatching = data => {
   return async (dispatch, getState) => {
-    dispatch({type: MATCHING.CLEAR_RESPONSE_STATUS});
+    dispatch({ type: MATCHING.CLEAR_RESPONSE_STATUS });
   };
 };
 
 export const ClearMatchingReducer = data => {
   return async (dispatch, getState) => {
-    dispatch({type: MATCHING.CLEAR_REDUCER});
+    dispatch({ type: MATCHING.CLEAR_REDUCER });
   };
 };
 
@@ -177,7 +180,7 @@ export const UpdateIsJobAddedAction = data => {
 
 export const getAllPlans = data => {
   return async (dispatch, getState) => {
-    dispatch({type: MATCHING.GET_PLAN_REQUEST});
+    dispatch({ type: MATCHING.GET_PLAN_REQUEST });
     const reqParam = {
       pageIndex: 0,
       pageSize: 500,
@@ -193,7 +196,7 @@ export const getAllPlans = data => {
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.getAllSubscription;
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       if (response?.data?.status === 200) {
         if (response.data?.data) {
           dispatch({
@@ -201,16 +204,16 @@ export const getAllPlans = data => {
             payload: response.data,
           });
         } else {
-          dispatch({type: MATCHING.GET_PLAN_FAIL, payload: response.data});
+          dispatch({ type: MATCHING.GET_PLAN_FAIL, payload: response.data });
         }
       } else {
-        dispatch({type: MATCHING.GET_PLAN_FAIL, payload: response.data});
+        dispatch({ type: MATCHING.GET_PLAN_FAIL, payload: response.data });
       }
     } catch (err) {
       if (err.response?.status === 401) {
-        dispatch({type: MATCHING.GET_PLAN_FAIL, payload: err.response.data});
+        dispatch({ type: MATCHING.GET_PLAN_FAIL, payload: err.response.data });
       } else {
-        dispatch({type: MATCHING.GET_PLAN_FAIL, payload: err});
+        dispatch({ type: MATCHING.GET_PLAN_FAIL, payload: err });
       }
     }
   };

@@ -480,7 +480,23 @@ const MatchingScreen = props => {
       type: props?.getJobData?.type ? props?.getJobData?.type : '',
       languageType: props?.appLanguage?.toLowerCase(),
       doctorId: props.userId,
+      "city": props?.getJobData?.city && props?.getJobData?.city != ''
+        ? props?.getJobData?.city
+        : cities,
+      "contractType": props?.getJobData?.contractType && props?.getJobData?.contractType != ''
+        ? props?.getJobData?.contractType
+        : contractType,
+      "lookingFor": props?.getJobData?.lookingFor && props?.getJobData?.lookingFor != ''
+        ? props?.getJobData?.lookingFor
+        : jobType,
+      "availableFromDate": props?.getJobData?.availableFromDate && props?.getJobData?.availableFromDate != ''
+        ? props?.getJobData?.availableFromDate
+        : startDate,
+      "availableToDate": props?.getJobData?.availableToDate && props?.getJobData?.availableToDate != ''
+        ? props?.getJobData?.availableToDate
+        : endDate,
     };
+
     await props.getMyMatchingAction(reqParam);
   };
   const ClearStatus = async () => {
@@ -833,8 +849,8 @@ const MatchingScreen = props => {
                                   <MultiSelectDropdown
                                     heading={t('ChoosePreferredCities')}
                                     placeholder={t('Choose')}
-                                    options={props.getCitiesByCountryData}
-                                    selectedItems={cities}
+                                    options={props.getCitiesByCountryData || []}
+                                    selectedItems={cities || []}
                                     onSelectionChange={selectedArray => {
                                       setCities(selectedArray);
                                     }}
@@ -1169,7 +1185,7 @@ const MatchingScreen = props => {
                             <MultiSelectDropdown
                               heading={t('ChoosePreferredCities')}
                               placeholder={t('Choose')}
-                              options={props.getCitiesByCountryData}
+                              options={props.getCitiesByCountryData || []}
                               selectedItems={cities}
                               onSelectionChange={selectedArray => {
                                 setCities(selectedArray);
@@ -1499,7 +1515,7 @@ const MatchingScreen = props => {
                           <MultiSelectDropdown
                             heading={t('ChoosePreferredCities')}
                             placeholder={t('Choose')}
-                            options={props.getCitiesByCountryData}
+                            options={props.getCitiesByCountryData || []}
                             selectedItems={cities}
                             onSelectionChange={selectedArray => {
                               setCities(selectedArray);
@@ -1787,7 +1803,7 @@ const MatchingScreen = props => {
                     <MultiSelectDropdown
                       heading={t('ChoosePreferredCities')}
                       placeholder={t('Choose')}
-                      options={props.getCitiesByCountryData}
+                      options={props.getCitiesByCountryData || []}
                       selectedItems={cities}
                       onSelectionChange={selectedArray => {
                         setCities(selectedArray);
@@ -1878,11 +1894,11 @@ const MatchingScreen = props => {
                       style={MatchingStyles.matchingIcon}
                     />
                     <Text style={MatchingStyles.jobInfoText}>
-                      {t('AddJobInformation123')}
+                      {t('AddJobInformation')}
                     </Text>
                     <TouchableOpacity
                       // onPress={() => setIsAddMatchingprogress(true)}
-                       onPress={() => {
+                      onPress={() => {
                         if (props?.userData?.doctorStaff) {
                           if (
                             props.permissions?.['matching']?.add === true

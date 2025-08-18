@@ -214,7 +214,11 @@ const MyAppointment = props => {
               item?.patientResponse?.image &&
                 item?.patientResponse?.image != ''
                 ? { uri: FILE_BASE_URL + item?.patientResponse?.image }
-                : Images.patientIcon
+                :
+                item?.patientResponse?.gender?.toLowerCase()==="male" ?
+                  Images.patientMale
+                  :
+                  Images.patientFeMale
             }
             onError={() => setImageError(true)}
             style={styles.image}

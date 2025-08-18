@@ -120,8 +120,8 @@ export const MultiSelectDropdown = ({
             numberOfLines={1}
             ellipsizeMode="tail"
             style={[styles.dropdownText, {color: textColor}, textStyle]}>
-            {localSelection.length > 0
-              ? localSelection.join(', ')
+            {localSelection?.length > 0
+              ? localSelection?.join(', ')
               : placeholder}
           </Text>
         </View>
