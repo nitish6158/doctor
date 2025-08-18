@@ -27,7 +27,8 @@ import {
 import {
   AvailabilityModal,
   AddQuestionModal,
-  Loader
+  Loader,
+  CustomAlertModal
 } from '../../../../../components/modal';
 import {
   AddQuestionerAction,
@@ -61,6 +62,8 @@ const MyquestionsScreen = props => {
   const [modalType, setModalType] = useState('');
   const [editingQuestionId, setEditingQuestionId] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [alertModalVisible, setAlertModalVisible] = useState(false);
+
   const [question, setQuestion] = useState('');
   const [options, setOptions] = useState(['', '']);
   const [isSuccessModalVisible, setIsSuccessModalVisible] = useState(false);
@@ -173,11 +176,29 @@ const MyquestionsScreen = props => {
           <TouchableOpacity
             style={MyquestionsStyles.ButtonContainer}
             onPress={() => {
-              setIsEditMode(true);
-              setIsModalOpen(true);
-              setEditingQuestionId(item.id);
-              setQuestion(item.questionName);
-              setOptions(item.optionRequestList.map(opt => opt.description));
+
+              if (props?.userData?.doctorStaff) {
+                if (
+                  props.permissions?.['myquestions']?.update ===
+                  true
+                ) {
+                  setIsEditMode(true);
+                  setIsModalOpen(true);
+                  setEditingQuestionId(item.id);
+                  setQuestion(item.questionName);
+                  setOptions(item.optionRequestList.map(opt => opt.description));
+                } else {
+                  setAlertModalVisible(true);
+                  return false;
+                }
+              } else {
+                setIsEditMode(true);
+                setIsModalOpen(true);
+                setEditingQuestionId(item.id);
+                setQuestion(item.questionName);
+                setOptions(item.optionRequestList.map(opt => opt.description));
+              }
+
             }}
           >
             <Image
@@ -190,7 +211,21 @@ const MyquestionsScreen = props => {
           {props?.userData?.doctorPreAppointment?.questionList?.length > 1 && (
             <TouchableOpacity
               style={MyquestionsStyles.DeleteButtonContainer}
-              onPress={() => confirmDeleteQuestion(item.id)}
+              onPress={() => {
+                if (props?.userData?.doctorStaff) {
+                  if (
+                    props.permissions?.['myquestions']?.delete ===
+                    true
+                  ) {
+                    confirmDeleteQuestion(item.id)
+                  } else {
+                    setAlertModalVisible(true);
+                    return false;
+                  }
+                } else {
+                  confirmDeleteQuestion(item.id)
+                }
+              }}
             >
               <Image
                 source={Images.icon_delete}
@@ -318,11 +353,29 @@ const MyquestionsScreen = props => {
               <TouchableOpacity
                 style={MyquestionsStyles.addButton}
                 onPress={() => {
-                  setIsEditMode(false);
-                  setEditingQuestionId(null);
-                  setIsModalOpen(true);
-                  setQuestion('');
-                  setOptions(['', '']);
+
+                  if (props?.userData?.doctorStaff) {
+                    if (
+                      props.permissions?.['myquestions']?.add ===
+                      true
+                    ) {
+                      setIsEditMode(false);
+                      setEditingQuestionId(null);
+                      setIsModalOpen(true);
+                      setQuestion('');
+                      setOptions(['', '']);
+                    } else {
+                      setAlertModalVisible(true);
+                      return false;
+                    }
+                  } else {
+                    setIsEditMode(false);
+                    setEditingQuestionId(null);
+                    setIsModalOpen(true);
+                    setQuestion('');
+                    setOptions(['', '']);
+                  }
+
                 }}>
                 <Text style={MyquestionsStyles.addButtonText}>
                   {t('AddNewQuestion')}
@@ -349,6 +402,7 @@ const MyquestionsScreen = props => {
           loading={props.loading}
           isEditMode={isEditMode}
         />
+
         <AvailabilityModal
           heading={
             modalType === "questionerUpdated"
@@ -360,6 +414,13 @@ const MyquestionsScreen = props => {
           isModalOpen={isSuccessModalVisible}
           onClose={() => setIsSuccessModalVisible(false)}
           type={modalType}
+        />
+
+        <CustomAlertModal
+          visible={alertModalVisible}
+          onClose={() => setAlertModalVisible(false)}
+          heading={t('AccessDenied')}
+          subheading={t('NoPermissionForThisAction')}
         />
 
         <Loader
@@ -380,6 +441,7 @@ const mapStateToProps = state => {
     addQuestionerData: state.questionerReducer.addQuestionerData,
     errMsg: state.questionerReducer.errMsg,
     appLanguage: state.authReducer.appLanguage,
+    permissions: state.authReducer.permissions,
 
   };
 };

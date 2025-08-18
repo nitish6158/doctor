@@ -13,7 +13,7 @@ import {
 import AppWrapper from '../../../../../components/AppWrapper';
 import { Images } from '../../../../../assets';
 import { ExpertiseStyles } from './ExpertiseStyles';
-import { AvailabilityModal, BlockUserModal, Loader } from '../../../../../components/modal';
+import { AvailabilityModal, BlockUserModal, CustomAlertModal, Loader } from '../../../../../components/modal';
 import { useTranslation } from '../../../../../components/customhooks';
 import { CustomTextInput } from '../../../../../components/input';
 import {
@@ -35,6 +35,7 @@ const ExpertiseScreen = props => {
   const [headingForModal, setHeadingForModal] = useState("")
   const [modalType, setModalType] = useState('');
   const [lastAction, setLastAction] = useState(null); // 'add' | 'delete'
+  const [alertModalVisible, setAlertModalVisible] = useState(false);
 
 
   const handleInputChange = (text, index) => {
@@ -53,11 +54,30 @@ const ExpertiseScreen = props => {
           onChangeText={text => handleInputChange(text, index)}
           deleteIconEnable={item}
           onPressDelete={() => {
-            setSelectedExpertise(item);
-            setConformationModalVisible(true)
+            if (props?.userData?.doctorStaff) {
+              if (
+                props.permissions?.['myexpertise']?.delete ===
+                true
+              ) {
+                setSelectedExpertise(item);
+                setConformationModalVisible(true)
+              } else {
+                setAlertModalVisible(true);
+                return false;
+              }
+            } else {
+              setSelectedExpertise(item);
+              setConformationModalVisible(true)
+            }
           }}
+
           width="100%"
           icon={false}
+          editable={
+            props?.userData?.doctorStaff
+              ? props?.permissions?.['myexpertise']?.update === true
+              : true
+          }
         />
       </View>
     );
@@ -81,19 +101,32 @@ const ExpertiseScreen = props => {
     props.AddExpertiseAction(payload);
   };
 
-const showAvailabilityModal = (heading, type) => {
-  setHeadingForModal(heading);
-  setIsModalOpen(true);
-  setModalType(type);
+  const showAvailabilityModal = (heading, type) => {
+    setHeadingForModal(heading);
+    setIsModalOpen(true);
+    setModalType(type);
 
-  setTimeout(() => {
-    setIsModalOpen(false);
-  }, 1000);
-};
+    setTimeout(() => {
+      setIsModalOpen(false);
+    }, 1000);
+  };
 
 
 
   const handleAddExpertise = () => {
+    if (props?.userData?.doctorStaff) {
+      if (
+        props.permissions?.['myexpertise']?.update ===
+        true
+        &&
+        props.permissions?.['myexpertise']?.add ===
+        true
+      ) {
+      } else {
+        setAlertModalVisible(true);
+        return false;
+      }
+    }
     const trimmedExpertise = expertiseArray.map(item => item.trim());
     const originalExpertise = (props.getExpertiseData || []).map(item => item.trim());
 
@@ -217,7 +250,21 @@ const showAvailabilityModal = (heading, type) => {
               <View style={ExpertiseStyles.heading2}>
                 <Text style={ExpertiseStyles.slotText2}>{t('Expertise')}</Text>
                 <TouchableOpacity
-                  onPress={() => setExpertiseArray([...expertiseArray, ''])}>
+                  onPress={() => {
+                    if (props?.userData?.doctorStaff) {
+                      if (
+                        props.permissions?.['myexpertise']?.delete ===
+                        true
+                      ) {
+                        setExpertiseArray([...expertiseArray, ''])
+                      } else {
+                        setAlertModalVisible(true);
+                        return false;
+                      }
+                    } else {
+                      setExpertiseArray([...expertiseArray, ''])
+                    }
+                  }}>
                   <Image
                     source={Images.icon_plus}
                     style={ExpertiseStyles.iconStyle}
@@ -265,6 +312,12 @@ const showAvailabilityModal = (heading, type) => {
           onClose={() => setIsModalOpen(false)}
           type={modalType}
         />
+        <CustomAlertModal
+          visible={alertModalVisible}
+          onClose={() => setAlertModalVisible(false)}
+          heading={t('AccessDenied')}
+          subheading={t('NoPermissionForThisAction')}
+        />
       </ImageBackground>
     </AppWrapper>
   );
@@ -278,6 +331,8 @@ const mapStateToProps = state => ({
   addExpertiseResponseCode: state.expertiseReducer.addExpertiseResponseCode,
   getExpertiseData: state.expertiseReducer.getExpertiseData?.expertiseName || [],
   loading: state.expertiseReducer.loading,
+  permissions: state.authReducer.permissions,
+
 });
 
 const mapDispatchToProps = {

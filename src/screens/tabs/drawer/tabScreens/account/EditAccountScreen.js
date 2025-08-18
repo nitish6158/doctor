@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useRef} from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -11,12 +11,12 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import {I18nManager} from 'react-native';
-import {Images} from '../../../../../assets';
-import {Loader, SuccessModal} from '../../../../../components/modal';
-import {AccountStyle} from './AccountStyles';
-import {FloatingBackgroundCard} from '../../../../../components/card';
-import {Cameragallery} from '../../../../../components/modal';
+import { I18nManager } from 'react-native';
+import { Images } from '../../../../../assets';
+import { CustomAlertModal, Loader, SuccessModal } from '../../../../../components/modal';
+import { AccountStyle } from './AccountStyles';
+import { FloatingBackgroundCard } from '../../../../../components/card';
+import { Cameragallery } from '../../../../../components/modal';
 import {
   CustomButton,
   MultiStepToggle,
@@ -29,17 +29,17 @@ import {
   DateOfBirth,
   DateOfBirthPicker,
 } from '../../../../../components/input';
-import {WindowHeight as hp, WindowWidth as wp} from '../../../../../assets';
+import { WindowHeight as hp, WindowWidth as wp } from '../../../../../assets';
 import {
   CustomDropdown,
   MultiSelectDropdown,
 } from '../../../../../components/dropdown';
-import {useTranslation} from '../../../../../components/customhooks';
-import {END_POINT} from '../../../../../Redux/config';
-import {SignupStyles} from '../../../../auth/signup/SignupStyles';
-import {Colors, ResponsiveFont} from '../../../../../assets';
-import {usePdfDownloader} from '../../../../../components/customhooks';
-import {FILE_BASE_URL} from '../../../../../Redux/config';
+import { useTranslation } from '../../../../../components/customhooks';
+import { END_POINT } from '../../../../../Redux/config';
+import { SignupStyles } from '../../../../auth/signup/SignupStyles';
+import { Colors, ResponsiveFont } from '../../../../../assets';
+import { usePdfDownloader } from '../../../../../components/customhooks';
+import { FILE_BASE_URL } from '../../../../../Redux/config';
 import {
   ClearContractStatus,
   ClearUpdateUerStatus,
@@ -48,19 +48,19 @@ import {
   UpdateUserInfo,
   UpdateUserProfileAction,
 } from '../../../../../Redux/actions';
-import {connect} from 'react-redux';
-import {getRequest} from '../../../../../Redux/config';
-import {useMediaSelectorAndUploader} from '../../../../../components/customhooks';
-import {ToastMsg} from '../../../../../components/Toast';
+import { connect } from 'react-redux';
+import { getRequest } from '../../../../../Redux/config';
+import { useMediaSelectorAndUploader } from '../../../../../components/customhooks';
+import { ToastMsg } from '../../../../../components/Toast';
 import {
   validateFirstName,
   validateLastName,
   validateEmail,
 } from '../../../../../utility/Validator';
-import {useFileUpload} from '../../../../../components/customhooks';
+import { useFileUpload } from '../../../../../components/customhooks';
 import AppWrapper from '../../../../../components/AppWrapper';
 import KeyboardAwareWrapper from './KeyboardAwareWrapper';
-import {GetCitiesByCountry} from '../../../../../Redux/actions/auth/SignupActions';
+import { GetCitiesByCountry } from '../../../../../Redux/actions/auth/SignupActions';
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
   // lineHeight: ResponsiveFont(49),
@@ -71,15 +71,17 @@ const EditAccountScreen = props => {
   const [imageInProgress, setImageInProgress] = useState(false);
 
   const [successModalVisible, setSuccessModalVisible] = useState(false);
+  const [alertModalVisible, setAlertModalVisible] = useState(false);
+
   const genderOptions = [
-    {label: t('Male'), icon: Images.male},
-    {label: t('Female'), icon: Images.female},
-    {label: t('Other'), icon: Images.other},
+    { label: t('Male'), icon: Images.male },
+    { label: t('Female'), icon: Images.female },
+    { label: t('Other'), icon: Images.other },
   ];
   const sectorOptions = [
-    {label: 'Private', icon: Images.Online_Icon},
-    {label: 'Public', icon: Images.Online_Icon},
-    {label: 'Both', icon: Images.Online_Icon},
+    { label: 'Private', icon: Images.Online_Icon },
+    { label: 'Public', icon: Images.Online_Icon },
+    { label: 'Both', icon: Images.Online_Icon },
   ];
   const [apiStatus, setApiStatus] = useState({
     user: null,
@@ -105,7 +107,7 @@ const EditAccountScreen = props => {
       name: 'something',
     } || {},
   );
-  const {uploadFile, loading, fileUrl, error} = useFileUpload(
+  const { uploadFile, loading, fileUrl, error } = useFileUpload(
     END_POINT.fileUpload,
   );
   const [profile, setProfile] = useState(props?.userData?.profile);
@@ -125,13 +127,13 @@ const EditAccountScreen = props => {
   const [address, setAddress] = useState(props?.userData?.address);
   const [mediamodal, setmediamodal] = useState(false);
 
-  const {handleImageUpload, isUploading} = useMediaSelectorAndUploader(
+  const { handleImageUpload, isUploading } = useMediaSelectorAndUploader(
     uploadedUrl => {
       setProfileImage(uploadedUrl);
       setmediamodal(false);
       // setProfileImageInReducer(uploadedUrl);
     },
-    () => {},
+    () => { },
   );
   const {
     downloadFile,
@@ -190,6 +192,17 @@ const EditAccountScreen = props => {
     await props.ClearUpdateUerStatus();
   };
   const handleFinishSetup = async () => {
+    if (props?.userData?.doctorStaff) {
+      if (
+        props.permissions?.['myaccount']?.update ===
+        true
+      ) {
+      } else {
+        setAlertModalVisible(true);
+        return false;
+      }
+    }
+
     if (!firstName) {
       ToastMsg(t('PleaseFirstName'), 'bottom');
       return false;
@@ -292,20 +305,20 @@ const EditAccountScreen = props => {
     handleActions();
   };
   const handleActions = async () => {
-    setApiStatus({user: null, bank: null, contract: null});
+    setApiStatus({ user: null, bank: null, contract: null });
     handleUserDetail();
   };
   const handleUserDetail = async () => {
     const selectedProfile =
       (profile === 'Other' || profile === 'أخرى' || profile === 'Autre') &&
-      otherProfile
+        otherProfile
         ? otherProfile
         : profile;
     const selectedSpeciality =
       (specialization === 'Other' ||
         specialization === 'أخرى' ||
         specialization === 'Autre') &&
-      otherSpeciality
+        otherSpeciality
         ? otherSpeciality
         : specialization;
     const reqParams = {
@@ -423,7 +436,7 @@ const EditAccountScreen = props => {
   };
 
   useEffect(() => {
-    const {user} = apiStatus;
+    const { user } = apiStatus;
     const allLoaded = [user].every(status => status !== null);
     const allSuccessful = user === 200;
 
@@ -473,7 +486,7 @@ const EditAccountScreen = props => {
 
   useEffect(() => {
     if (scrollRef.current) {
-      scrollRef.current.scrollTo({y: 0, animated: false});
+      scrollRef.current.scrollTo({ y: 0, animated: false });
     }
   }, [selectedStep]);
 
@@ -515,7 +528,7 @@ const EditAccountScreen = props => {
           </View>
         </View>
         <FloatingBackgroundCard customStyles={AccountStyle.floatingCard}>
-          <View style={{flex: 1, width: '100%', alignItems: 'center'}}>
+          <View style={{ flex: 1, width: '100%', alignItems: 'center' }}>
             <View style={AccountStyle.blankSpace}></View>
 
             <View style={AccountStyle.workingSpace}>
@@ -537,6 +550,11 @@ const EditAccountScreen = props => {
                       scrollRef={scrollRef}
                       width="95%"
                       required={true}
+                      editable={
+                        props?.userData?.doctorStaff
+                          ? props?.permissions?.['myaccount']?.update === true
+                          : true
+                      }
                     />
                     <CustomTextInput
                       heading={t('lastName')}
@@ -547,6 +565,11 @@ const EditAccountScreen = props => {
                       scrollRef={scrollRef}
                       width="95%"
                       required={true}
+                      editable={
+                        props?.userData?.doctorStaff
+                          ? props?.permissions?.['myaccount']?.update === true
+                          : true
+                      }
                     />
                     <CustomTextInput
                       heading={t('Email')}
@@ -582,6 +605,11 @@ const EditAccountScreen = props => {
                       containerstyle={{
                         marginVertical: '2%',
                       }}
+                      editable={
+                        props?.userData?.doctorStaff
+                          ? props?.permissions?.['myaccount']?.update === true
+                          : true
+                      }
                     />
                     <CustomDropdown
                       heading={t('SelectCity')}
@@ -599,6 +627,11 @@ const EditAccountScreen = props => {
                         marginVertical: '2%',
                       }}
                       scrollRef={scrollRef}
+                      editable={
+                        props?.userData?.doctorStaff
+                          ? props?.permissions?.['myaccount']?.update === true
+                          : true
+                      }
                     />
                     <MobileNumberInput
                       heading={t('mobileNo')}
@@ -612,14 +645,24 @@ const EditAccountScreen = props => {
                       dropdown={true}
                       required={true}
                       width="95%"
+                      editableForStaff={
+                        props?.userData?.doctorStaff
+                          ? props?.permissions?.['myaccount']?.update === true
+                          : true
+                      }
                     />
                     <DateOfBirthPicker
                       value={dob}
                       onDateSelected={handleDateSelected}
                       required={true}
                       width="95%"
+                      editable={
+                        props?.userData?.doctorStaff
+                          ? props?.permissions?.['myaccount']?.update === true
+                          : true
+                      }
                     />
-                    <View style={{marginVertical: '1%'}}>
+                    <View style={{ marginVertical: '1%' }}>
                       <View
                         style={{
                           flexDirection: 'row',
@@ -644,9 +687,14 @@ const EditAccountScreen = props => {
                             style={[
                               SignupStyles.selectGender,
                               selectedGender === option.label &&
-                                SignupStyles.selectedGender,
+                              SignupStyles.selectedGender,
                             ]}
-                            onPress={() => setSelectedGender(option.label)}>
+                            onPress={() => {
+                              props?.userData?.doctorStaff
+                                ? props?.permissions?.['myaccount']?.update === true ? setSelectedGender(option.label)
+                                  : console.log("test")
+                                : setSelectedGender(option.label)
+                            }}>
                             <Image
                               source={option.icon}
                               style={SignupStyles.icon}
@@ -668,6 +716,11 @@ const EditAccountScreen = props => {
                       width="95%"
                       required={true}
                       icon={false}
+                      editable={
+                        props?.userData?.doctorStaff
+                          ? props?.permissions?.['myaccount']?.update === true
+                          : true
+                      }
                     />
                   </>
                 )}
@@ -687,21 +740,31 @@ const EditAccountScreen = props => {
                         marginTop: (wp * 2) / 100,
                       }}
                       required={true}
+                      editable={
+                        props?.userData?.doctorStaff
+                          ? props?.permissions?.['myaccount']?.update === true
+                          : true
+                      }
                     />
                     {(profile === 'Other' ||
                       profile === 'أخرى' ||
                       profile === 'Autre') && (
-                      <CustomTextInput
-                        heading={t('ProfileName')}
-                        placeholder={t('EnterProfileName')}
-                        value={otherProfile}
-                        onChangeText={setOtherProfile}
-                        type="text"
-                        scrollRef={scrollRef}
-                        width="95%"
-                        required={true}
-                      />
-                    )}
+                        <CustomTextInput
+                          heading={t('ProfileName')}
+                          placeholder={t('EnterProfileName')}
+                          value={otherProfile}
+                          onChangeText={setOtherProfile}
+                          type="text"
+                          scrollRef={scrollRef}
+                          width="95%"
+                          required={true}
+                          editable={
+                            props?.userData?.doctorStaff
+                              ? props?.permissions?.['myaccount']?.update === true
+                              : true
+                          }
+                        />
+                      )}
                     <CustomDropdown
                       heading={t('SelectSpecialization')}
                       placeholder={t('Select')}
@@ -722,41 +785,56 @@ const EditAccountScreen = props => {
                         marginTop: '4%',
                         // backgroundColor: 'red'
                       }}
+                      editable={
+                        props?.userData?.doctorStaff
+                          ? props?.permissions?.['myaccount']?.update === true
+                          : true
+                      }
                     />
                     {(specialization === 'Other' ||
                       specialization === 'أخرى' ||
                       specialization === 'Autre') && (
-                      <CustomTextInput
-                        heading={t('specialization')}
-                        placeholder={t('EnterSpecialization')}
-                        value={otherSpeciality}
-                        onChangeText={setOtherSpeciality}
-                        type="text"
-                        width="95%"
-                        required={true}
-                        marginVertical={'0%'}
-                        customstyles={{
-                          // backgroundColor: 'green',
-                          marginTop: '3%',
-                        }}
-                      />
-                    )}
+                        <CustomTextInput
+                          heading={t('specialization')}
+                          placeholder={t('EnterSpecialization')}
+                          value={otherSpeciality}
+                          onChangeText={setOtherSpeciality}
+                          type="text"
+                          width="95%"
+                          required={true}
+                          marginVertical={'0%'}
+                          customstyles={{
+                            // backgroundColor: 'green',
+                            marginTop: '3%',
+                          }}
+                          editable={
+                            props?.userData?.doctorStaff
+                              ? props?.permissions?.['myaccount']?.update === true
+                              : true
+                          }
+                        />
+                      )}
                     {!(
                       props.userData?.clinicResponseList?.length > 0 ||
                       props.userData?.locationResponseList?.length > 0
                     ) && (
-                      <CustomTextInput
-                        heading={t('Fees')}
-                        placeholder={t('EnterFees')}
-                        value={fees}
-                        onChangeText={setFees}
-                        type="fees"
-                        scrollRef={scrollRef}
-                        width="95%"
-                        isEditable={false}
-                        required={true}
-                      />
-                    )}
+                        <CustomTextInput
+                          heading={t('Fees')}
+                          placeholder={t('EnterFees')}
+                          value={fees}
+                          onChangeText={setFees}
+                          type="fees"
+                          scrollRef={scrollRef}
+                          width="95%"
+                          isEditable={false}
+                          required={true}
+                          editable={
+                            props?.userData?.doctorStaff
+                              ? props?.permissions?.['myaccount']?.update === true
+                              : true
+                          }
+                        />
+                      )}
                     <CustomTextInput
                       heading={t('YearsOfExperience')}
                       placeholder={t('EnterExperience')}
@@ -768,6 +846,11 @@ const EditAccountScreen = props => {
                       isEditable={false}
                       maxLength={5}
                       required={true}
+                      editable={
+                        props?.userData?.doctorStaff
+                          ? props?.permissions?.['myaccount']?.update === true
+                          : true
+                      }
                     />
                     <MultiSelectDropdown
                       heading="Languages"
@@ -779,6 +862,11 @@ const EditAccountScreen = props => {
                       }}
                       required={true}
                       width="95%"
+                      editable={
+                        props?.userData?.doctorStaff
+                          ? props?.permissions?.['myaccount']?.update === true
+                          : true
+                      }
                     />
                     <CustomTextInput
                       heading={t('ProfileDescription')}
@@ -789,6 +877,11 @@ const EditAccountScreen = props => {
                       autocapitalize="sentence"
                       required={true}
                       icon={false}
+                      editable={
+                        props?.userData?.doctorStaff
+                          ? props?.permissions?.['myaccount']?.update === true
+                          : true
+                      }
                     />
                     <View style={AccountStyle.genderContainer}>
                       {sectorOptions.map((option, index) => (
@@ -797,9 +890,15 @@ const EditAccountScreen = props => {
                           style={[
                             SignupStyles.selectGender,
                             selectedSector === option.label &&
-                              SignupStyles.selectedGender,
+                            SignupStyles.selectedGender,
                           ]}
-                          onPress={() => setSelectedSector(option.label)}>
+                          // onPress={() => setSelectedSector(option.label)}>
+                          onPress={() => {
+                            props?.userData?.doctorStaff
+                              ? props?.permissions?.['myaccount']?.update === true ? setSelectedSector(option.label)
+                                : console.log("test")
+                              : setSelectedSector(option.label)
+                          }}>
                           <Image
                             source={option.icon}
                             style={SignupStyles.icon}
@@ -849,13 +948,13 @@ const EditAccountScreen = props => {
             </View>
 
             <View style={AccountStyle.header1}>
-              <View style={{position: 'relative'}}>
+              <View style={{ position: 'relative' }}>
                 <Image
                   source={
                     profileImage && profileImage != ''
                       ? {
-                          uri: FILE_BASE_URL + profileImage,
-                        }
+                        uri: FILE_BASE_URL + profileImage,
+                      }
                       : Images.Thumbnail
                   }
                   onLoadStart={() => setImageInProgress(true)}
@@ -892,13 +991,11 @@ const EditAccountScreen = props => {
                 </TouchableOpacity>
               </View>
               <Text style={AccountStyle.profileName}>
-                {`${
-                  props?.userData?.firstName?.charAt(0).toUpperCase() +
+                {`${props?.userData?.firstName?.charAt(0).toUpperCase() +
                   props?.userData?.firstName?.slice(1).toLowerCase()
-                } ${
-                  props?.userData?.lastName?.charAt(0).toUpperCase() +
+                  } ${props?.userData?.lastName?.charAt(0).toUpperCase() +
                   props?.userData?.lastName?.slice(1).toLowerCase()
-                }`}
+                  }`}
               </Text>
             </View>
           </View>
@@ -920,6 +1017,12 @@ const EditAccountScreen = props => {
           onClose={() => {
             setSuccessModalVisible(false);
           }}
+        />
+        <CustomAlertModal
+          visible={alertModalVisible}
+          onClose={() => setAlertModalVisible(false)}
+          heading={t('AccessDenied')}
+          subheading={t('NoPermissionForThisAction')}
         />
         <Cameragallery
           mediamodal={mediamodal}
@@ -949,6 +1052,8 @@ const mapStateToProps = state => {
     updateUseResponseCode: state.authReducer.updateUseResponseCode,
     profileImageUrl: state.authReducer.profileImageUrl,
     getCitiesByCountryData: state.authReducer.getCitiesByCountryData,
+    permissions: state.authReducer.permissions,
+
   };
 };
 const mapDispatchToProps = {

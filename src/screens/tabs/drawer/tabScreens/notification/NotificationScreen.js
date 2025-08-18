@@ -20,7 +20,7 @@ import { useTranslation } from '../../../../../components/customhooks';
 import { connect } from 'react-redux';
 import { NotificationHistoryAction } from '../../../../../Redux/actions';
 import { formatDateDDMMYYYY } from '../../../agenda/components/calendarHelpers';
-import { BlockUserModal, Loader } from '../../../../../components/modal';
+import { BlockUserModal, CustomAlertModal, Loader } from '../../../../../components/modal';
 import AppWrapper from '../../../../../components/AppWrapper';
 import { formatNotificationDate } from '../../../../../utility/Helperfunction';
 import { ClearNotificationReducer, DeleteNotification } from '../../../../../Redux/actions/NotificationAction';
@@ -29,6 +29,8 @@ const NotificationScreen = (props) => {
     const today = formatDateDDMMYYYY(new Date().toISOString().split('T')[0]);
     const [selectedNotification, setSelectedNotification] = useState(null);
     const [isConfurmModalOpen, setIsConformModalOpen] = useState(false);
+    const [alertModalVisible, setAlertModalVisible] = useState(false);
+
     const getNotificationHistory = async (date) => {
         const reqParam2 = {
             "userId": props.userId,
@@ -144,8 +146,23 @@ const NotificationScreen = (props) => {
                                                     </View>
                                                     <TouchableOpacity
                                                         onPress={() => {
-                                                            setSelectedNotification(item);
-                                                            setIsConformModalOpen(true)
+
+                                                            if (props?.userData?.doctorStaff) {
+                                                                if (
+                                                                    props.permissions?.['mynotifications']?.delete ===
+                                                                    true
+                                                                ) {
+                                                                    setSelectedNotification(item);
+                                                                    setIsConformModalOpen(true)
+                                                                } else {
+                                                                    setAlertModalVisible(true);
+                                                                    return false;
+                                                                }
+                                                            } else {
+
+                                                                setSelectedNotification(item);
+                                                                setIsConformModalOpen(true)
+                                                            }
                                                         }}
                                                     >
                                                         <Image
@@ -191,6 +208,12 @@ const NotificationScreen = (props) => {
                     heading="DeleteThisNotification"
                     image={Images.deleteCover}
                 />
+                <CustomAlertModal
+                    visible={alertModalVisible}
+                    onClose={() => setAlertModalVisible(false)}
+                    heading={t('AccessDenied')}
+                    subheading={t('NoPermissionForThisAction')}
+                />
             </ImageBackground>
         </AppWrapper>
     );
@@ -205,6 +228,8 @@ const mapStateToProps = state => {
         errMsg: state.notificationReducer.errMsg,
         historyData: state.notificationReducer.data,
         responseCodeDelete: state.notificationReducer.responseCodeDelete,
+        permissions: state.authReducer.permissions,
+
     };
 };
 

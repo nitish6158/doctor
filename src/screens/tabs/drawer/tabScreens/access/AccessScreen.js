@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -6,11 +6,11 @@ import {
   TouchableOpacity,
   Image,
 } from 'react-native';
-import {I18nManager} from 'react-native';
-import {Images} from '../../../../../assets';
-import {AccessStyles} from './AccessStyles';
-import {useTranslation} from '../../../../../components/customhooks';
-import {ToastMsg} from '../../../../../components/Toast';
+import { I18nManager } from 'react-native';
+import { Images } from '../../../../../assets';
+import { AccessStyles } from './AccessStyles';
+import { useTranslation } from '../../../../../components/customhooks';
+import { ToastMsg } from '../../../../../components/Toast';
 import {
   validateEmail,
   validateUserName,
@@ -18,6 +18,7 @@ import {
 import {
   AvailabilityModal,
   BlockUserModal,
+  CustomAlertModal,
   Loader,
 } from '../../../../../components/modal';
 import {
@@ -29,15 +30,15 @@ import {
   FetchCreatedStaffAction,
   FetchAllModulesAction,
 } from '../../../../../Redux/actions';
-import {connect} from 'react-redux';
-import {END_POINT} from '../../../../../Redux/config';
-import {getRequest} from '../../../../../Redux/config';
+import { connect } from 'react-redux';
+import { END_POINT } from '../../../../../Redux/config';
+import { getRequest } from '../../../../../Redux/config';
 import AppWrapper from '../../../../../components/AppWrapper';
 import AllRoles from './AllRoles';
 import AllStaff from './AllStaff';
 import RoleCreation from './RoleCreation';
 import StaffCreation from './StaffCreation';
-import {ToggleButton} from '../../../../../components/button';
+import { ToggleButton } from '../../../../../components/button';
 const AccessScreen = props => {
   const t = useTranslation();
   const [isRoleTabActive, setIsRoleTabActive] = useState(true);
@@ -55,6 +56,8 @@ const AccessScreen = props => {
   const [modalMassage, setModalMassage] = useState(t('AccessAdded'));
   const [isAccessModalVisible, setIsAccessModalVisible] = useState(false);
   const [blockUserModalVisible, setBlockUserModalVisible] = useState(false);
+  const [alertModalVisible, setAlertModalVisible] = useState(false);
+
   const [selectedUser, setSelectedUser] = useState(null);
 
   const [fullName, setFullName] = useState('');
@@ -163,17 +166,17 @@ const AccessScreen = props => {
     // const roleModules = item.roleModuleMappingResponseList || [];
 
     // Create a map of role's existing modules for quick lookup
-  const roleModules = item.roleModuleMappingResponseList || [];
- const roleModuleMap = roleModules.reduce((acc, mod) => {
-  acc[mod.moduleId] = mod; // ✅ use moduleId to match with master list
-  return acc;
-}, {});
+    const roleModules = item.roleModuleMappingResponseList || [];
+    const roleModuleMap = roleModules.reduce((acc, mod) => {
+      acc[mod.moduleId] = mod; // ✅ use moduleId to match with master list
+      return acc;
+    }, {});
 
     if (type === 'edit') {
       // Merge role's permissions into the full module list
       const mergedModules = allModules.map(m => {
         // const existing = roleModuleMap[m.id];
-            const existing = roleModuleMap[m.id]; // ✅ because m.id === roleModule.moduleId
+        const existing = roleModuleMap[m.id]; // ✅ because m.id === roleModule.moduleId
 
         return {
           ...m,
@@ -184,11 +187,11 @@ const AccessScreen = props => {
           downloadAction: existing ? existing.downloadAction : 0,
           isAllActionSelect:
             existing &&
-            existing.addAction &&
-            existing.updateAction &&
-            existing.deleteAction &&
-            existing.viewAction &&
-            existing.downloadAction
+              existing.addAction &&
+              existing.updateAction &&
+              existing.deleteAction &&
+              existing.viewAction &&
+              existing.downloadAction
               ? 1
               : 0,
         };
@@ -458,7 +461,7 @@ const AccessScreen = props => {
         </View>
         <View style={AccessStyles.bottomView}>
           <View
-            style={[AccessStyles.floaterContainer, {paddingVertical: '3%'}]}>
+            style={[AccessStyles.floaterContainer, { paddingVertical: '3%' }]}>
             {!isRoleCraationTabActive && !isStaffCreationTabActive && (
               <ToggleButton
                 isActive={isRoleTabActive}
@@ -475,12 +478,19 @@ const AccessScreen = props => {
                     allRolesData={props?.getCreatedRoleData}
                     loading={props.loading}
                     onPressViewEditRole={onPressViewEditRole}
+                    permissions={props.permissions}
+                    setAlertModalVisible={setAlertModalVisible}
+                    doctorStaff={props?.userData?.doctorStaff}
                   />
                 ) : (
                   <AllStaff
                     allStaffData={props?.getCreatedStaffData}
                     loading={props.loading}
                     onPressViewEditStaff={onPressViewEditStaff}
+                    permissions={props.permissions}
+                    setAlertModalVisible={setAlertModalVisible}
+                    doctorStaff={props?.userData?.doctorStaff}
+
                   />
                 )}
               </>
@@ -524,6 +534,7 @@ const AccessScreen = props => {
                 handleAddUpdateStaff={handleAddUpdateStaffPress}
                 selectedStaffForViewEdit={selectedStaffForViewEdit}
                 selectedStaffForViewEditType={selectedStaffForViewEditType}
+                permissions={props.permissions}
               />
             )}
             {!isRoleCraationTabActive && !isStaffCreationTabActive && (
@@ -534,33 +545,72 @@ const AccessScreen = props => {
                   <TouchableOpacity
                     style={AccessStyles.adderCont}
                     onPress={() => {
-                      if (isRoleTabActive) {
-                        setSelectedRoleForViewEdit(null);
-                        setSelectedRoleForViewEditType('edit');
-                        setRoleName('');
-                        setDiscription('');
-                        setModules(
-                          props.getModulesData.map(m => ({
-                            ...m,
-                            addAction: m.addAction || 0,
-                            updateAction: m.updateAction || 0,
-                            deleteAction: m.deleteAction || 0,
-                            viewAction: m.viewAction || 0,
-                            downloadAction: m.downloadAction || 0,
-                            isAllActionSelect: 0,
-                          })),
-                        );
-                        setIsRoleCraationTabActive(true);
+                      if (props?.userData?.doctorStaff) {
+                        if (
+                          props.permissions?.['setaccess']?.add ===
+                          true
+                        ) {
+                          if (isRoleTabActive) {
+                            setSelectedRoleForViewEdit(null);
+                            setSelectedRoleForViewEditType('edit');
+                            setRoleName('');
+                            setDiscription('');
+                            setModules(
+                              props.getModulesData.map(m => ({
+                                ...m,
+                                addAction: m.addAction || 0,
+                                updateAction: m.updateAction || 0,
+                                deleteAction: m.deleteAction || 0,
+                                viewAction: m.viewAction || 0,
+                                downloadAction: m.downloadAction || 0,
+                                isAllActionSelect: 0,
+                              })),
+                            );
+                            setIsRoleCraationTabActive(true);
+                          } else {
+                            setSelectedStaffForViewEdit(null);
+                            setSelectedStaffForViewEditType('edit');
+                            setFullName('');
+                            setEmail('');
+                            setPhone('');
+                            setPassword('');
+                            setProfile('');
+                            setRoleId(0);
+                            setIsStaffCreationTabActive(true);
+                          }
+                        } else {
+                          setAlertModalVisible(true);
+                          return false;
+                        }
                       } else {
-                        setSelectedStaffForViewEdit(null);
-                        setSelectedStaffForViewEditType('edit');
-                        setFullName('');
-                        setEmail('');
-                        setPhone('');
-                        setPassword('');
-                        setProfile('');
-                        setRoleId(0);
-                        setIsStaffCreationTabActive(true);
+                        if (isRoleTabActive) {
+                          setSelectedRoleForViewEdit(null);
+                          setSelectedRoleForViewEditType('edit');
+                          setRoleName('');
+                          setDiscription('');
+                          setModules(
+                            props.getModulesData.map(m => ({
+                              ...m,
+                              addAction: m.addAction || 0,
+                              updateAction: m.updateAction || 0,
+                              deleteAction: m.deleteAction || 0,
+                              viewAction: m.viewAction || 0,
+                              downloadAction: m.downloadAction || 0,
+                              isAllActionSelect: 0,
+                            })),
+                          );
+                          setIsRoleCraationTabActive(true);
+                        } else {
+                          setSelectedStaffForViewEdit(null);
+                          setSelectedStaffForViewEditType('edit');
+                          setFullName('');
+                          setEmail('');
+                          setPhone('');
+                          setPassword('');
+                          setProfile('');
+                          setRoleId(0);
+                          setIsStaffCreationTabActive(true);
+                        }
                       }
                     }}>
                     <Image source={Images.adder} style={AccessStyles.adder} />
@@ -603,6 +653,12 @@ const AccessScreen = props => {
           }}
           selectedUser={selectedUser}
         />
+        <CustomAlertModal
+          visible={alertModalVisible}
+          onClose={() => setAlertModalVisible(false)}
+          heading={t('AccessDenied')}
+          subheading={t('NoPermissionForThisAction')}
+        />
       </ImageBackground>
     </AppWrapper>
   );
@@ -626,6 +682,8 @@ const mapStateToProps = state => {
 
     userData: state.authReducer.userData,
     appLanguage: state.authReducer.appLanguage,
+    permissions: state.authReducer.permissions,
+
   };
 };
 const mapDispatchToProps = {

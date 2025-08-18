@@ -85,7 +85,6 @@ const AddQuestionModal = ({
                 onChangeText={setQuestion}
                 width="100%"
                 icon={false}
-                required = {true}
               />
 
               <View style={styles.optionHeader}>
@@ -122,7 +121,6 @@ const AddQuestionModal = ({
                     onChangeText={(text) => handleOptionChange(text, index)}
                     icon={false}
                     marginVertical="0%"
-                    required = {true}
                   />
                 </View>
               ))}

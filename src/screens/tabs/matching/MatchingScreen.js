@@ -901,15 +901,21 @@ const MatchingScreen = props => {
                                       <CustomDateInput
                                         placeholder={t('FromDate')}
                                         value={startDate}
-                                        onDateChange={setStartDate}
+                                        onDateChange={(date) => {
+                                          if (date) {
+                                            setStartDate(moment(date, 'DD-MM-YYYY').format('YYYY-MM-DD'));
+                                          } else {
+                                            setStartDate('');
+                                          }
+                                        }}
                                         minimumDate={new Date()}
                                         maximumDate={
                                           endDate
                                             ? moment(
                                               endDate,
-                                              'DD-MM-YYYY',
+                                              'YYYY-MM-DD',
                                             ).toDate()
-                                            : new Date()
+                                            : null
                                         }
                                         icon="calender"
                                         paddingVertical="1.5%"
@@ -918,12 +924,17 @@ const MatchingScreen = props => {
                                       <CustomDateInput
                                         placeholder={t('ToDate')}
                                         value={endDate}
-                                        onDateChange={setEndDate}
-                                        minimumDate={
+                                        onDateChange={(date) => {
+                                          if (date) {
+                                            setEndDate(moment(date, 'DD-MM-YYYY').format('YYYY-MM-DD'));
+                                          } else {
+                                            setEndDate('');
+                                          }
+                                        }} minimumDate={
                                           startDate
                                             ? moment(
                                               startDate,
-                                              'DD-MM-YYYY',
+                                              'YYYY-MM-DD',
                                             ).toDate()
                                             : new Date()
                                         }
@@ -1234,12 +1245,17 @@ const MatchingScreen = props => {
                                 <CustomDateInput
                                   placeholder={t('FromDate')}
                                   value={startDate}
-                                  onDateChange={setStartDate}
-                                  minimumDate={new Date()}
+                                  onDateChange={(date) => {
+                                    if (date) {
+                                      setStartDate(moment(date, 'DD-MM-YYYY').format('YYYY-MM-DD'));
+                                    } else {
+                                      setStartDate('');
+                                    }
+                                  }} minimumDate={new Date()}
                                   maximumDate={
                                     endDate
-                                      ? moment(endDate, 'DD-MM-YYYY').toDate()
-                                      : new Date()
+                                      ? moment(endDate, 'YYYY-MM-DD',).toDate()
+                                      : null
                                   }
                                   icon="calender"
                                   paddingVertical="1.5%"
@@ -1248,10 +1264,15 @@ const MatchingScreen = props => {
                                 <CustomDateInput
                                   placeholder={t('ToDate')}
                                   value={endDate}
-                                  onDateChange={setEndDate}
-                                  minimumDate={
+                                  onDateChange={(date) => {
+                                    if (date) {
+                                      setEndDate(moment(date, 'DD-MM-YYYY').format('YYYY-MM-DD'));
+                                    } else {
+                                      setEndDate('');
+                                    }
+                                  }} minimumDate={
                                     startDate
-                                      ? moment(startDate, 'DD-MM-YYYY').toDate()
+                                      ? moment(startDate, 'YYYY-MM-DD',).toDate()
                                       : new Date()
                                   }
                                   icon="calender"
@@ -1563,12 +1584,18 @@ const MatchingScreen = props => {
                               <CustomDateInput
                                 placeholder={t('FromDate')}
                                 value={startDate}
-                                onDateChange={setStartDate}
+                                onDateChange={(date) => {
+                                  if (date) {
+                                    setStartDate(moment(date, 'DD-MM-YYYY').format('YYYY-MM-DD'));
+                                  } else {
+                                    setStartDate('');
+                                  }
+                                }}
                                 minimumDate={new Date()}
                                 maximumDate={
                                   endDate
-                                    ? moment(endDate, 'DD-MM-YYYY').toDate()
-                                    : new Date()
+                                    ? moment(endDate, 'YYYY-MM-DD',).toDate()
+                                    : null
                                 }
                                 icon="calender"
                                 paddingVertical="1.5%"
@@ -1577,10 +1604,15 @@ const MatchingScreen = props => {
                               <CustomDateInput
                                 placeholder={t('ToDate')}
                                 value={endDate}
-                                onDateChange={setEndDate}
-                                minimumDate={
+                                onDateChange={(date) => {
+                                  if (date) {
+                                    setEndDate(moment(date, 'DD-MM-YYYY').format('YYYY-MM-DD'));
+                                  } else {
+                                    setEndDate('');
+                                  }
+                                }} minimumDate={
                                   startDate
-                                    ? moment(startDate, 'DD-MM-YYYY').toDate()
+                                    ? moment(startDate, 'YYYY-MM-DD',).toDate()
                                     : new Date()
                                 }
                                 icon="calender"
@@ -1849,12 +1881,18 @@ const MatchingScreen = props => {
                         <CustomDateInput
                           placeholder={t('FromDate')}
                           value={startDate}
-                          onDateChange={setStartDate}
+                          onDateChange={(date) => {
+                            if (date) {
+                              setStartDate(moment(date, 'DD-MM-YYYY').format('YYYY-MM-DD'));
+                            } else {
+                              setStartDate('');
+                            }
+                          }}
                           minimumDate={new Date()}
                           maximumDate={
                             endDate
-                              ? moment(endDate, 'DD-MM-YYYY').toDate()
-                              : new Date()
+                              ? moment(endDate, 'YYYY-MM-DD',).toDate()
+                              : null
                           }
                           icon="calender"
                           paddingVertical="1.5%"
@@ -1863,10 +1901,15 @@ const MatchingScreen = props => {
                         <CustomDateInput
                           placeholder={t('ToDate')}
                           value={endDate}
-                          onDateChange={setEndDate}
-                          minimumDate={
+                          onDateChange={(date) => {
+                            if (date) {
+                              setEndDate(moment(date, 'DD-MM-YYYY').format('YYYY-MM-DD'));
+                            } else {
+                              setEndDate('');
+                            }
+                          }} minimumDate={
                             startDate
-                              ? moment(startDate, 'DD-MM-YYYY').toDate()
+                              ? moment(startDate, 'YYYY-MM-DD',).toDate()
                               : new Date()
                           }
                           icon="calender"

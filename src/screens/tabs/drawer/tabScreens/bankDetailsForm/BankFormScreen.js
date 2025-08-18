@@ -31,7 +31,8 @@ import {
 } from '../../../../../components/button';
 import {
     SuccessModal,
-    Loader
+    Loader,
+    CustomAlertModal
 } from '../../../../../components/modal';
 import {
     BankFormAction,
@@ -64,6 +65,7 @@ const NexttextStyle = {
 const BankFormScreen = (props) => {
     const t = useTranslation()
     const [isModal, setIsmodal] = useState(false);
+    const [alertModalVisible, setAlertModalVisible] = useState(false);
     const [fullName, setFullName] = useState(props?.bankDetailsResponse?.doctorName);
     const [bankAccountNumber, setBankAccountNumber] = useState(props?.bankDetailsResponse?.accountNumber);
     const [paypalEmail, setPaypalEmail] = useState(props?.userData?.bankDetailsResponse?.email);
@@ -144,6 +146,19 @@ const BankFormScreen = (props) => {
     }, []);
 
     const handleVerifyDetails = async () => {
+
+        if (props?.userData?.doctorStaff) {
+            if (
+                props.permissions?.['mybankdetails']?.update ===
+                true
+            ) {
+            } else {
+                setAlertModalVisible(true);
+                return false;
+            }
+        }
+
+
         if (fullName == '' || !fullName) {
             ToastMsg(t('EnterAccountHolderName'), 'bottom');
             return false;
@@ -344,7 +359,11 @@ const BankFormScreen = (props) => {
                                     width='100%'
                                     borderColor={Colors.borderColor2}
                                     required={true}
-
+                                    editable={
+                                        props?.userData?.doctorStaff
+                                            ? props?.permissions?.['mybankdetails']?.update === true
+                                            : true
+                                    }
                                 // editable={false}
                                 />
                                 <CustomTextInput
@@ -355,7 +374,11 @@ const BankFormScreen = (props) => {
                                     type="phone"
                                     width='100%'
                                     required={true}
-
+                                    editable={
+                                        props?.userData?.doctorStaff
+                                            ? props?.permissions?.['mybankdetails']?.update === true
+                                            : true
+                                    }
                                 // editable={false}
                                 />
                                 <CustomTextInput
@@ -366,6 +389,11 @@ const BankFormScreen = (props) => {
                                     type="email"
                                     width="100%"
                                     required={true}
+                                    editable={
+                                        props?.userData?.doctorStaff
+                                            ? props?.permissions?.['mybankdetails']?.update === true
+                                            : true
+                                    }
                                 />
                                 <CustomTextInput
                                     heading={t('BankName')}
@@ -376,6 +404,11 @@ const BankFormScreen = (props) => {
                                     required={true}
 
                                     width='100%'
+                                    editable={
+                                        props?.userData?.doctorStaff
+                                            ? props?.permissions?.['mybankdetails']?.update === true
+                                            : true
+                                    }
                                 // editable={false}
                                 />
 
@@ -391,6 +424,11 @@ const BankFormScreen = (props) => {
                                     //     marginTop: wp * 2 / 100
                                     // }}
                                     required={true}
+                                    editable={
+                                        props?.userData?.doctorStaff
+                                            ? props?.permissions?.['mybankdetails']?.update === true
+                                            : true
+                                    }
                                 />
                                 {(
                                     bankAccountType === 'Other'
@@ -407,6 +445,11 @@ const BankFormScreen = (props) => {
                                             type="text"
                                             width='100%'
                                             required={true}
+                                            editable={
+                                                props?.userData?.doctorStaff
+                                                    ? props?.permissions?.['mybankdetails']?.update === true
+                                                    : true
+                                            }
                                         />
                                     )}
 
@@ -420,6 +463,11 @@ const BankFormScreen = (props) => {
                                         required={true}
 
                                         width='100%'
+                                        editable={
+                                            props?.userData?.doctorStaff
+                                                ? props?.permissions?.['mybankdetails']?.update === true
+                                                : true
+                                        }
                                     // editable={false}
                                     />}
                                 <CustomTextInput
@@ -432,6 +480,11 @@ const BankFormScreen = (props) => {
                                     icon={false}
                                     // editable={false}
                                     editIcon={false}
+                                    editable={
+                                        props?.userData?.doctorStaff
+                                            ? props?.permissions?.['mybankdetails']?.update === true
+                                            : true
+                                    }
                                 />
 
                                 {/* <CustomTextInput
@@ -455,6 +508,11 @@ const BankFormScreen = (props) => {
                                     required={true}
 
                                     type="country"
+                                    editable={
+                                        props?.userData?.doctorStaff
+                                            ? props?.permissions?.['mybankdetails']?.update === true
+                                            : true
+                                    }
                                 />
                                 <MobileNumberInput
                                     heading={t('mobileNo')}
@@ -467,6 +525,11 @@ const BankFormScreen = (props) => {
                                     codeDisable={false}
                                     dropdown={true}
                                     required={true}
+                                    editable={
+                                        props?.userData?.doctorStaff
+                                            ? props?.permissions?.['mybankdetails']?.update === true
+                                            : true
+                                    }
 
                                 />
                                 <CustomTextInput
@@ -477,6 +540,11 @@ const BankFormScreen = (props) => {
                                     type="text"
                                     width='100%'
                                     required={true}
+                                    editable={
+                                        props?.userData?.doctorStaff
+                                            ? props?.permissions?.['mybankdetails']?.update === true
+                                            : true
+                                    }
 
                                 // editable={false}
                                 />
@@ -489,7 +557,11 @@ const BankFormScreen = (props) => {
                                         type="phone"
                                         width='100%'
                                         required={true}
-
+                                        editable={
+                                            props?.userData?.doctorStaff
+                                                ? props?.permissions?.['mybankdetails']?.update === true
+                                                : true
+                                        }
                                     // editable={false}
                                     />}
                                 {showIban && iban != null && iban && (
@@ -502,6 +574,11 @@ const BankFormScreen = (props) => {
                                         required={true}
 
                                         width='100%'
+                                        editable={
+                                            props?.userData?.doctorStaff
+                                                ? props?.permissions?.['mybankdetails']?.update === true
+                                                : true
+                                        }
                                     // editable={false}
                                     />
                                 )}
@@ -515,7 +592,11 @@ const BankFormScreen = (props) => {
                                         type="text"
                                         width='100%'
                                         required={true}
-
+                                        editable={
+                                            props?.userData?.doctorStaff
+                                                ? props?.permissions?.['mybankdetails']?.update === true
+                                                : true
+                                        }
                                     // editable={false}
                                     />
                                 )}
@@ -557,6 +638,13 @@ const BankFormScreen = (props) => {
                         props.updateLoading
                     }
                 />
+
+                <CustomAlertModal
+                    visible={alertModalVisible}
+                    onClose={() => setAlertModalVisible(false)}
+                    heading={t('AccessDenied')}
+                    subheading={t('NoPermissionForThisAction')}
+                />
             </ImageBackground>
         </AppWrapper>
     )
@@ -575,6 +663,8 @@ const mapStateToProps = state => {
         errMsg: state.bankReducer.errMsg,
         bankDetailsResponse: state.authReducer.userData?.bankDetailsResponse,
         userData: state.authReducer?.userData,
+        permissions: state.authReducer.permissions,
+
     };
 };
 

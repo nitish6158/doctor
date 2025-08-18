@@ -42,7 +42,8 @@ const DateOfBirthPicker = (
     required = false,
     width = '100%',
     customStyles = {},
-    editIcon = false
+    editIcon = false,
+    editable = true
   }) => {
   const t = useTranslation();
   const today = new Date();
@@ -105,7 +106,9 @@ const DateOfBirthPicker = (
         }
       </View>
 
-      <TouchableOpacity style={styles.pickerRow} onPress={openPicker} activeOpacity={0.7}>
+      <TouchableOpacity style={styles.pickerRow}
+        onPress={editable ? openPicker : undefined}
+        activeOpacity={0.7}>
         <View style={styles.pickerBox}>
           <Text style={styles.pickerText}>{parts.y}</Text>
         </View>
