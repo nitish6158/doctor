@@ -421,12 +421,12 @@ export const Languages = {
     FN: 'Expertise supprimée',
   },
   NoChangesToUpdate: {
-    EN: 'No Changes to Update',
+    EN: 'No changes to update',
     AR: 'لا توجد تغييرات للتحديث',
     FN: 'Aucun changement à mettre à jour',
   },
   PleaseFillNewExpertise: {
-    EN: 'Please Fill the New Expertise',
+    EN: 'Please fill the new expertise',
     AR: 'يرجى إدخال الخبرة الجديدة',
     FN: 'Veuillez renseigner la nouvelle expertise',
   },

@@ -83,7 +83,8 @@ export const END_POINT = {
   deleteNotification: id => `/doctor/clearNotification?id=${id}`,
 
   addExpertise:'/doctor/addDoctorExpertise',
-  getExpertise:data=>`/doctor/doctorExpertiseByDoctorId?doctorId=${data.id}&languageType=${data.appLanguage}`
+  getExpertise:data=>`/doctor/doctorExpertiseByDoctorId?doctorId=${data.id}&languageType=${data.appLanguage}`,
+  appRating:'/clinic/addAppRating'
 }
 
 
