@@ -83,6 +83,7 @@ import {
   GetExpertiseAction,
   ClearExpertieseReducerAction,
 } from './ExpertiseAction';
+import { AppRatingAction } from './AppRatingAction';
 export {
   LanguageAction,
   UpdateIsVerifiedAction,
@@ -150,4 +151,5 @@ export {
   AddExpertiseAction,
   GetExpertiseAction,
   ClearExpertieseReducerAction,
+  AppRatingAction
 };
