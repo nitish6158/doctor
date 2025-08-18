@@ -1885,7 +1885,7 @@ const MatchingScreen = props => {
                        onPress={() => {
                         if (props?.userData?.doctorStaff) {
                           if (
-                            props.permissions?.['matching']?.add === 1
+                            props.permissions?.['matching']?.add === true
                           ) {
                             setIsAddMatchingprogress(true);
                           } else {

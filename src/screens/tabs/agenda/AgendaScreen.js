@@ -677,7 +677,7 @@ const MyAgenda = props => {
                       onPress={() => {
                         if (props?.userData?.doctorStaff) {
                           if (
-                            props.permissions?.['agenda']?.deleteAction === 1
+                            props.permissions?.['agenda']?.deleteAction === true
                           ) {
                             setBlockAvailabilityInProgress(true);
                           } else {
@@ -698,7 +698,7 @@ const MyAgenda = props => {
                       textStyle={AgendaStyles.buttonText}
                       onPress={() => {
                         if (props?.userData?.doctorStaff) {
-                          if (props.permissions?.['agenda']?.addAction === 1) {
+                          if (props.permissions?.['agenda']?.addAction === true) {
                             setAddAvailabilityInProgress(true);
                           } else {
                             setAlertModalVisible(true);
@@ -724,7 +724,7 @@ const MyAgenda = props => {
                       }}
                       onPress={() => {
                         if (props?.userData?.doctorStaff) {
-                          if (props.permissions?.['agenda']?.addAction === 1) {
+                          if (props.permissions?.['agenda']?.addAction === true) {
                             setAddAvailabilityInProgress(true);
                           } else {
                             setAlertModalVisible(true);
