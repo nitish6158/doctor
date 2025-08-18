@@ -95,7 +95,7 @@ const showAvailabilityModal = (heading, type) => {
 
   const handleAddExpertise = () => {
     const trimmedExpertise = expertiseArray.map(item => item.trim());
-    const originalExpertise = (props.getExpertiseData?.expertiseName || []).map(item => item.trim());
+    const originalExpertise = (props.getExpertiseData || []).map(item => item.trim());
 
     if (JSON.stringify(trimmedExpertise) === JSON.stringify(originalExpertise)) {
       ToastMsg(t("NoChangesToUpdate"), 'bottom');
@@ -131,8 +131,8 @@ const showAvailabilityModal = (heading, type) => {
   }, []);
 
   useEffect(() => {
-    if (props.getExpertiseData && Array.isArray(props.getExpertiseData.expertiseName)) {
-      const expertise = props.getExpertiseData.expertiseName;
+    if (props.getExpertiseData && Array.isArray(props.getExpertiseData)) {
+      const expertise = props.getExpertiseData;
       setExpertiseArray(expertise.length > 0 ? expertise : ['']);
     } else {
       // No data from backend or reducer — show one empty input

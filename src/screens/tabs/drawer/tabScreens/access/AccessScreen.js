@@ -65,7 +65,7 @@ const AccessScreen = props => {
 
   const [roleName, setRoleName] = useState('');
   const [discription, setDiscription] = useState('');
-  const [modules, setModules] = useState(null);
+  const [modules, setModules] = useState([]);
 
   const [selectedRoleForViewEdit, setSelectedRoleForViewEdit] = useState(null);
   const [selectedRoleForViewEditType, setSelectedRoleForViewEditType] =
@@ -160,18 +160,21 @@ const AccessScreen = props => {
     setDiscription(item.roleDescription);
 
     const allModules = props.getModulesData || [];
-    const roleModules = item.roleModuleMappingResponseList || [];
+    // const roleModules = item.roleModuleMappingResponseList || [];
 
     // Create a map of role's existing modules for quick lookup
-    const roleModuleMap = roleModules.reduce((acc, mod) => {
-      acc[mod.id] = mod;
-      return acc;
-    }, {});
+  const roleModules = item.roleModuleMappingResponseList || [];
+ const roleModuleMap = roleModules.reduce((acc, mod) => {
+  acc[mod.moduleId] = mod; // ✅ use moduleId to match with master list
+  return acc;
+}, {});
 
     if (type === 'edit') {
       // Merge role's permissions into the full module list
       const mergedModules = allModules.map(m => {
-        const existing = roleModuleMap[m.id];
+        // const existing = roleModuleMap[m.id];
+            const existing = roleModuleMap[m.id]; // ✅ because m.id === roleModule.moduleId
+
         return {
           ...m,
           addAction: existing ? existing.addAction : 0,

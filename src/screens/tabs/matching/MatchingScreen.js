@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useCallback, useRef} from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   View,
   Text,
@@ -11,17 +11,17 @@ import {
   ActivityIndicator,
   Modal,
 } from 'react-native';
-import {I18nManager} from 'react-native';
-import {MatchingStyles} from './MatchingStyles';
-import {FloatingBackgroundCard, ListingCard} from '../../../components/card';
+import { I18nManager } from 'react-native';
+import { MatchingStyles } from './MatchingStyles';
+import { FloatingBackgroundCard, ListingCard } from '../../../components/card';
 import {
   Images,
   opacityOfButton,
   WindowWidth as wp,
   Colors,
 } from '../../../assets';
-import {CustomButton} from '../../../components/button';
-import {useTranslation} from '../../../components/customhooks';
+import { CustomButton } from '../../../components/button';
+import { useTranslation } from '../../../components/customhooks';
 import {
   CustomDropdown,
   MultiSelectDropdown,
@@ -31,11 +31,11 @@ import {
   CustomDateInput,
   CustomTextInput,
 } from '../../../components/input';
-import {getRequest} from '../../../Redux/config';
-import {useFocusEffect} from '@react-navigation/native';
+import { getRequest } from '../../../Redux/config';
+import { useFocusEffect } from '@react-navigation/native';
 import WebView from 'react-native-webview';
 import queryString from 'query-string';
-import {useIsFocused} from '@react-navigation/native';
+import { useIsFocused } from '@react-navigation/native';
 
 import {
   addMatchingAction,
@@ -50,11 +50,12 @@ import {
   UpdateIsJobAddedAction,
   UpdateUserInfo,
 } from '../../../Redux/actions';
-import {connect} from 'react-redux';
-import {ToastMsg} from '../../../components/Toast';
+import { connect } from 'react-redux';
+import { ToastMsg } from '../../../components/Toast';
 import {
   AddBalanceModal,
   AvailabilityModal,
+  CustomAlertModal,
   Loader,
   LowBalanceModal,
   MatchingDetailModal,
@@ -66,12 +67,12 @@ import {
   API_METHODS,
   ApiHandler,
 } from '../../../Redux/config';
-import {Plans} from './Plans';
+import { Plans } from './Plans';
 import AppWrapper from '../../../components/AppWrapper';
 import KeyboardAwareWrapper from '../drawer/tabScreens/account/KeyboardAwareWrapper';
-import {Languages} from '../../../utility/constant';
+import { Languages } from '../../../utility/constant';
 import moment from 'moment';
-import {GetCitiesByCountry} from '../../../Redux/actions/auth/SignupActions';
+import { GetCitiesByCountry } from '../../../Redux/actions/auth/SignupActions';
 
 const MatchingScreen = props => {
   const isFocused = useIsFocused();
@@ -131,6 +132,7 @@ const MatchingScreen = props => {
   const [isLoading, setLoading] = useState(false);
   const [isPaymentSuccessModalVisible, setPaymentSuccessModalVisible] =
     useState(false);
+  const [alertModalVisible, setAlertModalVisible] = useState(false);
 
   // payment specific state
   const [paypalUrl, setPaypalUrl] = useState(null);
@@ -174,7 +176,7 @@ const MatchingScreen = props => {
 
     if (url.includes('paypal-success') || url.includes('example.com/return')) {
       const urlValues = queryString.parseUrl(url);
-      const {token, PayerID} = urlValues.query;
+      const { token, PayerID } = urlValues.query;
 
       if (token && PayerID) {
         paymentSuccess(token);
@@ -195,7 +197,7 @@ const MatchingScreen = props => {
     }
   }, [props.captureOrderResponseCode, isFocused]);
 
-  const renderItem = ({item}) => (
+  const renderItem = ({ item }) => (
     <ListingCard customStyles={MatchingStyles.listingCard}>
       <View style={MatchingStyles.detailContainer}>
         <View style={MatchingStyles.imageContainer}>
@@ -208,7 +210,7 @@ const MatchingScreen = props => {
           <Text style={MatchingStyles.title}>
             {item.title} / {item.specialty}
           </Text>
-          <View style={{flexDirection: 'row'}}>
+          <View style={{ flexDirection: 'row' }}>
             <Text style={MatchingStyles.subTitle}>{item.clinicName}</Text>
             <Text style={MatchingStyles.subTitle}>
               {' '}
@@ -389,7 +391,7 @@ const MatchingScreen = props => {
 
     const selectedProfile =
       (profile === 'Other' || profile === 'أخرى' || profile === 'Autre') &&
-      otherProfile
+        otherProfile
         ? otherProfile
         : profile;
 
@@ -467,7 +469,7 @@ const MatchingScreen = props => {
           : profile,
       specialization:
         props?.getJobData?.specialization &&
-        props?.getJobData?.specialization != ''
+          props?.getJobData?.specialization != ''
           ? props?.getJobData?.specialization
           : specialization,
       experience:
@@ -531,7 +533,7 @@ const MatchingScreen = props => {
     captureOnceRef.current = false;
     await props.ClearPaymentStatus();
     try {
-      const req = {amount: amount, currency: 'USD'};
+      const req = { amount: amount, currency: 'USD' };
       await props.CreateOrderAction(req);
     } catch (error) {
       console.error('[MatchingScreen] CreateOrder failed:', error);
@@ -684,7 +686,7 @@ const MatchingScreen = props => {
                   ) : (
                     <FlatList
                       data={props.planData}
-                      renderItem={({item}) => (
+                      renderItem={({ item }) => (
                         <Plans item={item} handlePurchase={handlePurchase} />
                       )}
                       showsVerticalScrollIndicator={false}
@@ -709,8 +711,8 @@ const MatchingScreen = props => {
                             addMatchingInProgess
                               ? setIsAddMatchingprogress(false)
                               : isEditing
-                              ? setIsEditing(false)
-                              : props.navigation.goBack();
+                                ? setIsEditing(false)
+                                : props.navigation.goBack();
                           }}>
                           <Image
                             source={Images.back_Icon}
@@ -792,16 +794,16 @@ const MatchingScreen = props => {
                                   {(profile === 'Other' ||
                                     profile === 'أخرى' ||
                                     profile === 'Autre') && (
-                                    <CustomTextInput
-                                      heading={t('ProfileName')}
-                                      placeholder={t('EnterProfileName')}
-                                      value={otherProfile}
-                                      onChangeText={setOtherProfile}
-                                      type="text"
-                                      width="100%"
-                                      required={true}
-                                    />
-                                  )}
+                                      <CustomTextInput
+                                        heading={t('ProfileName')}
+                                        placeholder={t('EnterProfileName')}
+                                        value={otherProfile}
+                                        onChangeText={setOtherProfile}
+                                        type="text"
+                                        width="100%"
+                                        required={true}
+                                      />
+                                    )}
                                   <CustomDropdown
                                     heading={t('Specialization')}
                                     placeholder={t('Select')}
@@ -888,9 +890,9 @@ const MatchingScreen = props => {
                                         maximumDate={
                                           endDate
                                             ? moment(
-                                                endDate,
-                                                'DD-MM-YYYY',
-                                              ).toDate()
+                                              endDate,
+                                              'DD-MM-YYYY',
+                                            ).toDate()
                                             : new Date()
                                         }
                                         icon="calender"
@@ -904,9 +906,9 @@ const MatchingScreen = props => {
                                         minimumDate={
                                           startDate
                                             ? moment(
-                                                startDate,
-                                                'DD-MM-YYYY',
-                                              ).toDate()
+                                              startDate,
+                                              'DD-MM-YYYY',
+                                            ).toDate()
                                             : new Date()
                                         }
                                         icon="calender"
@@ -1019,7 +1021,7 @@ const MatchingScreen = props => {
                                         <View
                                           style={[
                                             MatchingStyles.cardLowerView,
-                                            {backgroundColor: 'red'},
+                                            { backgroundColor: 'red' },
                                           ]}>
                                           <View style={MatchingStyles.part2}>
                                             <Text
@@ -1045,8 +1047,8 @@ const MatchingScreen = props => {
                                   )}
                                 </>
                                 {props?.getMyMatchingData &&
-                                props?.getMyMatchingData
-                                  ?.jobPostingResponseList ? (
+                                  props?.getMyMatchingData
+                                    ?.jobPostingResponseList ? (
                                   <>
                                     <FlatList
                                       data={
@@ -1128,16 +1130,16 @@ const MatchingScreen = props => {
                             {(profile === 'Other' ||
                               profile === 'أخرى' ||
                               profile === 'Autre') && (
-                              <CustomTextInput
-                                heading={t('ProfileName')}
-                                placeholder={t('EnterProfileName')}
-                                value={otherProfile}
-                                onChangeText={setOtherProfile}
-                                type="text"
-                                width="100%"
-                                required={true}
-                              />
-                            )}
+                                <CustomTextInput
+                                  heading={t('ProfileName')}
+                                  placeholder={t('EnterProfileName')}
+                                  value={otherProfile}
+                                  onChangeText={setOtherProfile}
+                                  type="text"
+                                  width="100%"
+                                  required={true}
+                                />
+                              )}
                             <CustomDropdown
                               heading={t('Specialization')}
                               placeholder={t('Select')}
@@ -1331,14 +1333,14 @@ const MatchingScreen = props => {
                           </Text>
                           {props?.getMyMatchingData?.jobPostingResponseList
                             ?.length > 0 && (
-                            <TouchableOpacity
-                              style={MatchingStyles.paymentButton}
-                              onPress={showPlans}>
-                              <Text style={MatchingStyles.paymentButtonText}>
-                                {t('MakePayment')}
-                              </Text>
-                            </TouchableOpacity>
-                          )}
+                              <TouchableOpacity
+                                style={MatchingStyles.paymentButton}
+                                onPress={showPlans}>
+                                <Text style={MatchingStyles.paymentButtonText}>
+                                  {t('MakePayment')}
+                                </Text>
+                              </TouchableOpacity>
+                            )}
                         </View>
                       ) : (
                         <ActivityIndicator
@@ -1373,8 +1375,8 @@ const MatchingScreen = props => {
                     addMatchingInProgess
                       ? setIsAddMatchingprogress(false)
                       : isEditing
-                      ? setIsEditing(false)
-                      : props.navigation.goBack();
+                        ? setIsEditing(false)
+                        : props.navigation.goBack();
                   }}>
                   <Image
                     source={Images.back_Icon}
@@ -1398,8 +1400,8 @@ const MatchingScreen = props => {
 
             <FloatingBackgroundCard customStyles={MatchingStyles.bottomView}>
               <ScrollView
-                style={{flex: 1}}
-                contentContainerStyle={{paddingBottom: 20}}
+                style={{ flex: 1 }}
+                contentContainerStyle={{ paddingBottom: 20 }}
                 showsVerticalScrollIndicator={false}>
                 {props?.isJobAdded == 1 ? (
                   <>
@@ -1458,16 +1460,16 @@ const MatchingScreen = props => {
                           {(profile === 'Other' ||
                             profile === 'أخرى' ||
                             profile === 'Autre') && (
-                            <CustomTextInput
-                              heading={t('ProfileName')}
-                              placeholder={t('EnterProfileName')}
-                              value={otherProfile}
-                              onChangeText={setOtherProfile}
-                              type="text"
-                              width="100%"
-                              required={true}
-                            />
-                          )}
+                              <CustomTextInput
+                                heading={t('ProfileName')}
+                                placeholder={t('EnterProfileName')}
+                                value={otherProfile}
+                                onChangeText={setOtherProfile}
+                                type="text"
+                                width="100%"
+                                required={true}
+                              />
+                            )}
                           <CustomDropdown
                             heading={t('Specialization')}
                             placeholder={t('Select')}
@@ -1662,7 +1664,7 @@ const MatchingScreen = props => {
                           )}
                         </>
                         {props?.getMyMatchingData &&
-                        props?.getMyMatchingData?.jobPostingResponseList ? (
+                          props?.getMyMatchingData?.jobPostingResponseList ? (
                           <>
                             <FlatList
                               data={
@@ -1699,13 +1701,13 @@ const MatchingScreen = props => {
                   <View
                     style={[
                       MatchingStyles.formContainer,
-                      {alignSelf: 'center'},
+                      { alignSelf: 'center' },
                     ]}>
                     <Text style={MatchingStyles.heading}>
                       {t('AddMatching')}
                     </Text>
                     <CustomDropdown
-                      heading={t('SelectCountry789')}
+                      heading={t('SelectCountry')}
                       placeholder={t('Select')}
                       selectedValue={country}
                       onValueChange={setCountry}
@@ -1746,16 +1748,16 @@ const MatchingScreen = props => {
                     {(profile === 'Other' ||
                       profile === 'أخرى' ||
                       profile === 'Autre') && (
-                      <CustomTextInput
-                        heading={t('ProfileName')}
-                        placeholder={t('EnterProfileName')}
-                        value={otherProfile}
-                        onChangeText={setOtherProfile}
-                        type="text"
-                        width="100%"
-                        required={true}
-                      />
-                    )}
+                        <CustomTextInput
+                          heading={t('ProfileName')}
+                          placeholder={t('EnterProfileName')}
+                          value={otherProfile}
+                          onChangeText={setOtherProfile}
+                          type="text"
+                          width="100%"
+                          required={true}
+                        />
+                      )}
                     <CustomDropdown
                       heading={t('Specialization')}
                       placeholder={t('Select')}
@@ -1876,10 +1878,24 @@ const MatchingScreen = props => {
                       style={MatchingStyles.matchingIcon}
                     />
                     <Text style={MatchingStyles.jobInfoText}>
-                      {t('AddJobInformation')}
+                      {t('AddJobInformation123')}
                     </Text>
                     <TouchableOpacity
-                      onPress={() => setIsAddMatchingprogress(true)}
+                      // onPress={() => setIsAddMatchingprogress(true)}
+                       onPress={() => {
+                        if (props?.userData?.doctorStaff) {
+                          if (
+                            props.permissions?.['matching']?.add === 1
+                          ) {
+                            setIsAddMatchingprogress(true);
+                          } else {
+                            setAlertModalVisible(true);
+                            return;
+                          }
+                        } else {
+                          setIsAddMatchingprogress(true);
+                        }
+                      }}
                       style={MatchingStyles.tabButton}>
                       <Text style={MatchingStyles.tabText}>
                         {t('AddMatching')}
@@ -1946,15 +1962,22 @@ const MatchingScreen = props => {
           type={'payment'}
         />
 
+        <CustomAlertModal
+          visible={alertModalVisible}
+          onClose={() => setAlertModalVisible(false)}
+          heading={t('AccessDenied')}
+          subheading={t('NoPermissionForThisAction')}
+        />
+
         <Modal visible={!!paypalUrl} onRequestClose={() => setPaypalUrl(null)}>
           <TouchableOpacity
             onPress={() => setPaypalUrl(null)}
-            style={{margin: 24}}>
+            style={{ margin: 24 }}>
             <Text>{t('Close')}</Text>
           </TouchableOpacity>
           <WebView
             ref={webviewRef}
-            source={{uri: paypalUrl}}
+            source={{ uri: paypalUrl }}
             onNavigationStateChange={onUrlChange}
           />
         </Modal>
@@ -1987,6 +2010,8 @@ const mapStateToProps = state => {
     captureOrderResponseCode: state.paymentReducer.captureOrderResponseCode,
     totalMatchingloading: state.matchingReducer.totalMatchingloading,
     getCitiesByCountryData: state.authReducer.getCitiesByCountryData,
+    permissions: state.authReducer.permissions,
+
   };
 };
 

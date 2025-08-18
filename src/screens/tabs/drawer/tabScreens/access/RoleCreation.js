@@ -147,12 +147,12 @@ const RoleCreation = ({
           <Loader visible={loading} />
         ) : (
           <>
-            {moduleList?.length > 0 ? (
+            {modules?.length > 0 ? (
               <>
                 <FlatList
                   data={modules}
                   renderItem={RenderModules}
-                  keyExtractor={item => item.id}
+                  keyExtractor={item => String(item.id)}
                   contentContainerStyle={AccessStyles.listContainer}
                   showsVerticalScrollIndicator={false}
                   ListFooterComponent={
