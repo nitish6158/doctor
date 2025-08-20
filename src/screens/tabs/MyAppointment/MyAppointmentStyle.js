@@ -306,7 +306,7 @@ const styles = StyleSheet.create({
   nameView: {
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: 'gray'
+    // backgroundColor: 'gray'
   },
   modalContainer: {
     flex: 1,

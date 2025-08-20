@@ -11,6 +11,7 @@ const initialState = {
   responseCodeOfDeleteSlot: null,
   responseCodeOfRestoreDate: null,
   responseCodeOfRestoreSlot: null,
+  responseCodeOfBlockByRange:null,
   errMsg: null,
   loading: false,
   data: null,
@@ -23,6 +24,7 @@ const initialState = {
   DeleteSlotData: null,
   restoreDateData: null,
   restoreSlotData: null,
+  BlockByRangeData:null,
 }
 
 const availabilityReducer = (state = initialState, action) => {
@@ -253,6 +255,27 @@ const availabilityReducer = (state = initialState, action) => {
           loading: false,
           restoreSlotData: null
         });
+      case AVAILABILITY.BLOCK_BY_RANGE_REQUEST:
+        return Object.assign({}, state, {
+          responseCodeOfBlockByRange: null,
+          errMsg: null,
+          loading: true,
+          BlockByRangeData: null
+        });
+      case AVAILABILITY.BLOCK_BY_RANGE_SUCCESS:
+        return Object.assign({}, state, {
+          responseCodeOfBlockByRange: action?.payload?.status,
+          errMsg: action?.payload?.message,
+          loading: false,
+          BlockByRangeData: action?.payload?.data,
+        });
+      case AVAILABILITY.BLOCK_BY_RANGE_FAIL:
+        return Object.assign({}, state, {
+          responseCodeOfBlockByRange: action?.payload?.status,
+          errMsg: action?.payload?.message,
+          loading: false,
+          BlockByRangeData: null
+        });
 
     case AVAILABILITY.CLEAR_ERROR_STATUS:
       return Object.assign({}, state, {
@@ -268,6 +291,7 @@ const availabilityReducer = (state = initialState, action) => {
         responseCodeOfDeleteSlot: null,
         responseCodeOfRestoreDate: null,
         responseCodeOfRestoreSlot: null,
+        responseCodeOfBlockByRange:null,
       });
     default:
       return state;
