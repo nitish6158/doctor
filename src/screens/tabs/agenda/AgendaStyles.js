@@ -578,6 +578,10 @@ export const AgendaStyles = StyleSheet.create({
         paddingVertical: '2%',
         width: '93%',
         marginVertical: '2%'
+    },
+    resonCont:{
+                width: '95%',
+                // backgroundColor:'red'
 
     },
     NoAvailability: {
@@ -639,6 +643,9 @@ export const AgendaStyles = StyleSheet.create({
         width: '100%',
         margin: '2.5%'
     },
+    holder: {
+        width: '100%',
+    },
     heading23: {
         width: '100%',
         marginHorizontal: '2.5%'
@@ -683,7 +690,8 @@ export const AgendaStyles = StyleSheet.create({
         flexDirection: "row",
         justifyContent: 'space-between',
         width: '100%',
-        paddingHorizontal: '3%'
+        paddingHorizontal: '3%',
+        marginTop:'2%'
     },
     BlockedContainer: {
         width: '95%',
@@ -773,4 +781,5 @@ export const AgendaStyles = StyleSheet.create({
         fontSize: ResponsiveFont(22),
         color: Colors.white,
     },
+
 });

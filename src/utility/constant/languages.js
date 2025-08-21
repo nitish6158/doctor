@@ -1272,6 +1272,13 @@ export const Languages = {
     AR: 'مطابقة',
     FN: 'Correspondance',
   },
+ChooseWeekdaysToBlock: {
+  EN: 'Choose Weekdays to Block (Optional)',
+  AR: 'اختر أيام الأسبوع للحظر (اختياري)',
+  FN: 'Choisissez les jours de la semaine à bloquer (Optionnel)',
+},
+
+
   DeleteExpertiseConfirmation: {
     EN: 'Delete this expertise?',
     AR: 'هل تريد حذف هذه الخبرة؟',
@@ -2311,10 +2318,10 @@ export const Languages = {
     FN: 'Rôle mis à jour',
   },
   NoPermissionForThisAction: {
-  EN: 'No permission for this action',
-  AR: 'لا يوجد إذن لهذا الإجراء',
-  FN: "Aucune autorisation pour cette action",
-},
+    EN: 'No permission for this action',
+    AR: 'لا يوجد إذن لهذا الإجراء',
+    FN: "Aucune autorisation pour cette action",
+  },
 
   UpdateRole: {
     EN: 'Update Role',
@@ -2942,6 +2949,11 @@ export const Languages = {
     AR: 'الحساب',
     FN: 'Compte',
   },
+  SelectDays: {
+    EN: 'Select Days',
+    AR: 'اختر الأيام',
+    FN: 'Sélectionnez les jours',
+  },
 
   bank: {
     EN: 'Bank',
@@ -3076,6 +3088,11 @@ export const Languages = {
     AR: 'انضم',
     FN: 'Rejoindre',
   },
+  SelectExpertiseColor: {
+    EN: 'Select Expertise Color',
+    AR: 'اختر لون التخصص',
+    FN: 'Sélectionnez la couleur de l’expertise',
+  },
   SelectYourBankAccountType: {
     EN: 'Select Your Bank Account Type',
     AR: 'حدد نوع الحساب المصرفي الخاص بك',
@@ -3138,4 +3155,43 @@ export const Languages = {
       FN: 'Sur appel',
     },
   ],
+WeekDaysArray: [
+  {
+    EN: 'Monday',
+    AR: 'الاثنين',
+    FN: 'Lundi',
+  },
+  {
+    EN: 'Tuesday',
+    AR: 'الثلاثاء',
+    FN: 'Mardi',
+  },
+  {
+    EN: 'Wednesday',
+    AR: 'الأربعاء',
+    FN: 'Mercredi',
+  },
+  {
+    EN: 'Thursday',
+    AR: 'الخميس',
+    FN: 'Jeudi',
+  },
+  {
+    EN: 'Friday',
+    AR: 'الجمعة',
+    FN: 'Vendredi',
+  },
+  {
+    EN: 'Saturday',
+    AR: 'السبت',
+    FN: 'Samedi',
+  },
+  {
+    EN: 'Sunday',
+    AR: 'الأحد',
+    FN: 'Dimanche',
+  },
+],
+
+
 };

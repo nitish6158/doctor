@@ -39,38 +39,38 @@ const ExpertiseScreen = props => {
 
 
   const handleInputChange = (text, index) => {
-    if (expertiseArray[index] === text) return;
     const newArray = [...expertiseArray];
-    newArray[index] = text;
+    newArray[index] = { ...newArray[index], name: text };
     setExpertiseArray(newArray);
   };
+
+  const COLORS = ['#FF5733', '#33FF57', '#3357FF', '#FF33A1', '#FFD133']; // pick any set
 
   const renderExperties = ({ item, index }) => {
     return (
       <View style={ExpertiseStyles.inputCont}>
+        {/* Color picker icons */}
+
+        {/* Expertise text input */}
         <CustomTextInput
           placeholder={t('Enter')}
-          value={item}
+          value={item.name}
           onChangeText={text => handleInputChange(text, index)}
-          deleteIconEnable={item}
+          deleteIconEnable={item.name}
           onPressDelete={() => {
             if (props?.userData?.doctorStaff) {
-              if (
-                props.permissions?.['myexpertise']?.delete ===
-                true
-              ) {
-                setSelectedExpertise(item);
-                setConformationModalVisible(true)
+              if (props.permissions?.['myexpertise']?.delete === true) {
+                setSelectedExpertise({ ...item, index });
+                setConformationModalVisible(true);
               } else {
                 setAlertModalVisible(true);
                 return false;
               }
             } else {
-              setSelectedExpertise(item);
-              setConformationModalVisible(true)
+              setSelectedExpertise({ ...item, index });
+              setConformationModalVisible(true);
             }
           }}
-
           width="100%"
           icon={false}
           editable={
@@ -79,10 +79,32 @@ const ExpertiseScreen = props => {
               : true
           }
         />
+        <View style={{ flexDirection: 'row-reverse', width: '95%' }}>
+          <Text style={ExpertiseStyles.expertiseHeading}>{t('SelectExpertiseColor')}</Text>
+          {COLORS.map((c, i) => (
+            <TouchableOpacity
+              key={i}
+              onPress={() => {
+                const newArray = [...expertiseArray];
+                newArray[index] = { ...newArray[index], color: c };
+                setExpertiseArray(newArray);
+              }}
+              style={{
+                width: 24,
+                height: 24,
+                borderRadius: 12,
+                marginRight: 8,
+                backgroundColor: c,
+                borderWidth: item.color === c ? 2 : 0,
+                borderColor: '#000',
+              }}
+            />
+          ))}
+        </View>
+
       </View>
     );
   };
-
   const renderFooter = () => (
     <TouchableOpacity
       onPress={handleAddExpertise}
@@ -112,48 +134,48 @@ const ExpertiseScreen = props => {
   };
 
 
-
   const handleAddExpertise = () => {
     if (props?.userData?.doctorStaff) {
-      if (
-        props.permissions?.['myexpertise']?.update ===
-        true
-        &&
-        props.permissions?.['myexpertise']?.add ===
-        true
-      ) {
-      } else {
+      if (!(props.permissions?.['myexpertise']?.update && props.permissions?.['myexpertise']?.add)) {
         setAlertModalVisible(true);
-        return false;
+        return;
       }
     }
-    const trimmedExpertise = expertiseArray.map(item => item.trim());
-    const originalExpertise = (props.getExpertiseData || []).map(item => item.trim());
 
+    // trim names only
+    const trimmedExpertise = expertiseArray.map(item => ({
+      ...item,
+      name: item.name.trim()
+    }));
+
+    // original data also in object form
+    const originalExpertise = (props.getExpertiseData || []).map(item =>
+      typeof item === 'string'
+        ? { name: item, color: COLORS[0] }
+        : { name: item.name.trim(), color: item.color || COLORS[0] }
+    );
+
+    // 1. Empty field check
+    if (trimmedExpertise.some(item => item.name === '')) {
+      ToastMsg(t("PleaseFillAllFields"), 'bottom');
+      return;
+    }
+
+    // 2. Color check (if required)
+    if (trimmedExpertise.some(item => !item.color)) {
+      ToastMsg(t("PleaseSelectAColor"), 'bottom');
+      return;
+    }
+
+    // 3. Compare with original (deep check)
     if (JSON.stringify(trimmedExpertise) === JSON.stringify(originalExpertise)) {
       ToastMsg(t("NoChangesToUpdate"), 'bottom');
       return;
     }
 
-    const hasEmptyNewEntry = trimmedExpertise.some((item, index) => {
-      const isNew = !originalExpertise.includes(item) && index >= originalExpertise.length;
-      return isNew && item === '';
-    });
-
-    if (hasEmptyNewEntry) {
-      ToastMsg(t("PleaseFillNewExpertise"), 'bottom');
-      return;
-    }
-
-    if (trimmedExpertise.some(item => item === '')) {
-      ToastMsg(t("PleaseFillAllFields"), 'bottom');
-      return;
-    }
-
-    setLastAction('add'); // <-- mark action
+    setLastAction('add');
     submitExpertiseToServer(trimmedExpertise);
   };
-
 
 
   useEffect(() => {
@@ -163,13 +185,17 @@ const ExpertiseScreen = props => {
     });
   }, []);
 
+  // Initial expertise state should always be [{ name: '', color: defaultColor }]
   useEffect(() => {
     if (props.getExpertiseData && Array.isArray(props.getExpertiseData)) {
-      const expertise = props.getExpertiseData;
-      setExpertiseArray(expertise.length > 0 ? expertise : ['']);
+      const expertise = props.getExpertiseData.map(item =>
+        typeof item === 'string'
+          ? { name: item, color: COLORS[0] } // fallback for old data
+          : { name: item.name, color: item.color || COLORS[0] }
+      );
+      setExpertiseArray(expertise.length > 0 ? expertise : [{ name: '', color: COLORS[0] }]);
     } else {
-      // No data from backend or reducer — show one empty input
-      setExpertiseArray(['']);
+      setExpertiseArray([{ name: '', color: COLORS[0] }]);
     }
   }, [props.getExpertiseData]);
 

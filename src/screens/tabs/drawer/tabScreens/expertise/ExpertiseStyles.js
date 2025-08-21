@@ -116,6 +116,12 @@ export const ExpertiseStyles = StyleSheet.create({
         fontSize: ResponsiveFont(18),
         color: Colors.white,
     },
+    expertiseHeading: {
+        fontFamily: Fonts.SemiBold,
+        fontSize: ResponsiveFont(14),
+        color: Colors.blue,
+
+    },
     listContainer: {
         alignSelf: 'center',
         paddingBottom: wp * 30 / 100,

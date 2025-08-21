@@ -9,7 +9,7 @@ import {
 export const getAvailabilityAction = data => {
   console.log(data);
   return async (dispatch, getState) => {
-    dispatch({type: AVAILABILITY.GET_AVAILABILITY_REQUEST});
+    dispatch({ type: AVAILABILITY.GET_AVAILABILITY_REQUEST });
     const reqParam = {
       doctorId: data.doctorId,
       date: data.date,
@@ -20,7 +20,7 @@ export const getAvailabilityAction = data => {
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.getAvailability;
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       if (response?.data?.status === 200) {
         if (response.data?.data) {
           dispatch({
@@ -46,7 +46,7 @@ export const getAvailabilityAction = data => {
           payload: err.response.data,
         });
       } else {
-        dispatch({type: AVAILABILITY.GET_AVAILABILITY_FAIL, payload: err});
+        dispatch({ type: AVAILABILITY.GET_AVAILABILITY_FAIL, payload: err });
       }
     }
   };
@@ -54,7 +54,7 @@ export const getAvailabilityAction = data => {
 
 export const AddAvailabilityAction = data => {
   return async (dispatch, getState) => {
-    dispatch({type: AVAILABILITY.ADD_AVAILABILITY_REQUEST});
+    dispatch({ type: AVAILABILITY.ADD_AVAILABILITY_REQUEST });
     const reqParam = {
       clinicId: data.clinicId,
       doctorId: data.doctorId,
@@ -73,7 +73,7 @@ export const AddAvailabilityAction = data => {
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.addAvailability;
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       console.log('check ', response);
       if (response?.data?.status === 200) {
         dispatch({
@@ -93,7 +93,7 @@ export const AddAvailabilityAction = data => {
           payload: err.response.data,
         });
       } else {
-        dispatch({type: AVAILABILITY.ADD_AVAILABILITY_FAIL, payload: err});
+        dispatch({ type: AVAILABILITY.ADD_AVAILABILITY_FAIL, payload: err });
       }
     }
   };
@@ -101,7 +101,7 @@ export const AddAvailabilityAction = data => {
 
 export const BlockAvailabilityByDateAction = data => {
   return async (dispatch, getState) => {
-    dispatch({type: AVAILABILITY.BLOCK_AVAILABILITY_BY_DATE_REQUEST});
+    dispatch({ type: AVAILABILITY.BLOCK_AVAILABILITY_BY_DATE_REQUEST });
     const reqParam = {
       doctorId: data.doctorId,
       fromDate: data.fromDate,
@@ -115,7 +115,7 @@ export const BlockAvailabilityByDateAction = data => {
       : BASE_URL + END_POINT.blockAvailabilityByDate;
 
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       console.log('check ', response);
       if (response?.data?.status === 200) {
         if (response.data?.data) {
@@ -153,7 +153,7 @@ export const BlockAvailabilityByDateAction = data => {
 
 export const BlockAvailabilityByFutureTimeAction = data => {
   return async (dispatch, getState) => {
-    dispatch({type: AVAILABILITY.BLOCK_AVAILABILITY_BY_TIME_REQUEST});
+    dispatch({ type: AVAILABILITY.BLOCK_AVAILABILITY_BY_TIME_REQUEST });
     const reqParam = {
       doctorId: data.doctorId,
       date: data.date,
@@ -164,7 +164,7 @@ export const BlockAvailabilityByFutureTimeAction = data => {
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.blockAvailabilityByTime;
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       console.log('check ', response);
       if (response?.data?.status === 200) {
         if (response.data?.data) {
@@ -202,28 +202,28 @@ export const BlockAvailabilityByFutureTimeAction = data => {
 
 export const BlockAvailabilityByTimeSlotIDAction = data => {
   return async (dispatch, getState) => {
-    dispatch({type: AVAILABILITY.BLOCK_AVAILABILITY_BY_TIME_SLOT_REQUEST});
+    dispatch({ type: AVAILABILITY.BLOCK_AVAILABILITY_BY_TIME_SLOT_REQUEST });
     const reqParam =
-      // {
-      //     "date": data.date,
-      //     "clinicId": data.clinicId,
-      //     "doctorId": data.doctorId,
-      //     "timeSlotId": [
-      //         data.timeSlotId
-      //     ],
-      //     "reason": data.reason
-      // }
+    // {
+    //     "date": data.date,
+    //     "clinicId": data.clinicId,
+    //     "doctorId": data.doctorId,
+    //     "timeSlotId": [
+    //         data.timeSlotId
+    //     ],
+    //     "reason": data.reason
+    // }
 
-      {
-        date: data.date,
-        doctorID: data.doctorId,
-        timeSlotId: [data.timeSlotId],
-      };
+    {
+      date: data.date,
+      doctorID: data.doctorId,
+      timeSlotId: [data.timeSlotId],
+    };
 
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.blockAvailabilityByTimeSlot;
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       console.log('check ', response);
       if (response?.data?.status === 200) {
         if (response.data?.data) {
@@ -261,7 +261,7 @@ export const BlockAvailabilityByTimeSlotIDAction = data => {
 
 export const TeamAvailabilityListAction = data => {
   return async (dispatch, getState) => {
-    dispatch({type: AVAILABILITY.TEAM_AVAILABILITY_LIST_REQUEST});
+    dispatch({ type: AVAILABILITY.TEAM_AVAILABILITY_LIST_REQUEST });
     console.log(data);
     const reqParam = {
       clinicId: data.clinicId,
@@ -272,7 +272,7 @@ export const TeamAvailabilityListAction = data => {
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.teamAvailabilityList;
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       console.log('check ', response);
       if (response?.data?.status === 200) {
         if (response.data?.data) {
@@ -310,7 +310,7 @@ export const TeamAvailabilityListAction = data => {
 
 export const EditSlotAction = data => {
   return async (dispatch, getState) => {
-    dispatch({type: AVAILABILITY.EDIT_SLOT_REQUEST});
+    dispatch({ type: AVAILABILITY.EDIT_SLOT_REQUEST });
     console.log(data);
     const reqParam = {
       clinicId: data.clinicId,
@@ -327,7 +327,7 @@ export const EditSlotAction = data => {
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.editSlot;
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       console.log('check ', response);
       if (response?.data?.status === 200) {
         if (response.data?.data) {
@@ -336,10 +336,10 @@ export const EditSlotAction = data => {
             payload: response.data,
           });
         } else {
-          dispatch({type: AVAILABILITY.EDIT_SLOT_FAIL, payload: response.data});
+          dispatch({ type: AVAILABILITY.EDIT_SLOT_FAIL, payload: response.data });
         }
       } else {
-        dispatch({type: AVAILABILITY.EDIT_SLOT_FAIL, payload: response.data});
+        dispatch({ type: AVAILABILITY.EDIT_SLOT_FAIL, payload: response.data });
       }
     } catch (err) {
       if (err.response?.status === 401) {
@@ -348,7 +348,7 @@ export const EditSlotAction = data => {
           payload: err.response.data,
         });
       } else {
-        dispatch({type: AVAILABILITY.EDIT_SLOT_FAIL, payload: err});
+        dispatch({ type: AVAILABILITY.EDIT_SLOT_FAIL, payload: err });
       }
     }
   };
@@ -356,7 +356,7 @@ export const EditSlotAction = data => {
 
 export const DeleteSlotAction = data => {
   return async (dispatch, getState) => {
-    dispatch({type: AVAILABILITY.DELETE_SLOT_REQUEST});
+    dispatch({ type: AVAILABILITY.DELETE_SLOT_REQUEST });
     console.log(data);
     const reqParam = {
       clinicId: data.clinicId,
@@ -367,7 +367,7 @@ export const DeleteSlotAction = data => {
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.deleteSlot;
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       console.log('check ', response);
       if (response?.data?.status === 200) {
         dispatch({
@@ -375,7 +375,7 @@ export const DeleteSlotAction = data => {
           payload: response.data,
         });
       } else {
-        dispatch({type: AVAILABILITY.DELETE_SLOT_FAIL, payload: response.data});
+        dispatch({ type: AVAILABILITY.DELETE_SLOT_FAIL, payload: response.data });
       }
     } catch (err) {
       if (err.response?.status === 401) {
@@ -384,7 +384,7 @@ export const DeleteSlotAction = data => {
           payload: err.response.data,
         });
       } else {
-        dispatch({type: AVAILABILITY.DELETE_SLOT_FAIL, payload: err});
+        dispatch({ type: AVAILABILITY.DELETE_SLOT_FAIL, payload: err });
       }
     }
   };
@@ -392,7 +392,7 @@ export const DeleteSlotAction = data => {
 
 export const RestoreDateAction = data => {
   return async (dispatch, getState) => {
-    dispatch({type: AVAILABILITY.RESTORE_DATE_REQUEST});
+    dispatch({ type: AVAILABILITY.RESTORE_DATE_REQUEST });
     console.log(data);
     const reqParam = {
       doctorId: data.doctorId,
@@ -403,7 +403,7 @@ export const RestoreDateAction = data => {
       ? BASE_URL + END_POINT.restoreDateById(data?.id)
       : BASE_URL + END_POINT.restoreDate(reqParam);
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       if (response?.data?.status === 200) {
         dispatch({
           type: AVAILABILITY.RESTORE_DATE_SUCCESS,
@@ -422,7 +422,7 @@ export const RestoreDateAction = data => {
           payload: err.response.data,
         });
       } else {
-        dispatch({type: AVAILABILITY.RESTORE_DATE_FAIL, payload: err});
+        dispatch({ type: AVAILABILITY.RESTORE_DATE_FAIL, payload: err });
       }
     }
   };
@@ -430,13 +430,13 @@ export const RestoreDateAction = data => {
 
 export const RestoreSlotAction = data => {
   return async (dispatch, getState) => {
-    dispatch({type: AVAILABILITY.RESTORE_SLOT_REQUEST});
+    dispatch({ type: AVAILABILITY.RESTORE_SLOT_REQUEST });
     console.log(data);
     const reqParam = {};
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.restoreSlot(data);
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       console.log('check ', response);
       if (response?.data?.status === 200) {
         dispatch({
@@ -456,7 +456,7 @@ export const RestoreSlotAction = data => {
           payload: err.response.data,
         });
       } else {
-        dispatch({type: AVAILABILITY.RESTORE_SLOT_FAIL, payload: err});
+        dispatch({ type: AVAILABILITY.RESTORE_SLOT_FAIL, payload: err });
       }
     }
   };
@@ -464,24 +464,13 @@ export const RestoreSlotAction = data => {
 
 export const BlockByRangeAction = data => {
   return async (dispatch, getState) => {
-    dispatch({type: AVAILABILITY.BLOCK_BY_RANGE_REQUEST});
+    dispatch({ type: AVAILABILITY.BLOCK_BY_RANGE_REQUEST });
     console.log(data);
-    const reqParam = {
-      date: data.date,
-      clinicId: data.clinicId,
-      doctorId: data.doctorId,
-      fromDate: data.fromDate,
-      toDate: data.toDate,
-      weekDay: data.weekDay,
-      timeSlotId: date.timeSlotId,
-      reason: reason,
-      fromTime: data.fromDate,
-      toTime: date.toTime,
-    };
+    const reqParam = data;
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.blockByRange;
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       console.log('check ', response);
       if (response?.data?.status === 200) {
         dispatch({
@@ -489,7 +478,7 @@ export const BlockByRangeAction = data => {
           payload: response.data,
         });
       } else {
-        dispatch({type: AVAILABILITY.BLOCK_BY_RANGE_FAIL, payload: response.data});
+        dispatch({ type: AVAILABILITY.BLOCK_BY_RANGE_FAIL, payload: response.data });
       }
     } catch (err) {
       if (err.response?.status === 401) {
@@ -498,7 +487,7 @@ export const BlockByRangeAction = data => {
           payload: err.response.data,
         });
       } else {
-        dispatch({type: AVAILABILITY.BLOCK_BY_RANGE_FAIL, payload: err});
+        dispatch({ type: AVAILABILITY.BLOCK_BY_RANGE_FAIL, payload: err });
       }
     }
   };
@@ -506,6 +495,6 @@ export const BlockByRangeAction = data => {
 
 export const ClearAgendaStatus = data => {
   return async (dispatch, getState) => {
-    dispatch({type: AVAILABILITY.CLEAR_ERROR_STATUS});
+    dispatch({ type: AVAILABILITY.CLEAR_ERROR_STATUS });
   };
 };

@@ -1,0 +1,335 @@
+import React, { useEffect } from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+} from 'react-native';
+import { LocaleConfig } from 'react-native-calendars';
+import { Calendar } from 'react-native-calendars';
+import { AgendaStyles } from '../AgendaStyles';
+import { Colors, WindowWidth as wp } from '../../../../assets';
+import { CustomButton, ToggleButton } from '../../../../components/button';
+import { CustomDateInput, CustomTextInput, TimePicker } from '../../../../components/input';
+import { useTranslation } from '../../../../components/customhooks';
+import { MultiSelectDropdown } from '../../../../components/dropdown';
+import { Languages } from '../../../../utility/constant';
+import { toArabicNumerals } from './calendarHelpers';
+import moment from 'moment';
+import { ToastMsg } from '../../../../components/Toast';
+const BlockAvailabilitySection = ({
+  appLanguage,
+  calendarKey,
+  GlobalSelectedClinicId,
+  handleAddAvailabilityDaySelect,
+  handleMonthChange,
+  isPrevMonthDisabled,
+  calenderTheme,
+  markedDates,
+  doctorId,
+
+  reason,
+  setReason,
+  reasonForDate,
+  setReasonForDate,
+  reasonForTime,
+  setReasonForTime,
+
+  blockByTimeActive,
+  setBlockByTimeActive,
+  blockDate,
+  blockStartTime,
+  setBlockStartTime,
+  blockEndTime,
+  setBlockEndTime,
+
+  selectedWeekDays,
+  setSelectedWeekDays,
+  blockStartDate,
+  setBlockStartDate,
+  blockEndDate,
+  setBlockEndDate,
+  BlockDateToServer = () => { }
+}) => {
+  const t = useTranslation();
+  const localizedDaysType = Languages?.WeekDaysArray?.map(
+    item => item[appLanguage],
+  );
+
+  const locale =
+    appLanguage === 'AR' ? 'ar-EG' : appLanguage === 'FN' ? 'fr-FR' : 'en-US';
+  const renderHeader = date => {
+    const options = { month: 'long', year: 'numeric' };
+    return (
+      <Text style={AgendaStyles.monthName}>
+        {new Date(date).toLocaleDateString(locale, options)}
+      </Text>
+    );
+  };
+
+  const renderArrow = direction => {
+    const isRTL = appLanguage === 'AR';
+    const symbol = direction === 'left' ? '<<' : '>>';
+    const visual = isRTL ? (direction === 'left' ? '>>' : '<<') : symbol;
+    const alignStyle = {
+      transform: [{ scaleX: isRTL ? -1 : 1 }],
+      fontSize: 20,
+      paddingHorizontal: 10,
+    };
+    return <Text style={[AgendaStyles.arrow, alignStyle]}>{visual}</Text>;
+  };
+
+  useEffect(() => {
+    LocaleConfig.defaultLocale = appLanguage;
+  }, [appLanguage]);
+
+  return (
+    <View
+      style={{
+        width: '100%',
+        alignItems: 'center',
+      }}>
+      <ToggleButton
+        isActive={blockByTimeActive}
+        onToggle={setBlockByTimeActive}
+        leftText={t('BlockByTime')}
+        rightText={t('BlockByDate')}
+        width="95%"
+      />
+      {blockByTimeActive && (
+        <>
+          <View
+            style={{
+              width: '100%',
+              direction: appLanguage === 'AR' ? 'rtl' : 'ltr',
+            }}>
+            <Calendar
+              key={calendarKey}
+              style={AgendaStyles.calenderStyle}
+              theme={calenderTheme}
+              onMonthChange={handleMonthChange}
+              current={
+                typeof blockDate === 'string'
+                  ? blockDate
+                  : moment(blockDate).format('YYYY-MM-DD')
+              }
+              onDayPress={handleAddAvailabilityDaySelect}
+              markedDates={markedDates}
+              renderHeader={renderHeader}
+              renderArrow={renderArrow}
+              minDate={new Date().toISOString().split('T')[0]}
+              disableArrowLeft={isPrevMonthDisabled}
+              dayComponent={({ date, state }) => {
+                const isArabic = appLanguage === 'AR';
+                const dayNumber = isArabic ? toArabicNumerals(date.day) : date.day;
+
+                const dateStr = date.dateString;
+                const isSelected = markedDates[dateStr]?.selected;
+                const isToday = dateStr === new Date().toISOString().split('T')[0];
+
+                const isDisabled = state === 'disabled';
+                const isActiveDay = isSelected
+                  ? Colors.blue
+                  : isToday
+                    ? Colors.lightblue6
+                    : 'transparent';
+                const textColor =
+                  isSelected || isToday ? 'white' : isDisabled ? 'gray' : 'black';
+
+                return (
+                  <TouchableOpacity
+                    onPress={() => {
+                      const today = new Date().toISOString().split('T')[0];
+                      if (dateStr >= today) {
+                        handleAddAvailabilityDaySelect(date);
+                      }
+                    }}
+                    style={{
+                      backgroundColor: isActiveDay,
+                      borderRadius: 20,
+                      padding: 6,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      width: 40,
+                      height: 40,
+                    }}>
+                    <Text
+                      style={{
+                        color: textColor,
+                        fontWeight: 'bold',
+                      }}>
+                      {dayNumber}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              }}
+            />
+          </View>
+          <View style={AgendaStyles.startEndDateContainer}>
+            <TimePicker
+              value={blockStartTime}
+              onChange={setBlockStartTime}
+              label={t('StartTime')}
+            />
+            <TimePicker
+              value={blockEndTime}
+              onChange={setBlockEndTime}
+              label={t('EndTime')}
+              minTime={blockStartTime}
+            />
+          </View>
+          <View style={AgendaStyles.resonCont}>
+            <CustomTextInput
+              heading={t('Reason')}
+              placeholder={t('EnterReason')}
+              value={reasonForTime}
+              onChangeText={setReasonForTime}
+              width="100%"
+              autocapitalize="sentences"
+              icon={false}
+              required={true}
+            />
+          </View>
+        </>
+      )}
+
+      {!blockByTimeActive && (
+        <>
+          <View style={AgendaStyles.startEndDateContainer}>
+            <CustomDateInput
+              icon="calender"
+              width="45%"
+              marginVertical="2%"
+              value={blockStartDate}
+              onDateChange={setBlockStartDate}
+              paddingVertical="1.5%"
+              minimumDate={new Date()}
+            />
+            <CustomDateInput
+              icon="calender"
+              width="45%"
+              marginVertical="2%"
+              value={blockEndDate}
+              onDateChange={setBlockEndDate}
+              paddingVertical="1.5%"
+              minimumDate={new Date()}
+            />
+          </View>
+          <MultiSelectDropdown
+            heading={t('ChooseWeekdaysToBlock')}
+            placeholder={t('Select')}
+            options={localizedDaysType || []}
+            selectedItems={selectedWeekDays || []}
+            onSelectionChange={selectedArray => {
+              setSelectedWeekDays(selectedArray);
+            }}
+            required={false}
+            width="95%"
+            type="profile"
+            containerStyle={{
+              marginVertical: '2%',
+            }}
+          />
+          <View style={AgendaStyles.resonCont}>
+            <CustomTextInput
+              heading={t('Reason')}
+              placeholder={t('EnterReason')}
+              value={reasonForDate}
+              onChangeText={setReasonForDate}
+              width="100%"
+              autocapitalize="sentences"
+              icon={false}
+              required={true}
+            />
+          </View>
+        </>
+      )}
+
+      <CustomButton
+        title={t('BlockAvailability')}
+        width="95%"
+        textStyle={{
+          fontFamily: 'Fonts.Medium',
+          fontSize: 16,
+          color: Colors.white,
+        }}
+        onPress={() => {
+          let reqParam = {};
+
+          if (blockByTimeActive) {
+            if (!blockStartTime || !blockEndTime) {
+              ToastMsg(t('StartEndTimeRequired'), 'bottom');
+              return;
+            }
+            const from = moment(blockStartTime, 'HH:mm');
+            const to = moment(blockEndTime, 'HH:mm');
+
+            if (to.isBefore(from)) {
+              ToastMsg(t('EndTimeAfterStartTime'), 'bottom');
+              return;
+            }
+
+            if (!reasonForTime) {
+              ToastMsg(t('EnterBlockReason'), 'bottom');
+              return;
+            }
+            const formattedBlockDate = moment(blockDate).format('DD-MM-YYYY');
+
+            reqParam = {
+              date: formattedBlockDate,
+              clinicId: GlobalSelectedClinicId,
+              doctorId: doctorId,
+              timeSlotId: [0],
+              fromDate: '',
+              toDate: '',
+              weekDay: [],
+              fromTime: blockStartTime,
+              toTime: blockEndTime,
+              reason: reasonForTime,
+            };
+          } else {
+            if (!blockStartDate) {
+              ToastMsg(t('PleaseSelectStartDate'), 'bottom');
+              return;
+            }
+
+            if (!blockEndDate) {
+              ToastMsg(t('PleaseSelectEndDate'), 'bottom');
+              return;
+            }
+
+            const from = moment(blockStartDate, 'DD-MM-YYYY');
+            const to = moment(blockEndDate, 'DD-MM-YYYY');
+
+            if (to.isBefore(from)) {
+              ToastMsg(t('EndDateShouldBeAfterStartDate'), 'bottom');
+              return;
+            }
+
+            if (!reasonForDate) {
+              ToastMsg(t('EnterBlockReason'), 'bottom');
+              return;
+            }
+
+            reqParam = {
+              date: '',
+              clinicId: GlobalSelectedClinicId,
+              doctorId: doctorId,
+              timeSlotId: [0],
+              fromDate: blockStartDate,
+              toDate: blockEndDate,
+              weekDay: selectedWeekDays,
+              fromTime: '',
+              toTime: '',
+              reason: reasonForDate,
+            };
+          }
+          console.log(reqParam);
+          BlockDateToServer(reqParam)
+        }}
+        height={(wp * 13) / 100}
+      />
+    </View>
+  );
+};
+
+export default BlockAvailabilitySection;

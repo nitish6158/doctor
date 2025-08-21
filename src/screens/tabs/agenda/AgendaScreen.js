@@ -1,4 +1,4 @@
-import React, {useState, useCallback, useEffect, useRef} from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import {
   View,
   ScrollView,
@@ -8,8 +8,8 @@ import {
   ImageBackground,
   Text,
 } from 'react-native';
-import {CustomButton} from '../../../components/button';
-import {connect} from 'react-redux';
+import { CustomButton } from '../../../components/button';
+import { connect } from 'react-redux';
 import moment from 'moment';
 import {
   AddAvailabilityAction,
@@ -25,7 +25,7 @@ import {
   RestoreSlotAction,
   RestoreDateAction,
 } from '../../../Redux/actions';
-import {WindowWidth as wp} from '../../../assets';
+import { WindowWidth as wp } from '../../../assets';
 import {
   AvailabilityModal,
   DeleteSlotModal,
@@ -38,19 +38,19 @@ import {
   CustomAlertModal,
 } from '../../../components/modal';
 
-import {useTranslation} from '../../../components/customhooks';
-import {FloatingBackgroundCard} from '../../../components/card';
-import {ToggleButton} from '../../../components/button';
+import { useTranslation } from '../../../components/customhooks';
+import { FloatingBackgroundCard } from '../../../components/card';
+import { ToggleButton } from '../../../components/button';
 
-import {AgendaStyles} from './AgendaStyles';
-import {Images, Colors} from '../../../assets';
+import { AgendaStyles } from './AgendaStyles';
+import { Images, Colors } from '../../../assets';
 
 import TopBar from './components/TopBar';
 import MyAvailability from './components/MyAvailability';
 import TeamAvailability from './components/TeamAvailability';
 import AddAvailabilitySection from './components/AddAvailabilitySection';
 
-import {useAgendaEffects} from './components/useAgendaEffects';
+import { useAgendaEffects } from './components/useAgendaEffects';
 import {
   formatDateDDMMYYYY,
   add15Minutes,
@@ -58,12 +58,15 @@ import {
   formatMonthYear,
   generateWeekDates,
 } from './components/calendarHelpers';
-import {useFocusEffect} from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
 import AppWrapper from '../../../components/AppWrapper';
+import BlockAvailabilitySection from './components/BlockAvailabilitySection';
+import { BlockByRangeAction } from '../../../Redux/actions/AvailabilityAction';
 
 const MyAgenda = props => {
   const t = useTranslation();
   const inputRef = useRef(null);
+  const scrollRef = useRef(null);
 
   const today = new Date().toISOString().split('T')[0];
   const TIME_DURATION = 15;
@@ -95,7 +98,7 @@ const MyAgenda = props => {
   const [isRepeat, setIsRepeat] = useState(1);
   const [selectedDates, setSelectedDates] = useState([today]);
   const [markedDates, setMarkedDates] = useState({
-    [today]: {selected: true, selectedColor: Colors.blue},
+    [today]: { selected: true, selectedColor: Colors.blue },
   });
 
   const [selectedExpertise, setSelectedExpertise] = useState('');
@@ -105,17 +108,24 @@ const MyAgenda = props => {
 
   const [weekInitialized, setWeekInitialized] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+
   const [selectedSlot, setSelectedSlot] = useState(null);
 
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [removeSlotModalVisible, setRemoveSlotModalVisible] = useState(false);
   const [blockSlotModalVisible, setBlockSlotModalVisible] = useState(false);
-
+  const [blockByTimeActive, setBlockByTimeActive] = useState(true)
+  const [selectedWeekDays, setSelectedWeekDays] = useState([]);
+  const [blockDate, setBlockDate] = useState(new Date())
+  const [blockStartDate, setBlockStartDate] = useState('')
+  const [blockEndDate, setBlockEndDate] = useState('')
   const [blockStartTime, setBlockStartTime] = useState('');
   const [blockEndTime, setBlockEndTime] = useState('');
-  const [reason, setReason] = useState('');
+  const [reasonForDate, setReasonForDate] = useState('');
+  const [reasonForTime, setReasonForTime] = useState('');
   const [blockTimeSlotId, setBlockTimeSlotId] = useState(null);
   const [isBlockByDate, setIsBlockByDate] = useState(true);
+  const [reason, setReason] = useState('');
 
   const formattedToday = formatDateDDMMYYYY(today);
   const [selectedBlockStartDate, setSelectedBlockStartDate] =
@@ -243,7 +253,7 @@ const MyAgenda = props => {
     setAddAvailabilityInProgress(false);
     setIsRepeat(1);
     setSlots([
-      {fromTime: '', toTime: '', type: 'online', location: '', locationId: 0},
+      { fromTime: '', toTime: '', type: 'online', location: '', locationId: 0 },
     ]);
     setReason('');
   };
@@ -286,6 +296,16 @@ const MyAgenda = props => {
     }
     setRefreshing(false);
   };
+  const scrollToTop = () => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTo({ y: 0, animated: false });
+    }
+  };
+
+  const BlockDateToServer = async (req) => {
+    await props.BlockByRangeAction(req)
+  };
+
 
   // Effects
   useFocusEffect(
@@ -300,7 +320,7 @@ const MyAgenda = props => {
 
       setIsRepeat(1);
       setSelectedDates([today]);
-      setMarkedDates({[today]: {selected: true, selectedColor: Colors.blue}});
+      setMarkedDates({ [today]: { selected: true, selectedColor: Colors.blue } });
 
       setWeekInitialized(false);
       setSelectedSlot(null);
@@ -317,7 +337,7 @@ const MyAgenda = props => {
       setSelectedBlockStartDate(formatDateDDMMYYYY(today));
       setSelectedBlockEndDate(formatDateDDMMYYYY(today));
       setSlots([
-        {fromTime: '', toTime: '', type: 'online', location: '', locationId: 0},
+        { fromTime: '', toTime: '', type: 'online', location: '', locationId: 0 },
       ]);
 
       setModalVisible(false);
@@ -385,7 +405,16 @@ const MyAgenda = props => {
         style={AgendaStyles.background}
         resizeMode="cover">
         <TopBar
-          onBack={() => props.navigation.goBack()}
+          onBack={() => {
+            if (blockAvailabilityInProgress || addAvailabilityInProgress) {
+              scrollToTop()
+              setBlockAvailabilityInProgress(false);
+              setAddAvailabilityInProgress(false)
+            } else {
+              props.navigation.goBack()
+            }
+          }
+          }
           onDiscard={handleDiscard}
           showBack={!addAvailabilityInProgress}
         />
@@ -395,8 +424,10 @@ const MyAgenda = props => {
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             style={AgendaStyles.keyBoardcontainer}>
             <ScrollView
+              ref={scrollRef}
+
               style={AgendaStyles.scrollveiwContainer}
-              contentContainerStyle={{flexGrow: 1, paddingBottom: '50%'}}
+              contentContainerStyle={{ flexGrow: 1, paddingBottom: '50%' }}
               showsVerticalScrollIndicator={false}
               nestedScrollEnabled
               refreshControl={
@@ -404,7 +435,8 @@ const MyAgenda = props => {
               }>
               {props.userData?.clinicResponseList?.length > 0 &&
                 !addAvailabilityInProgress &&
-                props.GlobalSelectedClinicId !== 0 && (
+                props.GlobalSelectedClinicId !== 0 &&
+                !blockAvailabilityInProgress && (
                   <View style={AgendaStyles.componentContainer}>
                     <ToggleButton
                       isActive={isMyAvailabilityTabActive}
@@ -424,7 +456,7 @@ const MyAgenda = props => {
                 </View>
               )}
 
-              {isMyAvailabilityTabActive ? (
+              {!blockAvailabilityInProgress && (isMyAvailabilityTabActive ? (
                 addAvailabilityInProgress ? (
                   <AddAvailabilitySection
                     calendarKey={calendarKey}
@@ -480,7 +512,7 @@ const MyAgenda = props => {
                     getExpertiseData={props.getExpertiseData}
                     handleMonthChange={handleMonthChange}
                     isPrevMonthDisabled={isPrevMonthDisabled}
-                    calenderTheme={{arrowColor: Colors.blue}}
+                    calenderTheme={{ arrowColor: Colors.blue }}
                     clinicName={props.GlobalSelectedClinicName}
                     slots={slots}
                     setSlots={setSlots}
@@ -607,7 +639,7 @@ const MyAgenda = props => {
                     }}
                     isPrevMonthDisabled={isPrevMonthDisabled}
                     handleMonthChange={handleMonthChange}
-                    calenderTheme={{arrowColor: Colors.blue}}
+                    calenderTheme={{ arrowColor: Colors.blue }}
                     myAvailabilityData={props.myAvailabilityData}
                     onPressRestoreByDate={async obj => {
                       await props.RestoreDateAction(obj);
@@ -655,22 +687,76 @@ const MyAgenda = props => {
                   }
                   isPrevMonthDisabled={isPrevMonthDisabled}
                   handleMonthChange={handleMonthChange}
-                  calenderTheme={{arrowColor: Colors.blue}}
+                  calenderTheme={{ arrowColor: Colors.blue }}
                   teamAvailabilityList={props.teamAvailabilityListData}
                 />
+              ))}
+              {blockAvailabilityInProgress && (
+                <BlockAvailabilitySection
+                  selectedWeekDays={selectedWeekDays}
+                  setSelectedWeekDays={setSelectedWeekDays}
+                  blockDate={blockDate}
+                  setBlockDate={setBlockDate}
+                  blockStartDate={blockStartDate}
+                  setBlockStartDate={setBlockStartDate}
+                  blockEndDate={blockEndDate}
+                  setBlockEndDate={setBlockEndDate}
+                  blockByTimeActive={blockByTimeActive}
+                  setBlockByTimeActive={setBlockByTimeActive}
+                  reason={reason}
+                  reasonForDate={reasonForDate}
+                  setReasonForDate={setReasonForDate}
+                  reasonForTime={reasonForTime}
+                  setReasonForTime={setReasonForTime}
+                  setReason={setReason}
+                  doctorId={props.userId}
+                  GlobalSelectedClinicId={props.GlobalSelectedClinicId}
+                  calendarKey={calendarKey}
+                  appLanguage={props.appLanguage}
+                  markedDates={markedDates}
+                  handleAddAvailabilityDaySelect={day => {
+                    const dateStr = day.dateString;
+                    setAddAvailabilitySelectedDate(dateStr);
+                    if (isRepeat === 1) {
+                      setSelectedDates([dateStr]);
+                      setMarkedDates(updateMarkedDates([dateStr]));
+                    } else if (isRepeat === 3) {
+                      const week = generateWeekDates(dateStr);
+                      setSelectedDates(week);
+                      setMarkedDates(updateMarkedDates(week));
+                    } else {
+                      setSelectedDates(prev => {
+                        const updated = prev.includes(dateStr)
+                          ? prev.filter(d => d !== dateStr)
+                          : [...prev, dateStr];
+                        setMarkedDates(updateMarkedDates(updated));
+                        return updated;
+                      });
+                    }
+                  }}
+                  handleMonthChange={handleMonthChange}
+                  isPrevMonthDisabled={isPrevMonthDisabled}
+                  calenderTheme={{ arrowColor: Colors.blue }}
+                  blockStartTime={blockStartTime}
+                  setBlockStartTime={setBlockStartTime}
+                  blockEndTime={blockEndTime}
+                  setBlockEndTime={setBlockEndTime}
+                  BlockDateToServer={BlockDateToServer}
+                />
               )}
+
             </ScrollView>
 
-            {isMyAvailabilityTabActive && !addAvailabilityInProgress && (
+            {isMyAvailabilityTabActive && !addAvailabilityInProgress && !blockAvailabilityInProgress && (
               <>
                 {props.myAvailabilityData?.onlineSlots?.length > 0 ||
-                props.myAvailabilityData?.offlineSlots?.length > 0 ? (
+                  props.myAvailabilityData?.offlineSlots?.length > 0 ? (
                   <View style={AgendaStyles.availabilityButton5}>
                     <CustomButton
                       title={t('BlockAvailability')}
                       textStyle={[
                         AgendaStyles.buttonText,
-                        {color: Colors.blue},
+                        { color: Colors.blue },
                       ]}
                       width="48%"
                       // onPress={() => setBlockAvailabilityInProgress(true)}
@@ -679,12 +765,14 @@ const MyAgenda = props => {
                           if (
                             props.permissions?.['agenda']?.deleteAction === true
                           ) {
+                            scrollToTop();
                             setBlockAvailabilityInProgress(true);
                           } else {
                             setAlertModalVisible(true);
                             return;
                           }
                         } else {
+                          scrollToTop();
                           setBlockAvailabilityInProgress(true);
                         }
                       }}
@@ -744,13 +832,6 @@ const MyAgenda = props => {
           </KeyboardAvoidingView>
         </View>
 
-        {/* Modals */}
-        {/* <AvailabilityModal
-        heading={t('AvailabilityAdded')}
-        isModalOpen={modalVisible}
-        onClose={() => setModalVisible(false)}
-      /> */}
-
         <DeleteSlotModal
           isModalOpen={removeSlotModalVisible}
           onClose={() => {
@@ -778,24 +859,6 @@ const MyAgenda = props => {
             setIsLocationModalVisible(false);
           }}
         />
-        <BlockSlotModal
-          isModalOpen={blockSlotModalVisible}
-          onClose={() => {
-            setBlockSlotModalVisible(false);
-            setSelectedSlot(null);
-          }}
-          onConfirmDelete={async slot => {
-            await props.BlockAvailabilityByTimeSlotIDAction({
-              date: slot.date,
-              clinicId: slot.clinicId,
-              doctorId: props.userId,
-              timeSlotId: slot.timeSlotId,
-              reason: '',
-            });
-            setBlockSlotModalVisible(false);
-          }}
-          selectedSlot={selectedSlot}
-        />
 
         <EditSlotModal
           visible={editModalOpen}
@@ -810,38 +873,6 @@ const MyAgenda = props => {
               doctorId: props.userId,
               clinicId: props.GlobalSelectedClinicId,
             });
-          }}
-        />
-
-        <BlockAvailabilityModal
-          visible={blockAvailabilityInProgress}
-          onCloseBlockAvailabilityModal={() => {
-            setBlockAvailabilityInProgress(false);
-            setReason('');
-            setSelectedSlot(null);
-          }}
-          selectedSlot={selectedSlot}
-          reason={reason}
-          doctorId={props.userId}
-          GlobalSelectedClinicId={props.GlobalSelectedClinicId}
-          selectedDate={selectedDate}
-          isBlockByDate={isBlockByDate}
-          setIsBlockByDate={setIsBlockByDate}
-          formatDateDDMMYYYY={formatDateDDMMYYYY}
-          selectedBlockStartDate={selectedBlockStartDate}
-          setSelectedBlockStartDate={setSelectedBlockStartDate}
-          selectedBlockEndDate={selectedBlockEndDate}
-          setSelectedBlockEndDate={setSelectedBlockEndDate}
-          blockStartTime={blockStartTime}
-          setBlockStartTime={setBlockStartTime}
-          setBlockEndTime={setBlockEndTime}
-          blockEndTime={blockEndTime}
-          setReason={setReason}
-          handleBlockDate={async obj => {
-            await props.BlockAvailabilityByDateAction(obj);
-          }}
-          onBlockPress={async obj => {
-            await props.BlockAvailabilityByTimeSlotIDAction(obj);
           }}
         />
 
@@ -905,6 +936,7 @@ const mapDispatchToProps = {
   BlockAvailabilityByTimeSlotIDAction,
   RestoreSlotAction,
   RestoreDateAction,
+  BlockByRangeAction,
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(MyAgenda);
