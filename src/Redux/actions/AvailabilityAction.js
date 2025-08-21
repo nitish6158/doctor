@@ -468,7 +468,7 @@ export const BlockByRangeAction = data => {
     console.log(data);
     const reqParam = data;
     const method = API_METHODS.POST;
-    const endPoint = BASE_URL + END_POINT.blockByRange;
+    let endPoint = BASE_URL + (reqParam?.clinicId === 0 ? END_POINT.blockByRange : END_POINT.blockByRangeForClinic);
     try {
       const response = await ApiHandler({ endPoint, method, reqParam });
       console.log('check ', response);
