@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
   },
   infoContainer: {
     width: '63%',
-    height: verticalScale(109),
+    // height: verticalScale(109),
     justifyContent: 'space-between',
     marginLeft: horizontalScale(4),
   },
