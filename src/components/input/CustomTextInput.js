@@ -28,6 +28,7 @@ export const CustomTextInput = ({
   isForgotPasswordVisible = false,
   isPaypal = false,
   onPressForgotpassword = () => { },
+  onPressSelectExpertise = () => { },
   onPressCreateAccount = () => { },
   ForgotText = 'Forgot Password',
   paypaltext = 'Create Paypal',
@@ -38,6 +39,9 @@ export const CustomTextInput = ({
   icon = true,
   marginVertical = '2%',
   customstyles = {},
+  calledFromExpertise,
+  textValue,
+  expertiseColor,
   scrollRef,
   deleteIconEnable = false,
   onPressDelete = () => { },
@@ -100,11 +104,18 @@ export const CustomTextInput = ({
       </View>
       <View style={[styles.container,
       {
-        borderColor: isInvalidCredentails ? Colors.red2 : isFocused ? Colors.blue : borderColor,
+        borderColor: isInvalidCredentails
+        ? Colors.red2
+        : isFocused
+        ? Colors.blue
+        : calledFromExpertise
+        ? expertiseColor       // ✅ give priority when from Expertise
+        : borderColor,
         borderTopWidth: isFocused ? 1 : 1,
         width,
         height,
-        borderRadius
+        borderRadius,
+        
       }]}>
         {icon && <Image source={getIcons()} style={styles.icon} />}
         <TextInput
@@ -167,6 +178,13 @@ export const CustomTextInput = ({
         <View style={styles.forgotText}>
           <TouchableOpacity onPress={onPressForgotpassword}>
             <Text style={styles.subBoldText}>{ForgotText}</Text>
+          </TouchableOpacity>
+        </View>
+      }
+      {calledFromExpertise &&
+        <View style={styles.forgotText}>
+          <TouchableOpacity onPress={onPressSelectExpertise}>
+            <Text style={[styles.subBoldText,{color:expertiseColor}]}>{textValue}</Text>
           </TouchableOpacity>
         </View>
       }

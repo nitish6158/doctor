@@ -38,7 +38,7 @@ export const END_POINT = {
   restoreDateById: id => `/doctor/restoreClinicDoctorAvailabilityByDateAndTimeSlot?id=${id}`,
   restoreSlot: data => `/doctor/restoreIndividualBlockDoctorByTimeSlot?timeSlot=${data}`,
   blockByRange:'/doctor/blockDoctorAvailability',
-  blockByRangeForClinic:'/doctor/blockDoctorAvailability',
+  blockByRangeForClinic:'/doctor/blockClinicDoctorAvailability',
 
   addMatching: '/clinic/addMatching',
   myJobData: data => `/clinic/getMatchingByDoctorId?doctorId=${data.id}&languageType=${data.appLanguage}`,

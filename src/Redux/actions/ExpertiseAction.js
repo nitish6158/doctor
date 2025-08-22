@@ -15,6 +15,7 @@ export const AddExpertiseAction = data => {
       languageType: data.languageType,
       expertiseName: data.expertiseName,
     };
+
     const method = API_METHODS.POST;
     const endPoint = BASE_URL + END_POINT.addExpertise;
     try {

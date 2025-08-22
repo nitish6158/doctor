@@ -115,7 +115,7 @@ const MyAgenda = props => {
   const [removeSlotModalVisible, setRemoveSlotModalVisible] = useState(false);
   const [blockSlotModalVisible, setBlockSlotModalVisible] = useState(false);
   const [blockByTimeActive, setBlockByTimeActive] = useState(true)
-  const [selectedWeekDays, setSelectedWeekDays] = useState([]);
+  const [selectedWeekDays, setSelectedWeekDays] = useState([""]);
   const [blockDate, setBlockDate] = useState(new Date())
   const [blockStartDate, setBlockStartDate] = useState('')
   const [blockEndDate, setBlockEndDate] = useState('')

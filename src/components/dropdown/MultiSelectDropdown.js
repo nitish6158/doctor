@@ -48,22 +48,51 @@ export const MultiSelectDropdown = ({
     setLocalSelection(selectedItems || []);
   }, [selectedItems]);
 
-  const toggleSelection = itemName => {
-    if (localSelection.includes(itemName)) {
-      setLocalSelection(localSelection.filter(name => name !== itemName));
+  const toggleSelection = item => {
+    const itemName =
+      item?.fullName || item?.cityName || item?.expertiseName || item;
+
+    if (type === 'expertise') {
+      // handle expertise as object (preserve color)
+      const exists = localSelection.find(sel => sel.expertiseName === itemName);
+      if (exists) {
+        setLocalSelection(
+          localSelection.filter(sel => sel.expertiseName !== itemName),
+        );
+      } else {
+        setLocalSelection([
+          ...localSelection,
+          {
+            expertiseName: itemName,
+            color: item?.color || Colors.black, // preserve color
+          },
+        ]);
+      }
     } else {
-      setLocalSelection([...localSelection, itemName]);
+      // existing behavior for other dropdowns
+      if (localSelection.includes(itemName)) {
+        setLocalSelection(localSelection.filter(name => name !== itemName));
+      } else {
+        setLocalSelection([...localSelection, itemName]);
+      }
     }
   };
 
   const renderOptions = ({item, index}) => {
-    const itemName = item?.fullName || item?.cityName || item; // handle both formats
-    const isSelected = localSelection.includes(itemName);
+    const itemName =
+      item?.fullName || item?.cityName || item?.expertiseName || item;
+
+    let isSelected;
+    if (type === 'expertise') {
+      isSelected = localSelection.some(sel => sel.expertiseName === itemName);
+    } else {
+      isSelected = localSelection.includes(itemName);
+    }
 
     return (
       <Pressable
         style={styles.optionContainer}
-        onPress={() => toggleSelection(itemName)}>
+        onPress={() => toggleSelection(item)}>
         <View style={styles.optionRow}>
           <Image
             source={
@@ -71,7 +100,10 @@ export const MultiSelectDropdown = ({
             }
             style={styles.icon}
           />
-          <Text style={styles.optionStyle}>{itemName}</Text>
+          <Text
+            style={[styles.optionStyle, {color: item?.color || Colors.black}]}>
+            {itemName}
+          </Text>
         </View>
         {options.length - 1 !== index && <View style={styles.saprator} />}
       </Pressable>
@@ -104,6 +136,7 @@ export const MultiSelectDropdown = ({
           if (editable) {
             Keyboard.dismiss();
             setModalVisible(true);
+            console.log(options);
           }
         }}
         activeOpacity={1}>
@@ -121,7 +154,9 @@ export const MultiSelectDropdown = ({
             ellipsizeMode="tail"
             style={[styles.dropdownText, {color: textColor}, textStyle]}>
             {localSelection?.length > 0
-              ? localSelection?.join(', ')
+              ? type === 'expertise'
+                ? localSelection.map(sel => sel.expertiseName).join(', ')
+                : localSelection.join(', ')
               : placeholder}
           </Text>
         </View>

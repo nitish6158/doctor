@@ -193,6 +193,12 @@ export const Languages = {
     AR: 'السيرة الذاتية.pdf',
     FN: 'CV.pdf',
   },
+  ChooseExpertise: {
+  EN: 'Choose Expertise',
+  AR: 'اختر الخبرة',
+  FN: 'Choisir une expertise',
+},
+
   NeedPayPalAccount: {
     EN: 'Need a PayPal account? Create one here!',
     AR: 'هل تحتاج إلى حساب PayPal؟ أنشئ واحدًا هنا!',
@@ -434,11 +440,6 @@ export const Languages = {
     EN: 'Please Fill All Fields',
     AR: 'يرجى ملء جميع الحقول',
     FN: 'Veuillez remplir tous les champs',
-  },
-  ExpertiseDeleted: {
-    EN: 'Expertise Deleted',
-    AR: 'تم حذف الخبرة',
-    FN: 'Compétence supprimée',
   },
   ExpertiseUpdated: {
     EN: 'Expertise Updated',
