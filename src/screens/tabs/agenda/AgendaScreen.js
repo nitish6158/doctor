@@ -103,7 +103,7 @@ const MyAgenda = props => {
 
   const [selectedExpertise, setSelectedExpertise] = useState('');
   const [selectedExpertiseForList, setSelectedExpertiseForList] = useState(
-    props?.getExpertiseData?.[0] || '',
+    props?.getExpertiseData?.[0]?.expertiseName || '',
   );
 
   const [weekInitialized, setWeekInitialized] = useState(false);

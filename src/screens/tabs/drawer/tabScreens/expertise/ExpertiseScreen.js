@@ -14,6 +14,7 @@ import {
 import AppWrapper from '../../../../../components/AppWrapper';
 import {Images} from '../../../../../assets';
 import {ExpertiseStyles} from './ExpertiseStyles';
+import {WindowWidth as wp} from '../../../../../assets';
 import {
   AvailabilityModal,
   BlockUserModal,
@@ -36,7 +37,7 @@ const ExpertiseScreen = props => {
   const [expertiseArray, setExpertiseArray] = useState([]);
   // add one more state
   const [tempColor, setTempColor] = useState('#FF0000');
-
+  const [newExpertise, setNewExpertise] = useState('');
   const [conformationModalVisible, setConformationModalVisible] =
     useState(false);
   const [selectedExpertise, setSelectedExpertise] = useState(null);
@@ -136,7 +137,10 @@ const ExpertiseScreen = props => {
 
   const renderFooter = () => (
     <TouchableOpacity
-      onPress={handleAddExpertise}
+      // onPress={handleAddExpertise}
+      onPress={() => {
+        setColorPickerVisible(true);
+      }}
       style={ExpertiseStyles.button}>
       <Text style={ExpertiseStyles.buttonText}>{t('AddExpertise')}</Text>
     </TouchableOpacity>
@@ -195,7 +199,7 @@ const ExpertiseScreen = props => {
       ToastMsg(t('PleaseFillAllFields'), 'bottom');
       return;
     }
-       setLastAction('add');
+    setLastAction('add');
 
     // Submit to server
     submitExpertiseToServer(trimmedExpertise);
@@ -260,11 +264,9 @@ const ExpertiseScreen = props => {
           ? {name: item, color: Colors.blue}
           : {name: item.name, color: item.color || Colors.blue},
       );
-      setExpertiseArray(
-        expertise.length > 0 ? expertise : [{name: '', color: Colors.blue}],
-      );
+      setExpertiseArray(expertise); // ✅ no fallback empty item
     } else {
-      setExpertiseArray([{name: '', color: Colors.blue}]);
+      setExpertiseArray([]); // ✅ keep empty array if no data
     }
   }, [props.getExpertiseData]);
 
@@ -289,7 +291,7 @@ const ExpertiseScreen = props => {
   }, [props.addExpertiseResponseCode]);
 
   const normalizeExpertise = data => {
-    if (!data) return [{name: '', color: Colors.blue}];
+    if (!data) return []; // ✅ return empty array instead of dummy input
 
     let rawArray = [];
 
@@ -311,7 +313,7 @@ const ExpertiseScreen = props => {
       };
     });
 
-    return normalized.length ? normalized : [{name: '', color: Colors.blue}];
+    return normalized; // ✅ return as-is
   };
 
   useEffect(() => {
@@ -370,7 +372,7 @@ const ExpertiseScreen = props => {
 
               <View style={ExpertiseStyles.heading2}>
                 <Text style={ExpertiseStyles.slotText2}>{t('Expertise')}</Text>
-                <TouchableOpacity
+                {/* <TouchableOpacity
                   onPress={() => {
                     if (props?.userData?.doctorStaff) {
                       if (props.permissions?.['myexpertise']?.delete === true) {
@@ -393,17 +395,43 @@ const ExpertiseScreen = props => {
                     source={Images.icon_plus}
                     style={ExpertiseStyles.iconStyle}
                   />
-                </TouchableOpacity>
+                </TouchableOpacity> */}
               </View>
-
-              <FlatList
-                data={expertiseArray}
-                renderItem={renderExperties}
-                contentContainerStyle={ExpertiseStyles.listContainer}
-                showsVerticalScrollIndicator={false}
-                scrollEnabled={false}
-                ListFooterComponent={renderFooter()}
-              />
+              {props?.getExpertiseData &&
+              props?.getExpertiseData?.length > 0 ? (
+                <FlatList
+                  data={expertiseArray}
+                  renderItem={renderExperties}
+                  contentContainerStyle={ExpertiseStyles.listContainer}
+                  showsVerticalScrollIndicator={false}
+                  scrollEnabled={false}
+                  ListFooterComponent={renderFooter()}
+                />
+              ) : (
+                <>
+                  <Image
+                    source={Images.nodatafound}
+                    style={{
+                      height: (wp * 30) / 100,
+                      width: (wp * 30) / 100,
+                    }}
+                    resizeMode="contain"
+                  />
+                </>
+              )}
+              {
+               !props?.getExpertiseData || !props?.getExpertiseData?.length > 0 &&
+              <TouchableOpacity
+                // onPress={handleAddExpertise}
+                onPress={() => {
+                  setColorPickerVisible(true);
+                }}
+                style={ExpertiseStyles.button}>
+                <Text style={ExpertiseStyles.buttonText}>
+                  {t('AddNewExpertise')}
+                </Text>
+              </TouchableOpacity>
+              }
               {console.log(expertiseArray)}
             </View>
           </ScrollView>
@@ -450,9 +478,23 @@ const ExpertiseScreen = props => {
           animationType="fade"
           onRequestClose={() => setColorPickerVisible(false)}>
           <View style={ExpertiseStyles.modalOverlay}>
+            <TouchableOpacity
+              style={ExpertiseStyles.closeButton}
+              onPress={() => {
+                setColorPickerVisible(false);
+              }}>
+              <Image
+                source={Images.icon_cross}
+                style={{
+                  width: (wp * 5) / 100,
+                  height: (wp * 5) / 100,
+                  resizeMode: 'contain',
+                }}
+              />
+            </TouchableOpacity>
             <View style={ExpertiseStyles.modalCard}>
               <Text style={ExpertiseStyles.modalTitle}>
-                {t('Pick a Color')}
+                {t('AddNewExpertise')}
               </Text>
 
               <View style={ExpertiseStyles.wheelContainer}>
@@ -472,41 +514,74 @@ const ExpertiseScreen = props => {
                   style={{flex: 1, width: '100%', height: 200}} // 👈 IMPORTANT
                 />
               </View>
+           <View style={{ width: '100%', alignItems: 'flex-start' }}>
+  <Text style={ExpertiseStyles.SavedColor}>Saved Colors:</Text>
+</View>
 
-              <View style={ExpertiseStyles.modalButtonRow}>
-                <TouchableOpacity
-                  onPress={() => {
-                    if (currentIndex !== null) {
-                      const newArray = [...expertiseArray];
-                      newArray[currentIndex] = {
-                        ...newArray[currentIndex],
-                        color: tempColor, // ✅ now real hex like "#FF5733"
-                      };
-                      setExpertiseArray(newArray);
-                      setSelectedColor(tempColor);
-                    }
-                    setColorPickerVisible(false);
-                  }}
-                  style={[
-                    ExpertiseStyles.modalButton,
-                    {backgroundColor: tempColor}, // ✅ button also shows live color
-                  ]}>
-                  <Text style={ExpertiseStyles.modalButtonText}>
-                    {t('Done')}
-                  </Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  onPress={() => setColorPickerVisible(false)}
-                  style={[
-                    ExpertiseStyles.modalButton,
-                    {backgroundColor: '#999'},
-                  ]}>
-                  <Text style={ExpertiseStyles.modalButtonText}>
-                    {t('Cancel')}
-                  </Text>
-                </TouchableOpacity>
+              <View
+                style={{
+                  width: (wp * 90) / 100,
+                  flexDirection: 'row',
+                  flexWrap: 'wrap',
+                }}>
+                {props?.getExpertiseData?.map((item, index) => (
+                  <TouchableOpacity
+                    key={index}
+                    onPress={() => {
+                      // when user taps, apply this color
+                      setTempColor(item.color || Colors.blue);
+                      setSelectedColor(item.color || Colors.blue); // updates the wheel
+                    }}>
+                    <View
+                      style={{
+                        margin: 6, // spacing between circles
+                        width: 28,
+                        height: 28,
+                        backgroundColor: item.color || Colors.blue,
+                        borderRadius: 14,
+                        borderWidth: tempColor === item.color ? 2 : 0, // highlight selected
+                        borderColor: 'black',
+                      }}
+                    />
+                  </TouchableOpacity>
+                ))}
               </View>
+
+              <CustomTextInput
+                heading={'Expertise Name'}
+                placeholder={t('Enter')}
+                value={newExpertise}
+                onChangeText={setNewExpertise}
+                width="100%"
+                icon={false}
+              />
+              <TouchableOpacity
+                onPress={() => {
+                  // validation
+                  if (!newExpertise.trim()) {
+                    ToastMsg(t('PleaseFillAllFields'), 'bottom');
+                    return;
+                  }
+
+                  // merge old expertise with new one
+                  const updatedArray = [
+                    ...expertiseArray,
+                    {name: newExpertise.trim(), color: tempColor},
+                  ];
+
+                  setLastAction('add');
+                  submitExpertiseToServer(updatedArray);
+
+                  // reset modal states
+                  setNewExpertise('');
+                  setTempColor(Colors.blue);
+                  setColorPickerVisible(false);
+                }}
+                style={[ExpertiseStyles.button, {width: '100%'}]}>
+                <Text style={ExpertiseStyles.buttonText}>
+                  {t('AddExpertise')}
+                </Text>
+              </TouchableOpacity>
             </View>
           </View>
         </Modal>

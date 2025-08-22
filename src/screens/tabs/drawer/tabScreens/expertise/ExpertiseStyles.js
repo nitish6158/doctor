@@ -80,6 +80,12 @@ export const ExpertiseStyles = StyleSheet.create({
     lineHeight: ResponsiveFont(45),
     width: '90%',
   },
+  SavedColor: {
+    fontFamily: Fonts.Bold,
+    fontSize: ResponsiveFont(13),
+    color: Colors.black,
+  },
+
   heading2: {
     width: '95%',
     flexDirection: 'row',
@@ -115,6 +121,13 @@ export const ExpertiseStyles = StyleSheet.create({
     paddingHorizontal: '2.5%',
     paddingVertical: '5%',
   },
+  closeButton: {
+    alignSelf: 'center',
+    marginBottom: '2%',
+    backgroundColor: Colors.white,
+    padding: '4%',
+    borderRadius: 999,
+  },
   buttonText: {
     fontFamily: Fonts.SemiBold,
     fontSize: ResponsiveFont(18),
@@ -133,15 +146,16 @@ export const ExpertiseStyles = StyleSheet.create({
   },
   modalOverlay: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
     alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.5)', // dimmed background
+    backgroundColor: Colors.light_blue, // dimmed background
   },
 
   modalCard: {
-    width: '90%',
+    width: '100%',
     backgroundColor: '#fff',
-    borderRadius: 20,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
     padding: 20,
     alignItems: 'center',
     shadowColor: '#000',

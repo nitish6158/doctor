@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
+import React, {useState, useRef, useEffect, useCallback} from 'react';
+import {useFocusEffect} from '@react-navigation/native';
 
 import {
   Image,
@@ -18,17 +18,17 @@ import {
   MyAppointmentInterface,
   renderItemInterface,
 } from './MyAppointmentInterface';
-import { Images } from '../../../assets';
+import {Images} from '../../../assets';
 import styles from './MyAppointmentStyle';
 
-import { Colors, Fonts } from '../../../assets';
+import {Colors, Fonts} from '../../../assets';
 import {
   fontScale,
   horizontalScale,
   radiusScale,
   verticalScale,
 } from '../../../utility/DimensionConstant';
-import { format } from 'date-fns';
+import {format} from 'date-fns';
 import CustomTextInput from '../../../components/CustomTextinput';
 import AppButton from '../../../components/CustomButton';
 
@@ -36,18 +36,18 @@ import {
   useMediaSelectorAndUploader,
   useTranslation,
 } from '../../../components/customhooks';
-import { Cameragallery, Loader } from '../../../components/modal';
+import {Cameragallery, Loader} from '../../../components/modal';
 import moment from 'moment';
-import { connect, useDispatch } from 'react-redux';
-import { AppointmentData } from '../../../Redux/actions';
+import {connect, useDispatch} from 'react-redux';
+import {AppointmentData} from '../../../Redux/actions';
 import {
   AppointmentStatusChange,
   CancelAppointmentFromDoctor,
   ClearAppointmentReducer,
   JoinSubmit,
 } from '../../../Redux/actions/AppointmentAction';
-import { AddPrescription } from '../../../Redux/actions/AppointmentAction';
-import { APPOINTMENT, FILE_BASE_URL } from '../../../Redux/config';
+import {AddPrescription} from '../../../Redux/actions/AppointmentAction';
+import {APPOINTMENT, FILE_BASE_URL} from '../../../Redux/config';
 
 const SESSION_ID =
   '1_MX5hYjMyN2YyZS1hODZlLTRhMDQtYmZjZC0wYWM0MWM0MzFhZDJ-fjE3MjI5NDQ2Mjk4MDB-VDllWVdGOGRtUnZ2emlRcnhZMHhqcENWfn5-';
@@ -58,7 +58,7 @@ const MyAppointment = props => {
   const dispatch = useDispatch();
   var appId = '9d62dbe3-5323-457c-b36c-3eb32d53b86a';
   const t = useTranslation();
-  const { handleImageUpload, isUploading } = useMediaSelectorAndUploader(
+  const {handleImageUpload, isUploading} = useMediaSelectorAndUploader(
     uploadedUrl => {
       setUploadPicMRN(uploadedUrl);
     },
@@ -178,8 +178,8 @@ const MyAppointment = props => {
       );
     }
   };
-  const renderAppointment = ({ item }) => {
-    const { bookingDate, slotStartFrom } = item;
+  const renderAppointment = ({item}) => {
+    const {bookingDate, slotStartFrom} = item;
     const bookingDateTime = bookingDate?.split('T')[0];
     const hasAppointmentData =
       item?.appointmentDate && item?.appointmentStartingTime;
@@ -203,30 +203,25 @@ const MyAppointment = props => {
           onPress={() => {
             selectedStatus == 1 && joinButtonDisable !== true
               ? props.navigation.navigate('AppointmentDetail', {
-                item: item,
-              })
+                  item: item,
+                })
               : '';
           }}
           activeOpacity={selectedStatus === 1 ? 0.5 : 1}
-          style={[styles.topView,]}>
+          style={[styles.topView]}>
           <Image
             source={
-              item?.patientResponse?.image &&
-                item?.patientResponse?.image != ''
-                ? { uri: FILE_BASE_URL + item?.patientResponse?.image }
-                :
-                item?.patientResponse?.gender?.toLowerCase()==="male" ?
-                  Images.patientMale
-                  :
-                  Images.patientFeMale
+              item?.patientResponse?.image && item?.patientResponse?.image != ''
+                ? {uri: FILE_BASE_URL + item?.patientResponse?.image}
+                : item?.patientResponse?.gender?.toLowerCase() === 'male'
+                ? Images.patientMale
+                : Images.patientFeMale
             }
             onError={() => setImageError(true)}
             style={styles.image}
           />
           <View style={styles.infoContainer}>
-            <Text style={styles.doctor}>
-              {item.patientResponse?.fullName}
-            </Text>
+            <Text style={styles.doctor}>{item.patientResponse?.fullName}</Text>
             <Text style={styles.msgTxt}>ID{item.id}</Text>
 
             <View style={styles.upcoming}>
@@ -237,9 +232,12 @@ const MyAppointment = props => {
               {format(Date.now(), 'yyyy-MM-dd') === item.appointmentDate
                 ? 'Today'
                 : item.appointmentDate}{' '}
-              {" | "} {moment(item?.appointmentStartingTime, 'HH:mm:ss').format('h:mm A')} {item.appointmentTime}
+              {' | '}{' '}
+              {moment(item?.appointmentStartingTime, 'HH:mm:ss').format(
+                'h:mm A',
+              )}{' '}
+              {item.appointmentTime}
             </Text>
-
 
             {item.appointmentType == 'Offline' && (
               <View style={styles.flexdrctnRow}>
@@ -255,7 +253,40 @@ const MyAppointment = props => {
             )}
           </View>
         </TouchableOpacity>
-        <View style={styles.midLine} />
+        {/* <View style={styles.midLine} /> */}
+
+        <View style={{flexDirection: 'row', flexWrap: 'wrap'}}>
+          {[
+            {label: 'Arrived', status: 1},
+            {label: 'Left', status: 2},
+            {label: 'In Consultation', status: 3},
+            {label: 'Waiting', status: 4},
+          ].map(btn => (
+            <TouchableOpacity
+              key={btn.status}
+              style={{
+                backgroundColor:
+                  item?.patientStatus === btn.status
+                    ? Colors.font_blue
+                    : Colors.light_gray,
+                paddingVertical: 8,
+                paddingHorizontal: 7.1,
+                borderRadius: 8,
+                margin: 5,
+              }}
+              onPress={() => AppointmentStatus(item, btn.status)}>
+              <Text
+                style={{
+                  color:
+                    item?.patientStatus === btn.status
+                      ? Colors.white
+                      : Colors.light_black2,
+                }}>
+                {btn.label}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
 
         {selectedStatus == 1 && (
           <>
@@ -374,7 +405,7 @@ const MyAppointment = props => {
                         backgroundColor: Colors.light_gray4,
                       },
                     ]}>
-                    <Text style={[styles.cancelText, { color: Colors.white }]}>
+                    <Text style={[styles.cancelText, {color: Colors.white}]}>
                       {t('Join')}
                     </Text>
                   </TouchableOpacity>
@@ -385,12 +416,13 @@ const MyAppointment = props => {
         )}
         {selectedStatus == 2 && (
           <>
-            {(item?.doctorJoin === true && item?.patientJoin === false && item.appointmentMode !== "Offline")
-              ?
+            {item?.doctorJoin === true &&
+            item?.patientJoin === false &&
+            item.appointmentMode !== 'Offline' ? (
               <>
                 <Text style={styles.reasion}>{item?.reason}</Text>
               </>
-              :
+            ) : (
               <>
                 <View
                   style={{
@@ -398,7 +430,6 @@ const MyAppointment = props => {
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     width: '100%',
-
                   }}>
                   <View
                     style={{
@@ -411,7 +442,7 @@ const MyAppointment = props => {
                       height: verticalScale(50),
                       borderRadius: radiusScale(10),
                     }}>
-                    <View style={{ alignItems: 'center', }}>
+                    <View style={{alignItems: 'center'}}>
                       <Text
                         style={{
                           fontFamily: Fonts.Regular,
@@ -438,7 +469,7 @@ const MyAppointment = props => {
                         marginHorizontal: horizontalScale(10),
                       }}
                     />
-                    <View style={{ alignItems: 'center' }}>
+                    <View style={{alignItems: 'center'}}>
                       <Text
                         style={{
                           fontFamily: Fonts.Regular,
@@ -468,10 +499,12 @@ const MyAppointment = props => {
                         });
                     }}
                     style={{
-                      backgroundColor: item?.doctorPrescription
-                        && item?.doctorPrescription != ''
-                        && item?.doctorPrescription?.toLowerCase() != 'string'
-                        ? Colors.light_blue2 : Colors.font_blue,
+                      backgroundColor:
+                        item?.doctorPrescription &&
+                        item?.doctorPrescription != '' &&
+                        item?.doctorPrescription?.toLowerCase() != 'string'
+                          ? Colors.light_blue2
+                          : Colors.font_blue,
                       paddingHorizontal: 10,
                       height: verticalScale(50),
                       borderRadius: radiusScale(10),
@@ -480,44 +513,40 @@ const MyAppointment = props => {
                       // width: '45%',
                     }}
                     disabled={
-                      item?.doctorPrescription
-                      && item?.doctorPrescription != ''
-                      && item?.doctorPrescription?.toLowerCase() != 'string'
-                    }
-                  >
+                      item?.doctorPrescription &&
+                      item?.doctorPrescription != '' &&
+                      item?.doctorPrescription?.toLowerCase() != 'string'
+                    }>
                     <Text
                       style={{
-                        color: item?.doctorPrescription
-                          && item?.doctorPrescription != ''
-                          && item?.doctorPrescription?.toLowerCase() != 'string'
-                          ? Colors.black : Colors.white,
+                        color:
+                          item?.doctorPrescription &&
+                          item?.doctorPrescription != '' &&
+                          item?.doctorPrescription?.toLowerCase() != 'string'
+                            ? Colors.black
+                            : Colors.white,
                         fontFamily: Fonts.Medium,
                         fontSize: fontScale(12),
                       }}>
-                      {item?.doctorPrescription
-                        && item?.doctorPrescription != ''
-                        && item?.doctorPrescription?.toLowerCase() != 'string'
-                        ?
-                        t('PrescriptionUploaded')
-                        :
-                        t('AddPrescription')
-                      }
+                      {item?.doctorPrescription &&
+                      item?.doctorPrescription != '' &&
+                      item?.doctorPrescription?.toLowerCase() != 'string'
+                        ? t('PrescriptionUploaded')
+                        : t('AddPrescription')}
                     </Text>
                   </TouchableOpacity>
                 </View>
               </>
-            }
+            )}
           </>
-
         )}
         {selectedStatus === 3 && (
           <>
-            {(item?.doctorJoin === false && item?.patientJoin === true)
-              ?
+            {item?.doctorJoin === false && item?.patientJoin === true ? (
               <>
                 <Text style={styles.reasion}>{item?.reason}</Text>
               </>
-              :
+            ) : (
               <View
                 style={{
                   flexDirection: 'row',
@@ -529,7 +558,7 @@ const MyAppointment = props => {
                   height: verticalScale(50),
                   borderRadius: radiusScale(10),
                 }}>
-                <View style={{ alignItems: 'center' }}>
+                <View style={{alignItems: 'center'}}>
                   <Text
                     style={{
                       fontFamily: Fonts.Regular,
@@ -565,7 +594,7 @@ const MyAppointment = props => {
                     width: '65%',
                   }}
                 />
-                <View style={{ alignItems: 'center' }}>
+                <View style={{alignItems: 'center'}}>
                   <Text
                     style={{
                       fontFamily: Fonts.Regular,
@@ -586,7 +615,7 @@ const MyAppointment = props => {
                   </Text>
                 </View>
               </View>
-            }
+            )}
           </>
         )}
         {(selectedStatus === 4 || selectedStatus === 5) && (
@@ -602,7 +631,7 @@ const MyAppointment = props => {
                 height: verticalScale(50),
                 borderRadius: radiusScale(10),
               }}>
-              <View style={{ alignItems: 'center' }}>
+              <View style={{alignItems: 'center'}}>
                 <Text
                   style={{
                     fontFamily: Fonts.Regular,
@@ -638,7 +667,7 @@ const MyAppointment = props => {
                   width: '65%',
                 }}
               />
-              <View style={{ alignItems: 'center' }}>
+              <View style={{alignItems: 'center'}}>
                 <Text
                   style={{
                     fontFamily: Fonts.Regular,
@@ -726,9 +755,9 @@ const MyAppointment = props => {
     props.AppointmentData(data);
     setRefreshing(false);
   };
-  const CancelAndRefundToPatient = async (reqParam) => {
-    await props?.CancelAppointmentFromDoctor(reqParam)
-  }
+  const CancelAndRefundToPatient = async reqParam => {
+    await props?.CancelAppointmentFromDoctor(reqParam);
+  };
   const AppointmentStatus = (item, status, type = 'statusChange') => {
     if (status == 5 && reasion == '') {
       Alert.alert('Please enter reason for cancellation');
@@ -756,21 +785,21 @@ const MyAppointment = props => {
     };
     if (type === 'cancel') {
       const reqParam = {
-        "id": item?.id,
-        "doctorId": item?.doctorResponse?.id,
-        "clinicId": item?.clinicResponse?.id != null ? item?.clinicResponse?.id : 0,
-        "patientId": item?.patientResponse?.id,
-        "reason": reasion ? reasion : '',
-        "status": 5,
-        "languageType": props.appLanguage?.toLowerCase(),
-      }
-      CancelAndRefundToPatient(reqParam)
+        id: item?.id,
+        doctorId: item?.doctorResponse?.id,
+        clinicId:
+          item?.clinicResponse?.id != null ? item?.clinicResponse?.id : 0,
+        patientId: item?.patientResponse?.id,
+        reason: reasion ? reasion : '',
+        status: 5,
+        languageType: props.appLanguage?.toLowerCase(),
+      };
+      CancelAndRefundToPatient(reqParam);
     } else {
       props.AppointmentStatusChange(data);
     }
     setReasion('');
   };
-
 
   const handleUploadPicture = async value => {
     setmediamodal(true);
@@ -850,20 +879,24 @@ const MyAppointment = props => {
         <View
           style={[
             styles.header,
-            { flexDirection: 'row', alignItems: 'center', width: '100%', justifyContent: 'flex-start', position: 'relative' },
+            {
+              flexDirection: 'row',
+              alignItems: 'center',
+              width: '100%',
+              justifyContent: 'flex-start',
+              position: 'relative',
+            },
           ]}>
           <TouchableOpacity
-            style={{ padding: 10 }}
+            style={{padding: 10}}
             onPress={() => props.navigation.goBack()}>
             <Image
               source={Images.back_Icon}
-              style={{ width: 17, height: 17, resizeMode: 'contain' }}
+              style={{width: 17, height: 17, resizeMode: 'contain'}}
             />
           </TouchableOpacity>
 
-          <Text style={[styles.headerTxt]}>
-            {t('MyAppointments')}
-          </Text>
+          <Text style={[styles.headerTxt]}>{t('MyAppointments')}</Text>
         </View>
 
         <View
@@ -899,7 +932,7 @@ const MyAppointment = props => {
             renderItem={renderAppointment}
             nestedScrollEnabled={true}
             showsVerticalScrollIndicator={false}
-            style={{ marginBottom: verticalScale(50) }}
+            style={{marginBottom: verticalScale(50)}}
             refreshControl={
               <RefreshControl
                 refreshing={refreshing}
@@ -908,8 +941,7 @@ const MyAppointment = props => {
             }
             ListEmptyComponent={
               <>
-                {
-                  !(props.loading) &&
+                {!props.loading && (
                   <View style={styles.emptyContainer}>
                     <Image
                       source={Images.appointmentNotFound}
@@ -921,13 +953,13 @@ const MyAppointment = props => {
                       {selectedStatus == 1
                         ? t('noUpcomingAppointments')
                         : selectedStatus == 2
-                          ? t('noCompletedAppointments')
-                          : selectedStatus == 3
-                            ? t('noExpiredAppointments')
-                            : t('noCancelledAppointments')}
+                        ? t('noCompletedAppointments')
+                        : selectedStatus == 3
+                        ? t('noExpiredAppointments')
+                        : t('noCancelledAppointments')}
                     </Text>
                   </View>
-                }
+                )}
               </>
             }
           />
@@ -996,7 +1028,7 @@ const MyAppointment = props => {
               required={true}
             />
             <AppButton
-              style={{ marginTop: verticalScale(70) }}
+              style={{marginTop: verticalScale(70)}}
               title={t('CancelAppointments')}
               onPress={() => AppointmentStatus(itemid, 5, 'cancel')}
             />
@@ -1058,7 +1090,7 @@ const MyAppointment = props => {
               eyeicon={false}
             /> */}
             <AppButton
-              style={{ marginTop: verticalScale(70) }}
+              style={{marginTop: verticalScale(70)}}
               title={t('CancelAppointments')}
               onPress={() => ''}
             />
@@ -1088,8 +1120,10 @@ const mapStateToProps = state => {
     userId: state.authReducer?.userId,
     appointmentListData: state.appointmentReducer?.appointmentListData,
     appointmentStatusData: state.appointmentReducer?.appointmentStatusData,
-    responseCodeForPrescription: state.appointmentReducer?.responseCodeForPrescription,
-    cancelAppointmentResponse: state.appointmentReducer?.cancelAppointmentResponse,
+    responseCodeForPrescription:
+      state.appointmentReducer?.responseCodeForPrescription,
+    cancelAppointmentResponse:
+      state.appointmentReducer?.cancelAppointmentResponse,
     joinSubmitData: state.appointmentReducer?.joinSubmitData,
     loading: state.appointmentReducer?.loading,
     appLanguage: state.authReducer.appLanguage,

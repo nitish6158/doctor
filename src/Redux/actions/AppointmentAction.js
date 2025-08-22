@@ -326,3 +326,34 @@ export const ClearAppointmentReducer = data => {
   };
 };
 
+export const PatientStatusChangeAction = data => {
+  return async (dispatch, getState) => {
+    dispatch({ type: APPOINTMENT.PATIENT_STATUS_CHANGE_REQUEST });
+    const reqParam = {}
+    const method = API_METHODS.GET;
+    const endPoint = BASE_URL + END_POINT.patientStatusChange(data);
+    try {
+      const response = await ApiHandler({ endPoint, method, reqParam });
+      if (response?.data?.status === 200) {
+        if (response.data?.data) {
+          dispatch({
+            type: APPOINTMENT.PATIENT_STATUS_CHANGE_SUCCESS,
+            payload: response.data,
+          });
+        }
+        else {
+          dispatch({ type: APPOINTMENT.PATIENT_STATUS_CHANGE_FAIL, payload: response.data });
+        }
+      } else {
+        dispatch({ type: APPOINTMENT.PATIENT_STATUS_CHANGE_FAIL, payload: response.data });
+      }
+    } catch (err) {
+      if (err.response?.status === 401) {
+        dispatch({ type: APPOINTMENT.PATIENT_STATUS_CHANGE_FAIL, payload: err.response.data });
+      } else {
+        dispatch({ type: APPOINTMENT.PATIENT_STATUS_CHANGE_FAIL, payload: err });
+      }
+    }
+  };
+};
+

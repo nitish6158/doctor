@@ -1,4 +1,4 @@
-import { APPOINTMENT, AVAILABILITY } from '../config/types';
+import {APPOINTMENT, AVAILABILITY} from '../config/types';
 
 const initialState = {
   errMsg: null,
@@ -10,6 +10,9 @@ const initialState = {
   preAppointmentQuestionData: null,
   cancelAppointmentResponse: null,
   responseCodeForPrescription: null,
+
+  getDatapatientStatusChange: null,
+  patientStatusChangeResponseCode: null,
 };
 
 const appointmentReducer = (state = initialState, action) => {
@@ -151,6 +154,29 @@ const appointmentReducer = (state = initialState, action) => {
         errMsg: action?.payload?.message,
         cancelAppointmentResponse: action?.payload?.status,
       });
+
+    case APPOINTMENT.PATIENT_STATUS_CHANGE_REQUEST:
+      return Object.assign({}, state, {
+        loading: true,
+        errMsg: null,
+        patientStatusChangeResponseCode: null,
+        getDatapatientStatusChange: null,
+      });
+    case APPOINTMENT.PATIENT_STATUS_CHANGE_SUCCESS:
+      return Object.assign({}, state, {
+        loading: false,
+        patientStatusChangeResponseCode: action?.payload?.status,
+        errMsg: action?.payload?.message,
+        getDatapatientStatusChange: action?.payload?.status,
+      });
+    case APPOINTMENT.PATIENT_STATUS_CHANGE_FAIL:
+      return Object.assign({}, state, {
+        loading: false,
+        errMsg: action?.payload?.message,
+        patientStatusChangeResponseCode: action?.payload?.status,
+        getDatapatientStatusChange: null,
+      });
+
     case APPOINTMENT.STATUS_CLEAR:
       return Object.assign({}, state, {
         appointmentStatusData: null,

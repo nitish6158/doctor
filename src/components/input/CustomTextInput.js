@@ -181,13 +181,13 @@ export const CustomTextInput = ({
           </TouchableOpacity>
         </View>
       }
-      {calledFromExpertise &&
+      {/* {calledFromExpertise &&
         <View style={styles.forgotText}>
           <TouchableOpacity onPress={onPressSelectExpertise}>
             <Text style={[styles.subBoldText,{color:expertiseColor}]}>{textValue}</Text>
           </TouchableOpacity>
         </View>
-      }
+      } */}
       {isPaypal &&
         <View style={styles.forgotText}>
           <TouchableOpacity onPress={onPressCreateAccount}>

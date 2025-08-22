@@ -198,6 +198,11 @@ export const Languages = {
   AR: 'اختر الخبرة',
   FN: 'Choisir une expertise',
 },
+AddNewExpertise: {
+  EN: 'Add New Expertise',
+  AR: 'أضف خبرة جديدة',
+  FN: 'Ajouter une nouvelle expertise',
+},
 
   NeedPayPalAccount: {
     EN: 'Need a PayPal account? Create one here!',
