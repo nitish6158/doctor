@@ -185,7 +185,7 @@ const MyAvailability = ({
                 placeholder={t('Select')}
                 selectedValue={selectedExpertiseForList}
                 onValueChange={item => setSelectedExpertiseForList(item)}
-                options={getExpertiseData}
+                options={getExpertiseData.map(item => item.expertiseName)} // ✅ inline mapping
                 width="95%"
                 type="expertise"
                 required={true}

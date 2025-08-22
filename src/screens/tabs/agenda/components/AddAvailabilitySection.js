@@ -238,7 +238,7 @@ const AddAvailabilitySection = ({
           placeholder={t('Select')}
           selectedValue={selectedExpertise}
           onValueChange={item => setSelectedExpertise(item)}
-          options={getExpertiseData}
+          options={getExpertiseData.map(item => item.expertiseName)} // ✅ inline mapping
           width="95%"
           type="expertise"
           required={true}
