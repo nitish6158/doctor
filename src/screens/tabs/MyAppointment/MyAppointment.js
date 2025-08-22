@@ -45,6 +45,7 @@ import {
   CancelAppointmentFromDoctor,
   ClearAppointmentReducer,
   JoinSubmit,
+  PatientStatusChangeAction,
 } from '../../../Redux/actions/AppointmentAction';
 import {AddPrescription} from '../../../Redux/actions/AppointmentAction';
 import {APPOINTMENT, FILE_BASE_URL} from '../../../Redux/config';
@@ -122,6 +123,15 @@ const MyAppointment = props => {
 
     return currentTime.isBefore(sixHoursBeforeSession);
   };
+
+  const handlePatientStatusChange = (item, status) => {
+    const data = {
+      bookingId: item?.id,
+      status: status,
+    };
+    props.PatientStatusChangeAction(data);
+  };
+
   const shouldShowButton = (bookingDate, bookingTime) => {
     // Combine booking date and time into a single moment object
     const bookingDateTime = moment(
@@ -255,41 +265,41 @@ const MyAppointment = props => {
         </TouchableOpacity>
         {/* <View style={styles.midLine} /> */}
 
-        <View style={{flexDirection: 'row', flexWrap: 'wrap'}}>
-          {[
-            {label: 'Arrived', status: 1},
-            {label: 'Left', status: 2},
-            {label: 'In Consultation', status: 3},
-            {label: 'Waiting', status: 4},
-          ].map(btn => (
-            <TouchableOpacity
-              key={btn.status}
-              style={{
-                backgroundColor:
-                  item?.patientStatus === btn.status
-                    ? Colors.font_blue
-                    : Colors.light_gray,
-                paddingVertical: 8,
-                paddingHorizontal: 7.1,
-                borderRadius: 8,
-                margin: 5,
-              }}
-              onPress={() => AppointmentStatus(item, btn.status)}>
-              <Text
-                style={{
-                  color:
-                    item?.patientStatus === btn.status
-                      ? Colors.white
-                      : Colors.light_black2,
-                }}>
-                {btn.label}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
-
         {selectedStatus == 1 && (
           <>
+            <View style={{flexDirection: 'row', flexWrap: 'wrap'}}>
+              {[
+                {label: 'Arrived', status: 1},
+                {label: 'Waiting', status: 4},
+                {label: 'In Consultation', status: 3},
+                {label: 'Left', status: 2},
+              ].map(btn => (
+                <TouchableOpacity
+                  key={btn.status}
+                  style={{
+                    backgroundColor:
+                      item?.patientStatus === btn.status
+                        ? Colors.font_blue
+                        : Colors.light_gray,
+                    paddingVertical: 8,
+                    paddingHorizontal: 7.1,
+                    borderRadius: 8,
+                    margin: 5,
+                  }}
+                  onPress={() => handlePatientStatusChange(item, btn.status)}>
+                  <Text
+                    style={{
+                      color:
+                        item?.patientStatus === btn.status
+                          ? Colors.white
+                          : Colors.light_black2,
+                    }}>
+                    {btn.label}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+
             {joinButtonVisible ? (
               <>
                 {item.doctorJoin === false ? (
@@ -716,6 +726,7 @@ const MyAppointment = props => {
       props.appointmentStatusData,
       props.responseCodeForPrescription,
       props.cancelAppointmentResponse,
+      props?.patientStatusChangeResponseCode,
     ]),
   );
 
@@ -1128,6 +1139,12 @@ const mapStateToProps = state => {
     loading: state.appointmentReducer?.loading,
     appLanguage: state.authReducer.appLanguage,
     GlobalSelectedClinicId: state.authReducer.selectedClinicId,
+
+    appointmentListData: state.appointmentReducer?.appointmentListData,
+    getDatapatientStatusChange:
+      state.appointmentReducer?.getDatapatientStatusChange,
+    patientStatusChangeResponseCode:
+      state.appointmentReducer?.patientStatusChangeResponseCode,
   };
 };
 
@@ -1138,5 +1155,6 @@ const mapDispatchToProps = {
   JoinSubmit,
   CancelAppointmentFromDoctor,
   ClearAppointmentReducer,
+  PatientStatusChangeAction,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(MyAppointment);
