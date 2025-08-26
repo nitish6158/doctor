@@ -61,6 +61,8 @@ const AddAvailabilitySection = ({
   selectedExpertise,
   setSelectedExpertise,
   userData,
+  selectedExpertiseColor,
+  setSelectedExpertiseColor,
 }) => {
   const t = useTranslation();
   const locale =
@@ -233,7 +235,7 @@ const AddAvailabilitySection = ({
             </Text>
           </TouchableOpacity>
         </View>
-        <CustomDropdown
+        {/* <CustomDropdown
           heading={t('Expertise')}
           placeholder={t('Select')}
           selectedValue={selectedExpertise}
@@ -245,6 +247,20 @@ const AddAvailabilitySection = ({
           containerstyle={{
             marginTop: '5%',
           }}
+        /> */}
+        <CustomDropdown
+          heading={t('Expertise')}
+          placeholder={t('Select')}
+          selectedValue={selectedExpertise} // show name in dropdown
+          onValueChange={item => {
+            setSelectedExpertise(item.expertiseName); // full object
+            setSelectedExpertiseColor(item.color); // parallel color state
+          }}
+          options={getExpertiseData} // pass full objects, not just names
+          width="95%"
+          type="expertise"
+          required={true}
+          containerstyle={{marginTop: '5%'}}
         />
       </View>
       {showAutoFillCard ? (

@@ -60,6 +60,7 @@ export const AddAvailabilityAction = data => {
       doctorId: data.doctorId,
       repeatForWeek: data.repeatForWeek,
       expertise: data.expertise,
+      color: data.color,
       dateTimeSlotsRequest: {
         date: data.dateArray,
         timeSlots: data.timeSlots,

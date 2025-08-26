@@ -102,6 +102,7 @@ const MyAgenda = props => {
   });
 
   const [selectedExpertise, setSelectedExpertise] = useState('');
+  const [selectedExpertiseColor, setSelectedExpertiseColor] = useState('');
   const [selectedExpertiseForList, setSelectedExpertiseForList] = useState(
     props?.getExpertiseData?.[0]?.expertiseName || '',
   );
@@ -242,10 +243,10 @@ const MyAgenda = props => {
       timeSlots,
       createdByClinic: clinic.id !== 0 ? 1 : 0,
       expertise: selectedExpertise,
+      color:selectedExpertiseColor,
       appLanguage: props.appLanguage?.toLowerCase(),
     };
-
-    console.log(req);
+    // console.log(req,'reqqqqqqqqqqqqqqqqqqqqqqqqqqqq')
     await props.AddAvailabilityAction(req);
   };
 
@@ -547,6 +548,8 @@ const MyAgenda = props => {
                       setShowAutoFillCard={setShowAutoFillCard}
                       selectedExpertise={selectedExpertise}
                       setSelectedExpertise={setSelectedExpertise}
+                      selectedExpertiseColor={selectedExpertiseColor}
+                      setSelectedExpertiseColor={setSelectedExpertiseColor}
                       makeAutoCreateSlots={() => {
                         if (!fillSlotTime || fillSlotTime == '') {
                           return showToastModal(t('EnterDuration'));

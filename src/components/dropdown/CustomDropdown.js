@@ -72,6 +72,7 @@ export const CustomDropdown = ({
         return Images.user_icon_deactive;
     }
   };
+
   const renderOptions = (item, index) => (
     <Pressable
       style={styles.optionContainer}
@@ -85,6 +86,8 @@ export const CustomDropdown = ({
             ? item?.name
             : type === 'clinic'
             ? item
+            : type === 'expertise'
+            ? item // ✅ send whole expertise object (with name + color)
             : item,
         );
         setModalVisible(false);
@@ -106,6 +109,8 @@ export const CustomDropdown = ({
           ? `${item?.code} ${item?.name}`
           : type === 'clinic'
           ? item?.clinicName
+          : type === 'expertise'
+          ? item?.expertiseName
           : item}
       </Text>
 
