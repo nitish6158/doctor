@@ -419,19 +419,19 @@ const ExpertiseScreen = props => {
                   />
                 </>
               )}
-              {
-               !props?.getExpertiseData || !props?.getExpertiseData?.length > 0 &&
-              <TouchableOpacity
-                // onPress={handleAddExpertise}
-                onPress={() => {
-                  setColorPickerVisible(true);
-                }}
-                style={ExpertiseStyles.button}>
-                <Text style={ExpertiseStyles.buttonText}>
-                  {t('AddNewExpertise')}
-                </Text>
-              </TouchableOpacity>
-              }
+              {!props?.getExpertiseData ||
+                (!props?.getExpertiseData?.length > 0 && (
+                  <TouchableOpacity
+                    // onPress={handleAddExpertise}
+                    onPress={() => {
+                      setColorPickerVisible(true);
+                    }}
+                    style={ExpertiseStyles.button}>
+                    <Text style={ExpertiseStyles.buttonText}>
+                      {t('AddNewExpertise')}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
               {console.log(expertiseArray)}
             </View>
           </ScrollView>
@@ -514,9 +514,9 @@ const ExpertiseScreen = props => {
                   style={{flex: 1, width: '100%', height: 200}} // 👈 IMPORTANT
                 />
               </View>
-           <View style={{ width: '100%', alignItems: 'flex-start' }}>
-  <Text style={ExpertiseStyles.SavedColor}>Saved Colors:</Text>
-</View>
+              <View style={{width: '100%', alignItems: 'flex-start'}}>
+                <Text style={ExpertiseStyles.SavedColor}>Saved Colors:</Text>
+              </View>
 
               <View
                 style={{
@@ -535,11 +535,11 @@ const ExpertiseScreen = props => {
                     <View
                       style={{
                         margin: 6, // spacing between circles
-                        width: 28,
-                        height: 28,
+                        width: (wp * 6) / 100,
+                        height: (wp * 6) / 100,
                         backgroundColor: item.color || Colors.blue,
-                        borderRadius: 14,
-                        borderWidth: tempColor === item.color ? 2 : 0, // highlight selected
+                        borderRadius: (wp * 3) / 100,
+                        borderWidth: tempColor === item.color ? 1.5 : 0, // highlight selected
                         borderColor: 'black',
                       }}
                     />

@@ -1,0 +1,450 @@
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Image,
+  TouchableOpacity,
+  Modal,
+} from 'react-native';
+import {
+  Colors,
+  Fonts,
+  Images,
+  WindowWidth as wp,
+  ResponsiveFont,
+} from '../../../assets';
+import moment from 'moment';
+import {FILE_BASE_URL} from '../../../Redux/config';
+
+export const RenderListAppointment = ({
+  item,
+  expertiseList = [],
+  onChangePatientStatus,
+  onStartConsultation,
+  onCancelAppointment, 
+
+
+}) => {
+  const [detailModalVisible, setDetailModalVisible] = useState(false);
+
+  const matchedExpertise = expertiseList.find(
+    exp => exp.name?.toLowerCase() === item?.expertise?.toLowerCase(),
+  );
+
+  const borderColor = item?.color || matchedExpertise?.color || Colors.blue;
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.markCont}>
+        <View style={styles.slotDetailCont}>
+          <View style={styles.slotDetailCont2}>
+            <Text style={styles.startTimeCont}>
+              {moment(item?.appointmentStartingTime, 'HH:mm:ss').format(
+                'h:mm A',
+              )}
+            </Text>
+            <Image
+              source={Images.back_Icon}
+              style={[
+                styles.icon,
+                {tintColor: Colors.blue, alignSelf: 'center'},
+                {transform: [{rotate: '270deg'}]},
+              ]}
+              resizeMode="contain"
+            />
+            <Text style={styles.startTimeCont}>
+              {moment(item?.appointmentEndingTime, 'HH:mm:ss').format('h:mm A')}
+            </Text>
+          </View>
+        </View>
+        <View style={[styles.colorIndicatorCont, {borderColor}]} />
+      </View>
+      <TouchableOpacity
+        activeOpacity={0.8}
+        onPress={() => setDetailModalVisible(true)}
+        style={[styles.detailCont]}>
+        <View style={styles.statusContView}>
+          <View
+            style={[
+              styles.statusButton45,
+              {
+                backgroundColor:
+                  item.appointmentType === 1
+                    ? '#22C55E'
+                    : item.patientStatus === 2
+                    ? '#6B7280'
+                    : item.patientStatus === 3
+                    ? '#3B82F6'
+                    : '#F59E0B',
+              },
+            ]}>
+            <Text style={styles.statusButtonText45}>
+              {item.appointmentType === 1
+                ? 'Patient Arrived'
+                : item.patientStatus === 2
+                ? 'Patient Left'
+                : item.patientStatus === 3
+                ? 'Inside Consultation'
+                : 'Waiting'}
+            </Text>
+          </View>
+        </View>
+        <View style={[styles.detailContView, {borderColor}]}>
+          <View style={styles.detailHolder}>
+            <Text>{item.patientResponse?.fullName}</Text>
+            <View style={styles.modeCont}>
+              <Text style={styles.modeText}>{item.appointmentMode}</Text>
+            </View>
+
+            {item.appointmentType == 'Offline' && (
+              <View style={styles.addressCont}>
+                <Image
+                  source={Images.locatiion123}
+                  style={styles.icon}
+                  resizeMode="contain"
+                />
+                <Text>{item.doctorResponse?.address}</Text>
+              </View>
+            )}
+          </View>
+
+          <TouchableOpacity
+            onPress={() => setDetailModalVisible(true)}
+            style={styles.buttonHolder}>
+            <Image
+              source={Images.arrowRightGray}
+              style={[styles.icon, {tintColor: borderColor}]}
+              resizeMode="contain"
+            />
+          </TouchableOpacity>
+        </View>
+      </TouchableOpacity>
+
+      <Modal
+        visible={detailModalVisible}
+        transparent={true}
+        animationType="fade"
+        onRequestClose={() => setDetailModalVisible(false)}>
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContainer}>
+            {/* Close button */}
+            <TouchableOpacity
+              style={styles.closeCircle}
+              onPress={() => setDetailModalVisible(false)}>
+              <Image
+                source={Images.icon_cross}
+                style={{width: (wp * 5) / 100, height: (wp * 5) / 100}}
+                resizeMode="contain"
+              />
+            </TouchableOpacity>
+
+            {/* Card */}
+            <View style={styles.modalCard}>
+              <Text style={styles.modalTitle}>Appointment Detail</Text>
+
+              {/* Patient info row */}
+              <View style={styles.patientRow}>
+                <Image
+                  source={
+                    item?.patientResponse?.image
+                      ? {uri: FILE_BASE_URL + item?.patientResponse?.image}
+                      : item?.patientResponse?.gender === 'male'
+                      ? Images.patientMale
+                      : Images.patientFeMale
+                  }
+                  style={styles.patientImage}
+                />
+                <View>
+                  <Text style={styles.patientName}>
+                    {item?.patientResponse?.fullName}
+                  </Text>
+                  <Text style={styles.patientId}>ID{item?.id}</Text>
+                  <Text style={styles.patientDate}>
+                    {moment(item?.appointmentDate).isSame(moment(), 'day')
+                      ? 'Today'
+                      : item?.appointmentDate}{' '}
+                    |{' '}
+                    {moment(item?.appointmentStartingTime, 'HH:mm:ss').format(
+                      'h:mm A',
+                    )}
+                  </Text>
+                  {item?.appointmentType === 'Offline' && (
+                    <View style={styles.addressRow}>
+                      <Image
+                        source={Images.locatiion123}
+                        style={styles.addressIcon}
+                        resizeMode="contain"
+                      />
+                      <Text numberOfLines={2} style={styles.addressText}>
+                        {item?.doctorResponse?.address}
+                      </Text>
+                    </View>
+                  )}
+                </View>
+              </View>
+
+              {/* Patient status buttons */}
+              <Text style={styles.sectionTitle}>Select Patient Status</Text>
+              <View style={styles.statusRow}>
+                {[
+                  {label: 'Arrived', status: 1},
+                  {label: 'Left', status: 2},
+                  {label: 'Consultation', status: 3},
+                  {label: 'Waiting', status: 4},
+                ].map(btn => {
+                  const isActive = item?.patientStatus === btn.status;
+                  return (
+                    <TouchableOpacity
+                      key={btn.status}
+                      style={[
+                        styles.statusButton,
+                        isActive && {backgroundColor: Colors.font_blue},
+                      ]}
+                      onPress={() => onChangePatientStatus?.(btn.status)}
+>
+                      <Text
+                        style={[
+                          styles.statusButtonText,
+                          isActive && {
+                            color: Colors.white,
+                            fontFamily: Fonts.SemiBold,
+                          },
+                        ]}>
+                        {btn.label}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+
+              {/* Footer buttons */}
+              <View style={styles.footerRow}>
+                <TouchableOpacity
+                  style={styles.cancelButton}
+                  onPress={() => onCancelAppointment?.(item)}>
+                  <Text style={styles.cancelButtonText}>Cancel</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.startButton}
+                  onPress={() => onStartConsultation?.(item)}>
+                  <Text style={styles.startButtonText}>Start Consultation</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </View>
+      </Modal>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    // flex: 1,
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+  },
+  markCont: {
+    width: '20%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  detailCont: {
+    width: '77%',
+  },
+  detailContView: {
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    borderTopLeftRadius: 10,
+    borderBottomLeftRadius: 10,
+    borderBottomRightRadius: 10,
+    paddingHorizontal: 8,
+    paddingBottom: 8,
+    borderWidth: 0.8,
+  },
+  statusContView: {
+    alignItems: 'flex-end',
+    justifyContent: 'flex-end',
+    flexDirection: 'row',
+  },
+  statusButton45: {
+    borderTopRightRadius: 15,
+    borderTopLeftRadius: 15,
+    paddingHorizontal: 20,
+    // borderBottomRightRadius:15,
+    backgroundColor: Colors.blue,
+  },
+  statusButtonText45: {
+    color: Colors.white,
+    fontSize: 12,
+  },
+  slotDetailCont: {
+    width: '80%',
+  },
+  slotDetailCont2: {
+    flex: 1,
+    alignSelf: 'center',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  colorIndicatorCont: {
+    borderTopRightRadius: 15,
+    borderBottomRightRadius: 15,
+    borderWidth: 8,
+    alignSelf: 'stretch',
+  },
+  detailHolder: {
+    width: '90%',
+  },
+  modeCont: {
+    borderRadius: 10,
+    borderColor: Colors.blue,
+    borderWidth: 0.5,
+    width: '40%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: '2%',
+  },
+  addressCont: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '80%',
+    marginTop: '2%',
+  },
+  modeText: {
+    fontSize: 16,
+    color: Colors.blue,
+  },
+  buttonHolder: {
+    width: '10%',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  icon: {
+    width: 20,
+    height: 20,
+  },
+  startTimeCont: {
+    textAlign: 'center',
+    color: Colors.time,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.4)',
+    justifyContent: 'flex-end',
+  },
+  modalContainer: {
+    alignItems: 'center',
+  },
+  closeCircle: {
+    backgroundColor: Colors.white,
+    borderRadius: 30,
+    padding: 10,
+    marginBottom: 5,
+    zIndex: 2,
+  },
+  modalCard: {
+    width: '100%',
+    backgroundColor: Colors.white,
+    borderTopLeftRadius: 26,
+    borderTopRightRadius: 26,
+    padding: 20,
+  },
+  modalTitle: {
+    fontFamily: Fonts.SemiBold,
+    // fontWeight: 'bold',
+    textAlign: 'center',
+    marginBottom: 20,
+
+    fontSize: ResponsiveFont(18),
+    color: Colors.black,
+  },
+  patientRow: {
+    flexDirection: 'row',
+    marginBottom: 20,
+  },
+  patientImage: {
+    width: (wp * 24) / 100,
+    height: (wp * 24) / 100,
+    borderRadius: 5,
+    marginRight: 15,
+  },
+  patientName: {fontSize: ResponsiveFont(14), fontFamily: Fonts.SemiBold},
+  patientId: {fontSize: ResponsiveFont(14), color: Colors.gray},
+  patientDate: {fontSize: 14, color: Colors.gray},
+  addressRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 5,
+    width: '80%',
+  },
+  addressIcon: {width: 15, height: 15, marginRight: 5},
+  addressText: {
+    fontSize: ResponsiveFont(14),
+    color: Colors.black,
+    flexShrink: 1,
+    resizeMode: 'contain',
+  },
+  sectionTitle: {
+    marginTop: 10,
+    marginBottom: 5,
+    fontSize: ResponsiveFont(14),
+    color: Colors.gray2,
+  },
+
+  statusRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 5,
+    width: '100%',
+  },
+  statusButton: {
+    flex: 1,
+    marginHorizontal: 3,
+    height: 40,
+    borderRadius: 8,
+    backgroundColor: Colors.light_gray,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  statusButtonText: {
+    fontSize: ResponsiveFont(13),
+    color: Colors.black,
+  },
+
+  footerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 10,
+  },
+  cancelButton: {
+    flex: 0.4,
+    backgroundColor: Colors.red,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 12,
+  },
+  cancelButtonText: {
+    color: Colors.red5,
+    fontFamily: Fonts.Medium,
+    fontSize: ResponsiveFont(14),
+  },
+  startButton: {
+    flex: 0.6,
+    marginLeft: 10,
+    backgroundColor: Colors.font_blue,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 12,
+  },
+  startButtonText: {
+    color: Colors.white,
+    fontFamily: Fonts.SemiBold,
+    fontSize: ResponsiveFont(14),
+  },
+});

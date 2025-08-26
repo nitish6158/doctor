@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect, useRef } from 'react';
+import React, {useState, useCallback, useEffect, useRef} from 'react';
 import {
   View,
   ScrollView,
@@ -8,8 +8,8 @@ import {
   ImageBackground,
   Text,
 } from 'react-native';
-import { CustomButton } from '../../../components/button';
-import { connect } from 'react-redux';
+import {CustomButton} from '../../../components/button';
+import {connect} from 'react-redux';
 import moment from 'moment';
 import {
   AddAvailabilityAction,
@@ -25,7 +25,7 @@ import {
   RestoreSlotAction,
   RestoreDateAction,
 } from '../../../Redux/actions';
-import { WindowWidth as wp } from '../../../assets';
+import {WindowWidth as wp} from '../../../assets';
 import {
   AvailabilityModal,
   DeleteSlotModal,
@@ -38,19 +38,19 @@ import {
   CustomAlertModal,
 } from '../../../components/modal';
 
-import { useTranslation } from '../../../components/customhooks';
-import { FloatingBackgroundCard } from '../../../components/card';
-import { ToggleButton } from '../../../components/button';
+import {useTranslation} from '../../../components/customhooks';
+import {FloatingBackgroundCard} from '../../../components/card';
+import {ToggleButton} from '../../../components/button';
 
-import { AgendaStyles } from './AgendaStyles';
-import { Images, Colors } from '../../../assets';
+import {AgendaStyles} from './AgendaStyles';
+import {Images, Colors} from '../../../assets';
 
 import TopBar from './components/TopBar';
 import MyAvailability from './components/MyAvailability';
 import TeamAvailability from './components/TeamAvailability';
 import AddAvailabilitySection from './components/AddAvailabilitySection';
 
-import { useAgendaEffects } from './components/useAgendaEffects';
+import {useAgendaEffects} from './components/useAgendaEffects';
 import {
   formatDateDDMMYYYY,
   add15Minutes,
@@ -58,10 +58,10 @@ import {
   formatMonthYear,
   generateWeekDates,
 } from './components/calendarHelpers';
-import { useFocusEffect } from '@react-navigation/native';
+import {useFocusEffect} from '@react-navigation/native';
 import AppWrapper from '../../../components/AppWrapper';
 import BlockAvailabilitySection from './components/BlockAvailabilitySection';
-import { BlockByRangeAction } from '../../../Redux/actions/AvailabilityAction';
+import {BlockByRangeAction} from '../../../Redux/actions/AvailabilityAction';
 
 const MyAgenda = props => {
   const t = useTranslation();
@@ -98,7 +98,7 @@ const MyAgenda = props => {
   const [isRepeat, setIsRepeat] = useState(1);
   const [selectedDates, setSelectedDates] = useState([today]);
   const [markedDates, setMarkedDates] = useState({
-    [today]: { selected: true, selectedColor: Colors.blue },
+    [today]: {selected: true, selectedColor: Colors.blue},
   });
 
   const [selectedExpertise, setSelectedExpertise] = useState('');
@@ -114,11 +114,11 @@ const MyAgenda = props => {
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [removeSlotModalVisible, setRemoveSlotModalVisible] = useState(false);
   const [blockSlotModalVisible, setBlockSlotModalVisible] = useState(false);
-  const [blockByTimeActive, setBlockByTimeActive] = useState(true)
-  const [selectedWeekDays, setSelectedWeekDays] = useState([""]);
-  const [blockDate, setBlockDate] = useState(new Date())
-  const [blockStartDate, setBlockStartDate] = useState('')
-  const [blockEndDate, setBlockEndDate] = useState('')
+  const [blockByTimeActive, setBlockByTimeActive] = useState(true);
+  const [selectedWeekDays, setSelectedWeekDays] = useState(['']);
+  const [blockDate, setBlockDate] = useState(new Date());
+  const [blockStartDate, setBlockStartDate] = useState('');
+  const [blockEndDate, setBlockEndDate] = useState('');
   const [blockStartTime, setBlockStartTime] = useState('');
   const [blockEndTime, setBlockEndTime] = useState('');
   const [reasonForDate, setReasonForDate] = useState('');
@@ -253,7 +253,7 @@ const MyAgenda = props => {
     setAddAvailabilityInProgress(false);
     setIsRepeat(1);
     setSlots([
-      { fromTime: '', toTime: '', type: 'online', location: '', locationId: 0 },
+      {fromTime: '', toTime: '', type: 'online', location: '', locationId: 0},
     ]);
     setReason('');
   };
@@ -298,14 +298,13 @@ const MyAgenda = props => {
   };
   const scrollToTop = () => {
     if (scrollRef.current) {
-      scrollRef.current.scrollTo({ y: 0, animated: false });
+      scrollRef.current.scrollTo({y: 0, animated: false});
     }
   };
 
-  const BlockDateToServer = async (req) => {
-    await props.BlockByRangeAction(req)
+  const BlockDateToServer = async req => {
+    await props.BlockByRangeAction(req);
   };
-
 
   // Effects
   useFocusEffect(
@@ -320,7 +319,7 @@ const MyAgenda = props => {
 
       setIsRepeat(1);
       setSelectedDates([today]);
-      setMarkedDates({ [today]: { selected: true, selectedColor: Colors.blue } });
+      setMarkedDates({[today]: {selected: true, selectedColor: Colors.blue}});
 
       setWeekInitialized(false);
       setSelectedSlot(null);
@@ -337,7 +336,7 @@ const MyAgenda = props => {
       setSelectedBlockStartDate(formatDateDDMMYYYY(today));
       setSelectedBlockEndDate(formatDateDDMMYYYY(today));
       setSlots([
-        { fromTime: '', toTime: '', type: 'online', location: '', locationId: 0 },
+        {fromTime: '', toTime: '', type: 'online', location: '', locationId: 0},
       ]);
 
       setModalVisible(false);
@@ -407,14 +406,13 @@ const MyAgenda = props => {
         <TopBar
           onBack={() => {
             if (blockAvailabilityInProgress || addAvailabilityInProgress) {
-              scrollToTop()
+              scrollToTop();
               setBlockAvailabilityInProgress(false);
-              setAddAvailabilityInProgress(false)
+              setAddAvailabilityInProgress(false);
             } else {
-              props.navigation.goBack()
+              props.navigation.goBack();
             }
-          }
-          }
+          }}
           onDiscard={handleDiscard}
           showBack={!addAvailabilityInProgress}
         />
@@ -425,9 +423,8 @@ const MyAgenda = props => {
             style={AgendaStyles.keyBoardcontainer}>
             <ScrollView
               ref={scrollRef}
-
               style={AgendaStyles.scrollveiwContainer}
-              contentContainerStyle={{ flexGrow: 1, paddingBottom: '50%' }}
+              contentContainerStyle={{flexGrow: 1, paddingBottom: '50%'}}
               showsVerticalScrollIndicator={false}
               nestedScrollEnabled
               refreshControl={
@@ -456,241 +453,253 @@ const MyAgenda = props => {
                 </View>
               )}
 
-              {!blockAvailabilityInProgress && (isMyAvailabilityTabActive ? (
-                addAvailabilityInProgress ? (
-                  <AddAvailabilitySection
-                    calendarKey={calendarKey}
-                    appLanguage={props.appLanguage}
-                    locationArr={props.userData?.locationResponseList || []}
-                    setIsLocationModalVisible={setIsLocationModalVisible}
-                    GlobalSelectedClinicId={props.GlobalSelectedClinicId}
-                    GlobalClinic={props.GlobalClinic}
-                    addAvailabilitySelectedDate={addAvailabilitySelectedDate}
-                    markedDates={markedDates}
-                    isRepeat={isRepeat}
-                    onRepeatChange={value => {
-                      setIsRepeat(value);
-                      if (value === 3) {
-                        setShowAutoFillCard(false);
-                        const weekDates = generateWeekDates(
-                          addAvailabilitySelectedDate,
-                        );
-                        setSelectedDates(weekDates);
-                        setMarkedDates(updateMarkedDates(weekDates));
-                      } else if (value === 1) {
-                        setShowAutoFillCard(false);
-                        setSelectedDates([addAvailabilitySelectedDate]);
-                        setMarkedDates(
-                          updateMarkedDates([addAvailabilitySelectedDate]),
-                        );
-                      } else if (value === 4) {
-                        setShowAutoFillCard(true);
-                      } else if (value == 1) {
-                        setShowAutoFillCard(false);
-                      }
-                    }}
-                    handleAddAvailabilityDaySelect={day => {
-                      const dateStr = day.dateString;
-                      setAddAvailabilitySelectedDate(dateStr);
-                      if (isRepeat === 1) {
-                        setSelectedDates([dateStr]);
-                        setMarkedDates(updateMarkedDates([dateStr]));
-                      } else if (isRepeat === 3) {
-                        const week = generateWeekDates(dateStr);
-                        setSelectedDates(week);
-                        setMarkedDates(updateMarkedDates(week));
-                      } else {
-                        setSelectedDates(prev => {
-                          const updated = prev.includes(dateStr)
-                            ? prev.filter(d => d !== dateStr)
-                            : [...prev, dateStr];
-                          setMarkedDates(updateMarkedDates(updated));
-                          return updated;
-                        });
-                      }
-                    }}
-                    getExpertiseData={props.getExpertiseData}
-                    handleMonthChange={handleMonthChange}
-                    isPrevMonthDisabled={isPrevMonthDisabled}
-                    calenderTheme={{ arrowColor: Colors.blue }}
-                    clinicName={props.GlobalSelectedClinicName}
-                    slots={slots}
-                    setSlots={setSlots}
-                    updateSlot={(index, key, value) => {
-                      const updated = [...slots];
-                      if (key === 'location') {
-                        updated[index]['location'] = value?.address;
-                        updated[index]['locationId'] = value?.id;
-                      } else {
-                        updated[index][key] = value;
-                      }
-                      setSlots(updated);
-                    }}
-                    add15Minutes={add15Minutes}
-                    handleAddAvailability={handleAddAvailability}
-                    permissions={props.permissions}
-                    userData={props.userData}
-                    bookingLimitAutoSlots={bookingLimitAutoSlots}
-                    setBookingLimitAutoSlots={setBookingLimitAutoSlots}
-                    autoFillStartTime={autoFillStartTime}
-                    setAutoFillStartTime={setAutoFillStartTime}
-                    inputRef={inputRef}
-                    fillSlotTime={fillSlotTime}
-                    setFillSlotTime={setFillSlotTime}
-                    autoFillEndTime={autoFillEndTime}
-                    setAutoFillEndTime={setAutoFillEndTime}
-                    autoFillType={autoFillType}
-                    setAutoFillType={setAutoFillType}
-                    autoFillLocation={autoFillLocation}
-                    setAutoFillLocation={setAutoFillLocation}
-                    autoFillLocationId={autoFillLocationId}
-                    setAutoFillLocationId={setAutoFillLocationId}
-                    showAutoFillCard={showAutoFillCard}
-                    setShowAutoFillCard={setShowAutoFillCard}
-                    selectedExpertise={selectedExpertise}
-                    setSelectedExpertise={setSelectedExpertise}
-                    makeAutoCreateSlots={() => {
-                      if (!fillSlotTime || fillSlotTime == '') {
-                        return showToastModal(t('EnterDuration'));
-                      }
+              {!blockAvailabilityInProgress &&
+                (isMyAvailabilityTabActive ? (
+                  addAvailabilityInProgress ? (
+                    <AddAvailabilitySection
+                      calendarKey={calendarKey}
+                      appLanguage={props.appLanguage}
+                      locationArr={props.userData?.locationResponseList || []}
+                      setIsLocationModalVisible={setIsLocationModalVisible}
+                      GlobalSelectedClinicId={props.GlobalSelectedClinicId}
+                      GlobalClinic={props.GlobalClinic}
+                      addAvailabilitySelectedDate={addAvailabilitySelectedDate}
+                      markedDates={markedDates}
+                      isRepeat={isRepeat}
+                      onRepeatChange={value => {
+                        setIsRepeat(value);
+                        if (value === 3) {
+                          setShowAutoFillCard(false);
+                          const weekDates = generateWeekDates(
+                            addAvailabilitySelectedDate,
+                          );
+                          setSelectedDates(weekDates);
+                          setMarkedDates(updateMarkedDates(weekDates));
+                        } else if (value === 1) {
+                          setShowAutoFillCard(false);
+                          setSelectedDates([addAvailabilitySelectedDate]);
+                          setMarkedDates(
+                            updateMarkedDates([addAvailabilitySelectedDate]),
+                          );
+                        } else if (value === 4) {
+                          setShowAutoFillCard(true);
+                        } else if (value == 1) {
+                          setShowAutoFillCard(false);
+                        }
+                      }}
+                      handleAddAvailabilityDaySelect={day => {
+                        const dateStr = day.dateString;
+                        setAddAvailabilitySelectedDate(dateStr);
+                        if (isRepeat === 1) {
+                          setSelectedDates([dateStr]);
+                          setMarkedDates(updateMarkedDates([dateStr]));
+                        } else if (isRepeat === 3) {
+                          const week = generateWeekDates(dateStr);
+                          setSelectedDates(week);
+                          setMarkedDates(updateMarkedDates(week));
+                        } else {
+                          setSelectedDates(prev => {
+                            const updated = prev.includes(dateStr)
+                              ? prev.filter(d => d !== dateStr)
+                              : [...prev, dateStr];
+                            setMarkedDates(updateMarkedDates(updated));
+                            return updated;
+                          });
+                        }
+                      }}
+                      getExpertiseData={props.getExpertiseData}
+                      handleMonthChange={handleMonthChange}
+                      isPrevMonthDisabled={isPrevMonthDisabled}
+                      calenderTheme={{arrowColor: Colors.blue}}
+                      clinicName={props.GlobalSelectedClinicName}
+                      slots={slots}
+                      setSlots={setSlots}
+                      updateSlot={(index, key, value) => {
+                        const updated = [...slots];
+                        if (key === 'location') {
+                          updated[index]['location'] = value?.address;
+                          updated[index]['locationId'] = value?.id;
+                        } else {
+                          updated[index][key] = value;
+                        }
+                        setSlots(updated);
+                      }}
+                      add15Minutes={add15Minutes}
+                      handleAddAvailability={handleAddAvailability}
+                      permissions={props.permissions}
+                      userData={props.userData}
+                      bookingLimitAutoSlots={bookingLimitAutoSlots}
+                      setBookingLimitAutoSlots={setBookingLimitAutoSlots}
+                      autoFillStartTime={autoFillStartTime}
+                      setAutoFillStartTime={setAutoFillStartTime}
+                      inputRef={inputRef}
+                      fillSlotTime={fillSlotTime}
+                      setFillSlotTime={setFillSlotTime}
+                      autoFillEndTime={autoFillEndTime}
+                      setAutoFillEndTime={setAutoFillEndTime}
+                      autoFillType={autoFillType}
+                      setAutoFillType={setAutoFillType}
+                      autoFillLocation={autoFillLocation}
+                      setAutoFillLocation={setAutoFillLocation}
+                      autoFillLocationId={autoFillLocationId}
+                      setAutoFillLocationId={setAutoFillLocationId}
+                      showAutoFillCard={showAutoFillCard}
+                      setShowAutoFillCard={setShowAutoFillCard}
+                      selectedExpertise={selectedExpertise}
+                      setSelectedExpertise={setSelectedExpertise}
+                      makeAutoCreateSlots={() => {
+                        if (!fillSlotTime || fillSlotTime == '') {
+                          return showToastModal(t('EnterDuration'));
+                        }
 
-                      const duration = parseInt(fillSlotTime, 10);
-                      if (!duration || duration <= 0 || duration > 180) {
-                        return showToastModal(t('PleaseEnterValidDuration'));
-                      }
+                        const duration = parseInt(fillSlotTime, 10);
+                        if (!duration || duration <= 0 || duration > 180) {
+                          return showToastModal(t('PleaseEnterValidDuration'));
+                        }
 
-                      if (!autoFillStartTime || !autoFillEndTime) {
-                        return showToastModal(t('PleaseSelectStartAndEndTime'));
-                      }
-
-                      let bookingLimitValue = 1;
-                      if (autoFillType === 'offline') {
-                        if (
-                          !bookingLimitAutoSlots ||
-                          !/^\d+$/.test(bookingLimitAutoSlots)
-                        ) {
+                        if (!autoFillStartTime || !autoFillEndTime) {
                           return showToastModal(
-                            t('PleaseEnterValidBookingLimit'),
+                            t('PleaseSelectStartAndEndTime'),
                           );
                         }
-                        bookingLimitValue = parseInt(bookingLimitAutoSlots, 10);
-                        if (bookingLimitValue < 1 || bookingLimitValue > 20) {
+
+                        let bookingLimitValue = 1;
+                        if (autoFillType === 'offline') {
+                          if (
+                            !bookingLimitAutoSlots ||
+                            !/^\d+$/.test(bookingLimitAutoSlots)
+                          ) {
+                            return showToastModal(
+                              t('PleaseEnterValidBookingLimit'),
+                            );
+                          }
+                          bookingLimitValue = parseInt(
+                            bookingLimitAutoSlots,
+                            10,
+                          );
+                          if (bookingLimitValue < 1 || bookingLimitValue > 20) {
+                            return showToastModal(
+                              t('BookingLimitMustBeBetween1And99'),
+                            );
+                          }
+                        }
+
+                        const start = moment(autoFillStartTime, 'HH:mm');
+                        const end = moment(autoFillEndTime, 'HH:mm');
+                        if (!start.isBefore(end)) {
                           return showToastModal(
-                            t('BookingLimitMustBeBetween1And99'),
+                            t('StartTimeMustBeBeforeEndTime'),
                           );
                         }
-                      }
-
-                      const start = moment(autoFillStartTime, 'HH:mm');
-                      const end = moment(autoFillEndTime, 'HH:mm');
-                      if (!start.isBefore(end)) {
-                        return showToastModal(
-                          t('StartTimeMustBeBeforeEndTime'),
+                        const generatedSlots = [];
+                        let current = start.clone();
+                        while (current.isBefore(end)) {
+                          const fromTime = current.format('HH:mm');
+                          const toTime = current
+                            .clone()
+                            .add(duration, 'minutes');
+                          if (toTime.isAfter(end)) break;
+                          generatedSlots.push({
+                            fromTime,
+                            toTime: toTime.format('HH:mm'),
+                            type: autoFillType,
+                            location:
+                              autoFillType === 'offline'
+                                ? autoFillLocation
+                                : '',
+                            locationId:
+                              autoFillType === 'offline'
+                                ? autoFillLocationId
+                                : 0,
+                            bookingLimit: bookingLimitValue,
+                          });
+                          current = toTime;
+                        }
+                        if (generatedSlots.length === 0) {
+                          return showToastModal(t('InvalidTimeRange'));
+                        }
+                        setSlots(generatedSlots);
+                        showToastModal(t('SlotsCreatedSuccessfully'));
+                        setShowAutoFillCard(false);
+                      }}
+                    />
+                  ) : (
+                    <MyAvailability
+                      loading={props.loading}
+                      calendarKey={calendarKey}
+                      selectedDate={selectedDate}
+                      appLanguage={props.appLanguage}
+                      permissions={props.permissions}
+                      userId={props.userId}
+                      onDaySelect={day => {
+                        setSelectedDate(day.dateString);
+                        setSelectedBlockStartDate(
+                          formatDateDDMMYYYY(day.dateString),
                         );
+                        setSelectedBlockEndDate(
+                          formatDateDDMMYYYY(day.dateString),
+                        );
+                        setBlockStartTime('');
+                        setBlockEndTime('');
+                        setReason('');
+                        setBlockTimeSlotId(null);
+                        setSelectedSlot(null);
+                        setAddAvailabilitySelectedDate(day.dateString);
+                      }}
+                      isPrevMonthDisabled={isPrevMonthDisabled}
+                      handleMonthChange={handleMonthChange}
+                      calenderTheme={{arrowColor: Colors.blue}}
+                      myAvailabilityData={props.myAvailabilityData}
+                      onPressRestoreByDate={async obj => {
+                        await props.RestoreDateAction(obj);
+                        // console.log(obj)
+                      }}
+                      onDeletePress={slot => {
+                        setSelectedSlot(slot);
+                        setRemoveSlotModalVisible(true);
+                      }}
+                      onBlockPress={slot => {
+                        setSelectedSlot(slot);
+                        setBlockSlotModalVisible(true);
+                        // console.log(slot)
+                      }}
+                      onEditPress={slot => {
+                        setSelectedSlot(slot);
+                        setEditModalOpen(true);
+                      }}
+                      onRestorePress={async data => {
+                        await props.RestoreSlotAction(data.timeSlotId);
+                      }}
+                      selectedSlot={selectedSlot}
+                      setSelectedSlot={setSelectedSlot}
+                      onPressAddAvailability={() => {
+                        setAddAvailabilityInProgress(true);
+                      }}
+                      onPressBlockAvailability={() =>
+                        setBlockAvailabilityInProgress(true)
                       }
-                      const generatedSlots = [];
-                      let current = start.clone();
-                      while (current.isBefore(end)) {
-                        const fromTime = current.format('HH:mm');
-                        const toTime = current.clone().add(duration, 'minutes');
-                        if (toTime.isAfter(end)) break;
-                        generatedSlots.push({
-                          fromTime,
-                          toTime: toTime.format('HH:mm'),
-                          type: autoFillType,
-                          location:
-                            autoFillType === 'offline' ? autoFillLocation : '',
-                          locationId:
-                            autoFillType === 'offline' ? autoFillLocationId : 0,
-                          bookingLimit: bookingLimitValue,
-                        });
-                        current = toTime;
-                      }
-                      if (generatedSlots.length === 0) {
-                        return showToastModal(t('InvalidTimeRange'));
-                      }
-                      setSlots(generatedSlots);
-                      showToastModal(t('SlotsCreatedSuccessfully'));
-                      setShowAutoFillCard(false);
-                    }}
-                  />
+                      selectedExpertiseForList={selectedExpertiseForList}
+                      setSelectedExpertiseForList={setSelectedExpertiseForList}
+                      getExpertiseData={props.getExpertiseData}
+                    />
+                  )
                 ) : (
-                  <MyAvailability
-                    loading={props.loading}
+                  <TeamAvailability
                     calendarKey={calendarKey}
-                    selectedDate={selectedDate}
                     appLanguage={props.appLanguage}
-                    permissions={props.permissions}
-                    userId={props.userId}
-                    onDaySelect={day => {
-                      setSelectedDate(day.dateString);
-                      setSelectedBlockStartDate(
-                        formatDateDDMMYYYY(day.dateString),
-                      );
-                      setSelectedBlockEndDate(
-                        formatDateDDMMYYYY(day.dateString),
-                      );
-                      setBlockStartTime('');
-                      setBlockEndTime('');
-                      setReason('');
-                      setBlockTimeSlotId(null);
-                      setSelectedSlot(null);
-                      setAddAvailabilitySelectedDate(day.dateString);
-                    }}
+                    clinicForTeam={clinicForTeam}
+                    onClinicChange={setClinicForTeam}
+                    clinicOptions={props.userData?.clinicResponseList || []}
+                    selectedDate={selectedDateForTeamAvailability}
+                    onDaySelect={day =>
+                      setSelectedDateForTeamAvailability(day.dateString)
+                    }
                     isPrevMonthDisabled={isPrevMonthDisabled}
                     handleMonthChange={handleMonthChange}
-                    calenderTheme={{ arrowColor: Colors.blue }}
-                    myAvailabilityData={props.myAvailabilityData}
-                    onPressRestoreByDate={async obj => {
-                      await props.RestoreDateAction(obj);
-                      // console.log(obj)
-                    }}
-                    onDeletePress={slot => {
-                      setSelectedSlot(slot);
-                      setRemoveSlotModalVisible(true);
-                    }}
-                    onBlockPress={slot => {
-                      setSelectedSlot(slot);
-                      setBlockSlotModalVisible(true);
-                      // console.log(slot)
-                    }}
-                    onEditPress={slot => {
-                      setSelectedSlot(slot);
-                      setEditModalOpen(true);
-                    }}
-                    onRestorePress={async data => {
-                      await props.RestoreSlotAction(data.timeSlotId);
-                    }}
-                    selectedSlot={selectedSlot}
-                    setSelectedSlot={setSelectedSlot}
-                    onPressAddAvailability={() => {
-                      setAddAvailabilityInProgress(true);
-                    }}
-                    onPressBlockAvailability={() =>
-                      setBlockAvailabilityInProgress(true)
-                    }
-                    selectedExpertiseForList={selectedExpertiseForList}
-                    setSelectedExpertiseForList={setSelectedExpertiseForList}
-                    getExpertiseData={props.getExpertiseData}
+                    calenderTheme={{arrowColor: Colors.blue}}
+                    teamAvailabilityList={props.teamAvailabilityListData}
                   />
-                )
-              ) : (
-                <TeamAvailability
-                  calendarKey={calendarKey}
-                  appLanguage={props.appLanguage}
-                  clinicForTeam={clinicForTeam}
-                  onClinicChange={setClinicForTeam}
-                  clinicOptions={props.userData?.clinicResponseList || []}
-                  selectedDate={selectedDateForTeamAvailability}
-                  onDaySelect={day =>
-                    setSelectedDateForTeamAvailability(day.dateString)
-                  }
-                  isPrevMonthDisabled={isPrevMonthDisabled}
-                  handleMonthChange={handleMonthChange}
-                  calenderTheme={{ arrowColor: Colors.blue }}
-                  teamAvailabilityList={props.teamAvailabilityListData}
-                />
-              ))}
+                ))}
               {blockAvailabilityInProgress && (
                 <BlockAvailabilitySection
                   selectedWeekDays={selectedWeekDays}
@@ -736,7 +745,7 @@ const MyAgenda = props => {
                   }}
                   handleMonthChange={handleMonthChange}
                   isPrevMonthDisabled={isPrevMonthDisabled}
-                  calenderTheme={{ arrowColor: Colors.blue }}
+                  calenderTheme={{arrowColor: Colors.blue}}
                   blockStartTime={blockStartTime}
                   setBlockStartTime={setBlockStartTime}
                   blockEndTime={blockEndTime}
@@ -744,91 +753,97 @@ const MyAgenda = props => {
                   BlockDateToServer={BlockDateToServer}
                 />
               )}
-
             </ScrollView>
 
-            {isMyAvailabilityTabActive && !addAvailabilityInProgress && !blockAvailabilityInProgress && (
-              <>
-                {props.myAvailabilityData?.onlineSlots?.length > 0 ||
+            {isMyAvailabilityTabActive &&
+              !addAvailabilityInProgress &&
+              !blockAvailabilityInProgress && (
+                <>
+                  {props.myAvailabilityData?.onlineSlots?.length > 0 ||
                   props.myAvailabilityData?.offlineSlots?.length > 0 ? (
-                  <View style={AgendaStyles.availabilityButton5}>
-                    <CustomButton
-                      title={t('BlockAvailability')}
-                      textStyle={[
-                        AgendaStyles.buttonText,
-                        { color: Colors.blue },
-                      ]}
-                      width="48%"
-                      // onPress={() => setBlockAvailabilityInProgress(true)}
-                      onPress={() => {
-                        if (props?.userData?.doctorStaff) {
-                          if (
-                            props.permissions?.['agenda']?.deleteAction === true
-                          ) {
+                    <View style={AgendaStyles.availabilityButton5}>
+                      <CustomButton
+                        title={t('BlockAvailability')}
+                        textStyle={[
+                          AgendaStyles.buttonText,
+                          {color: Colors.blue},
+                        ]}
+                        width="48%"
+                        // onPress={() => setBlockAvailabilityInProgress(true)}
+                        onPress={() => {
+                          if (props?.userData?.doctorStaff) {
+                            if (
+                              props.permissions?.['agenda']?.deleteAction ===
+                              true
+                            ) {
+                              scrollToTop();
+                              setBlockAvailabilityInProgress(true);
+                            } else {
+                              setAlertModalVisible(true);
+                              return;
+                            }
+                          } else {
                             scrollToTop();
                             setBlockAvailabilityInProgress(true);
-                          } else {
-                            setAlertModalVisible(true);
-                            return;
                           }
-                        } else {
-                          scrollToTop();
-                          setBlockAvailabilityInProgress(true);
-                        }
-                      }}
-                      backgroundColor={Colors.lightblue6}
-                      // paddingVertical='0%'
-                      height={(wp * 13) / 100}
-                    />
-                    <CustomButton
-                      title={t('AddAvailability')}
-                      width="48%"
-                      textStyle={AgendaStyles.buttonText}
-                      onPress={() => {
-                        if (props?.userData?.doctorStaff) {
-                          if (props.permissions?.['agenda']?.addAction === true) {
+                        }}
+                        backgroundColor={Colors.lightblue6}
+                        // paddingVertical='0%'
+                        height={(wp * 13) / 100}
+                      />
+                      <CustomButton
+                        title={t('AddAvailability')}
+                        width="48%"
+                        textStyle={AgendaStyles.buttonText}
+                        onPress={() => {
+                          if (props?.userData?.doctorStaff) {
+                            if (
+                              props.permissions?.['agenda']?.addAction === true
+                            ) {
+                              setAddAvailabilityInProgress(true);
+                            } else {
+                              setAlertModalVisible(true);
+                              return;
+                            }
+                          } else {
                             setAddAvailabilityInProgress(true);
-                          } else {
-                            setAlertModalVisible(true);
-                            return;
                           }
-                        } else {
-                          setAddAvailabilityInProgress(true);
-                        }
-                      }}
-                      // paddingVertical='0%'
-                      height={(wp * 13) / 100}
-                    />
-                  </View>
-                ) : (
-                  <View style={AgendaStyles.availabilityButton5}>
-                    <CustomButton
-                      title={t('AddAvailability')}
-                      width="100%"
-                      textStyle={{
-                        fontFamily: 'Fonts.Medium',
-                        fontSize: 16,
-                        color: Colors.white,
-                      }}
-                      onPress={() => {
-                        if (props?.userData?.doctorStaff) {
-                          if (props.permissions?.['agenda']?.addAction === true) {
+                        }}
+                        // paddingVertical='0%'
+                        height={(wp * 13) / 100}
+                      />
+                    </View>
+                  ) : (
+                    <View style={AgendaStyles.availabilityButton5}>
+                      <CustomButton
+                        title={t('AddAvailability')}
+                        width="100%"
+                        textStyle={{
+                          fontFamily: 'Fonts.Medium',
+                          fontSize: 16,
+                          color: Colors.white,
+                        }}
+                        onPress={() => {
+                          if (props?.userData?.doctorStaff) {
+                            if (
+                              props.permissions?.['agenda']?.addAction === true
+                            ) {
+                              setAddAvailabilityInProgress(true);
+                            } else {
+                              setAlertModalVisible(true);
+                              return;
+                            }
+                          } else {
                             setAddAvailabilityInProgress(true);
-                          } else {
-                            setAlertModalVisible(true);
-                            return;
                           }
-                        } else {
-                          setAddAvailabilityInProgress(true);
-                        }
-                      }}
-                      // paddingVertical='0%'
-                      height={(wp * 13) / 100}
-                    />
-                  </View>
-                )}
-              </>
-            )}
+                        }}
+                        // paddingVertical='0%'
+                        height={(wp * 13) / 100}
+                      />
+                    </View>
+                  )}
+                </>
+              )}
           </KeyboardAvoidingView>
         </View>
 

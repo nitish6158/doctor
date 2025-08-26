@@ -49,6 +49,9 @@ import {
 } from '../../../Redux/actions/AppointmentAction';
 import {AddPrescription} from '../../../Redux/actions/AppointmentAction';
 import {APPOINTMENT, FILE_BASE_URL} from '../../../Redux/config';
+import HorizontalCalendar from '../../../components/input/HorizontalCalendar';
+import {WindowWidth as wp} from '../../../assets';
+import {RenderListAppointment} from './RenderListAppointment';
 
 const SESSION_ID =
   '1_MX5hYjMyN2YyZS1hODZlLTRhMDQtYmZjZC0wYWM0MWM0MzFhZDJ-fjE3MjI5NDQ2Mjk4MDB-VDllWVdGOGRtUnZ2emlRcnhZMHhqcENWfn5-';
@@ -267,7 +270,13 @@ const MyAppointment = props => {
 
         {selectedStatus == 1 && (
           <>
-            <View style={{flexDirection: 'row', flexWrap: 'wrap'}}>
+            <View
+              style={{
+                flexDirection: 'row',
+                flexWrap: 'wrap',
+                width: '100%',
+                justifyContent: 'space-between',
+              }}>
               {[
                 {label: 'Arrived', status: 1},
                 {label: 'Waiting', status: 4},
@@ -281,10 +290,13 @@ const MyAppointment = props => {
                       item?.patientStatus === btn.status
                         ? Colors.font_blue
                         : Colors.light_gray,
-                    paddingVertical: 8,
-                    paddingHorizontal: 7.1,
+                    // paddingVertical: 8,
+                    // paddingHorizontal: 7.1,
                     borderRadius: 8,
-                    margin: 5,
+                    flex: 1,
+                    // marginHorizontal: 5,
+                    // marginRight:5
+                    marginVertical: 5,
                   }}
                   onPress={() => handlePatientStatusChange(item, btn.status)}>
                   <Text
@@ -912,8 +924,19 @@ const MyAppointment = props => {
 
         <View
           // showsVerticalScrollIndicator={false}
+
           style={styles.subContainer}>
           <View style={styles.tabsContainer}>
+            <View style={{marginTop: '1%'}}>
+              <HorizontalCalendar
+                onDateSelect={date => {
+                  console.log('Selected Date:', date);
+                  // call your API or filter appointments
+                  // appointmentdetail(date);
+                }}
+              />
+            </View>
+            <View style={[styles.midLine1, {width: '100%'}]} />
             {tabs.map((tab, index) => (
               <TouchableOpacity
                 key={tab.label}
@@ -939,8 +962,30 @@ const MyAppointment = props => {
 
           <FlatList
             data={props.appointmentListData || []}
-            keyExtractor={item => item.id}
-            renderItem={renderAppointment}
+            keyExtractor={item => item.id.toString()}
+            // renderItem={renderAppointment}
+            // renderItem={RenderListAppointment}
+            renderItem={({item}) => (
+              <RenderListAppointment
+                // item={item}
+                // expertiseList={props.getExpertiseData} // expertise colors from Redux
+                //       onChangePatientStatus={status => handlePatientStatusChange(item, status)}
+
+                item={item}
+                expertiseList={props.getExpertiseData}
+                onChangePatientStatus={status =>
+                  handlePatientStatusChange(item, status)
+                }
+                onStartConsultation={() => {
+                  if (item.appointmentType === 'Offline') {
+                    props.navigation.navigate('AppointmentDetail', {item});
+                  } else {
+                    JoinPatient(item);
+                  }
+                }}
+                onCancelAppointment={() => AppointmentStatus(item, 5, 'cancel')}
+              />
+            )}
             nestedScrollEnabled={true}
             showsVerticalScrollIndicator={false}
             style={{marginBottom: verticalScale(50)}}

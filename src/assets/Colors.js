@@ -42,7 +42,8 @@ export const Colors = {
   red6: '#FFE8E7',
   primary: '#1A73E8',
   boxBack:"#E4F4FF",
-  disable:'#B2B2B2'
+  disable:'#B2B2B2',
+  time:'#ADADAD',
 };
 
 

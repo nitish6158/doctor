@@ -1,21 +1,21 @@
-import React, { useEffect } from 'react';
+import React, {useEffect} from 'react';
+import {View, Text, TouchableOpacity} from 'react-native';
+import {LocaleConfig} from 'react-native-calendars';
+import {Calendar} from 'react-native-calendars';
+import {AgendaStyles} from '../AgendaStyles';
+import {Colors, WindowWidth as wp} from '../../../../assets';
+import {CustomButton, ToggleButton} from '../../../../components/button';
 import {
-  View,
-  Text,
-  TouchableOpacity,
-} from 'react-native';
-import { LocaleConfig } from 'react-native-calendars';
-import { Calendar } from 'react-native-calendars';
-import { AgendaStyles } from '../AgendaStyles';
-import { Colors, WindowWidth as wp } from '../../../../assets';
-import { CustomButton, ToggleButton } from '../../../../components/button';
-import { CustomDateInput, CustomTextInput, TimePicker } from '../../../../components/input';
-import { useTranslation } from '../../../../components/customhooks';
-import { MultiSelectDropdown } from '../../../../components/dropdown';
-import { Languages } from '../../../../utility/constant';
-import { toArabicNumerals } from './calendarHelpers';
+  CustomDateInput,
+  CustomTextInput,
+  TimePicker,
+} from '../../../../components/input';
+import {useTranslation} from '../../../../components/customhooks';
+import {MultiSelectDropdown} from '../../../../components/dropdown';
+import {Languages} from '../../../../utility/constant';
+import {toArabicNumerals} from './calendarHelpers';
 import moment from 'moment';
-import { ToastMsg } from '../../../../components/Toast';
+import {ToastMsg} from '../../../../components/Toast';
 const BlockAvailabilitySection = ({
   appLanguage,
   calendarKey,
@@ -48,7 +48,7 @@ const BlockAvailabilitySection = ({
   setBlockStartDate,
   blockEndDate,
   setBlockEndDate,
-  BlockDateToServer = () => { }
+  BlockDateToServer = () => {},
 }) => {
   const t = useTranslation();
   const localizedDaysType = Languages?.WeekDaysArray?.map(
@@ -58,7 +58,7 @@ const BlockAvailabilitySection = ({
   const locale =
     appLanguage === 'AR' ? 'ar-EG' : appLanguage === 'FN' ? 'fr-FR' : 'en-US';
   const renderHeader = date => {
-    const options = { month: 'long', year: 'numeric' };
+    const options = {month: 'long', year: 'numeric'};
     return (
       <Text style={AgendaStyles.monthName}>
         {new Date(date).toLocaleDateString(locale, options)}
@@ -71,7 +71,7 @@ const BlockAvailabilitySection = ({
     const symbol = direction === 'left' ? '<<' : '>>';
     const visual = isRTL ? (direction === 'left' ? '>>' : '<<') : symbol;
     const alignStyle = {
-      transform: [{ scaleX: isRTL ? -1 : 1 }],
+      transform: [{scaleX: isRTL ? -1 : 1}],
       fontSize: 20,
       paddingHorizontal: 10,
     };
@@ -118,22 +118,29 @@ const BlockAvailabilitySection = ({
               renderArrow={renderArrow}
               minDate={new Date().toISOString().split('T')[0]}
               disableArrowLeft={isPrevMonthDisabled}
-              dayComponent={({ date, state }) => {
+              dayComponent={({date, state}) => {
                 const isArabic = appLanguage === 'AR';
-                const dayNumber = isArabic ? toArabicNumerals(date.day) : date.day;
+                const dayNumber = isArabic
+                  ? toArabicNumerals(date.day)
+                  : date.day;
 
                 const dateStr = date.dateString;
                 const isSelected = markedDates[dateStr]?.selected;
-                const isToday = dateStr === new Date().toISOString().split('T')[0];
+                const isToday =
+                  dateStr === new Date().toISOString().split('T')[0];
 
                 const isDisabled = state === 'disabled';
                 const isActiveDay = isSelected
                   ? Colors.blue
                   : isToday
-                    ? Colors.lightblue6
-                    : 'transparent';
+                  ? Colors.lightblue6
+                  : 'transparent';
                 const textColor =
-                  isSelected || isToday ? 'white' : isDisabled ? 'gray' : 'black';
+                  isSelected || isToday
+                    ? 'white'
+                    : isDisabled
+                    ? 'gray'
+                    : 'black';
 
                 return (
                   <TouchableOpacity
@@ -281,7 +288,7 @@ const BlockAvailabilitySection = ({
               timeSlotId: [0],
               fromDate: '',
               toDate: '',
-              weekDay: [],
+              weekDay: selectedWeekDays.length > 0 ? selectedWeekDays : [''],
               fromTime: blockStartTime,
               toTime: blockEndTime,
               reason: reasonForTime,
@@ -324,7 +331,7 @@ const BlockAvailabilitySection = ({
             };
           }
           console.log(reqParam);
-          BlockDateToServer(reqParam)
+          BlockDateToServer(reqParam);
         }}
         height={(wp * 13) / 100}
       />

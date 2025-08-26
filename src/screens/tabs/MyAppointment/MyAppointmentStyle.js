@@ -131,6 +131,12 @@ const styles = StyleSheet.create({
     backgroundColor: '#E5ECFF',
     marginVertical: verticalMarginScale(15),
   },
+  midLine1: {
+    width: horizontalScale(450),
+    height: verticalScale(1),
+    backgroundColor: '#E5ECFF',
+    marginVertical: verticalMarginScale(5),
+  },
   reasion: {
     fontFamily: Fonts.Bold,
     fontSize: ResponsiveFont(14),

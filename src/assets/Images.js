@@ -31,6 +31,7 @@ export const Images = {
   patientFeMale: require('./images/patientFeMale.png'),
 
   back_Icon: require('./icons/Back_Icon.png'),
+  locatiion123: require('./icons/locatiion123.png'),
   // icons
   blockuser: require('./icons/blockuser.png'),
   unblockuser: require('./icons/image.png'),
