@@ -109,8 +109,8 @@ export const CustomDropdown = ({
           ? `${item?.code} ${item?.name}`
           : type === 'clinic'
           ? item?.clinicName
-          : type === 'expertise'
-          ? item?.expertiseName
+          // : type === 'expertise'
+          // ? item?.expertiseName
           : item}
       </Text>
 

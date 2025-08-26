@@ -194,15 +194,16 @@ export const Languages = {
     FN: 'CV.pdf',
   },
   ChooseExpertise: {
-  EN: 'Choose Expertise',
-  AR: 'اختر الخبرة',
-  FN: 'Choisir une expertise',
-},
-AddNewExpertise: {
-  EN: 'Add New Expertise',
-  AR: 'أضف خبرة جديدة',
-  FN: 'Ajouter une nouvelle expertise',
-},
+    EN: 'Choose Expertise *',
+    AR: 'اختر الخبرة *',
+    FN: 'Choisir une expertise *',
+  },
+
+  AddNewExpertise: {
+    EN: 'Add New Expertise',
+    AR: 'أضف خبرة جديدة',
+    FN: 'Ajouter une nouvelle expertise',
+  },
 
   NeedPayPalAccount: {
     EN: 'Need a PayPal account? Create one here!',
@@ -1278,12 +1279,11 @@ AddNewExpertise: {
     AR: 'مطابقة',
     FN: 'Correspondance',
   },
-ChooseWeekdaysToBlock: {
-  EN: 'Choose Weekdays to Block (Optional)',
-  AR: 'اختر أيام الأسبوع للحظر (اختياري)',
-  FN: 'Choisissez les jours de la semaine à bloquer (Optionnel)',
-},
-
+  ChooseWeekdaysToBlock: {
+    EN: 'Choose Weekdays to Block (Optional)',
+    AR: 'اختر أيام الأسبوع للحظر (اختياري)',
+    FN: 'Choisissez les jours de la semaine à bloquer (Optionnel)',
+  },
 
   DeleteExpertiseConfirmation: {
     EN: 'Delete this expertise?',
@@ -2326,7 +2326,7 @@ ChooseWeekdaysToBlock: {
   NoPermissionForThisAction: {
     EN: 'No permission for this action',
     AR: 'لا يوجد إذن لهذا الإجراء',
-    FN: "Aucune autorisation pour cette action",
+    FN: 'Aucune autorisation pour cette action',
   },
 
   UpdateRole: {
@@ -3161,43 +3161,41 @@ ChooseWeekdaysToBlock: {
       FN: 'Sur appel',
     },
   ],
-WeekDaysArray: [
-  {
-    EN: 'Monday',
-    AR: 'الاثنين',
-    FN: 'Lundi',
-  },
-  {
-    EN: 'Tuesday',
-    AR: 'الثلاثاء',
-    FN: 'Mardi',
-  },
-  {
-    EN: 'Wednesday',
-    AR: 'الأربعاء',
-    FN: 'Mercredi',
-  },
-  {
-    EN: 'Thursday',
-    AR: 'الخميس',
-    FN: 'Jeudi',
-  },
-  {
-    EN: 'Friday',
-    AR: 'الجمعة',
-    FN: 'Vendredi',
-  },
-  {
-    EN: 'Saturday',
-    AR: 'السبت',
-    FN: 'Samedi',
-  },
-  {
-    EN: 'Sunday',
-    AR: 'الأحد',
-    FN: 'Dimanche',
-  },
-],
-
-
+  WeekDaysArray: [
+    {
+      EN: 'Monday',
+      AR: 'الاثنين',
+      FN: 'Lundi',
+    },
+    {
+      EN: 'Tuesday',
+      AR: 'الثلاثاء',
+      FN: 'Mardi',
+    },
+    {
+      EN: 'Wednesday',
+      AR: 'الأربعاء',
+      FN: 'Mercredi',
+    },
+    {
+      EN: 'Thursday',
+      AR: 'الخميس',
+      FN: 'Jeudi',
+    },
+    {
+      EN: 'Friday',
+      AR: 'الجمعة',
+      FN: 'Vendredi',
+    },
+    {
+      EN: 'Saturday',
+      AR: 'السبت',
+      FN: 'Samedi',
+    },
+    {
+      EN: 'Sunday',
+      AR: 'الأحد',
+      FN: 'Dimanche',
+    },
+  ],
 };

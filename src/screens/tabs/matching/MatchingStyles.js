@@ -90,6 +90,20 @@ export const MatchingStyles = StyleSheet.create({
     borderColor: Colors.blue,
     paddingVertical: '2%',
   },
+      calenderStyle: {
+        borderWidth: 2,
+        borderColor: Colors.light_blue2,
+        borderRadius: 10,
+        width: '95%',
+        marginVertical: '3%',
+        alignSelf: 'center'
+    },
+        arrow: {
+        fontFamily: Fonts.Bold,
+        fontSize: ResponsiveFont(16),
+        lineHeight: ResponsiveFont(20),
+        color: Colors.black,
+    },
   imageContainer: {
     backgroundColor: Colors.light_blue2,
     width: (wp * 10) / 100,
@@ -156,6 +170,12 @@ export const MatchingStyles = StyleSheet.create({
     lineHeight: ResponsiveFont(18),
     color: Colors.white,
   },
+     monthName: {
+        fontFamily: Fonts.SemiBold,
+        fontSize: ResponsiveFont(14),
+        lineHeight: ResponsiveFont(20),
+        color: Colors.black,
+    },
   flatlistStyle: {
     paddingBottom: (wp * 20) / 100,
     alignItems: 'center',

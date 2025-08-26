@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState,useEffect} from 'react';
 import {
   View,
   Text,
@@ -22,9 +22,7 @@ export const RenderListAppointment = ({
   expertiseList = [],
   onChangePatientStatus,
   onStartConsultation,
-  onCancelAppointment, 
-
-
+  onCancelAppointment,
 }) => {
   const [detailModalVisible, setDetailModalVisible] = useState(false);
 
@@ -33,6 +31,12 @@ export const RenderListAppointment = ({
   );
 
   const borderColor = item?.color || matchedExpertise?.color || Colors.blue;
+
+  const [localStatus, setLocalStatus] = useState(item?.patientStatus);
+
+  useEffect(() => {
+    setLocalStatus(item?.patientStatus);
+  }, [item?.patientStatus]);
 
   return (
     <View style={styles.container}>
@@ -185,7 +189,7 @@ export const RenderListAppointment = ({
               </View>
 
               {/* Patient status buttons */}
-              <Text style={styles.sectionTitle}>Select Patient Status</Text>
+              {/* <Text style={styles.sectionTitle}>Select Patient Status</Text>
               <View style={styles.statusRow}>
                 {[
                   {label: 'Arrived', status: 1},
@@ -201,8 +205,11 @@ export const RenderListAppointment = ({
                         styles.statusButton,
                         isActive && {backgroundColor: Colors.font_blue},
                       ]}
-                      onPress={() => onChangePatientStatus?.(btn.status)}
->
+                      // onPress={() => onChangePatientStatus?.(btn.status)}
+                      onPress={() => {
+                        setLocalStatus(btn.status); // update UI immediately
+                        onChangePatientStatus?.(btn.status); // also notify parent/Redux
+                      }}>
                       <Text
                         style={[
                           styles.statusButtonText,
@@ -216,7 +223,45 @@ export const RenderListAppointment = ({
                     </TouchableOpacity>
                   );
                 })}
-              </View>
+              </View> */}
+              {item?.appointmentType === 'Offline' && (
+                <>
+                  <Text style={styles.sectionTitle}>Select Patient Status</Text>
+                  <View style={styles.statusRow}>
+                    {[
+                      {label: 'Arrived', status: 1},
+                      {label: 'Left', status: 2},
+                      {label: 'Consultation', status: 3},
+                      {label: 'Waiting', status: 4},
+                    ].map(btn => {
+                      const isActive = localStatus === btn.status;
+                      return (
+                        <TouchableOpacity
+                          key={btn.status}
+                          style={[
+                            styles.statusButton,
+                            isActive && {backgroundColor: Colors.font_blue},
+                          ]}
+                          onPress={() => {
+                            setLocalStatus(btn.status);
+                            onChangePatientStatus?.(btn.status);
+                          }}>
+                          <Text
+                            style={[
+                              styles.statusButtonText,
+                              isActive && {
+                                color: Colors.white,
+                                fontFamily: Fonts.SemiBold,
+                              },
+                            ]}>
+                            {btn.label}
+                          </Text>
+                        </TouchableOpacity>
+                      );
+                    })}
+                  </View>
+                </>
+              )}
 
               {/* Footer buttons */}
               <View style={styles.footerRow}>

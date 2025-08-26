@@ -76,6 +76,20 @@ const AddAvailabilitySection = ({
     );
   };
 
+  // inside AddAvailabilitySection
+  const filteredLocations = React.useMemo(() => {
+    if (!selectedExpertise) return locationArr; // show all if nothing selected
+
+    return locationArr.filter(loc => {
+      if (!loc.expertiseName || loc.expertiseName.length === 0) {
+        return false; // skip if no expertise is linked
+      }
+      return loc.expertiseName.some(
+        exp => exp.expertiseName === selectedExpertise,
+      );
+    });
+  }, [selectedExpertise, locationArr]);
+
   const renderArrow = direction => {
     const isRTL = appLanguage === 'AR';
     const symbol = direction === 'left' ? '<<' : '>>';
@@ -407,7 +421,7 @@ const AddAvailabilitySection = ({
                       setAutoFillLocation(item?.address);
                       setAutoFillLocationId(item.id);
                     }}
-                    options={locationArr}
+                    options={filteredLocations} // ✅ filtered list
                     width="100%"
                     type="location"
                     required={true}
@@ -576,7 +590,7 @@ const AddAvailabilitySection = ({
                         onValueChange={item =>
                           updateSlot(index, 'location', item)
                         }
-                        options={locationArr}
+                        options={filteredLocations} // ✅ filtered list
                         width="100%"
                         type="location"
                         required={true}
