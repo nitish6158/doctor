@@ -58,6 +58,12 @@ const DrawerContent = props => {
       isProtected: true,
     },
     {
+      icon: Images.icon_location,
+      label: t('MyPatient'),
+      screenName: 'PatientChatScreen',
+      isProtected: true,
+    },
+    {
       icon: Images.icon_question,
       label: t('myQuestions'),
       screenName: 'MyquestionsScreen',
@@ -195,8 +201,7 @@ const DrawerContent = props => {
       // return accessKey
       //   ? !!props?.userData.doctorStaffResponse?.[accessKey]
       //   : true;
-       return props.permissions?.[accessKey]?.view === true
-
+      return props.permissions?.[accessKey]?.view === true;
     } else {
       if (name === 'ChangePasswordScreen') return true;
 
@@ -243,7 +248,7 @@ const DrawerContent = props => {
               props.navigation.navigate(item.screenName);
               return;
             }
-console.log(item?.isProtected)
+            console.log(item?.isProtected);
             if (item?.isProtected && !allowAccess(item?.screenName)) {
               if (props?.userData?.doctorStaff) {
                 setSubHeading(t('NoPermissionForThisTab'));

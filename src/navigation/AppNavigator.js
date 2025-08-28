@@ -35,6 +35,8 @@ import ChatScreen from '../screens/tabs/MyAppointment/ChatScreen';
 import ChatHistory from '../screens/tabs/MyAppointment/ChatHistory';
 import ExpertiseScreen from '../screens/tabs/drawer/tabScreens/expertise/ExpertiseScreen';
 import SubscriptionScreen from '../screens/tabs/drawer/tabScreens/subscription/SubscriptionScreen';
+import PatientChatScreen from '../screens/tabs/drawer/tabScreens/patientchat/PatientChatScreen';
+import PatientChatHistoryScreen from '../screens/tabs/drawer/tabScreens/patientchat/PatientChatHistoryScreen';
 const Stack = createStackNavigator();
 const AppNavigator = () => {
   const loginStatus = useSelector(state => state.authReducer.loginStatus);
@@ -199,6 +201,14 @@ const AppNavigator = () => {
         <Stack.Screen
           name="ExpertiseScreen"
           component={ExpertiseScreen}
+        />
+        <Stack.Screen
+          name="PatientChatScreen"
+          component={PatientChatScreen}
+        />
+        <Stack.Screen
+          name="PatientChatHistoryScreen"
+          component={PatientChatHistoryScreen}
         />
 
         <Stack.Screen

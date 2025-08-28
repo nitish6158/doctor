@@ -654,6 +654,17 @@ export const Languages = {
     AR: 'حد الحجز',
     FN: 'Limite de réservation',
   },
+  PatientChat: {
+  EN: 'Patient Chat',
+  AR: 'دردشة المريض',
+  FN: 'Discussion avec le patient',
+},
+MyPatient: {
+  EN: 'My Patient',
+  AR: 'مريضي',
+  FN: 'Mon patient',
+},
+
   PleaseSelectExpertise: {
     EN: 'Please select expertise',
     AR: 'يرجى اختيار الخبرة',
