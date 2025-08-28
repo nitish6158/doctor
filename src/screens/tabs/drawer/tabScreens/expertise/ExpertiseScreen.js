@@ -94,11 +94,12 @@ const ExpertiseScreen = props => {
           }}
           width="100%"
           icon={false}
-          editable={
-            props?.userData?.doctorStaff
-              ? props?.permissions?.['myexpertise']?.update === true
-              : true
-          }
+          editable={false}
+          // editable={
+          //   props?.userData?.doctorStaff
+          //     ? props?.permissions?.['myexpertise']?.update === true
+          //     : true
+          // }
           calledFromExpertise={true}
           expertiseColor={item.color || Colors.blue}
           onPressSelectExpertise={() => {
@@ -139,6 +140,9 @@ const ExpertiseScreen = props => {
     <TouchableOpacity
       // onPress={handleAddExpertise}
       onPress={() => {
+        setNewExpertise('');
+        setTempColor(Colors.blue); // reset color too if needed
+
         setColorPickerVisible(true);
       }}
       style={ExpertiseStyles.button}>
@@ -563,6 +567,18 @@ const ExpertiseScreen = props => {
                     return;
                   }
 
+                  // check for duplicates (case insensitive)
+                  const isDuplicate = expertiseArray.some(
+                    item =>
+                      item.name.toLowerCase() ===
+                      newExpertise.trim().toLowerCase(),
+                  );
+
+                  if (isDuplicate) {
+                    ToastMsg(t('ExpertiseAlreadyExists'), 'bottom');
+                    return;
+                  }
+
                   // merge old expertise with new one
                   const updatedArray = [
                     ...expertiseArray,
@@ -582,6 +598,34 @@ const ExpertiseScreen = props => {
                   {t('AddExpertise')}
                 </Text>
               </TouchableOpacity>
+
+              {/* <TouchableOpacity
+                onPress={() => {
+                  // validation
+                  if (!newExpertise.trim()) {
+                    ToastMsg(t('PleaseFillAllFields'), 'bottom');
+                    return;
+                  }
+
+                  // merge old expertise with new one
+                  const updatedArray = [
+                    ...expertiseArray,
+                    {name: newExpertise.trim(), color: tempColor},
+                  ];
+
+                  setLastAction('add');
+                  submitExpertiseToServer(updatedArray);
+
+                  // reset modal states
+                  setNewExpertise('');
+                  setTempColor(Colors.blue);
+                  setColorPickerVisible(false);
+                }}
+                style={[ExpertiseStyles.button, {width: '100%'}]}>
+                <Text style={ExpertiseStyles.buttonText}>
+                  {t('AddExpertise')}
+                </Text>
+              </TouchableOpacity> */}
             </View>
           </View>
         </Modal>

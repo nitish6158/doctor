@@ -163,6 +163,11 @@ const LocationScreen = props => {
       return false;
     }
 
+      if (!selectedExpertise || selectedExpertise.length === 0) {
+    ToastMsg(t('PleaseSelectExpertise'), 'bottom');
+    return false;
+  }
+
     // ✅ format expertise for backend
     const formattedExpertise = selectedExpertise.map(item => ({
       color: item.color || '#000000', // default color if not present

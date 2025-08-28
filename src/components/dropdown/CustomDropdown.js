@@ -109,8 +109,8 @@ export const CustomDropdown = ({
           ? `${item?.code} ${item?.name}`
           : type === 'clinic'
           ? item?.clinicName
-          // : type === 'expertise'
-          // ? item?.expertiseName
+          : item?.expertiseName
+          ? item?.expertiseName
           : item}
       </Text>
 
@@ -183,7 +183,10 @@ export const CustomDropdown = ({
                 ? selectedValue?.cityName || placeholder
                 : type === 'Staff'
                 ? selectedValue?.roleName || placeholder
-                : selectedValue || placeholder}
+                : selectedValue?.expertiseName
+                ? selectedValue?.expertiseName
+                : selectedValue || placeholder
+                }
             </Text>
           )}
         </View>

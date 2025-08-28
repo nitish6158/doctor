@@ -116,7 +116,7 @@ export const AddLocationModal = ({
                 onSelectionChange={selectedArray => {
                   setSelectedExpertise(selectedArray);
                 }}
-                required={false}
+                required={true}
                 width="100%"
                 type="expertise"
                 containerStyle={{

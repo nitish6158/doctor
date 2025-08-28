@@ -243,7 +243,7 @@ const MyAgenda = props => {
       timeSlots,
       createdByClinic: clinic.id !== 0 ? 1 : 0,
       expertise: selectedExpertise,
-      color:selectedExpertiseColor,
+      color: selectedExpertiseColor,
       appLanguage: props.appLanguage?.toLowerCase(),
     };
     // console.log(req,'reqqqqqqqqqqqqqqqqqqqqqqqqqqqq')

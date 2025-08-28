@@ -38,7 +38,7 @@ import {
 } from '../../../components/customhooks';
 import {Cameragallery, Loader} from '../../../components/modal';
 import moment from 'moment';
-import {connect, useDispatch} from 'react-redux';
+import {connect,useSelector, useDispatch} from 'react-redux';
 import {AppointmentData} from '../../../Redux/actions';
 import {
   AppointmentStatusChange,
@@ -60,6 +60,7 @@ const TOKEN =
 
 const MyAppointment = props => {
   const dispatch = useDispatch();
+    const selectedClinicId = useSelector(state => state.authReducer.glocalClinic);
   var appId = '9d62dbe3-5323-457c-b36c-3eb32d53b86a';
   const t = useTranslation();
   const {handleImageUpload, isUploading} = useMediaSelectorAndUploader(
@@ -732,8 +733,9 @@ const MyAppointment = props => {
   };
   useFocusEffect(
     useCallback(() => {
-      getAllAppointment();
+      getAllAppointment(selectedClinicId );
     }, [
+      selectedClinicId,
       selectedStatus,
       props.appointmentStatusData,
       props.responseCodeForPrescription,
@@ -741,8 +743,17 @@ const MyAppointment = props => {
       props?.patientStatusChangeResponseCode,
     ]),
   );
-
-  const getAllAppointment = () => {
+  // useEffect(() => {
+  //     getAllAppointment();
+  // }, [
+  //   props.GlobalSelectedClinicId,
+  //   selectedStatus,
+  //   props.appointmentStatusData,
+  //   props.responseCodeForPrescription,
+  //   props.cancelAppointmentResponse,
+  //   props?.patientStatusChangeResponseCode,
+  // ]);
+  const getAllAppointment = (clinicId=0) => {
     const data = {
       pageIndex: 0,
       pageSize: 100,
@@ -752,7 +763,7 @@ const MyAppointment = props => {
       status: selectedStatus,
       doctorId: props.userId,
       patientId: 0,
-      clinicId: props.GlobalSelectedClinicId,
+      clinicId: clinicId,
       type: '',
       languageType: props?.appLanguage?.toLowerCase(),
     };
@@ -760,7 +771,7 @@ const MyAppointment = props => {
     props.AppointmentData(data);
     setRefreshing(false);
   };
-  const RefreshControldetail = status => {
+  const RefreshControldetail = (status,clinicId=0) => {
     const data = {
       pageIndex: 0,
       pageSize: 100,
@@ -770,7 +781,7 @@ const MyAppointment = props => {
       status: status,
       doctorId: props.userId,
       patientId: 0,
-      clinicId: 0,
+      clinicId: clinicId,
       type: '',
       languageType: props?.appLanguage?.toLowerCase(),
     };
@@ -849,7 +860,7 @@ const MyAppointment = props => {
   };
   const onRefresh = useCallback(status => {
     setRefreshing(true);
-    RefreshControldetail(status);
+    RefreshControldetail(status,selectedClinicId );
   }, []);
   const JoinPatient = userdata => {
     const data = {
@@ -1184,7 +1195,6 @@ const mapStateToProps = state => {
     loading: state.appointmentReducer?.loading,
     appLanguage: state.authReducer.appLanguage,
     GlobalSelectedClinicId: state.authReducer.selectedClinicId,
-
     appointmentListData: state.appointmentReducer?.appointmentListData,
     getDatapatientStatusChange:
       state.appointmentReducer?.getDatapatientStatusChange,

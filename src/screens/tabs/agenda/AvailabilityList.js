@@ -107,7 +107,7 @@ export const AvailabilityList = ({
                         {convertTo12HourFormat(slot.startTime)}
                         {' - '}
                         {convertTo12HourFormat(slot.endTime)}
-                        {type === 'offline' && (
+                        {/* {type === 'offline' && (
                           <Text
                             style={{
                               color: Colors.green,
@@ -119,9 +119,25 @@ export const AvailabilityList = ({
                               ? String(slot.bookingLimit)
                               : ''}
                           </Text>
-                        )}
+                        )} */}
 
                         {/* {type == 'offline' && <Text>{bookingLimit}</Text>} */}
+
+                        {type === 'offline' && (
+                          <Text
+                            style={{
+                              color: Colors.red5,
+                              fontSize: ResponsiveFont(16),
+                              textAlign: 'center',
+                            }}>
+                            {' '}
+                            {slot?.bookingLimit === 0
+                              ? 'All slots are booked'
+                              : slot?.bookingLimit != null
+                              ? `X ${String(slot.bookingLimit)}`
+                              : ''}
+                          </Text>
+                        )}
                       </Text>
                     </TouchableOpacity>
                   );

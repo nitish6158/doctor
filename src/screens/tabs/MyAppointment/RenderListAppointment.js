@@ -1,4 +1,4 @@
-import React, {useState,useEffect} from 'react';
+import React, {useState, useEffect} from 'react';
 import {
   View,
   Text,
@@ -6,6 +6,7 @@ import {
   Image,
   TouchableOpacity,
   Modal,
+  ActivityIndicator,
 } from 'react-native';
 import {
   Colors,
@@ -33,6 +34,7 @@ export const RenderListAppointment = ({
   const borderColor = item?.color || matchedExpertise?.color || Colors.blue;
 
   const [localStatus, setLocalStatus] = useState(item?.patientStatus);
+  const [imageLoading, setImageLoading] = useState(false);
 
   useEffect(() => {
     setLocalStatus(item?.patientStatus);
@@ -149,7 +151,29 @@ export const RenderListAppointment = ({
 
               {/* Patient info row */}
               <View style={styles.patientRow}>
-                <Image
+                <View style={{position: 'relative'}}>
+                  <Image
+                    source={
+                      item?.patientResponse?.image
+                        ? {uri: FILE_BASE_URL + item?.patientResponse?.image}
+                        : item?.patientResponse?.gender === 'male'
+                        ? Images.patientMale
+                        : Images.patientFeMale
+                    }
+                    style={styles.patientImage}
+                    onLoadStart={() => setImageLoading(true)}
+                    onLoadEnd={() => setImageLoading(false)}
+                    resizeMode="cover"
+                  />
+                  {imageLoading && (
+                    <ActivityIndicator
+                      size="small"
+                      color={Colors.blue}
+                      style={styles.imageLoader}
+                    />
+                  )}
+                </View>
+                {/* <Image
                   source={
                     item?.patientResponse?.image
                       ? {uri: FILE_BASE_URL + item?.patientResponse?.image}
@@ -158,7 +182,7 @@ export const RenderListAppointment = ({
                       : Images.patientFeMale
                   }
                   style={styles.patientImage}
-                />
+                /> */}
                 <View>
                   <Text style={styles.patientName}>
                     {item?.patientResponse?.fullName}
@@ -289,6 +313,7 @@ const styles = StyleSheet.create({
     // flex: 1,
     justifyContent: 'space-between',
     flexDirection: 'row',
+    marginVertical: '2%',
   },
   markCont: {
     width: '20%',
@@ -491,5 +516,10 @@ const styles = StyleSheet.create({
     color: Colors.white,
     fontFamily: Fonts.SemiBold,
     fontSize: ResponsiveFont(14),
+  },
+  imageLoader: {
+    position: 'absolute',
+    top: '40%',
+    left: '40%',
   },
 });

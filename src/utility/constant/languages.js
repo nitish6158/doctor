@@ -194,9 +194,9 @@ export const Languages = {
     FN: 'CV.pdf',
   },
   ChooseExpertise: {
-    EN: 'Choose Expertise *',
-    AR: 'اختر الخبرة *',
-    FN: 'Choisir une expertise *',
+    EN: 'Choose Expertise',
+    AR: 'اختر الخبرة',
+    FN: 'Choisir une expertise',
   },
 
   AddNewExpertise: {
