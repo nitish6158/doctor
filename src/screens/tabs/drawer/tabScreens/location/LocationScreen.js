@@ -117,6 +117,27 @@ const LocationScreen = props => {
           {': '}
           {item.fees}
         </Text>
+
+        {item.expertiseName && item.expertiseName.length > 0 && (
+          <View style={{flexDirection: 'row', flexWrap: 'wrap', marginTop: 4}}>
+            {item.expertiseName.map((exp, idx) => (
+              <View
+                key={idx}
+                style={{
+                  backgroundColor: exp.color || Colors.blue,
+                  borderRadius: 6,
+                  paddingHorizontal: 8,
+                  paddingVertical: 4,
+                  marginRight: 6,
+                  marginTop: 4,
+                }}>
+                <Text style={{color: 'white', fontSize: 12}}>
+                  {exp.expertiseName}
+                </Text>
+              </View>
+            ))}
+          </View>
+        )}
       </View>
 
       <View style={LocationStyles.ButtonParent}>
@@ -163,10 +184,10 @@ const LocationScreen = props => {
       return false;
     }
 
-      if (!selectedExpertise || selectedExpertise.length === 0) {
-    ToastMsg(t('PleaseSelectExpertise'), 'bottom');
-    return false;
-  }
+    if (!selectedExpertise || selectedExpertise.length === 0) {
+      ToastMsg(t('PleaseSelectExpertise'), 'bottom');
+      return false;
+    }
 
     // ✅ format expertise for backend
     const formattedExpertise = selectedExpertise.map(item => ({
@@ -380,6 +401,7 @@ const LocationScreen = props => {
               setAddress('');
               setFees('');
               setUpdateLocationId(0);
+              setSelectedExpertise([]); // reset expertise list
             }}
             style={LocationStyles.ButtonStyle}>
             <Text style={LocationStyles.buttonText}>{t('AddNewLocation')}</Text>
