@@ -70,32 +70,34 @@ export const RenderListAppointment = ({
         activeOpacity={0.8}
         onPress={() => setDetailModalVisible(true)}
         style={[styles.detailCont]}>
-        <View style={styles.statusContView}>
-          <View
-            style={[
-              styles.statusButton45,
-              {
-                backgroundColor:
-                  item.appointmentType === 1
-                    ? '#22C55E'
-                    : item.patientStatus === 2
-                    ? '#6B7280'
-                    : item.patientStatus === 3
-                    ? '#3B82F6'
-                    : '#F59E0B',
-              },
-            ]}>
-            <Text style={styles.statusButtonText45}>
-              {item.appointmentType === 1
-                ? 'Patient Arrived'
-                : item.patientStatus === 2
-                ? 'Patient Left'
-                : item.patientStatus === 3
-                ? 'Inside Consultation'
-                : 'Waiting'}
-            </Text>
+        { item.appointmentType === 'Offline' && (
+          <View style={styles.statusContView}>
+            <View
+              style={[
+                styles.statusButton45,
+                {
+                  backgroundColor:
+                    item.appointmentType === 1
+                      ? '#22C55E'
+                      : item.patientStatus === 2
+                      ? '#6B7280'
+                      : item.patientStatus === 3
+                      ? '#3B82F6'
+                      : '#F59E0B',
+                },
+              ]}>
+              <Text style={styles.statusButtonText45}>
+                {item.appointmentType === 1
+                  ? 'Patient Arrived'
+                  : item.patientStatus === 2
+                  ? 'Patient Left'
+                  : item.patientStatus === 3
+                  ? 'Inside Consultation'
+                  : 'Waiting'}
+              </Text>
+            </View>
           </View>
-        </View>
+        )}
         <View style={[styles.detailContView, {borderColor}]}>
           <View style={styles.detailHolder}>
             <Text>{item.patientResponse?.fullName}</Text>

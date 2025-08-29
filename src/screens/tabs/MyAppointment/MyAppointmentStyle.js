@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
     height: verticalScale(13),
     fontSize: fontScale(12),
     fontFamily: Fonts.Regular,
-    lineHeight: 13.2,
+    lineHeight: 10,
     color: Colors.light_gray2,
     marginVertical: '2%'
   },
@@ -226,13 +226,13 @@ const styles = StyleSheet.create({
   },
   cancelButton1: {
     width: horizontalScale(150),
-    height: verticalScale(60),
-    borderRadius: radiusScale(20),
+    height: verticalScale(45),
+    borderRadius: radiusScale(9),
   },
   rescheduleButton1: {
     width: horizontalScale(185),
-    height: verticalScale(60),
-    borderRadius: radiusScale(20),
+    height: verticalScale(45),
+    borderRadius: radiusScale(9),
   },
   cancelText: {
     fontSize: fontScale(14),
@@ -305,9 +305,9 @@ const styles = StyleSheet.create({
   },
   flexdrctnRow: {
     flexDirection: 'row',
-    width: '95%',
+    width: '100%',
     alignItems: 'flex-start',
-    justifyContent:'center'
+    // justifyContent:'center',
   },
   nameView: {
     alignItems: 'center',

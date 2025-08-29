@@ -960,24 +960,55 @@ const AccountScreen = props => {
     }
   };
 
+  // const AutoAddNewLocation = async () => {
+  //   let reqParam = {
+  //     id: 0,
+  //     doctorId: props.userId,
+  //     locationName: locationName,
+  //     buildingName: '',
+  //     address: permanenetAddress,
+  //     fees: fees,
+  //     appLanguage: props.appLanguage?.toLowerCase(),
+  //   };
+  //   await props.AddLocationAction(reqParam);
+  // };
+
   const AutoAddNewLocation = async () => {
-    let reqParam = {
+    const reqParam = {
       id: 0,
       doctorId: props.userId,
-      locationName: locationName,
+      locationName: locationName || 'Default Clinic',
       buildingName: '',
       address: permanenetAddress,
       fees: fees,
       appLanguage: props.appLanguage?.toLowerCase(),
+      expertiseName: [
+        {expertiseName: expertise1, color: '#000000'},
+        {expertiseName: expertise2, color: '#000000'},
+      ],
     };
     await props.AddLocationAction(reqParam);
   };
+
+  // const AutoAddNewExpertise = async () => {
+  //   const payload = {
+  //     id: props?.userData?.id,
+  //     doctorId: props?.userData?.id,
+  //     languageType: props?.appLanguage || 'en',
+  //     expertiseName: [expertise1, expertise2],
+  //   };
+  //   props.AddExpertiseAction(payload);
+  // };
+
   const AutoAddNewExpertise = async () => {
     const payload = {
       id: props?.userData?.id,
       doctorId: props?.userData?.id,
       languageType: props?.appLanguage || 'en',
-      expertiseName: [expertise1, expertise2],
+      expertiseName: [
+        {expertiseName: expertise1, color: '#000000'}, // default blue
+        {expertiseName: expertise2, color: '#000000'},
+      ],
     };
     props.AddExpertiseAction(payload);
   };

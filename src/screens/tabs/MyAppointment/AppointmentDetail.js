@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
-import { AnimatedCircularProgress } from 'react-native-circular-progress';
+import React, {useState, useRef, useEffect, useCallback} from 'react';
+import {useFocusEffect} from '@react-navigation/native';
+import {AnimatedCircularProgress} from 'react-native-circular-progress';
 import {
   Image,
   ImageBackground,
@@ -16,32 +16,32 @@ import {
   NativeSyntheticEvent,
   TextInputKeyPressEventData,
   Alert,
-  I18nManager
+  I18nManager,
 } from 'react-native';
 import {
   MyAppointmentInterface,
   renderItemInterface,
 } from './MyAppointmentInterface';
-import { Images } from '../../../assets';
+import {Images} from '../../../assets';
 import styles from './MyAppointmentStyle';
 
-import { Colors, Fonts } from '../../../assets';
+import {Colors, Fonts} from '../../../assets';
 import {
   fontScale,
   horizontalScale,
   radiusScale,
   verticalScale,
 } from '../../../utility/DimensionConstant';
-import { format } from 'date-fns';
+import {format} from 'date-fns';
 import CustomTextInput from '../../../components/CustomTextinput';
 import AppButton from '../../../components/CustomButton';
 
-import { useTranslation } from '../../../components/customhooks';
-import { Loader } from '../../../components/modal';
+import {useTranslation} from '../../../components/customhooks';
+import {Loader} from '../../../components/modal';
 import moment from 'moment';
-import { connect, useDispatch } from 'react-redux';
-import { AppointmentData } from '../../../Redux/actions';
-import { APPOINTMENT, FILE_BASE_URL } from '../../../Redux/config';
+import {connect, useDispatch} from 'react-redux';
+import {AppointmentData} from '../../../Redux/actions';
+import {APPOINTMENT, FILE_BASE_URL} from '../../../Redux/config';
 import {
   AppointmentStatusChange,
   CancelAppointmentFromDoctor,
@@ -50,10 +50,10 @@ import {
   JoinSubmit,
   VerifyingOtpDoctor,
 } from '../../../Redux/actions/AppointmentAction';
-import { Dispatch } from 'react';
+import {Dispatch} from 'react';
 import AppWrapper from '../../../components/AppWrapper';
-import { convertTo12HourFormat } from '../../../utility/Helperfunction';
-import { ToastMsg } from '../../../components/Toast';
+import {convertTo12HourFormat} from '../../../utility/Helperfunction';
+import {ToastMsg} from '../../../components/Toast';
 const SESSION_ID =
   '1_MX5hYjMyN2YyZS1hODZlLTRhMDQtYmZjZC0wYWM0MWM0MzFhZDJ-fjE3MjI5NDQ2Mjk4MDB-VDllWVdGOGRtUnZ2emlRcnhZMHhqcENWfn5-';
 const TOKEN =
@@ -65,7 +65,7 @@ const AppointmentDetail = props => {
   const item = props?.route?.params?.item;
   const [isSessionCompleted, setIsSessionCompleted] = useState(false);
 
-  console.log(item)
+  console.log(item);
   //   const styles = FirstScreenStyle();
   const tabs = [
     {
@@ -183,29 +183,34 @@ const AppointmentDetail = props => {
   }, []);
 
   const fetchQuestion = async () => {
-    await props.GetPreAppointmentQuestions(
-      {
-        "userId": props.userId,
-        "patientId": item?.patientResponse?.id,
-        "appLanguage": props.appLanguage?.toLowerCase()
-      }
-    );
-  }
+    await props.GetPreAppointmentQuestions({
+      userId: props.userId,
+      patientId: item?.patientResponse?.id,
+      appLanguage: props.appLanguage?.toLowerCase(),
+    });
+  };
 
   useEffect(() => {
-    fetchQuestion()
+    fetchQuestion();
   }, []);
 
   useEffect(() => {
-    if (props.cancelAppointmentResponse && props?.cancelAppointmentResponse === 200) {
+    if (
+      props.cancelAppointmentResponse &&
+      props?.cancelAppointmentResponse === 200
+    ) {
       setIsFilterModalVisible(false);
       props?.ClearAppointmentReducer();
       props?.navigation.goBack();
-    } else if (props?.errMsg && props?.errMsg !== null && props.cancelAppointmentResponse !== null) {
-      ToastMsg(props?.errMsg, 'bottom')
+    } else if (
+      props?.errMsg &&
+      props?.errMsg !== null &&
+      props.cancelAppointmentResponse !== null
+    ) {
+      ToastMsg(props?.errMsg, 'bottom');
     }
     props?.ClearAppointmentReducer();
-  }, [props.cancelAppointmentResponse])
+  }, [props.cancelAppointmentResponse]);
 
   const AppointmentDone = () => {
     console.log('appointmentStatusData', props.appointmentStatusData);
@@ -231,9 +236,9 @@ const AppointmentDetail = props => {
       }, 10);
     }
   };
-  const CancelAndRefundToPatient = async (reqParam) => {
-    await props?.CancelAppointmentFromDoctor(reqParam)
-  }
+  const CancelAndRefundToPatient = async reqParam => {
+    await props?.CancelAppointmentFromDoctor(reqParam);
+  };
   const AppointmentStatus = (id, status, type = 'statusChange') => {
     if (status == 5 && reasion == '') {
       Alert.alert('Please enter reason for cancellation');
@@ -255,19 +260,20 @@ const AppointmentDetail = props => {
 
     if (type === 'cancel') {
       const reqParam = {
-        "id": item?.id,
-        "doctorId": item?.doctorResponse?.id,
-        "clinicId": item?.clinicResponse?.id != null ? item?.clinicResponse?.id : 0,
-        "patientId": item?.patientResponse?.id,
-        "reason": reasion ? reasion : '',
-        "status": 5,
-        "languageType": props.appLanguage?.toLowerCase(),
-      }
-      CancelAndRefundToPatient(reqParam)
+        id: item?.id,
+        doctorId: item?.doctorResponse?.id,
+        clinicId:
+          item?.clinicResponse?.id != null ? item?.clinicResponse?.id : 0,
+        patientId: item?.patientResponse?.id,
+        reason: reasion ? reasion : '',
+        status: 5,
+        languageType: props.appLanguage?.toLowerCase(),
+      };
+      CancelAndRefundToPatient(reqParam);
     } else {
       props.AppointmentStatusChange(data);
     }
-    setIsFilterModalVisible(false)
+    setIsFilterModalVisible(false);
   };
   const completeAppointment = () => {
     const share = item?.fees ? item.fees / 2 : 0;
@@ -366,7 +372,6 @@ const AppointmentDetail = props => {
     <AppWrapper>
       <ImageBackground source={Images.backgroundImage} style={styles.bg}>
         <View style={styles.mainContainer}>
-
           {/* <View style={[styles.header,{backgroundColor:'red',width:'100%'}]}>
           <TouchableOpacity onPress={() => props.navigation.goBack()}>
             <Image
@@ -396,10 +401,10 @@ const AppointmentDetail = props => {
                     {
                       transform: [
                         {
-                          scaleX: I18nManager.isRTL ? -1 : 1
-                        }
-                      ]
-                    }
+                          scaleX: I18nManager.isRTL ? -1 : 1,
+                        },
+                      ],
+                    },
                   ]}
                 />
               </TouchableOpacity>
@@ -421,35 +426,63 @@ const AppointmentDetail = props => {
                 } 
                 style={styles.image} 
                 /> */}
-                  <Image
+                  {/* <Image
+                    // source={
+                    //   item?.patientResponse?.image &&
+                    //     item?.patientResponse?.image != ''
+                    //     ? { uri: FILE_BASE_URL + item?.patientResponse?.image }
+                    //     : Images.patientIcon
+                    // }
+                    // style={styles.image}
                     source={
-                      item?.patientResponse?.image &&
-                        item?.patientResponse?.image != ''
-                        ? { uri: FILE_BASE_URL + item?.patientResponse?.image }
+                      item?.patientResponse?.image
+                        ? {
+                            uri: item?.patientResponse?.image.includes('http')
+                              ? item.patientResponse.image
+                              : FILE_BASE_URL + item.patientResponse.image,
+                          }
+                        : Images.patientIcon
+                    }
+
+                    resizeMode='contain'
+                  /> */}
+                  {/* <Image
+                    source={
+                      item?.patientResponse?.image
+                        ? {
+                            uri: item.patientResponse.image.includes('http')
+                              ? item.patientResponse.image
+                              : `${FILE_BASE_URL}/${item.patientResponse.image}`,
+                          }
                         : Images.patientIcon
                     }
                     style={styles.image}
-                  // resizeMode='contain'
+                    resizeMode="cover"
+                  /> */}
+                  <Image
+                    source={
+                      item?.patientResponse?.image
+                        ? {
+                            uri: item.patientResponse.image.startsWith('http')
+                              ? item.patientResponse.image
+                              : `${FILE_BASE_URL}${
+                                  item.patientResponse.image.startsWith('/')
+                                    ? ''
+                                    : '/'
+                                }${item.patientResponse.image}`,
+                          }
+                        : Images.patientIcon
+                    }
+                    style={{width: 100, height: 100, borderRadius: 5,marginRight:'2%'}}
+                    resizeMode="cover"
                   />
+
                 </View>
                 <View style={styles.infoContainer}>
                   <View style={[styles.flexdrctnRow, styles.nameView]}>
                     <Text style={styles.doctor}>
                       {item.patientResponse?.fullName}
                     </Text>
-                    {/* {item.appointmentType == 'offline' && (
-              <View style={styles.otpContainer}>
-                {item.otp.split('').map((otp: any, index: any) => (
-                  <React.Fragment key={index}>
-                    <Text style={styles.digit}>{otp}</Text>
-
-                    {index < item.otp.length - 1 && (
-                      <View style={styles.separator} />
-                    )}
-                  </React.Fragment>
-                ))}
-              </View>
-            )} */}
                   </View>
 
                   <Text style={styles.msgTxt}>ID{item.id}</Text>
@@ -465,19 +498,35 @@ const AppointmentDetail = props => {
                       {format(Date.now(), 'yyyy-MM-dd') == item.appointmentDate
                         ? 'Today'
                         : item.appointmentDate}{' '}
-                      |
-                      {" "}
+                      |{' '}
                     </Text>
-                    <Text style={styles.time}>{convertTo12HourFormat(item.appointmentStartingTime)}</Text>
+                    <Text style={styles.time}>
+                      {convertTo12HourFormat(item.appointmentStartingTime)}
+                    </Text>
                   </View>
-                  {item.appointmentType == 'Ofline' && (
+                  {/* {item.appointmentType == 'Ofline' && (
                     <View style={styles.flexdrctnRow}>
                       <Image
                         source={Images.Address}
                         resizeMode="contain"
                         style={styles.adress}
                       />
-                      <Text style={[styles.doctor, { fontSize: fontScale(14) }]}>
+                      <Text style={[styles.doctor, {fontSize: fontScale(14)}]}>
+                        {item.doctorResponse?.address}
+                      </Text>
+                    </View>
+                  )} */}
+                  {item.appointmentType?.toLowerCase() === 'offline' && (
+                    <View style={styles.flexdrctnRow}>
+                      <Image
+                        source={Images.Address}
+                        resizeMode="contain"
+                        style={styles.adress}
+                      />
+                      <Text
+                        style={[styles.doctor, {fontSize: fontScale(14)}]}
+                        numberOfLines={2}
+                        ellipsizeMode="tail">
                         {item.doctorResponse?.address}
                       </Text>
                     </View>
@@ -488,11 +537,15 @@ const AppointmentDetail = props => {
             {props?.questionOptionResponseList && (
               <View style={styles.qustionopenclose}>
                 <TouchableOpacity
-                  onPress={() => setQuestionModalVisible(!questionModalVisible)}>
+                  onPress={() =>
+                    setQuestionModalVisible(!questionModalVisible)
+                  }>
                   <Text style={styles.questiontext}>{t('Questions')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                  onPress={() => setQuestionModalVisible(!questionModalVisible)}>
+                  onPress={() =>
+                    setQuestionModalVisible(!questionModalVisible)
+                  }>
                   <Image
                     source={Images.icon_dropdown}
                     resizeMode="contain"
@@ -500,7 +553,7 @@ const AppointmentDetail = props => {
                       styles.dropDownIcon,
                       {
                         transform: questionModalVisible
-                          ? [{ rotate: '180deg' }]
+                          ? [{rotate: '180deg'}]
                           : '',
                       },
                     ]}
@@ -508,21 +561,27 @@ const AppointmentDetail = props => {
                 </TouchableOpacity>
               </View>
             )}
-            {questionModalVisible && props.questionOptionResponseList?.length > 0 && (
-              <>
-                {props.questionOptionResponseList[0]?.questionOptionResponseList?.map((item, index) => (
-                  <View style={styles.questioncard} key={index}>
-                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                      <View style={styles.indexview}>
-                        <Text style={styles.indextext}>{index + 1}</Text>
+            {questionModalVisible &&
+              props.questionOptionResponseList?.length > 0 && (
+                <>
+                  {props.questionOptionResponseList[0]?.questionOptionResponseList?.map(
+                    (item, index) => (
+                      <View style={styles.questioncard} key={index}>
+                        <View
+                          style={{flexDirection: 'row', alignItems: 'center'}}>
+                          <View style={styles.indexview}>
+                            <Text style={styles.indextext}>{index + 1}</Text>
+                          </View>
+                          <Text style={styles.questiontext}>
+                            {item.question}
+                          </Text>
+                        </View>
+                        <Text style={styles.answertext}>{item.option}</Text>
                       </View>
-                      <Text style={styles.questiontext}>{item.question}</Text>
-                    </View>
-                    <Text style={styles.answertext}>{item.option}</Text>
-                  </View>
-                ))}
-              </>
-            )}
+                    ),
+                  )}
+                </>
+              )}
 
             {item?.patientPrescription !== 'prescription' && (
               <View style={styles.qustionopenclose}>
@@ -538,7 +597,7 @@ const AppointmentDetail = props => {
                       styles.dropDownIcon,
                       {
                         transform: prescriptionModalVisible
-                          ? [{ rotate: '180deg' }]
+                          ? [{rotate: '180deg'}]
                           : '',
                       },
                     ]}
@@ -572,7 +631,10 @@ const AppointmentDetail = props => {
             <View
               style={[
                 styles.bottomView,
-                { marginBottom: verticalScale(100), marginTop: verticalScale(30) },
+                {
+                  marginBottom: verticalScale(100),
+                  marginTop: verticalScale(30),
+                },
               ]}>
               {timerShow === false ? (
                 <>
@@ -596,7 +658,6 @@ const AppointmentDetail = props => {
                           {t('StartConsultation')}
                         </Text>
                       </TouchableOpacity>
-
                     </>
                   ) : (
                     <>
@@ -608,7 +669,11 @@ const AppointmentDetail = props => {
                           style={[
                             styles.rescheduleButton,
                             styles.rescheduleButton1,
-                            { width: '100%', height: verticalScale(40), borderRadius: radiusScale(15), },
+                            {
+                              width: '100%',
+                              height: verticalScale(40),
+                              borderRadius: radiusScale(15),
+                            },
                           ]}>
                           <Text style={styles.rescheduleText}>{t('join')}</Text>
                         </TouchableOpacity>
@@ -625,9 +690,11 @@ const AppointmentDetail = props => {
                           style={[
                             styles.rescheduleButton,
                             styles.rescheduleButton1,
-                            { width: '100%' },
+                            {width: '100%'},
                           ]}>
-                          <Text style={styles.rescheduleText}>{t('rejoin')}</Text>
+                          <Text style={styles.rescheduleText}>
+                            {t('rejoin')}
+                          </Text>
                         </TouchableOpacity>
                       )}
                     </>
@@ -642,16 +709,19 @@ const AppointmentDetail = props => {
                     tintColor={Colors.font_blue}
                     backgroundColor={Colors.light_gray}>
                     {() => (
-                      <Text style={{ fontSize: 24 }}>
+                      <Text style={{fontSize: 24}}>
                         {diffInSeconds - secondsPassed}s
                       </Text>
                     )}
                   </AnimatedCircularProgress>
 
-                  <View style={{ marginTop: 30 }}>
+                  <View style={{marginTop: 30}}>
                     {isRunning ? (
                       <View
-                        style={{ justifyContent: 'center', alignItems: 'center' }}>
+                        style={{
+                          justifyContent: 'center',
+                          alignItems: 'center',
+                        }}>
                         <TouchableOpacity
                           onPress={() => {
                             setResumeModalVisible(true), pauseTimer();
@@ -671,7 +741,10 @@ const AppointmentDetail = props => {
                       <>
                         {!isSessionCompleted && timerShow && !isRunning && (
                           <View
-                            style={{ justifyContent: 'center', alignItems: 'center' }}>
+                            style={{
+                              justifyContent: 'center',
+                              alignItems: 'center',
+                            }}>
                             <TouchableOpacity onPress={() => startTimer()}>
                               <Image
                                 source={Images.startTimer}
@@ -751,7 +824,7 @@ const AppointmentDetail = props => {
                 required={true}
               />
               <AppButton
-                style={{ marginTop: verticalScale(70) }}
+                style={{marginTop: verticalScale(70)}}
                 title={t('CancelAppointments')}
                 onPress={() => AppointmentStatus(item.id, 5, 'cancel')}
               />
@@ -813,7 +886,8 @@ const AppointmentDetail = props => {
           animationType="slide"
           onRequestClose={() => setIsAboutDoctorModalVisible(false)}>
           <View style={styles.modalContainer}>
-            <TouchableOpacity onPress={() => setIsAboutDoctorModalVisible(false)}>
+            <TouchableOpacity
+              onPress={() => setIsAboutDoctorModalVisible(false)}>
               <Image
                 resizeMode="contain"
                 source={Images.crossIcon}
@@ -861,14 +935,14 @@ const AppointmentDetail = props => {
                 ))}
               </View>
               <AppButton
-                style={{ marginTop: verticalScale(30) }}
+                style={{marginTop: verticalScale(30)}}
                 title={t('StartConsultation')}
                 onPress={() => {
                   VerifyingOtp();
                 }}
-              // onPress={() => {
-              //   setTimerShow(true), setIsAboutDoctorModalVisible(false);
-              // }}
+                // onPress={() => {
+                //   setTimerShow(true), setIsAboutDoctorModalVisible(false);
+                // }}
               />
             </View>
           </View>
@@ -876,7 +950,6 @@ const AppointmentDetail = props => {
         {props.loading && <Loader />}
       </ImageBackground>
     </AppWrapper>
-
   );
 };
 
@@ -884,16 +957,17 @@ const mapStateToProps = state => {
   return {
     userId: state.authReducer?.userId,
     appointmentListData: state.appointmentReducer?.appointmentListData,
-    questionOptionResponseList: state.appointmentReducer?.preAppointmentQuestionData,
+    questionOptionResponseList:
+      state.appointmentReducer?.preAppointmentQuestionData,
     appointmentStatusData: state.appointmentReducer?.appointmentStatusData,
-    cancelAppointmentResponse: state.appointmentReducer?.cancelAppointmentResponse,
+    cancelAppointmentResponse:
+      state.appointmentReducer?.cancelAppointmentResponse,
     errMsg: state.appointmentReducer?.errMsg,
     joinSubmitData: state.appointmentReducer?.joinSubmitData,
     OtpVerify: state.appointmentReducer?.OtpVerify,
     loading: state.appointmentReducer?.loading,
     GlobalSelectedClinicId: state.authReducer.selectedClinicId,
     appLanguage: state.authReducer.appLanguage,
-
   };
 };
 

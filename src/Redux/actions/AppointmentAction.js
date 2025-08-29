@@ -109,7 +109,7 @@ export const VerifyingOtpDoctor = reqParam => {
           type: APPOINTMENT.OTP_VERIFY_FAIL,
           payload: response.data,
         });
-        Alert.alert('Error2', response.data?.message);
+        Alert.alert('Invalid code. Please try again', response.data?.message);
       }
     } catch (err) {
       if (err.response?.status === 401) {

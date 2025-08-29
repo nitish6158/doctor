@@ -2770,10 +2770,11 @@ MyPatient: {
     FN: 'Vérification OTP',
   },
   Enter4DigitCode: {
-    EN: 'Please Enter 6 Digit Code to Start Offline Consultation',
-    AR: 'يرجى إدخال رمز مكون من 6 أرقام لبدء الاستشارة دون اتصال',
-    FN: 'Veuillez entrer un code à 6 chiffres pour commencer une consultation hors ligne',
-  },
+  EN: 'Please Enter 4 Digit Code to Start Offline Consultation',
+  AR: 'يرجى إدخال رمز مكون من 4 أرقام لبدء الاستشارة دون اتصال',
+  FN: 'Veuillez entrer un code à 4 chiffres pour commencer une consultation hors ligne',
+},
+
   Start: {
     EN: 'Start',
     AR: 'ابدأ',
