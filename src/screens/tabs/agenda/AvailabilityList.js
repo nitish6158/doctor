@@ -20,8 +20,19 @@ export const AvailabilityList = ({
 }) => {
   const t = useTranslation();
   return (
+    // <FlatList
+    //   data={slots || []}
+    //   keyExtractor={(item, index) => `${item.clinicId}_${index}`}
+    //   renderItem={({item}) => {
     <FlatList
-      data={slots || []}
+      data={(slots || [])
+        // step 1: filter slots inside each card
+        .map(item => ({
+          ...item,
+          timeSlots: item.timeSlots?.filter(slot => slot.bookingLimit !== 0),
+        }))
+        // step 2: drop cards with no slots left
+        .filter(item => item.timeSlots && item.timeSlots.length > 0)}
       keyExtractor={(item, index) => `${item.clinicId}_${index}`}
       renderItem={({item}) => {
         const isSelectedCard =
@@ -82,7 +93,10 @@ export const AvailabilityList = ({
                         item?.isBooked && {backgroundColor: Colors.green},
                         isSelected && {backgroundColor: Colors.lightblue3},
                         // {backgroundColor: 'red'},
-                        type === 'online' && {paddingVertical: 12,alignItems:'center'},
+                        type === 'online' && {
+                          paddingVertical: 12,
+                          alignItems: 'center',
+                        },
                       ]}
                       onPress={() => {
                         setSelectedSlot({

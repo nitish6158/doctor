@@ -757,6 +757,7 @@ const MyAppointment = props => {
   //   props.cancelAppointmentResponse,
   //   props?.patientStatusChangeResponseCode,
   // ]);
+
   const getAllAppointment = (clinicId = 0) => {
     const data = {
       pageIndex: 0,
@@ -773,8 +774,53 @@ const MyAppointment = props => {
     };
 
     props.AppointmentData(data);
+
+    // ✅ Auto update statuses
+    if (props.appointmentListData?.length > 0) {
+      props.appointmentListData.forEach(item => {
+        const now = moment();
+
+        // if doctor + patient joined and end time is over → mark completed
+        if (
+          item.doctorJoin &&
+          item.patientJoin &&
+          now.isAfter(item.appointmentEndingTime)
+        ) {
+          AppointmentStatus(item, 2);
+        }
+
+        // if both didn't join and end time is over → mark expired
+        if (
+          !item.doctorJoin &&
+          !item.patientJoin &&
+          now.isAfter(item.appointmentEndingTime)
+        ) {
+          AppointmentStatus(item, 3);
+        }
+      });
+    }
+
     setRefreshing(false);
   };
+
+  // const getAllAppointment = (clinicId = 0) => {
+  //   const data = {
+  //     pageIndex: 0,
+  //     pageSize: 100,
+  //     searchText: '',
+  //     direction: 'desc',
+  //     filterByFieldName: 'id',
+  //     status: selectedStatus,
+  //     doctorId: props.userId,
+  //     patientId: 0,
+  //     clinicId: clinicId,
+  //     type: '',
+  //     languageType: props?.appLanguage?.toLowerCase(),
+  //   };
+
+  //   props.AppointmentData(data);
+  //   setRefreshing(false);
+  // };
   const RefreshControldetail = (status, clinicId = 0) => {
     const data = {
       pageIndex: 0,
@@ -796,6 +842,7 @@ const MyAppointment = props => {
   const CancelAndRefundToPatient = async reqParam => {
     await props?.CancelAppointmentFromDoctor(reqParam);
   };
+
   const AppointmentStatus = (item, status, type = 'statusChange') => {
     if (status == 5 && reasion == '') {
       Alert.alert('Please enter reason for cancellation');
@@ -823,15 +870,29 @@ const MyAppointment = props => {
     };
     if (type === 'cancel') {
       const reqParam = {
-        id: item?.id,
-        doctorId: item?.doctorResponse?.id,
-        clinicId:
-          item?.clinicResponse?.id != null ? item?.clinicResponse?.id : 0,
-        patientId: item?.patientResponse?.id,
-        reason: reasion ? reasion : '',
+        id: item?.id ?? 0,
+        doctorId: item?.doctorResponse?.id ?? 0,
+        clinicId: item?.clinicResponse?.id ?? 0,
+        patientId: item?.patientResponse?.id ?? 0,
+        reason: reasion || '',
         status: 5,
-        languageType: props.appLanguage?.toLowerCase(),
+        languageType: props.appLanguage?.toLowerCase() || 'en',
       };
+      console.log(
+        'Cancelllllllllllllllllllllllllllllllllllllll reqParam:',
+        reqParam,
+      );
+
+      // const reqParam = {
+      //   id: item?.id,
+      //   doctorId: item?.doctorResponse?.id,
+      //   clinicId:
+      //     item?.clinicResponse?.id != null ? item?.clinicResponse?.id : 0,
+      //   patientId: item?.patientResponse?.id,
+      //   reason: reasion ? reasion : '',
+      //   status: 5,
+      //   languageType: props.appLanguage?.toLowerCase(),
+      // };
       CancelAndRefundToPatient(reqParam);
     } else {
       props.AppointmentStatusChange(data);
@@ -1031,6 +1092,7 @@ const MyAppointment = props => {
                 }}
                 onCancelAppointment={() => {
                   setIsFilterModalVisible(true);
+                  setItemid(item);
                 }}
               />
             )}
