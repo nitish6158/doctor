@@ -540,27 +540,46 @@ const MatchingScreen = props => {
       tempArry = selectedDates;
     }
 
+    // const reqParams = {
+    //   id: editId,
+    //   country: country,
+    //   address: address,
+    //   specialization: specialization,
+    //   experience: experience,
+    //   // "type": consultationType,
+    //   type: '',
+    //   doctorId: props.userId,
+    //   profile: selectedProfile,
+    //   appLanguage: props.appLanguage?.toLowerCase(),
+
+    //   contractType: contractType,
+    //   availableFromDate: startDate,
+    //   availableToDate: endDate,
+    //   lookingFor: jobType,
+    //   city: cities,
+    //   availabilityPeriod: tempArry,
+    //   slotType: availabilityTypeFullDay,
+    //   availabilityType: tempType,
+    // };
+
     const reqParams = {
       id: editId,
       country: country,
       address: address,
       specialization: specialization,
       experience: experience,
-      // "type": consultationType,
-      type: '',
       doctorId: props.userId,
       profile: selectedProfile,
-      appLanguage: props.appLanguage?.toLowerCase(),
-
+      languageType: props.appLanguage?.toLowerCase(), // ✅ rename key
       contractType: contractType,
-      availableFromDate: startDate,
-      availableToDate: endDate,
       lookingFor: jobType,
       city: cities,
-      availabilityPeriod: tempArry,
+      type: consultationType || 'online', // ✅ send online/offline
+      availabilityPeriod: tempArry, // ✅ already array (good)
       slotType: availabilityTypeFullDay,
       availabilityType: tempType,
     };
+
     const req = {
       doctorId: props?.userId,
       doctorStaffId: props?.userData?.doctorStaff
