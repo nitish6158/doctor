@@ -250,14 +250,16 @@ export const AgendaStyles = StyleSheet.create({
         width: wp * 27 / 100,
     },
     tabButtonX: {
-        paddingVertical: '3%',
-        paddingHorizontal: '4%',
+        // paddingVertical: '3%',
+        // paddingHorizontal: '4%',
         borderRadius: (wp * 2) / 100,
         backgroundColor: Colors.shadowBlue,
         margin: '2%',
         width: wp * 40 / 100,
         alignItems: 'center',
-        justifyContent: 'center'
+        justifyContent: 'center',
+        justifyContent:'space-between',
+        flexDirection:'row'
     },
     tabButton5: {
         paddingVertical: '3%',

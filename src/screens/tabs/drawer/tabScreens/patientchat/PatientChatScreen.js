@@ -99,7 +99,9 @@ const PatientChatScreen = props => {
             </Text>
             <Text style={PatientChatStyles.subText}>{item.date}</Text>
           </View>
-          <TouchableOpacity style={PatientChatStyles.iconWrapper}>
+          <TouchableOpacity
+            style={PatientChatStyles.iconWrapper}
+            onPress={() => openChat(item)}>
             <Image source={Images.icon_chat2} style={PatientChatStyles.icon} />
           </TouchableOpacity>
         </View>

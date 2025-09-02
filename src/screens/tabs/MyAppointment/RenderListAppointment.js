@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   Modal,
   ActivityIndicator,
+  Linking,
 } from 'react-native';
 import {
   Colors,
@@ -17,7 +18,15 @@ import {
 } from '../../../assets';
 import moment from 'moment';
 import {FILE_BASE_URL} from '../../../Redux/config';
-
+import {
+  verticalScale,
+  radiusScale,
+  verticalMarginScale,
+  horizontalScale,
+  horizontalMarginScale,
+  fontScale,
+} from '../../../utility/DimensionConstant';
+import {useTranslation} from '../../../components/customhooks';
 export const RenderListAppointment = ({
   item,
   expertiseList = [],
@@ -26,6 +35,7 @@ export const RenderListAppointment = ({
   onCancelAppointment,
 }) => {
   const [detailModalVisible, setDetailModalVisible] = useState(false);
+  const t = useTranslation();
 
   const matchedExpertise = expertiseList.find(
     exp => exp.name?.toLowerCase() === item?.expertise?.toLowerCase(),
@@ -35,6 +45,16 @@ export const RenderListAppointment = ({
 
   const [localStatus, setLocalStatus] = useState(item?.patientStatus);
   const [imageLoading, setImageLoading] = useState(false);
+
+  const openInBrowser = async fileUrl => {
+    const supported = await Linking.canOpenURL(FILE_BASE_URL + fileUrl);
+
+    // if (supported) {
+    await Linking.openURL(FILE_BASE_URL + fileUrl);
+    // } else {
+    //   Alert.alert("Error", "Can't open this file in browser");
+    // }
+  };
 
   useEffect(() => {
     setLocalStatus(item?.patientStatus);
@@ -70,9 +90,38 @@ export const RenderListAppointment = ({
         activeOpacity={0.8}
         onPress={() => setDetailModalVisible(true)}
         style={[styles.detailCont]}>
-        { item.appointmentType === 'Offline' && (
+        {item.appointmentType === 'Offline' && (
           <View style={styles.statusContView}>
             <View
+              style={[
+                styles.statusButton45,
+                {
+                  backgroundColor:
+                    item.patientStatus === 1
+                      ? '#22C55E' // Arrived
+                      : item.patientStatus === 2
+                      ? '#6B7280' // Left
+                      : item.patientStatus === 3
+                      ? '#3B82F6' // Inside
+                      : item.patientStatus === 4
+                      ? '#F59E0B' // Waiting
+                      : '#9CA3AF', // Default (Gray for unknown)
+                },
+              ]}>
+              <Text style={styles.statusButtonText45}>
+                {item.patientStatus === 1
+                  ? 'Patient Arrived'
+                  : item.patientStatus === 2
+                  ? 'Patient Left'
+                  : item.patientStatus === 3
+                  ? 'Inside Consultation'
+                  : item.patientStatus === 4
+                  ? 'Waiting'
+                  : 'Patient is not arrived'}
+              </Text>
+            </View>
+
+            {/* <View
               style={[
                 styles.statusButton45,
                 {
@@ -95,7 +144,7 @@ export const RenderListAppointment = ({
                   ? 'Inside Consultation'
                   : 'Waiting'}
               </Text>
-            </View>
+            </View> */}
           </View>
         )}
         <View style={[styles.detailContView, {borderColor}]}>
@@ -289,11 +338,37 @@ export const RenderListAppointment = ({
                 </>
               )}
 
+              {item?.appointmentType === 'Online' &&
+                item?.patientPrescription !== 'prescription' && (
+                  <View style={styles.prescriptioncard}>
+                    <View>
+                      <Image source={Images.pdfIcon} style={styles.pdfIcon} />
+                    </View>
+                    <View style={styles.rightContainer}>
+                      <View>
+                        <Text style={styles.pdfName}>{t('Prescription')}</Text>
+                      </View>
+                      <TouchableOpacity
+                        onPress={() => openInBrowser(item.patientPrescription)}>
+                        <View style={styles.downloadContainer}>
+                          <Image
+                            source={Images.icon_download}
+                            style={styles.downloadIcon}
+                          />
+                        </View>
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+                )}
+
               {/* Footer buttons */}
               <View style={styles.footerRow}>
                 <TouchableOpacity
                   style={styles.cancelButton}
-                  onPress={() => onCancelAppointment?.(item)}>
+                  onPress={() => {
+                    setDetailModalVisible(false);
+                    onCancelAppointment?.(item);
+                  }}>
                   <Text style={styles.cancelButtonText}>Cancel</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
@@ -523,5 +598,46 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: '40%',
     left: '40%',
+  },
+  prescriptioncard: {
+    width: horizontalScale(350),
+    // height: verticalScale(85),
+    borderColor: '#C8E9FF',
+    borderRadius: radiusScale(10),
+    borderWidth: 1,
+    marginVertical: verticalMarginScale(5),
+    flexDirection: 'row',
+    // justifyContent: 'space-between',
+    // alignItems: 'center',
+    paddingVertical: verticalScale(10),
+    paddingHorizontal: horizontalScale(16),
+  },
+  pdfIcon: {
+    width: horizontalScale(40),
+    height: verticalScale(40),
+    marginRight: horizontalMarginScale(10),
+  },
+  pdfName: {
+    fontFamily: Fonts.Bold,
+    fontSize: fontScale(16),
+    color: '#323232',
+  },
+  rightContainer: {
+    width: horizontalScale(250),
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  downloadContainer: {
+    width: horizontalScale(25),
+    height: verticalScale(25),
+    borderRadius: radiusScale(10),
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  downloadIcon: {
+    width: horizontalScale(40),
+    height: verticalScale(40),
+    borderRadius: radiusScale(10),
   },
 });

@@ -38,7 +38,7 @@ import {
 } from '../../../components/customhooks';
 import {Cameragallery, Loader} from '../../../components/modal';
 import moment from 'moment';
-import {connect,useSelector, useDispatch} from 'react-redux';
+import {connect, useSelector, useDispatch} from 'react-redux';
 import {AppointmentData} from '../../../Redux/actions';
 import {
   AppointmentStatusChange,
@@ -60,7 +60,7 @@ const TOKEN =
 
 const MyAppointment = props => {
   const dispatch = useDispatch();
-    const selectedClinicId = useSelector(state => state.authReducer.glocalClinic);
+  const selectedClinicId = useSelector(state => state.authReducer.glocalClinic);
   var appId = '9d62dbe3-5323-457c-b36c-3eb32d53b86a';
   const t = useTranslation();
   const {handleImageUpload, isUploading} = useMediaSelectorAndUploader(
@@ -117,6 +117,10 @@ const MyAppointment = props => {
   const [isAboutDoctorModalVisible, setIsAboutDoctorModalVisible] =
     useState(false);
   const [reasion, setReasion] = useState('');
+  const [selectedDate, setSelectedDate] = useState(
+    moment().format('YYYY-MM-DD'),
+  );
+
   const isButtonVisible = (bookingDate, slotStartFrom) => {
     const sessionDateTime = moment(
       `${bookingDate} ${slotStartFrom}`,
@@ -733,7 +737,7 @@ const MyAppointment = props => {
   };
   useFocusEffect(
     useCallback(() => {
-      getAllAppointment(selectedClinicId );
+      getAllAppointment(selectedClinicId);
     }, [
       selectedClinicId,
       selectedStatus,
@@ -753,7 +757,7 @@ const MyAppointment = props => {
   //   props.cancelAppointmentResponse,
   //   props?.patientStatusChangeResponseCode,
   // ]);
-  const getAllAppointment = (clinicId=0) => {
+  const getAllAppointment = (clinicId = 0) => {
     const data = {
       pageIndex: 0,
       pageSize: 100,
@@ -771,7 +775,7 @@ const MyAppointment = props => {
     props.AppointmentData(data);
     setRefreshing(false);
   };
-  const RefreshControldetail = (status,clinicId=0) => {
+  const RefreshControldetail = (status, clinicId = 0) => {
     const data = {
       pageIndex: 0,
       pageSize: 100,
@@ -860,7 +864,7 @@ const MyAppointment = props => {
   };
   const onRefresh = useCallback(status => {
     setRefreshing(true);
-    RefreshControldetail(status,selectedClinicId );
+    RefreshControldetail(status, selectedClinicId);
   }, []);
   const JoinPatient = userdata => {
     const data = {
@@ -941,6 +945,8 @@ const MyAppointment = props => {
             <View style={{marginTop: '1%'}}>
               <HorizontalCalendar
                 onDateSelect={date => {
+                  const formattedDate = moment(date).format('YYYY-MM-DD');
+                  setSelectedDate(formattedDate);
                   console.log('Selected Date:', date);
                   // call your API or filter appointments
                   // appointmentdetail(date);
@@ -972,16 +978,45 @@ const MyAppointment = props => {
           </View>
 
           <FlatList
-            data={props.appointmentListData || []}
+            // data={props.appointmentListData || []}
+            // keyExtractor={item => item.id.toString()}
+            // // renderItem={renderAppointment}
+            // // renderItem={RenderListAppointment}
+            // renderItem={({item}) => (
+            //   <RenderListAppointment
+            //     // item={item}
+            //     // expertiseList={props.getExpertiseData} // expertise colors from Redux
+            //     //       onChangePatientStatus={status => handlePatientStatusChange(item, status)}
+
+            //     item={item}
+            //     expertiseList={props.getExpertiseData}
+            //     onChangePatientStatus={status =>
+            //       handlePatientStatusChange(item, status)
+            //     }
+            //     onStartConsultation={() => {
+            //       if (item.appointmentType === 'Offline') {
+            //         props.navigation.navigate('AppointmentDetail', {item});
+            //       } else {
+            //         JoinPatient(item);
+            //       }
+            //     }}
+            //     // onCancelAppointment={() => AppointmentStatus(item, 5, 'cancel')}
+            //     onCancelAppointment={() => {
+            //       setIsFilterModalVisible(true);
+            //     }}
+
+            data={(props.appointmentListData || []).filter(item => {
+              const apptDate = moment(item.appointmentDate).format(
+                'YYYY-MM-DD',
+              );
+              const today = moment().format('YYYY-MM-DD');
+
+              // show only if appointment date >= today
+              return apptDate >= today && apptDate === selectedDate;
+            })}
             keyExtractor={item => item.id.toString()}
-            // renderItem={renderAppointment}
-            // renderItem={RenderListAppointment}
             renderItem={({item}) => (
               <RenderListAppointment
-                // item={item}
-                // expertiseList={props.getExpertiseData} // expertise colors from Redux
-                //       onChangePatientStatus={status => handlePatientStatusChange(item, status)}
-
                 item={item}
                 expertiseList={props.getExpertiseData}
                 onChangePatientStatus={status =>
@@ -994,7 +1029,9 @@ const MyAppointment = props => {
                     JoinPatient(item);
                   }
                 }}
-                onCancelAppointment={() => AppointmentStatus(item, 5, 'cancel')}
+                onCancelAppointment={() => {
+                  setIsFilterModalVisible(true);
+                }}
               />
             )}
             nestedScrollEnabled={true}
@@ -1059,7 +1096,7 @@ const MyAppointment = props => {
 
             <Text
               style={{
-                fontSize: fontScale(29),
+                fontSize: fontScale(20),
                 color: Colors.black,
                 fontFamily: Fonts.Bold,
               }}>
@@ -1095,7 +1132,7 @@ const MyAppointment = props => {
               required={true}
             />
             <AppButton
-              style={{marginTop: verticalScale(70)}}
+              style={{marginTop: verticalScale(25)}}
               title={t('CancelAppointments')}
               onPress={() => AppointmentStatus(itemid, 5, 'cancel')}
             />

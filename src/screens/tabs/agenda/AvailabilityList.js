@@ -81,6 +81,8 @@ export const AvailabilityList = ({
                         },
                         item?.isBooked && {backgroundColor: Colors.green},
                         isSelected && {backgroundColor: Colors.lightblue3},
+                        // {backgroundColor: 'red'},
+                        type === 'online' && {paddingVertical: 12,alignItems:'center'},
                       ]}
                       onPress={() => {
                         setSelectedSlot({
@@ -93,52 +95,43 @@ export const AvailabilityList = ({
                           location: item.location ? item.location : '',
                         });
                       }}>
-                      <Text
-                        style={[
-                          AgendaStyles.tabText,
-                          {color: item?.isBooked ? Colors.white : Colors.black},
-                          {
-                            color: slot.isBlockedByTime
-                              ? Colors.red5
-                              : Colors.black,
-                          },
-                        ]}>
-                        {/* {slot.startTime}{" - "}{slot.endTime} */}
-                        {convertTo12HourFormat(slot.startTime)}
-                        {' - '}
-                        {convertTo12HourFormat(slot.endTime)}
-                        {/* {type === 'offline' && (
+                      <View
+                        style={{
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                          width: '85%',
+                          paddingHorizontal: '5%',
+                        }}>
+                        {/* Time Slot */}
+                        <Text style={AgendaStyles.tabText}>
+                          {convertTo12HourFormat(slot.startTime)} -{' '}
+                          {convertTo12HourFormat(slot.endTime)}
+                        </Text>
+
+                        {/* Booking Limit Badge */}
+                      </View>
+                      {type === 'offline' && slot?.bookingLimit != null && (
+                        <View
+                          style={{
+                            // marginLeft: 6,
+                            backgroundColor: Colors.lightblue3, // same as your design
+                            borderRadius: 6,
+                            paddingHorizontal: 5,
+                            paddingVertical: 12,
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            width: '15%',
+                          }}>
                           <Text
                             style={{
-                              color: Colors.green,
-                              fontSize: ResponsiveFont(16),
-                              textAlign:'center'
+                              color: Colors.black,
+                              fontSize: ResponsiveFont(14),
+                              fontWeight: '600',
                             }}>
-                            {' '}X{' '}
-                            {slot?.bookingLimit != null
-                              ? String(slot.bookingLimit)
-                              : ''}
+                            {slot.bookingLimit}
                           </Text>
-                        )} */}
-
-                        {/* {type == 'offline' && <Text>{bookingLimit}</Text>} */}
-
-                        {type === 'offline' && (
-                          <Text
-                            style={{
-                              color: Colors.red5,
-                              fontSize: ResponsiveFont(16),
-                              textAlign: 'center',
-                            }}>
-                            {' '}
-                            {slot?.bookingLimit === 0
-                              ? 'All slots are booked'
-                              : slot?.bookingLimit != null
-                              ? `X ${String(slot.bookingLimit)}`
-                              : ''}
-                          </Text>
-                        )}
-                      </Text>
+                        </View>
+                      )}
                     </TouchableOpacity>
                   );
                 })}

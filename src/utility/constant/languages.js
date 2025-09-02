@@ -655,15 +655,15 @@ export const Languages = {
     FN: 'Limite de réservation',
   },
   PatientChat: {
-  EN: 'Patient Chat',
-  AR: 'دردشة المريض',
-  FN: 'Discussion avec le patient',
-},
-MyPatient: {
-  EN: 'My Patient',
-  AR: 'مريضي',
-  FN: 'Mon patient',
-},
+    EN: 'Patient Chat',
+    AR: 'دردشة المريض',
+    FN: 'Discussion avec le patient',
+  },
+  MyPatient: {
+    EN: 'My Patients',
+    AR: 'مريضي',
+    FN: 'Mon patients',
+  },
 
   PleaseSelectExpertise: {
     EN: 'Please select expertise',
@@ -2598,9 +2598,9 @@ MyPatient: {
     FN: 'Soi',
   },
   CancelAppointments: {
-    EN: 'Cancel Appointments',
+    EN: 'Cancel Appointment',
     AR: 'إلغاء المواعيد',
-    FN: 'Annuler les rendez-vous',
+    FN: 'Annuler les rendez-vou',
   },
   MyExpertise: {
     EN: 'My Expertise',
@@ -2770,10 +2770,10 @@ MyPatient: {
     FN: 'Vérification OTP',
   },
   Enter4DigitCode: {
-  EN: 'Please Enter 4 Digit Code to Start Offline Consultation',
-  AR: 'يرجى إدخال رمز مكون من 4 أرقام لبدء الاستشارة دون اتصال',
-  FN: 'Veuillez entrer un code à 4 chiffres pour commencer une consultation hors ligne',
-},
+    EN: 'Please Enter 4 Digit Code to Start Offline Consultation',
+    AR: 'يرجى إدخال رمز مكون من 4 أرقام لبدء الاستشارة دون اتصال',
+    FN: 'Veuillez entrer un code à 4 chiffres pour commencer une consultation hors ligne',
+  },
 
   Start: {
     EN: 'Start',
@@ -3149,6 +3149,18 @@ MyPatient: {
       EN: 'Fixed Job',
       AR: 'وظيفة ثابتة',
       FN: 'Emploi fixe',
+    },
+  ],
+  DayTypesArray: [
+    {
+      EN: 'Full Day',
+      AR: 'يوم كامل',
+      FN: 'Journée complète',
+    },
+    {
+      EN: 'Half Day',
+      AR: 'نصف يوم',
+      FN: 'Demi-journée',
     },
   ],
   ContractTypesArray: [

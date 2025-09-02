@@ -20,7 +20,7 @@ import {
   WindowWidth as wp,
   Colors,
 } from '../../../assets';
-import {CustomButton} from '../../../components/button';
+import {CustomButton, ToggleButton} from '../../../components/button';
 import {useTranslation} from '../../../components/customhooks';
 import {
   CustomDropdown,
@@ -85,6 +85,9 @@ const MatchingScreen = props => {
   const localizedJobTypes = Languages?.JobTypesArray?.map(
     item => item[props.appLanguage],
   );
+  const localizedAvailableType = Languages?.DayTypesArray?.map(
+    item => item[props.appLanguage],
+  );
   const localizedContractTypes = Languages?.ContractTypesArray?.map(
     item => item[props.appLanguage],
   );
@@ -109,10 +112,21 @@ const MatchingScreen = props => {
   const [country, setCountry] = useState(props?.userData?.country);
   const [experience, setExperience] = useState(props?.userData?.experience);
 
-  const [cities, setCities] = useState(props?.getJobData?.country || []);
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
+  const [cities, setCities] = useState(props?.getJobData?.city || []);
+  const [startDate, setStartDate] = useState(
+    props?.getJobData?.availabilityType === 'RANGE'
+      ? props?.getJobData?.availabilityPeriod?.[0] || ''
+      : '',
+  );
+  const [endDate, setEndDate] = useState(
+    props?.getJobData?.availabilityType === 'RANGE'
+      ? props?.getJobData?.availabilityPeriod?.[1] || ''
+      : '',
+  );
   const [jobType, setJobType] = useState(props?.getJobData?.lookingFor || '');
+  const [availabilityTypeFullDay, setavailabilityTypeFullDay] = useState(
+    props?.getJobData?.slotType || '',
+  );
   const [contractType, setContractType] = useState(
     props?.getJobData?.contractType || '',
   );
@@ -145,18 +159,31 @@ const MatchingScreen = props => {
   const [isCreatingOrder, setIsCreatingOrder] = useState(false);
   const captureOnceRef = useRef(false);
   const webviewRef = useRef(null);
+  const [slotType, setSlotType] = useState('');
+  const [availabilityType, setAvailabilityType] = useState('');
+  const [addByRange, setAddByRange] = useState(
+    props?.getJobData?.availabilityType === 'RANGE' ? true : false,
+  );
 
   const [calendarKey, setCalendarKey] = useState(0);
   const [addAvailabilitySelectedDate, setAddAvailabilitySelectedDate] =
     useState(today);
 
-  const [markedDates, setMarkedDates] = useState({
-    [today]: {selected: true, selectedColor: Colors.blue},
-  });
+  const [markedDates, setMarkedDates] = useState(
+    props?.getJobData?.availabilityType === 'RANGE'
+      ? {
+          [today]: {selected: true, selectedColor: Colors.blue},
+        }
+      : updateMarkedDates(props?.getJobData?.availabilityPeriod),
+  );
 
   const [isPrevMonthDisabled, setIsPrevMonthDisabled] = useState(false);
   const [isRepeat, setIsRepeat] = useState(1);
-  const [selectedDates, setSelectedDates] = useState([today]);
+  const [selectedDates, setSelectedDates] = useState(
+    props?.getJobData?.availabilityType === 'RANGE'
+      ? props?.getJobData?.availabilityPeriod || []
+      : today,
+  );
 
   const locale =
     props.appLanguage === 'AR'
@@ -435,7 +462,14 @@ const MatchingScreen = props => {
   };
 
   const handleAddmatching = async () => {
-    console.log(selectedDates, 'selectedddddddddddddddddddd');
+    if (startDate == '' && addByRange) {
+      ToastMsg(t('PleaseSelectStartDate'), 'bottom');
+      return false;
+    }
+    if (endDate == '' && addByRange) {
+      ToastMsg(t('PleaseSelectEndDate'), 'bottom');
+      return false;
+    }
     if (country == '') {
       ToastMsg(t('PleaseSelectCountry'), 'bottom');
       return false;
@@ -475,16 +509,12 @@ const MatchingScreen = props => {
       ToastMsg(t('SelectJobType'), 'bottom');
       return false;
     }
+    if (availabilityTypeFullDay == '') {
+      ToastMsg(t('SelectAvailabilityType'), 'bottom');
+      return false;
+    }
     if (contractType == '') {
       ToastMsg(t('SelectContractType'), 'bottom');
-      return false;
-    }
-    if (startDate == '') {
-      ToastMsg(t('PleaseSelectStartDate'), 'bottom');
-      return false;
-    }
-    if (endDate == '') {
-      ToastMsg(t('PleaseSelectEndDate'), 'bottom');
       return false;
     }
 
@@ -500,6 +530,15 @@ const MatchingScreen = props => {
       otherProfile
         ? otherProfile
         : profile;
+
+    let tempArry = [];
+    let tempType = addByRange ? 'RANGE' : 'DATES';
+    if (addByRange) {
+      tempArry.push(startDate);
+      tempArry.push(endDate);
+    } else {
+      tempArry = selectedDates;
+    }
 
     const reqParams = {
       id: editId,
@@ -518,7 +557,9 @@ const MatchingScreen = props => {
       availableToDate: endDate,
       lookingFor: jobType,
       city: cities,
-      availabilityPeriod: 'fix',
+      availabilityPeriod: tempArry,
+      slotType: availabilityTypeFullDay,
+      availabilityType: tempType,
     };
     const req = {
       doctorId: props?.userId,
@@ -528,8 +569,13 @@ const MatchingScreen = props => {
       appLanguage: props.appLanguage?.toLowerCase(),
     };
     setModalText(editId ? t('MatchingUpdated') : t('MatchingAdded'));
-    // await props.addMatchingAction(reqParams);
-    // await props.UpdateUserInfo(req);
+    console.log(
+      reqParams,
+      'addMatchingggggggggggggggggggggggggggggggggggggggg',
+    );
+
+    await props.addMatchingAction(reqParams);
+    await props.UpdateUserInfo(req);
   };
 
   // useEffect(() => {
@@ -608,8 +654,14 @@ const MatchingScreen = props => {
         props?.getJobData?.availableToDate != ''
           ? props?.getJobData?.availableToDate
           : endDate,
+
+      availabilityPeriod:
+        props?.getJobData?.availabilityPeriod || selectedDates,
+      slotType: props?.getJobData?.slotType || slotType,
+      availabilityType: props?.getJobData?.availabilityType || availabilityType,
     };
 
+    console.log(reqParam, 'getMyMatchingggggggggggggggggggggggggggggggggg');
     await props.getMyMatchingAction(reqParam);
   };
   const ClearStatus = async () => {
@@ -627,6 +679,10 @@ const MatchingScreen = props => {
         ? props?.getJobData?.address
         : props?.userData?.address,
     );
+    setCities(
+      props?.getJobData?.city ? props?.getJobData?.city : props?.userData?.city,
+    );
+
     setProfile(
       props?.getJobData?.profile
         ? props?.getJobData?.profile
@@ -642,6 +698,14 @@ const MatchingScreen = props => {
         ? props?.getJobData?.experience
         : props?.userData?.experience,
     );
+
+    setStartDate(props?.getJobData?.availableFromDate || '');
+    setEndDate(props?.getJobData?.availableToDate || '');
+    setJobType(props?.getJobData?.lookingFor || '');
+    setavailabilityTypeFullDay(props?.getJobData?.slotType || '');
+    setContractType(props?.getJobData?.contractType || '');
+    setAvailabilityType(props?.getJobData?.availabilityType || '');
+    setSelectedDates(props?.getJobData?.availabilityPeriod || []);
     // setConsultationType(props?.getJobData?.type ? props?.getJobData?.type : 'online')
     // setIsAddMatchingprogress(true);
     setIsEditing(true);
@@ -878,6 +942,174 @@ const MatchingScreen = props => {
                                       ? t('UpdateMatching')
                                       : t('AddMatching')}
                                   </Text>
+                                  <ToggleButton
+                                    isActive={addByRange}
+                                    onToggle={setAddByRange}
+                                    leftText={'Range'}
+                                    rightText={'Date'}
+                                    width="100%"
+                                  />
+                                  {addByRange ? (
+                                    <View style={MatchingStyles.periodCont}>
+                                      <Text
+                                        style={MatchingStyles.headingPeriod}>
+                                        {t('AvailabilityPeriod')}
+                                        <Text
+                                          style={MatchingStyles.headingPeriod2}>
+                                          *
+                                        </Text>
+                                      </Text>
+                                      <View
+                                        style={
+                                          MatchingStyles.startEndDateContainer
+                                        }>
+                                        <CustomDateInput
+                                          placeholder={t('FromDate')}
+                                          value={startDate}
+                                          onDateChange={date => {
+                                            if (date) {
+                                              setStartDate(
+                                                moment(
+                                                  date,
+                                                  'DD-MM-YYYY',
+                                                ).format('YYYY-MM-DD'),
+                                              );
+                                            } else {
+                                              setStartDate('');
+                                            }
+                                          }}
+                                          minimumDate={new Date()}
+                                          maximumDate={
+                                            endDate
+                                              ? moment(
+                                                  endDate,
+                                                  'YYYY-MM-DD',
+                                                ).toDate()
+                                              : null
+                                          }
+                                          icon="calender"
+                                          paddingVertical="1.5%"
+                                          borderRadius={15}
+                                        />
+                                        <CustomDateInput
+                                          placeholder={t('ToDate')}
+                                          value={endDate}
+                                          onDateChange={date => {
+                                            if (date) {
+                                              setEndDate(
+                                                moment(
+                                                  date,
+                                                  'DD-MM-YYYY',
+                                                ).format('YYYY-MM-DD'),
+                                              );
+                                            } else {
+                                              setEndDate('');
+                                            }
+                                          }}
+                                          minimumDate={
+                                            startDate
+                                              ? moment(
+                                                  startDate,
+                                                  'YYYY-MM-DD',
+                                                ).toDate()
+                                              : new Date()
+                                          }
+                                          icon="calender"
+                                          paddingVertical="1.5%"
+                                          borderRadius={15}
+                                        />
+                                      </View>
+                                    </View>
+                                  ) : (
+                                    <View
+                                      style={{
+                                        width: '100%',
+                                        direction:
+                                          props.appLanguage === 'AR'
+                                            ? 'rtl'
+                                            : 'ltr',
+                                      }}>
+                                      <Calendar
+                                        key={calendarKey}
+                                        style={[
+                                          MatchingStyles.calenderStyle,
+                                          {width: '100%'},
+                                        ]}
+                                        theme={{arrowColor: Colors.blue}}
+                                        onMonthChange={handleMonthChange}
+                                        current={addAvailabilitySelectedDate}
+                                        onDayPress={
+                                          handleAddAvailabilityDaySelect
+                                        }
+                                        markedDates={markedDates}
+                                        renderHeader={renderHeader}
+                                        renderArrow={renderArrow}
+                                        minDate={
+                                          new Date().toISOString().split('T')[0]
+                                        }
+                                        maxDate={endDate || undefined}
+                                        disableArrowLeft={isPrevMonthDisabled}
+                                        dayComponent={({date, state}) => {
+                                          const isArabic =
+                                            props?.appLanguage === 'AR';
+                                          const dayNumber = isArabic
+                                            ? toArabicNumerals(date.day)
+                                            : date.day;
+
+                                          const dateStr = date.dateString;
+                                          const isSelected =
+                                            markedDates[dateStr]?.selected;
+                                          const isToday =
+                                            dateStr ===
+                                            new Date()
+                                              .toISOString()
+                                              .split('T')[0];
+                                          const isDisabled =
+                                            state === 'disabled';
+
+                                          const bgColor = isSelected
+                                            ? Colors.blue
+                                            : isToday
+                                            ? Colors.lightblue6
+                                            : 'transparent';
+
+                                          const textColor =
+                                            isSelected || isToday
+                                              ? 'white'
+                                              : isDisabled
+                                              ? 'gray'
+                                              : 'black';
+
+                                          return (
+                                            <TouchableOpacity
+                                              onPress={() =>
+                                                handleAddAvailabilityDaySelect(
+                                                  date,
+                                                )
+                                              }
+                                              style={{
+                                                backgroundColor: bgColor,
+                                                borderRadius: 20,
+                                                padding: 6,
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                                width: 40,
+                                                height: 40,
+                                              }}>
+                                              <Text
+                                                style={{
+                                                  color: textColor,
+                                                  fontWeight: 'bold',
+                                                }}>
+                                                {dayNumber}
+                                              </Text>
+                                            </TouchableOpacity>
+                                          );
+                                        }}
+                                      />
+                                    </View>
+                                  )}
+
                                   <CustomDropdown
                                     heading={t('SelectCountry123')}
                                     placeholder={t('Select')}
@@ -987,6 +1219,20 @@ const MatchingScreen = props => {
                                     }}
                                     required={true}
                                   />
+
+                                  <CustomDropdown
+                                    heading={t('SelectAvailabilityType')}
+                                    placeholder={t('Select')}
+                                    selectedValue={availabilityTypeFullDay}
+                                    onValueChange={setavailabilityTypeFullDay}
+                                    options={localizedAvailableType}
+                                    width="100%"
+                                    containerstyle={{
+                                      marginVertical: '2%',
+                                    }}
+                                    required={true}
+                                  />
+
                                   <CustomDropdown
                                     heading={t('ContractType')}
                                     placeholder={t('Select')}
@@ -999,73 +1245,6 @@ const MatchingScreen = props => {
                                     }}
                                     required={true}
                                   />
-                                  <View style={MatchingStyles.periodCont}>
-                                    <Text style={MatchingStyles.headingPeriod}>
-                                      {t('AvailabilityPeriod')}
-                                      <Text
-                                        style={MatchingStyles.headingPeriod2}>
-                                        *
-                                      </Text>
-                                    </Text>
-                                    <View
-                                      style={
-                                        MatchingStyles.startEndDateContainer
-                                      }>
-                                      <CustomDateInput
-                                        placeholder={t('FromDate')}
-                                        value={startDate}
-                                        onDateChange={date => {
-                                          if (date) {
-                                            setStartDate(
-                                              moment(date, 'DD-MM-YYYY').format(
-                                                'YYYY-MM-DD',
-                                              ),
-                                            );
-                                          } else {
-                                            setStartDate('');
-                                          }
-                                        }}
-                                        minimumDate={new Date()}
-                                        maximumDate={
-                                          endDate
-                                            ? moment(
-                                                endDate,
-                                                'YYYY-MM-DD',
-                                              ).toDate()
-                                            : null
-                                        }
-                                        icon="calender"
-                                        paddingVertical="1.5%"
-                                        borderRadius={15}
-                                      />
-                                      <CustomDateInput
-                                        placeholder={t('ToDate')}
-                                        value={endDate}
-                                        onDateChange={date => {
-                                          if (date) {
-                                            setEndDate(
-                                              moment(date, 'DD-MM-YYYY').format(
-                                                'YYYY-MM-DD',
-                                              ),
-                                            );
-                                          } else {
-                                            setEndDate('');
-                                          }
-                                        }}
-                                        minimumDate={
-                                          startDate
-                                            ? moment(
-                                                startDate,
-                                                'YYYY-MM-DD',
-                                              ).toDate()
-                                            : new Date()
-                                        }
-                                        icon="calender"
-                                        paddingVertical="1.5%"
-                                        borderRadius={15}
-                                      />
-                                    </View>
-                                  </View>
 
                                   <TouchableOpacity
                                     style={MatchingStyles.updateButton}
@@ -1804,16 +1983,6 @@ const MatchingScreen = props => {
                               </View>
                               <View style={MatchingStyles.cardBottomView}>
                                 <View style={MatchingStyles.cardUpperView}>
-                                  {/* <View style={MatchingStyles.part1}>
-                                                                            <Text style={MatchingStyles.headingText}>
-                                                                                {t('ConsultationType')}
-                                                                            </Text>
-                                                                            <View style={MatchingStyles.modeButton1}>
-                                                                                <Text style={MatchingStyles.modeText1}>
-                                                                                    {props?.getJobData?.type}
-                                                                                </Text>
-                                                                            </View>
-                                                                        </View> */}
                                   <View style={MatchingStyles.part1}>
                                     <Text style={MatchingStyles.headingText}>
                                       {t('Profile')}
@@ -1843,10 +2012,6 @@ const MatchingScreen = props => {
                                       {props?.getJobData?.country}
                                     </Text>
                                   </View>
-                                  {/* <View style={MatchingStyles.part1}>
-                                                                            <Text style={MatchingStyles.headingText}>{t('Profile')}</Text>
-                                                                            <Text style={MatchingStyles.headingTextValue}>{props?.getJobData?.profile}</Text>
-                                                                        </View> */}
                                 </View>
                               </View>
                             </ListingCard>
@@ -1895,254 +2060,145 @@ const MatchingScreen = props => {
                     <Text style={MatchingStyles.heading}>
                       {t('AddMatching')}
                     </Text>
-                    {/* <View
-                      style={{
-                        width:'100%',
-                        // justifyContent:'center',
-                        alignItems:'center',
-                        backgroundColor:'red',
-                        direction: props.appLanguage === 'AR' ? 'rtl' : 'ltr',
-                      }}>
-                      <Calendar
-                        key={calendarKey}
-                        style={MatchingStyles.calenderStyle}
-                        theme={{arrowColor: Colors.blue}}
-                        onMonthChange={handleMonthChange}
-                        current={addAvailabilitySelectedDate}
-                        onDayPress={day => {
-                          const dateStr = day.dateString;
-                          setAddAvailabilitySelectedDate(dateStr);
-                          if (isRepeat === 1) {
-                            setSelectedDates([dateStr]);
-                            setMarkedDates(updateMarkedDates([dateStr]));
-                          } else if (isRepeat === 3) {
-                            const week = generateWeekDates(dateStr);
-                            setSelectedDates(week);
-                            setMarkedDates(updateMarkedDates(week));
-                          } else {
-                            setSelectedDates(prev => {
-                              const updated = prev.includes(dateStr)
-                                ? prev.filter(d => d !== dateStr)
-                                : [...prev, dateStr];
-                              setMarkedDates(updateMarkedDates(updated));
-                              return updated;
-                            });
-                          }
-                        }}
-                        markedDates={markedDates}
-                        renderHeader={renderHeader}
-                        renderArrow={renderArrow}
-                        minDate={new Date().toISOString().split('T')[0]}
-                        disableArrowLeft={isPrevMonthDisabled}
-                        dayComponent={({date, state}) => {
-                          const isArabic = props?.appLanguage === 'AR';
-                          const dayNumber = isArabic
-                            ? toArabicNumerals(date.day)
-                            : date.day;
+                    <ToggleButton
+                      isActive={addByRange}
+                      onToggle={setAddByRange}
+                      leftText={'Range'}
+                      rightText={'Date'}
+                      width="100%"
+                    />
 
-                          const dateStr = date.dateString;
-                          const isSelected = markedDates[dateStr]?.selected;
-                          const isToday =
-                            dateStr === new Date().toISOString().split('T')[0];
-
-                          const isDisabled = state === 'disabled';
-                          const isActiveDay = isSelected
-                            ? Colors.blue
-                            : isToday
-                            ? Colors.lightblue6
-                            : 'transparent';
-                          const textColor =
-                            isSelected || isToday
-                              ? 'white'
-                              : isDisabled
-                              ? 'gray'
-                              : 'black';
-
-                          return (
-                            <TouchableOpacity
-                              onPress={() => {
-                                const today = new Date()
-                                  .toISOString()
-                                  .split('T')[0];
-                                if (dateStr >= today) {
-                                  handleAddAvailabilityDaySelect(date);
-                                }
-                              }}
-                              style={{
-                                backgroundColor: isActiveDay,
-                                borderRadius: 20,
-                                padding: 6,
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                width: 40,
-                                height: 40,
-                              }}>
-                              <Text
-                                style={{
-                                  color: textColor,
-                                  fontWeight: 'bold',
-                                }}>
-                                {dayNumber}
-                              </Text>
-                            </TouchableOpacity>
-                          );
-                        }}
-                      />
-                    </View> */}
-
-                    <View
-                      style={{
-                        width: '100%',
-                        direction: props.appLanguage === 'AR' ? 'rtl' : 'ltr',
-                      }}>
-                      {/* <Calendar
-                        key={calendarKey}
-                        style={[MatchingStyles.calenderStyle, {width: '100%'}]}
-                        theme={{arrowColor: Colors.blue}}
-                        onMonthChange={handleMonthChange}
-                        current={addAvailabilitySelectedDate}
-                        onDayPress={day => {
-                          const dateStr = day.dateString;
-                          setAddAvailabilitySelectedDate(dateStr);
-                          if (isRepeat === 1) {
-                            setSelectedDates([dateStr]);
-                            setMarkedDates(updateMarkedDates([dateStr]));
-                          } else if (isRepeat === 3) {
-                            const week = generateWeekDates(dateStr);
-                            setSelectedDates(week);
-                            setMarkedDates(updateMarkedDates(week));
-                          } else {
-                            setSelectedDates(prev => {
-                              const updated = prev.includes(dateStr)
-                                ? prev.filter(d => d !== dateStr)
-                                : [...prev, dateStr];
-                              setMarkedDates(updateMarkedDates(updated));
-                              return updated;
-                            });
-                          }
-                        }}
-                        markedDates={markedDates}
-                        renderHeader={renderHeader}
-                        renderArrow={renderArrow}
-                        minDate={new Date().toISOString().split('T')[0]}
-                        disableArrowLeft={isPrevMonthDisabled}
-                        dayComponent={({date, state}) => {
-                          const isArabic = props?.appLanguage === 'AR';
-                          const dayNumber = isArabic
-                            ? toArabicNumerals(date.day)
-                            : date.day;
-
-                          const dateStr = date.dateString;
-                          const isSelected = markedDates[dateStr]?.selected;
-                          const isToday =
-                            dateStr === new Date().toISOString().split('T')[0];
-
-                          const isDisabled = state === 'disabled';
-                          const isActiveDay = isSelected
-                            ? Colors.blue
-                            : isToday
-                            ? Colors.lightblue6
-                            : 'transparent';
-                          const textColor =
-                            isSelected || isToday
-                              ? 'white'
-                              : isDisabled
-                              ? 'gray'
-                              : 'black';
-
-                          return (
-                            <TouchableOpacity
-                              onPress={() => {
-                                const today = new Date()
-                                  .toISOString()
-                                  .split('T')[0];
-                                if (dateStr >= today) {
-                                  handleAddAvailabilityDaySelect(date);
-
-                                  
-                                }
-                              }}
-                              style={{
-                                backgroundColor: isActiveDay,
-                                borderRadius: 20,
-                                padding: 6,
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                width: 40,
-                                height: 40,
-                              }}>
-                              <Text
-                                style={{color: textColor, fontWeight: 'bold'}}>
-                                {dayNumber}
-                              </Text>
-                            </TouchableOpacity>
-                          );
-                        }}
-                      /> */}
-                      <Calendar
-                        key={calendarKey}
-                        style={[MatchingStyles.calenderStyle, {width: '100%'}]}
-                        theme={{arrowColor: Colors.blue}}
-                        onMonthChange={handleMonthChange}
-                        current={addAvailabilitySelectedDate}
-                        onDayPress={handleAddAvailabilityDaySelect}
-                        markedDates={markedDates}
-                        renderHeader={renderHeader}
-                        renderArrow={renderArrow}
-                        // ✅ Block past dates
-                        minDate={new Date().toISOString().split('T')[0]}
-                        // ✅ Block after given endDate
-                        maxDate={endDate || undefined}
-                        disableArrowLeft={isPrevMonthDisabled}
-                        dayComponent={({date, state}) => {
-                          const isArabic = props?.appLanguage === 'AR';
-                          const dayNumber = isArabic
-                            ? toArabicNumerals(date.day)
-                            : date.day;
-
-                          const dateStr = date.dateString;
-                          const isSelected = markedDates[dateStr]?.selected;
-                          const isToday =
-                            dateStr === new Date().toISOString().split('T')[0];
-                          const isDisabled = state === 'disabled';
-
-                          const bgColor = isSelected
-                            ? Colors.blue
-                            : isToday
-                            ? Colors.lightblue6
-                            : 'transparent';
-
-                          const textColor =
-                            isSelected || isToday
-                              ? 'white'
-                              : isDisabled
-                              ? 'gray'
-                              : 'black';
-
-                          return (
-                            <TouchableOpacity
-                              onPress={() =>
-                                handleAddAvailabilityDaySelect(date)
+                    {addByRange ? (
+                      <View style={MatchingStyles.periodCont}>
+                        <Text style={MatchingStyles.headingPeriod}>
+                          {t('AvailabilityPeriod')}
+                          <Text style={MatchingStyles.headingPeriod2}>*</Text>
+                        </Text>
+                        <View style={MatchingStyles.startEndDateContainer}>
+                          <CustomDateInput
+                            placeholder={t('FromDate')}
+                            value={startDate}
+                            onDateChange={date => {
+                              if (date) {
+                                setStartDate(
+                                  moment(date, 'DD-MM-YYYY').format(
+                                    'YYYY-MM-DD',
+                                  ),
+                                );
+                              } else {
+                                setStartDate('');
                               }
-                              style={{
-                                backgroundColor: bgColor,
-                                borderRadius: 20,
-                                padding: 6,
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                width: 40,
-                                height: 40,
-                              }}>
-                              <Text
-                                style={{color: textColor, fontWeight: 'bold'}}>
-                                {dayNumber}
-                              </Text>
-                            </TouchableOpacity>
-                          );
-                        }}
-                      />
-                    </View>
+                            }}
+                            minimumDate={new Date()}
+                            maximumDate={
+                              endDate
+                                ? moment(endDate, 'YYYY-MM-DD').toDate()
+                                : null
+                            }
+                            icon="calender"
+                            paddingVertical="1.5%"
+                            borderRadius={15}
+                          />
+                          <CustomDateInput
+                            placeholder={t('ToDate')}
+                            value={endDate}
+                            onDateChange={date => {
+                              if (date) {
+                                setEndDate(
+                                  moment(date, 'DD-MM-YYYY').format(
+                                    'YYYY-MM-DD',
+                                  ),
+                                );
+                              } else {
+                                setEndDate('');
+                              }
+                            }}
+                            minimumDate={
+                              startDate
+                                ? moment(startDate, 'YYYY-MM-DD').toDate()
+                                : new Date()
+                            }
+                            icon="calender"
+                            paddingVertical="1.5%"
+                            borderRadius={15}
+                          />
+                        </View>
+                      </View>
+                    ) : (
+                      <View
+                        style={{
+                          width: '100%',
+                          direction: props.appLanguage === 'AR' ? 'rtl' : 'ltr',
+                        }}>
+                        <Calendar
+                          key={calendarKey}
+                          style={[
+                            MatchingStyles.calenderStyle,
+                            {width: '100%'},
+                          ]}
+                          theme={{arrowColor: Colors.blue}}
+                          onMonthChange={handleMonthChange}
+                          current={addAvailabilitySelectedDate}
+                          onDayPress={handleAddAvailabilityDaySelect}
+                          markedDates={markedDates}
+                          renderHeader={renderHeader}
+                          renderArrow={renderArrow}
+                          minDate={new Date().toISOString().split('T')[0]}
+                          maxDate={endDate || undefined}
+                          disableArrowLeft={isPrevMonthDisabled}
+                          dayComponent={({date, state}) => {
+                            const isArabic = props?.appLanguage === 'AR';
+                            const dayNumber = isArabic
+                              ? toArabicNumerals(date.day)
+                              : date.day;
 
+                            const dateStr = date.dateString;
+                            const isSelected = markedDates[dateStr]?.selected;
+                            const isToday =
+                              dateStr ===
+                              new Date().toISOString().split('T')[0];
+                            const isDisabled = state === 'disabled';
+
+                            const bgColor = isSelected
+                              ? Colors.blue
+                              : isToday
+                              ? Colors.lightblue6
+                              : 'transparent';
+
+                            const textColor =
+                              isSelected || isToday
+                                ? 'white'
+                                : isDisabled
+                                ? 'gray'
+                                : 'black';
+
+                            return (
+                              <TouchableOpacity
+                                onPress={() =>
+                                  handleAddAvailabilityDaySelect(date)
+                                }
+                                style={{
+                                  backgroundColor: bgColor,
+                                  borderRadius: 20,
+                                  padding: 6,
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  width: 40,
+                                  height: 40,
+                                }}>
+                                <Text
+                                  style={{
+                                    color: textColor,
+                                    fontWeight: 'bold',
+                                  }}>
+                                  {dayNumber}
+                                </Text>
+                              </TouchableOpacity>
+                            );
+                          }}
+                        />
+                      </View>
+                    )}
                     <CustomDropdown
                       heading={t('SelectCountry789')}
                       placeholder={t('Select')}
@@ -2249,6 +2305,20 @@ const MatchingScreen = props => {
                       }}
                       required={true}
                     />
+
+                    <CustomDropdown
+                      heading={t('SelectAvailabilityType')}
+                      placeholder={t('Select')}
+                      selectedValue={availabilityTypeFullDay}
+                      onValueChange={setavailabilityTypeFullDay}
+                      options={localizedAvailableType}
+                      width="100%"
+                      containerstyle={{
+                        marginVertical: '2%',
+                      }}
+                      required={true}
+                    />
+
                     <CustomDropdown
                       heading={t('ContractType')}
                       placeholder={t('Select')}
@@ -2261,57 +2331,6 @@ const MatchingScreen = props => {
                       }}
                       required={true}
                     />
-                    <View style={MatchingStyles.periodCont}>
-                      <Text style={MatchingStyles.headingPeriod}>
-                        {t('AvailabilityPeriod')}
-                        <Text style={MatchingStyles.headingPeriod2}>*</Text>
-                      </Text>
-                      <View style={MatchingStyles.startEndDateContainer}>
-                        <CustomDateInput
-                          placeholder={t('FromDate')}
-                          value={startDate}
-                          onDateChange={date => {
-                            if (date) {
-                              setStartDate(
-                                moment(date, 'DD-MM-YYYY').format('YYYY-MM-DD'),
-                              );
-                            } else {
-                              setStartDate('');
-                            }
-                          }}
-                          minimumDate={new Date()}
-                          maximumDate={
-                            endDate
-                              ? moment(endDate, 'YYYY-MM-DD').toDate()
-                              : null
-                          }
-                          icon="calender"
-                          paddingVertical="1.5%"
-                          borderRadius={15}
-                        />
-                        <CustomDateInput
-                          placeholder={t('ToDate')}
-                          value={endDate}
-                          onDateChange={date => {
-                            if (date) {
-                              setEndDate(
-                                moment(date, 'DD-MM-YYYY').format('YYYY-MM-DD'),
-                              );
-                            } else {
-                              setEndDate('');
-                            }
-                          }}
-                          minimumDate={
-                            startDate
-                              ? moment(startDate, 'YYYY-MM-DD').toDate()
-                              : new Date()
-                          }
-                          icon="calender"
-                          paddingVertical="1.5%"
-                          borderRadius={15}
-                        />
-                      </View>
-                    </View>
 
                     <CustomButton
                       title={

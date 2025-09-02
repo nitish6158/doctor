@@ -321,23 +321,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   cross: {
-    width: horizontalScale(59),
-    height: verticalScale(56),
-    marginBottom: verticalMarginScale(16),
+    width: horizontalScale(40),
+    height: verticalScale(40),
+    marginBottom: verticalMarginScale(4),
   },
   modalContent: {
     backgroundColor: 'white',
     // padding: 20,
-    borderRadius: radiusScale(30),
-    width: '98%',
+    // borderRadius: radiusScale(30),
+    borderTopRightRadius:radiusScale(25),
+    borderTopLeftRadius:radiusScale(25),
+    width: '100%',
     // height: '85%',
     paddingVertical: verticalScale(30),
     paddingHorizontal: horizontalScale(20),
     alignItems: 'center',
   },
   cancelImage: {
-    width: horizontalScale(111),
-    height: verticalScale(118),
+    width: horizontalScale(100),
+    height: verticalScale(105),
     marginBottom: verticalMarginScale(16),
   },
   questioncard: {
@@ -387,7 +389,7 @@ const styles = StyleSheet.create({
   },
   prescriptioncard: {
     // width: horizontalScale(393),
-    height: verticalScale(85),
+    height: verticalScale(70),
     borderColor: '#C8E9FF',
     borderRadius: radiusScale(20),
     borderWidth: 1,
@@ -405,8 +407,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   pdfIcon: {
-    width: horizontalScale(60),
-    height: verticalScale(60),
+     width: horizontalScale(40),
+    height: verticalScale(40),
     marginRight: horizontalMarginScale(10),
   },
   pdfName: {
@@ -436,8 +438,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   downloadIcon: {
-    width: horizontalScale(50),
-    height: verticalScale(50),
+     width: horizontalScale(40),
+    height: verticalScale(40),
     borderRadius: radiusScale(10),
   },
   otpInput: {
