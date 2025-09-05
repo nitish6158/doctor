@@ -1,14 +1,13 @@
 {
   "project_info": {
-    "project_number": "437768935877",
-    "firebase_url": "https://patient-267e6-default-rtdb.firebaseio.com",
-    "project_id": "patient-267e6",
-    "storage_bucket": "patient-267e6.firebasestorage.app"
+    "project_number": "534474703131",
+    "project_id": "medier-c0cd5",
+    "storage_bucket": "medier-c0cd5.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:437768935877:android:4847dbbce1a336262ad3ac",
+        "mobilesdk_app_id": "1:534474703131:android:ed2e02f1524d23220853be",
         "android_client_info": {
           "package_name": "com.doctor"
         }
@@ -16,26 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCRQRYW6H5me9BiarsPeh-HSThKvPs2Ly0"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:437768935877:android:c634d2a5af3177202ad3ac",
-        "android_client_info": {
-          "package_name": "com.dr"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyCRQRYW6H5me9BiarsPeh-HSThKvPs2Ly0"
+          "current_key": "AIzaSyDsegKrsDNKMv8z4B85wqAcoPCvKYK2lUE"
         }
       ],
       "services": {

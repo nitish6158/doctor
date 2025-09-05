@@ -149,11 +149,9 @@ export const RenderListAppointment = ({
         )}
         <View style={[styles.detailContView, {borderColor}]}>
           <View style={styles.detailHolder}>
-            <Text>{item.patientResponse?.fullName}</Text>
-            <View style={styles.modeCont}>
-              <Text style={styles.modeText}>{item.appointmentMode}</Text>
+            <View style={{marginLeft: '2%'}}>
+              <Text>{item.patientResponse?.fullName}</Text>
             </View>
-
             {item.appointmentType == 'Offline' && (
               <View style={styles.addressCont}>
                 <Image
@@ -164,6 +162,9 @@ export const RenderListAppointment = ({
                 <Text>{item.doctorResponse?.address}</Text>
               </View>
             )}
+            <View style={styles.modeCont}>
+              <Text style={styles.modeText}>{item.appointmentMode}</Text>
+            </View>
           </View>
 
           <TouchableOpacity
@@ -457,7 +458,7 @@ const styles = StyleSheet.create({
   addressCont: {
     flexDirection: 'row',
     alignItems: 'center',
-    width: '80%',
+    width: '85%',
     marginTop: '2%',
   },
   modeText: {
