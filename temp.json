@@ -1,0 +1,46 @@
+{
+  "id": 18,
+  "country": "France",
+  "address": "Lal bagh palace , bhopal ",
+  "specialization": "Dental Specialist",
+  "experience": "5",
+  "doctorId": 149,
+  "profile": "DOCTOR",
+  "languageType": "en",
+  "contractType": "Part Time",
+  "lookingFor": "Short Term Job",
+  "city": [
+    "Marseille",
+    "Paris"
+  ],
+  "type": "online",
+  "availabilityPeriod": [
+    {
+      "2025-09-05": {
+        "selected": true,
+        "selectedColor": "#0099FF"
+      },
+      "2025-09-10": {
+        "selected": true,
+        "selectedColor": "#0099FF"
+      },
+      "2025-09-11": {
+        "selected": true,
+        "selectedColor": "#0099FF"
+      },
+      "2025-09-19": {
+        "selected": true,
+        "selectedColor": "#0099FF"
+      }
+    }
+  ],
+  "slotType": "Full Day",
+  "availabilityType": "DATES"
+}
+
+[
+  "2025-09-05",
+  "2025-09-10",
+  "2025-09-11",
+  "2025-09-19",
+]

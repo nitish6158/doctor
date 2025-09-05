@@ -225,33 +225,6 @@ const MatchingScreen = props => {
     setIsPrevMonthDisabled(isBeforeCurrentMonth);
   };
 
-  // Put this inside your component
-  // const handleAddAvailabilityDaySelect = (day) => {
-  //   const dateStr = day.dateString;
-  //   setAddAvailabilitySelectedDate(dateStr);
-
-  //   if (isRepeat === 1) {
-  //     // Single day
-  //     setSelectedDates([dateStr]);
-  //     setMarkedDates(updateMarkedDates([dateStr]));
-  //   } else if (isRepeat === 3) {
-  //     // Whole week
-  //     const week = generateWeekDates(dateStr);
-  //     setSelectedDates(week);
-  //     setMarkedDates(updateMarkedDates(week));
-  //   } else {
-  //     // Multiple days toggle
-  //     setSelectedDates((prev) => {
-  //       const updated = prev.includes(dateStr)
-  //         ? prev.filter((d) => d !== dateStr)
-  //         : [...prev, dateStr];
-  //       setMarkedDates(updateMarkedDates(updated));
-  //       return updated;
-  //     });
-  //   }
-  // };
-
-  // ✅ Updated handler
   const handleAddAvailabilityDaySelect = day => {
     const dateStr = day.dateString;
     const today = new Date().toISOString().split('T')[0];
@@ -260,9 +233,8 @@ const MatchingScreen = props => {
     if (dateStr < today) return;
 
     // Prevent selecting after endDate if provided
-    if (endDate && dateStr > endDate) return;
+    // if (endDate && dateStr > endDate) return;
 
-    // Toggle add/remove from selectedDates
     setSelectedDates(prev => {
       const updated = prev.includes(dateStr)
         ? prev.filter(d => d !== dateStr)
@@ -270,6 +242,13 @@ const MatchingScreen = props => {
       setMarkedDates(updateMarkedDates(updated));
       return updated;
     });
+
+    // setMarkedDates(prev => {
+    //   const updated = prev?.includes(dateStr)
+    //     ? prev?.filter(d => d !== dateStr)
+    //     : [...prev, dateStr];
+    //   return updated;
+    // });
   };
 
   useEffect(() => {
@@ -537,7 +516,9 @@ const MatchingScreen = props => {
       tempArry.push(startDate);
       tempArry.push(endDate);
     } else {
-      tempArry = selectedDates;
+      console.log('KALPANAAAAAAAAAAAAAAAAAA', markedDates);
+
+      tempArry = normalizeMarkedDates(markedDates);
     }
 
     // const reqParams = {
@@ -619,6 +600,24 @@ const MatchingScreen = props => {
     };
     await props.getAllPlans(req);
   };
+  const normalizeMarkedDates = markedDates => {
+    if (!markedDates) return [];
+
+    // If it's already an array of dates
+    if (Array.isArray(markedDates) && typeof markedDates[0] === 'string') {
+      return markedDates.filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date));
+    }
+
+    // If it's an object of {dateKey: {selected: true}}
+    if (typeof markedDates === 'object') {
+      return Object.keys(markedDates).filter(key =>
+        /^\d{4}-\d{2}-\d{2}$/.test(key),
+      );
+    }
+
+    return [];
+  };
+
   const fetchMatchingList = async () => {
     const reqParam = {
       pageIndex: 0,
@@ -674,8 +673,7 @@ const MatchingScreen = props => {
           ? props?.getJobData?.availableToDate
           : endDate,
 
-      availabilityPeriod:
-        props?.getJobData?.availabilityPeriod || selectedDates,
+      availabilityPeriod: props?.getJobData?.availabilityPeriod || [],
       slotType: props?.getJobData?.slotType || slotType,
       availabilityType: props?.getJobData?.availabilityType || availabilityType,
     };
@@ -688,6 +686,33 @@ const MatchingScreen = props => {
     await props.ClearPaymentStatus();
   };
   const handleEdit = () => {
+    console.log(
+      'yajmaannnnnnnnnnnnnnnnnnnnnnnnnnnnn',
+      props?.getJobData?.availabilityType,
+    );
+    setStartDate(
+      props?.getJobData?.availabilityType === 'RANGE'
+        ? props?.getJobData?.availabilityPeriod?.[0] || ''
+        : '',
+    );
+    setEndDate(
+      props?.getJobData?.availabilityType === 'RANGE'
+        ? props?.getJobData?.availabilityPeriod?.[1] || ''
+        : '',
+    );
+    setMarkedDates(
+      props?.getJobData?.availabilityType === 'RANGE'
+        ? {
+            [today]: {selected: true, selectedColor: Colors.blue},
+          }
+        : updateMarkedDates(props?.getJobData?.availabilityPeriod),
+    );
+    setCalendarKey(prev => prev + 1);
+
+    setAddByRange(
+      props?.getJobData?.availabilityType === 'RANGE' ? true : false,
+    );
+
     setSpecialization(
       props?.getJobData?.specialization
         ? props?.getJobData?.specialization
@@ -718,16 +743,12 @@ const MatchingScreen = props => {
         : props?.userData?.experience,
     );
 
-    setStartDate(props?.getJobData?.availableFromDate || '');
-    setEndDate(props?.getJobData?.availableToDate || '');
     setJobType(props?.getJobData?.lookingFor || '');
     setavailabilityTypeFullDay(props?.getJobData?.slotType || '');
     setContractType(props?.getJobData?.contractType || '');
     setAvailabilityType(props?.getJobData?.availabilityType || '');
-    setSelectedDates(props?.getJobData?.availabilityPeriod || []);
     // setConsultationType(props?.getJobData?.type ? props?.getJobData?.type : 'online')
     // setIsAddMatchingprogress(true);
-    setIsEditing(true);
   };
   const showPlans = () => {
     setIsPlansShowing(true);
@@ -851,6 +872,12 @@ const MatchingScreen = props => {
     }
     ClearStatus();
   }, [props.perchasePlanResponseCode]);
+
+  useEffect(() => {
+    if (props.responseCode3 && props.responseCode3 === 200) {
+      handleEdit();
+    }
+  }, [props.responseCode3]);
 
   return (
     <AppWrapper>
@@ -1066,7 +1093,7 @@ const MatchingScreen = props => {
                                         minDate={
                                           new Date().toISOString().split('T')[0]
                                         }
-                                        maxDate={endDate || undefined}
+                                        // maxDate={endDat undefined}
                                         disableArrowLeft={isPrevMonthDisabled}
                                         dayComponent={({date, state}) => {
                                           const isArabic =
@@ -1307,7 +1334,10 @@ const MatchingScreen = props => {
                                             style={
                                               MatchingStyles.editIconContainer
                                             }
-                                            onPress={handleEdit}>
+                                            onPress={() => {
+                                              handleEdit();
+                                              setIsEditing(true);
+                                            }}>
                                             <Image
                                               source={Images.edit}
                                               style={MatchingStyles.editIcon}
@@ -1669,6 +1699,7 @@ const MatchingScreen = props => {
                         <TouchableOpacity
                           style={MatchingStyles.buttonHolder}
                           onPress={() => {
+                            handleEdit();
                             setIsEditing(true);
                             fetchDoctorSpecialization();
                             fetchDoctorCountry();
@@ -1992,7 +2023,10 @@ const MatchingScreen = props => {
                                 <View style={MatchingStyles.cardImageContainer}>
                                   <TouchableOpacity
                                     style={MatchingStyles.editIconContainer}
-                                    onPress={handleEdit}>
+                                    onPress={() => {
+                                      handleEdit();
+                                      setIsEditing(true);
+                                    }}>
                                     <Image
                                       source={Images.edit}
                                       style={MatchingStyles.editIcon}
