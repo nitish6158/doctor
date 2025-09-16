@@ -101,7 +101,7 @@ const MyAgenda = props => {
     [today]: {selected: true, selectedColor: Colors.blue},
   });
 
-  const [selectedExpertise, setSelectedExpertise] = useState('');
+  const [selectedExpertise, setSelectedExpertise] = useState([]);
   const [selectedExpertiseColor, setSelectedExpertiseColor] = useState('');
   const [selectedExpertiseForList, setSelectedExpertiseForList] = useState(
     props?.getExpertiseData?.[0]?.expertiseName || '',
@@ -116,6 +116,8 @@ const MyAgenda = props => {
   const [removeSlotModalVisible, setRemoveSlotModalVisible] = useState(false);
   const [blockSlotModalVisible, setBlockSlotModalVisible] = useState(false);
   const [blockByTimeActive, setBlockByTimeActive] = useState(true);
+  const [selectedStep, setSelectedStep] = useState(t('BlockByTime'));
+
   const [selectedWeekDays, setSelectedWeekDays] = useState(['']);
   const [blockDate, setBlockDate] = useState(new Date());
   const [blockStartDate, setBlockStartDate] = useState('');
@@ -235,6 +237,11 @@ const MyAgenda = props => {
       }
     }
 
+    const formattedExpertise = selectedExpertise.map(item => ({
+      color: item.color || '#000000', // default color if not present
+      expertiseName: item.expertiseName || item, // handle case if it's just a string
+    }));
+
     const req = {
       clinicId: props.GlobalSelectedClinicId,
       doctorId: props.userId,
@@ -242,10 +249,12 @@ const MyAgenda = props => {
       dateArray,
       timeSlots,
       createdByClinic: clinic.id !== 0 ? 1 : 0,
-      expertise: selectedExpertise,
+      // expertise: selectedExpertise,
+      expertiseName: formattedExpertise, // ✅ now matches backend payload
       color: selectedExpertiseColor,
       appLanguage: props.appLanguage?.toLowerCase(),
     };
+
     // console.log(req,'reqqqqqqqqqqqqqqqqqqqqqqqqqqqq')
     await props.AddAvailabilityAction(req);
   };
@@ -715,6 +724,8 @@ const MyAgenda = props => {
                   setBlockEndDate={setBlockEndDate}
                   blockByTimeActive={blockByTimeActive}
                   setBlockByTimeActive={setBlockByTimeActive}
+                  selectedStep={selectedStep}
+                  setSelectedStep={setSelectedStep}
                   reason={reason}
                   reasonForDate={reasonForDate}
                   setReasonForDate={setReasonForDate}

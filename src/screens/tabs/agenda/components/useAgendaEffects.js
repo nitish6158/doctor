@@ -38,6 +38,7 @@ export const useAgendaEffects = ({
   setRemoveSlotModalVisible,
   selectedDateForTeamAvailability,
   responseCodeOfBlockAvailabilityByDate,
+  errMsg,
 }) => {
   const today = new Date().toISOString().split("T")[0];
 

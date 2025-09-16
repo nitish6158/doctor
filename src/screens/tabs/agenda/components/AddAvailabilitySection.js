@@ -15,7 +15,7 @@ import {CustomButton} from '../../../../components/button';
 import {ListingCard} from '../../../../components/card';
 import {CustomTextInput, TimePicker} from '../../../../components/input';
 import {useTranslation} from '../../../../components/customhooks';
-import {CustomDropdown} from '../../../../components/dropdown';
+import {CustomDropdown, MultiSelectDropdown} from '../../../../components/dropdown';
 import {toArabicNumerals} from './calendarHelpers';
 
 const AddAvailabilitySection = ({
@@ -263,20 +263,38 @@ const AddAvailabilitySection = ({
           }}
         /> */}
         {getExpertiseData && getExpertiseData?.length > 0 && (
-          <CustomDropdown
-            heading={t('Expertise')}
-            placeholder={t('Select')}
-            selectedValue={selectedExpertise} // show name in dropdown
-            onValueChange={item => {
-              setSelectedExpertise(item.expertiseName); // full object
-              setSelectedExpertiseColor(item.color); // parallel color state
-            }}
-            options={getExpertiseData} // pass full objects, not just names
-            width="95%"
-            type="expertise"
-            required={true}
-            containerstyle={{marginTop: '5%'}}
-          />
+          <>
+            {/* <CustomDropdown
+              heading={t('Expertise')}
+              placeholder={t('Select')}
+              selectedValue={selectedExpertise} // show name in dropdown
+              onValueChange={item => {
+                setSelectedExpertise(item.expertiseName); // full object
+                setSelectedExpertiseColor(item.color); // parallel color state
+              }}
+              options={getExpertiseData} // pass full objects, not just names
+              width="95%"
+              type="expertise"
+              required={true}
+              containerstyle={{marginTop: '5%'}}
+            /> */}
+            <MultiSelectDropdown
+              heading={t('Expertise')}
+              placeholder={t('Select')}
+              options={getExpertiseData || []} // 👈 Pass from redux or static array
+              selectedItems={selectedExpertise}
+              onSelectionChange={selectedArray => {
+                setSelectedExpertise(selectedArray);
+              }}
+              required={true}
+              width="95%"
+              type="expertise"
+              containerStyle={{
+                marginTop: '5%',
+                // padding:'2%',
+              }}
+            />
+          </>
         )}
       </View>
       {showAutoFillCard ? (

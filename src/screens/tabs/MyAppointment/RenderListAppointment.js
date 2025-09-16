@@ -165,6 +165,14 @@ export const RenderListAppointment = ({
             <View style={styles.modeCont}>
               <Text style={styles.modeText}>{item.appointmentMode}</Text>
             </View>
+            {/* <Text style={styles.modeText}>{item.expertise}</Text> */}
+            <Text
+              style={[
+                styles.expertiseNameText,
+                {color: matchedExpertise?.color || Colors.black}, // apply expertise color
+              ]}>
+              {matchedExpertise?.name || item.expertise}
+            </Text>
           </View>
 
           <TouchableOpacity
@@ -464,6 +472,10 @@ const styles = StyleSheet.create({
   modeText: {
     fontSize: 16,
     color: Colors.blue,
+  },
+  expertiseNameText: {
+    fontSize: 14,
+    color: Colors.black,
   },
   buttonHolder: {
     width: '10%',

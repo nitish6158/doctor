@@ -16,6 +16,7 @@ import {Languages} from '../../../../utility/constant';
 import {toArabicNumerals} from './calendarHelpers';
 import moment from 'moment';
 import {ToastMsg} from '../../../../components/Toast';
+import {MultiStepToggle} from '../../../../components/button';
 const BlockAvailabilitySection = ({
   appLanguage,
   calendarKey,
@@ -36,6 +37,8 @@ const BlockAvailabilitySection = ({
 
   blockByTimeActive,
   setBlockByTimeActive,
+  selectedStep,
+  setSelectedStep,
   blockDate,
   blockStartTime,
   setBlockStartTime,
@@ -88,14 +91,20 @@ const BlockAvailabilitySection = ({
         width: '100%',
         alignItems: 'center',
       }}>
-      <ToggleButton
+      {/* <ToggleButton
         isActive={blockByTimeActive}
         onToggle={setBlockByTimeActive}
         leftText={t('BlockByTime')}
         rightText={t('BlockByDate')}
         width="95%"
+      /> */}
+      <MultiStepToggle
+        currentStep={selectedStep}
+        onToggle={index => setSelectedStep(index)}
+        steps={[t('BlockByTime'), t('BlockByDate'), t('BlockRecurring')]}
+        width="91%"
       />
-      {blockByTimeActive && (
+      {selectedStep == t('BlockByTime') && (
         <>
           <View
             style={{
@@ -199,7 +208,7 @@ const BlockAvailabilitySection = ({
         </>
       )}
 
-      {!blockByTimeActive && (
+      {selectedStep == t('BlockByDate') && (
         <>
           <View style={AgendaStyles.startEndDateContainer}>
             <CustomDateInput
@@ -221,6 +230,19 @@ const BlockAvailabilitySection = ({
               minimumDate={new Date()}
             />
           </View>
+
+          <View style={AgendaStyles.resonCont}>
+            <CustomTextInput
+              heading={t('Reason')}
+              placeholder={t('EnterReason')}
+              value={reasonForDate}
+              onChangeText={setReasonForDate}
+              width="100%"
+              autocapitalize="sentences"
+              icon={false}
+              required={true}
+            />
+          </View>
           <MultiSelectDropdown
             heading={t('ChooseWeekdaysToBlock')}
             placeholder={t('Select')}
@@ -236,6 +258,45 @@ const BlockAvailabilitySection = ({
               marginVertical: '2%',
             }}
           />
+        </>
+      )}
+
+      {selectedStep == t('BlockRecurring') && (
+        <>
+          <View style={AgendaStyles.startEndDateContainer}>
+            <CustomDateInput
+              icon="calender"
+              width="45%"
+              marginVertical="2%"
+              value={blockStartDate}
+              onDateChange={setBlockStartDate}
+              paddingVertical="1.5%"
+              minimumDate={new Date()}
+            />
+            <CustomDateInput
+              icon="calender"
+              width="45%"
+              marginVertical="2%"
+              value={blockEndDate}
+              onDateChange={setBlockEndDate}
+              paddingVertical="1.5%"
+              minimumDate={new Date()}
+            />
+          </View>
+
+          <View style={AgendaStyles.startEndDateContainer}>
+            <TimePicker
+              value={blockStartTime}
+              onChange={setBlockStartTime}
+              label={t('StartTime')}
+            />
+            <TimePicker
+              value={blockEndTime}
+              onChange={setBlockEndTime}
+              label={t('EndTime')}
+              minTime={blockStartTime}
+            />
+          </View>
           <View style={AgendaStyles.resonCont}>
             <CustomTextInput
               heading={t('Reason')}
@@ -248,6 +309,21 @@ const BlockAvailabilitySection = ({
               required={true}
             />
           </View>
+          <MultiSelectDropdown
+            heading={t('ChooseWeekdaysToBlock')}
+            placeholder={t('Select')}
+            options={localizedDaysType || []}
+            selectedItems={selectedWeekDays || []}
+            onSelectionChange={selectedArray => {
+              setSelectedWeekDays(selectedArray);
+            }}
+            required={false}
+            width="95%"
+            type="profile"
+            containerStyle={{
+              marginVertical: '2%',
+            }}
+          />
         </>
       )}
 
@@ -262,7 +338,7 @@ const BlockAvailabilitySection = ({
         onPress={() => {
           let reqParam = {};
 
-          if (blockByTimeActive) {
+          if (selectedStep == t('BlockByTime')) {
             if (!blockStartTime || !blockEndTime) {
               ToastMsg(t('StartEndTimeRequired'), 'bottom');
               return;
@@ -293,7 +369,7 @@ const BlockAvailabilitySection = ({
               toTime: blockEndTime,
               reason: reasonForTime,
             };
-          } else {
+          } else if (t('BlockByDate')) {
             if (!blockStartDate) {
               ToastMsg(t('PleaseSelectStartDate'), 'bottom');
               return;
@@ -324,9 +400,57 @@ const BlockAvailabilitySection = ({
               timeSlotId: [0],
               fromDate: blockStartDate,
               toDate: blockEndDate,
-              weekDay: selectedWeekDays,
+              weekDay: selectedWeekDays.length > 0 ? selectedWeekDays : [''],
               fromTime: '',
               toTime: '',
+              reason: reasonForDate,
+            };
+          } else if (selectedStep == t('BlockRecurring')) {
+            if (!blockStartDate) {
+              ToastMsg(t('PleaseSelectStartDate'), 'bottom');
+              return;
+            }
+
+            if (!blockEndDate) {
+              ToastMsg(t('PleaseSelectEndDate'), 'bottom');
+              return;
+            }
+
+            const from = moment(blockStartDate, 'DD-MM-YYYY');
+            const to = moment(blockEndDate, 'DD-MM-YYYY');
+
+            if (to.isBefore(from)) {
+              ToastMsg(t('EndDateShouldBeAfterStartDate'), 'bottom');
+              return;
+            }
+
+             if (!blockStartTime || !blockEndTime) {
+              ToastMsg(t('StartEndTimeRequired'), 'bottom');
+              return;
+            }
+            const fromTimeTemp = moment(blockStartTime, 'HH:mm');
+            const toTimeTemp = moment(blockEndTime, 'HH:mm');
+
+            if (toTimeTemp.isBefore(fromTimeTemp)) {
+              ToastMsg(t('EndTimeAfterStartTime'), 'bottom');
+              return;
+            }
+
+            if (!reasonForDate) {
+              ToastMsg(t('EnterBlockReason'), 'bottom');
+              return;
+            }
+
+            reqParam = {
+              date: '',
+              clinicId: GlobalSelectedClinicId,
+              doctorId: doctorId,
+              timeSlotId: [0],
+              fromDate: blockStartDate,
+              toDate: blockEndDate,
+              weekDay: selectedWeekDays.length > 0 ? selectedWeekDays : [''],
+              fromTime: fromTimeTemp,
+              toTime: toTimeTemp,
               reason: reasonForDate,
             };
           }

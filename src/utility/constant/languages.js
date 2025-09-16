@@ -2597,6 +2597,12 @@ export const Languages = {
     AR: 'ذاتي',
     FN: 'Soi',
   },
+  BlockRecurring: {
+  EN: 'Block Recurring',
+  AR: 'حظر متكرر',
+  FN: 'Bloquer Récurrent',
+},
+
   CancelAppointments: {
     EN: 'Cancel Appointment',
     AR: 'إلغاء المواعيد',
