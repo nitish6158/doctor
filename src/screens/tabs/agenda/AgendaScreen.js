@@ -118,7 +118,7 @@ const MyAgenda = props => {
   const [blockByTimeActive, setBlockByTimeActive] = useState(true);
   const [selectedStep, setSelectedStep] = useState(t('BlockByTime'));
 
-  const [selectedWeekDays, setSelectedWeekDays] = useState(['']);
+  const [selectedWeekDays, setSelectedWeekDays] = useState([]);
   const [blockDate, setBlockDate] = useState(new Date());
   const [blockStartDate, setBlockStartDate] = useState('');
   const [blockEndDate, setBlockEndDate] = useState('');
@@ -147,6 +147,8 @@ const MyAgenda = props => {
     },
   ]);
 
+  
+
   const [clinic, setClinic] = useState({
     id: props.GlobalSelectedClinicId || 0,
     clinicName: props.GlobalSelectedClinicName || '',
@@ -161,6 +163,11 @@ const MyAgenda = props => {
   const [modalMessage, setModalMessage] = useState('');
 
   const [isPrevMonthDisabled, setIsPrevMonthDisabled] = useState(false);
+
+// location: autoFillType === 'offline' ? autoFillLocation : '',
+// locationId: autoFillType === 'offline' ? autoFillLocationId : 0,
+
+
 
   // Handlers
   const handleMonthChange = month => {
@@ -405,6 +412,7 @@ const MyAgenda = props => {
     selectedDateForTeamAvailability,
     responseCodeOfBlockAvailabilityByDate:
       props.responseCodeOfBlockAvailabilityByDate,
+    errMsg: props.errMsg,
   });
 
   return (
@@ -534,6 +542,8 @@ const MyAgenda = props => {
                         }
                         setSlots(updated);
                       }}
+
+                      
                       add15Minutes={add15Minutes}
                       handleAddAvailability={handleAddAvailability}
                       permissions={props.permissions}
@@ -737,25 +747,9 @@ const MyAgenda = props => {
                   calendarKey={calendarKey}
                   appLanguage={props.appLanguage}
                   markedDates={markedDates}
-                  handleAddAvailabilityDaySelect={day => {
+                  handleBlockAvailabilityDaySelect={day => {
                     const dateStr = day.dateString;
-                    setAddAvailabilitySelectedDate(dateStr);
-                    if (isRepeat === 1) {
-                      setSelectedDates([dateStr]);
-                      setMarkedDates(updateMarkedDates([dateStr]));
-                    } else if (isRepeat === 3) {
-                      const week = generateWeekDates(dateStr);
-                      setSelectedDates(week);
-                      setMarkedDates(updateMarkedDates(week));
-                    } else {
-                      setSelectedDates(prev => {
-                        const updated = prev.includes(dateStr)
-                          ? prev.filter(d => d !== dateStr)
-                          : [...prev, dateStr];
-                        setMarkedDates(updateMarkedDates(updated));
-                        return updated;
-                      });
-                    }
+                    setBlockDate(dateStr);
                   }}
                   handleMonthChange={handleMonthChange}
                   isPrevMonthDisabled={isPrevMonthDisabled}

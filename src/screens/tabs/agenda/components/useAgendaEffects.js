@@ -78,12 +78,12 @@ export const useAgendaEffects = ({
     if (
       props.responseCodeOfAddAvailability === 200 &&
       addAvailabilityInProgress &&
-      props.errMsg
+      errMsg
     ) {
       handleDiscard();
       props.ClearAgendaStatus();
-    } else if (props.errMsg) {
-      showToastModal(props.errMsg);
+    } else if (errMsg) {
+      showToastModal(errMsg);
       props.ClearAgendaStatus();
       setReason('');
 
@@ -158,7 +158,7 @@ export const useAgendaEffects = ({
       setEditModalOpen(false);
       setRemoveSlotModalVisible(false);
       props.ClearAgendaStatus();
-    } else if (props.errMsg) {
+    } else if (errMsg) {
       props.ClearAgendaStatus();
     }
   }, [
@@ -167,7 +167,8 @@ export const useAgendaEffects = ({
     props.responseCodeOfEditSlot,
     props.responseCodeOfDeleteSlot,
     props.responseCodeOfRestoreDate,
-    props.GlobalSelectedClinicId
+    props.GlobalSelectedClinicId,
+    props.responseCodeOfBlockByRange,
   ]);
 
   useEffect(() => {

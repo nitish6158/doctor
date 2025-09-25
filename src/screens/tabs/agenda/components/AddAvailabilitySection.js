@@ -79,6 +79,7 @@ const AddAvailabilitySection = ({
   // inside AddAvailabilitySection
   const filteredLocations = React.useMemo(() => {
     if (!selectedExpertise) return locationArr; // show all if nothing selected
+    if (selectedExpertise == [""]) return locationArr;
 
     return locationArr.filter(loc => {
       if (!loc.expertiseName || loc.expertiseName.length === 0) {
@@ -441,7 +442,8 @@ const AddAvailabilitySection = ({
                       setAutoFillLocation(item?.address);
                       setAutoFillLocationId(item.id);
                     }}
-                    options={filteredLocations} // ✅ filtered list
+                    // options={filteredLocations} // ✅ filtered list
+                    options={locationArr} // ✅ filtered list
                     width="100%"
                     type="location"
                     required={true}
@@ -610,7 +612,8 @@ const AddAvailabilitySection = ({
                         onValueChange={item =>
                           updateSlot(index, 'location', item)
                         }
-                        options={filteredLocations} // ✅ filtered list
+                        // options={filteredLocations} // ✅ filtered list
+                        options={locationArr} // ✅ filtered list
                         width="100%"
                         type="location"
                         required={true}

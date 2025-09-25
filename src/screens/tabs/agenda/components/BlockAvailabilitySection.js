@@ -21,7 +21,7 @@ const BlockAvailabilitySection = ({
   appLanguage,
   calendarKey,
   GlobalSelectedClinicId,
-  handleAddAvailabilityDaySelect,
+  handleBlockAvailabilityDaySelect,
   handleMonthChange,
   isPrevMonthDisabled,
   calenderTheme,
@@ -121,7 +121,7 @@ const BlockAvailabilitySection = ({
                   ? blockDate
                   : moment(blockDate).format('YYYY-MM-DD')
               }
-              onDayPress={handleAddAvailabilityDaySelect}
+              onDayPress={handleBlockAvailabilityDaySelect}
               markedDates={markedDates}
               renderHeader={renderHeader}
               renderArrow={renderArrow}
@@ -153,10 +153,18 @@ const BlockAvailabilitySection = ({
 
                 return (
                   <TouchableOpacity
+                    // onPress={() => {
+                    //   const today = new Date().toISOString().split('T')[0];
+                    //   if (dateStr >= today) {
+                    //     handleBlockAvailabilityDaySelect(date);
+                    //   }
+                    // }}
+
                     onPress={() => {
-                      const today = new Date().toISOString().split('T')[0];
-                      if (dateStr >= today) {
-                        handleAddAvailabilityDaySelect(date);
+                      const today = moment().startOf('day');
+                      const selected = moment(dateStr, 'YYYY-MM-DD');
+                      if (selected.isSameOrAfter(today)) {
+                        handleBlockAvailabilityDaySelect(date);
                       }
                     }}
                     style={{
@@ -369,7 +377,7 @@ const BlockAvailabilitySection = ({
               toTime: blockEndTime,
               reason: reasonForTime,
             };
-          } else if (t('BlockByDate')) {
+          } else if (selectedStep == t('BlockByDate')) {
             if (!blockStartDate) {
               ToastMsg(t('PleaseSelectStartDate'), 'bottom');
               return;
@@ -424,12 +432,14 @@ const BlockAvailabilitySection = ({
               return;
             }
 
-             if (!blockStartTime || !blockEndTime) {
+            if (!blockStartTime || !blockEndTime) {
               ToastMsg(t('StartEndTimeRequired'), 'bottom');
               return;
             }
             const fromTimeTemp = moment(blockStartTime, 'HH:mm');
             const toTimeTemp = moment(blockEndTime, 'HH:mm');
+
+            console.log(fromTimeTemp, toTimeTemp, blockStartTime, blockEndTime);
 
             if (toTimeTemp.isBefore(fromTimeTemp)) {
               ToastMsg(t('EndTimeAfterStartTime'), 'bottom');
@@ -449,8 +459,8 @@ const BlockAvailabilitySection = ({
               fromDate: blockStartDate,
               toDate: blockEndDate,
               weekDay: selectedWeekDays.length > 0 ? selectedWeekDays : [''],
-              fromTime: fromTimeTemp,
-              toTime: toTimeTemp,
+              fromTime: blockStartTime,
+              toTime: blockEndTime,
               reason: reasonForDate,
             };
           }

@@ -179,11 +179,18 @@ const MatchingScreen = props => {
 
   const [isPrevMonthDisabled, setIsPrevMonthDisabled] = useState(false);
   const [isRepeat, setIsRepeat] = useState(1);
+  // const [selectedDates, setSelectedDates] = useState(
+  //   props?.getJobData?.availabilityType === 'RANGE'
+  //     ? props?.getJobData?.availabilityPeriod || []
+  //     : today,
+  // );
+
   const [selectedDates, setSelectedDates] = useState(
-    props?.getJobData?.availabilityType === 'RANGE'
-      ? props?.getJobData?.availabilityPeriod || []
-      : today,
-  );
+  props?.getJobData?.availabilityType === 'RANGE'
+    ? props?.getJobData?.availabilityPeriod || []
+    : [today],   // wrap in array
+);
+
 
   const locale =
     props.appLanguage === 'AR'
@@ -235,13 +242,24 @@ const MatchingScreen = props => {
     // Prevent selecting after endDate if provided
     // if (endDate && dateStr > endDate) return;
 
+    // setSelectedDates(prev => {
+    //   const updated = prev.includes(dateStr)
+    //     ? prev.filter(d => d !== dateStr)
+    //     : [...prev, dateStr];
+    //   setMarkedDates(updateMarkedDates(updated));
+    //   return updated;
+    // });
+
     setSelectedDates(prev => {
-      const updated = prev.includes(dateStr)
-        ? prev.filter(d => d !== dateStr)
-        : [...prev, dateStr];
-      setMarkedDates(updateMarkedDates(updated));
-      return updated;
-    });
+  const prevArray = Array.isArray(prev) ? prev : [prev];
+  const updated = prevArray.includes(dateStr)
+    ? prevArray.filter(d => d !== dateStr)
+    : [...prevArray, dateStr];
+
+  setMarkedDates(updateMarkedDates(updated));
+  return updated;
+});
+
 
     // setMarkedDates(prev => {
     //   const updated = prev?.includes(dateStr)

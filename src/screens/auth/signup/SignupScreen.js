@@ -90,7 +90,8 @@ const SignupScreen = props => {
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  // const [uploadPicMRN, setUploadPicMRN] = useState(null);
+  // const [uploadPicMRN, setUploadPicMRN] = useState
+  // (null);
   const [deviceToken, setDeviceToken] = useState('');
 
   const [otherProfile, setOtherProfile] = useState('');

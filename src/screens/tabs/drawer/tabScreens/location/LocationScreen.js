@@ -17,6 +17,7 @@ import {
   ResponsiveFont,
 } from '../../../../../assets';
 import {LocationStyles} from './LocationStyles';
+import {MyquestionsStyles} from '../questions/MyquestionsStyles';
 import {
   FloatingBackgroundCard,
   ListingCard,
@@ -26,6 +27,7 @@ import {useTransition} from 'react';
 import {
   AddLocationModal,
   AvailabilityModal,
+  CustomAlertModal,
   DeleteLocationModal,
   Loader,
 } from '../../../../../components/modal';
@@ -94,6 +96,7 @@ const LocationScreen = props => {
   const [isUpdate, setIsUpdate] = useState(false);
   const [idForDelete, setIdForDelete] = useState(null);
   const [selectedExpertise, setSelectedExpertise] = useState([]);
+  const [alertModalVisible, setAlertModalVisible] = useState(false);
 
   const renderItem = ({item}) => (
     <ListingCard customStyles={LocationStyles.card1}>
@@ -143,7 +146,17 @@ const LocationScreen = props => {
       <View style={LocationStyles.ButtonParent}>
         <TouchableOpacity
           style={LocationStyles.ButtonContainer}
-          onPress={() => onEdit(item)}>
+          onPress={() => {
+            if (props?.userData?.doctorStaff) {
+              if (props.permissions?.['mylocation']?.update === true) {
+                onEdit(item);
+              } else {
+                setAlertModalVisible(true);
+              }
+            } else {
+              onEdit(item);
+            }
+          }}>
           <Image
             source={Images.edit}
             style={LocationStyles.icon}
@@ -395,16 +408,30 @@ const LocationScreen = props => {
           )}
           <TouchableOpacity
             onPress={() => {
-              setIsModalOpen(true);
-              setLocationName('');
-              setBuildingDetail('');
-              setAddress('');
-              setFees('');
-              setUpdateLocationId(0);
-              setSelectedExpertise([]); // reset expertise list
+              if (props?.userData?.doctorStaff) {
+                if (props.permissions?.['mylocation']?.add === true) {
+                  setIsModalOpen(true);
+                  setLocationName('');
+                  setBuildingDetail('');
+                  setAddress('');
+                  setFees('');
+                  setUpdateLocationId(0);
+                  setSelectedExpertise([]); // reset expertise list
+                } else {
+                  setAlertModalVisible(true);
+                }
+              } else {
+                setIsModalOpen(true);
+                setLocationName('');
+                setBuildingDetail('');
+                setAddress('');
+                setFees('');
+                setUpdateLocationId(0);
+                setSelectedExpertise([]); // reset expertise list
+              }
             }}
             style={LocationStyles.ButtonStyle}>
-            <Text style={LocationStyles.buttonText}>{t('AddNewLocation')}</Text>
+            <Text style={LocationStyles.buttonText}>11{t('AddNewLocation')}</Text>
           </TouchableOpacity>
         </FloatingBackgroundCard>
       </View>
@@ -453,6 +480,12 @@ const LocationScreen = props => {
         type={!isUpdate ? 'locationAdd' : 'locationUpdate'}
         heading={!isUpdate ? t('LocationAdded') : t('LocationUpdated')}
       />
+      <CustomAlertModal
+        visible={alertModalVisible}
+        onClose={() => setAlertModalVisible(false)}
+        heading={t('AccessDenied')}
+        subheading={t('NoPermissionForThisAction')}
+      />
     </ImageBackground>
   );
 };
@@ -474,6 +507,8 @@ const mapStateToProps = state => {
     appLanguage: state.authReducer.appLanguage,
     getExpertiseData:
       state.expertiseReducer.getExpertiseData?.expertiseName || [],
+          permissions: state.authReducer.permissions,
+
   };
 };
 

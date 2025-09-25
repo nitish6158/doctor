@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -6,11 +6,11 @@ import {
   TouchableOpacity,
   Image,
 } from 'react-native';
-import { I18nManager } from 'react-native';
-import { Images } from '../../../../../assets';
-import { AccessStyles } from './AccessStyles';
-import { useTranslation } from '../../../../../components/customhooks';
-import { ToastMsg } from '../../../../../components/Toast';
+import {I18nManager} from 'react-native';
+import {Images} from '../../../../../assets';
+import {AccessStyles} from './AccessStyles';
+import {useTranslation} from '../../../../../components/customhooks';
+import {ToastMsg} from '../../../../../components/Toast';
 import {
   validateEmail,
   validateUserName,
@@ -30,15 +30,15 @@ import {
   FetchCreatedStaffAction,
   FetchAllModulesAction,
 } from '../../../../../Redux/actions';
-import { connect } from 'react-redux';
-import { END_POINT } from '../../../../../Redux/config';
-import { getRequest } from '../../../../../Redux/config';
+import {connect} from 'react-redux';
+import {END_POINT} from '../../../../../Redux/config';
+import {getRequest} from '../../../../../Redux/config';
 import AppWrapper from '../../../../../components/AppWrapper';
 import AllRoles from './AllRoles';
 import AllStaff from './AllStaff';
 import RoleCreation from './RoleCreation';
 import StaffCreation from './StaffCreation';
-import { ToggleButton } from '../../../../../components/button';
+import {ToggleButton} from '../../../../../components/button';
 const AccessScreen = props => {
   const t = useTranslation();
   const [isRoleTabActive, setIsRoleTabActive] = useState(true);
@@ -187,11 +187,11 @@ const AccessScreen = props => {
           downloadAction: existing ? existing.downloadAction : 0,
           isAllActionSelect:
             existing &&
-              existing.addAction &&
-              existing.updateAction &&
-              existing.deleteAction &&
-              existing.viewAction &&
-              existing.downloadAction
+            existing.addAction &&
+            existing.updateAction &&
+            existing.deleteAction &&
+            existing.viewAction &&
+            existing.downloadAction
               ? 1
               : 0,
         };
@@ -461,7 +461,7 @@ const AccessScreen = props => {
         </View>
         <View style={AccessStyles.bottomView}>
           <View
-            style={[AccessStyles.floaterContainer, { paddingVertical: '3%' }]}>
+            style={[AccessStyles.floaterContainer, {paddingVertical: '3%'}]}>
             {!isRoleCraationTabActive && !isStaffCreationTabActive && (
               <ToggleButton
                 isActive={isRoleTabActive}
@@ -490,7 +490,10 @@ const AccessScreen = props => {
                     permissions={props.permissions}
                     setAlertModalVisible={setAlertModalVisible}
                     doctorStaff={props?.userData?.doctorStaff}
-
+                    onPressSwitch={user => {
+                      setSelectedUser(user);
+                      setBlockUserModalVisible(true);
+                    }}
                   />
                 )}
               </>
@@ -546,10 +549,7 @@ const AccessScreen = props => {
                     style={AccessStyles.adderCont}
                     onPress={() => {
                       if (props?.userData?.doctorStaff) {
-                        if (
-                          props.permissions?.['setaccess']?.add ===
-                          true
-                        ) {
+                        if (props.permissions?.['setaccess']?.add === true) {
                           if (isRoleTabActive) {
                             setSelectedRoleForViewEdit(null);
                             setSelectedRoleForViewEditType('edit');
@@ -672,7 +672,8 @@ const mapStateToProps = state => {
     createRoleResponseCode: state.staffReducer.createRoleResponseCode,
     createStaffResponseCode: state.staffReducer.createStaffResponseCode,
     getCreatedRoleData: state.staffReducer.getCreatedRoleData?.roleList || [],
-    getCreatedStaffData: state.staffReducer.getCreatedStaffData?.adminResponsePayloadList || [],
+    getCreatedStaffData:
+      state.staffReducer.getCreatedStaffData?.adminResponsePayloadList || [],
     getModulesData: state.staffReducer.getModulesData,
 
     blockStaffResponseCode: state.staffReducer.blockStaffResponseCode,
@@ -683,7 +684,6 @@ const mapStateToProps = state => {
     userData: state.authReducer.userData,
     appLanguage: state.authReducer.appLanguage,
     permissions: state.authReducer.permissions,
-
   };
 };
 const mapDispatchToProps = {

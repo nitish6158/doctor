@@ -165,14 +165,14 @@ export const RenderListAppointment = ({
             <View style={styles.modeCont}>
               <Text style={styles.modeText}>{item.appointmentMode}</Text>
             </View>
-            {/* <Text style={styles.modeText}>{item.expertise}</Text> */}
-            <Text
+            <Text style={styles.expertiseNameText}>{item.expertise?.toString()}</Text>
+            {/* <Text
               style={[
                 styles.expertiseNameText,
                 {color: matchedExpertise?.color || Colors.black}, // apply expertise color
               ]}>
               {matchedExpertise?.name || item.expertise}
-            </Text>
+            </Text> */}
           </View>
 
           <TouchableOpacity

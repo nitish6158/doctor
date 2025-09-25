@@ -34,7 +34,7 @@ const AllRoles = ({
             </Text>
           </View>
           <View style={AccessStyles.cardSwitchHolder}>
-            <Switch
+            {/* <Switch
               value={item?.status === 1}
               onValueChange={() => {
                 if (doctorStaff) {
@@ -51,7 +51,7 @@ const AllRoles = ({
               }}
               trackColor={{ false: Colors.grey, true: Colors.blue }}
               thumbColor={item?.status ? Colors.white : Colors.light_gray}
-            />
+            /> */}
           </View>
         </View>
 

@@ -7,12 +7,12 @@ import {
   Modal,
   TouchableOpacity,
 } from 'react-native';
-import { Images, WindowWidth as wp, Colors, Fonts } from '../../../../../assets';
-import { useTranslation } from '../../../../../components/customhooks';
-import { ToggleButton } from '../../../../../components/button';
-import { AccessStyles } from './AccessStyles';
-import { Loader } from '../../../../../components/modal';
-import { Switch } from 'react-native-paper';
+import {Images, WindowWidth as wp, Colors, Fonts} from '../../../../../assets';
+import {useTranslation} from '../../../../../components/customhooks';
+import {ToggleButton} from '../../../../../components/button';
+import {AccessStyles} from './AccessStyles';
+import {Loader} from '../../../../../components/modal';
+import {Switch} from 'react-native-paper';
 const AllStaff = ({
   allStaffData = [],
   loading = false,
@@ -20,9 +20,10 @@ const AllStaff = ({
   permissions,
   setAlertModalVisible,
   doctorStaff,
+  onPressSwitch,
 }) => {
   const t = useTranslation();
-  const renderRoles = ({ item }) => {
+  const renderRoles = ({item}) => {
     return (
       <View style={AccessStyles.listingcard}>
         <View style={AccessStyles.cardUpper}>
@@ -30,26 +31,27 @@ const AllStaff = ({
             <Text style={AccessStyles.cardHeading}>{item.userName}</Text>
             <Text style={AccessStyles.cardDiscription}>{item.profile}</Text>
           </View>
+          {/* <View style={AccessStyles.cardSwitchHolder}>
+            <TouchableOpacity
+              style={{}}
+              onPress={() => onPressSwitch(item)}>
+              <Switch
+                value={item?.status == 1}
+                // onValueChange={()=>onPressSwitch(item)}
+                trackColor={{false: Colors.gray, true: Colors.blue}}
+                thumbColor={
+                  item?.status == 1 ? Colors.white : Colors.light_gray
+                }
+              />
+              
+            </TouchableOpacity>
+          </View> */}
           <View style={AccessStyles.cardSwitchHolder}>
             <Switch
               value={item?.status == 1}
-              onValueChange={() => {
-                if (doctorStaff) {
-                  if (
-                    permissions?.['setaccess']?.update ===
-                    true
-                  ) {
-                  } else {
-                    setAlertModalVisible(true);
-                    return false;
-                  }
-                } else {
-                }
-              }}
-              trackColor={{ false: Colors.grey, true: Colors.blue }}
-              thumbColor={
-                item?.status == 1 ? Colors.white : Colors.light_gray
-              }
+              onValueChange={() => onPressSwitch(item)} // direct toggle
+              trackColor={{false: Colors.gray, true: Colors.blue}}
+              thumbColor={item?.status == 1 ? Colors.white : Colors.light_gray}
             />
           </View>
         </View>
@@ -76,10 +78,7 @@ const AllStaff = ({
           <TouchableOpacity
             onPress={() => {
               if (doctorStaff) {
-                if (
-                  permissions?.['setaccess']?.update ===
-                  true
-                ) {
+                if (permissions?.['setaccess']?.update === true) {
                   onPressViewEditStaff(item, 'edit');
                 } else {
                   setAlertModalVisible(true);
@@ -88,11 +87,10 @@ const AllStaff = ({
               } else {
                 onPressViewEditStaff(item, 'edit');
               }
-
             }}
             style={AccessStyles.viewEditButtonArea}>
             <Text
-              style={[AccessStyles.buttonText, { fontFamily: Fonts.SemiBold }]}>
+              style={[AccessStyles.buttonText, {fontFamily: Fonts.SemiBold}]}>
               {t('Edit')}
             </Text>
           </TouchableOpacity>
@@ -104,7 +102,7 @@ const AllStaff = ({
               onPressViewEditStaff(item, 'view');
             }}
             style={AccessStyles.viewEditButtonArea}>
-            <Text style={[AccessStyles.buttonText, { color: Colors.blue }]}>
+            <Text style={[AccessStyles.buttonText, {color: Colors.blue}]}>
               {t('View')}
             </Text>
           </TouchableOpacity>

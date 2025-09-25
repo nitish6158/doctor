@@ -140,10 +140,19 @@ const ExpertiseScreen = props => {
     <TouchableOpacity
       // onPress={handleAddExpertise}
       onPress={() => {
-        setNewExpertise('');
-        setTempColor(Colors.blue); // reset color too if needed
-
-        setColorPickerVisible(true);
+        if (props?.userData?.doctorStaff) {
+          if (props.permissions?.['myexpertise']?.add === true) {
+            setNewExpertise('');
+            setTempColor(Colors.blue);
+            setColorPickerVisible(true);
+          } else {
+            setAlertModalVisible(true);
+          }
+        } else {
+          setNewExpertise('');
+          setTempColor(Colors.blue);
+          setColorPickerVisible(true);
+        }
       }}
       style={ExpertiseStyles.button}>
       <Text style={ExpertiseStyles.buttonText}>{t('AddExpertise')}</Text>

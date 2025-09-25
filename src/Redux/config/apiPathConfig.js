@@ -9,7 +9,8 @@ export const PAYPAL_URL = 'https://www.paypal.com/signup';
 export const END_POINT = {
   login: '/authController/login',
   signup: '/doctor/doctorProfileRegister',
-  getCitiesByCountry:data=>`/doctor/getCitiesByCountryId?countryId=${data.countryId}&type=${data.type}`,
+  getCitiesByCountry: data =>
+    `/doctor/getCitiesByCountryId?countryId=${data.countryId}&type=${data.type}`,
   changePassword: '/authController/changeUserPassword',
   forgotpassword: '/authController/forgotPassword',
   fileUpload: '/authController/uploadPost',
@@ -17,31 +18,40 @@ export const END_POINT = {
   specilization: lang => `/admin/getSpecializationByType?lang=${lang}`,
   getDoctorProfile: leng => `/doctor/get_doctor_profile?type=${leng}`,
   getCountry: leng => `/doctor/get_country?type=${leng}`,
-  getLanguages: "/doctor/getLanguages",
+  getLanguages: '/doctor/getLanguages',
   bankform: '/doctor/addBankDetails',
-  getContractUrl: userId => `/doctor/download_contract?doctorId=${userId}&type=${"DOCTOR"}`,
+  getContractUrl: userId =>
+    `/doctor/download_contract?doctorId=${userId}&type=${'DOCTOR'}`,
   // uploadContract: '/doctor/upload_contract_file',
-  sendContract: data => `/doctor/send_contract?doctorId=${data.doctorId}&contract=${data.contractURL}&type=${data.type}`,
-  getDoctorDetail: data => `/doctor/doctorDetailsById?doctorId=${data.doctorId}&doctorStaffId=${data.doctorStaffId}&languageType=${data.appLanguage}`,
-  getClinics: data => `/doctor/findAllClinicByDoctorId?doctorId=${data.doctorId}&languageType=${data.appLanguage}`,
+  sendContract: data =>
+    `/doctor/send_contract?doctorId=${data.doctorId}&contract=${data.contractURL}&type=${data.type}`,
+  getDoctorDetail: data =>
+    `/doctor/doctorDetailsById?doctorId=${data.doctorId}&doctorStaffId=${data.doctorStaffId}&languageType=${data.appLanguage}`,
+  getClinics: data =>
+    `/doctor/findAllClinicByDoctorId?doctorId=${data.doctorId}&languageType=${data.appLanguage}`,
   addAvailability: '/doctor/add_Availability',
   // getAvailability: '/doctor/getAllDoctorAvailability',
   getAvailability: '/doctor/viewAllDoctorAvailabilityIST',
   blockAvailabilityByDate: '/doctor/blockDoctorAvailabilityByDate',
-  blockAvailabilityByDateAndClinic: '/doctor/blockClinicDoctorAvailabilityByDate',
+  blockAvailabilityByDateAndClinic:
+    '/doctor/blockClinicDoctorAvailabilityByDate',
   blockAvailabilityByTime: '/doctor/blockDoctorAvailabilityByDateAndSlot',
   blockAvailabilityByTimeSlot: '/doctor/blockDoctorAvailabilityByDateAndSlot',
   teamAvailabilityList: '/doctor/teamAvailabilityInClinic',
   editSlot: '/doctor/updateAvailability',
   deleteSlot: '/doctor/deleteAvailability',
-  restoreDate: data => `/doctor/restoreIndividualBlockDoctorByDate?doctorId=${data.doctorId}&date=${data.date}`,
-  restoreDateById: id => `/doctor/restoreClinicDoctorAvailabilityByDateAndTimeSlot?id=${id}`,
-  restoreSlot: data => `/doctor/restoreIndividualBlockDoctorByTimeSlot?timeSlot=${data}`,
-  blockByRange:'/doctor/blockDoctorAvailability',
-  blockByRangeForClinic:'/doctor/blockClinicDoctorAvailability',
+  restoreDate: data =>
+    `/doctor/restoreIndividualBlockDoctorByDate?doctorId=${data.doctorId}&date=${data.date}`,
+  restoreDateById: id =>
+    `/doctor/restoreClinicDoctorAvailabilityByDateAndTimeSlot?id=${id}`,
+  restoreSlot: data =>
+    `/doctor/restoreIndividualBlockDoctorByTimeSlot?timeSlot=${data}`,
+  blockByRange: '/doctor/blockDoctorAvailability',
+  blockByRangeForClinic: '/doctor/blockClinicDoctorAvailability',
 
   addMatching: '/clinic/addMatching',
-  myJobData: data => `/clinic/getMatchingByDoctorId?doctorId=${data.id}&languageType=${data.appLanguage}`,
+  myJobData: data =>
+    `/clinic/getMatchingByDoctorId?doctorId=${data.id}&languageType=${data.appLanguage}`,
 
   myMatchings: '/clinic/getAllClinicJobPost',
   getAllSubscription: '/admin/getAllSubscription',
@@ -51,13 +61,16 @@ export const END_POINT = {
   doctorVerifyingOtp: '/doctor/doctorVerifyingOtp',
   joinAndSubmit: '/doctor/joinAndSubmit',
   getLocation: id => `/doctor/location/list?id=${id}`,
-  allCounts: data => `/doctor/getDoctorConsultationCount?doctorId=${data.userId}&clinicId=${data.clinicId}`,
+  allCounts: data =>
+    `/doctor/getDoctorConsultationCount?doctorId=${data.userId}&clinicId=${data.clinicId}`,
   statusAppointment: '/doctor/statusChangeAppointment',
   deleteLocation: id => `/doctor/location/delete/{id}?id=${id}`,
   callHistory: id => `/doctor/getDoctorAndPatientCallHistory?doctorId=${id}`,
-  getPreAppointmentQuestions: data => `/doctor/getPreAppointmentQuestions?doctorId=${data.userId}&patientId=${data.patientId}&languageType=${data.appLanguage}`,
+  getPreAppointmentQuestions: data =>
+    `/doctor/getPreAppointmentQuestions?doctorId=${data.userId}&patientId=${data.patientId}&languageType=${data.appLanguage}`,
   cancelAppointment: '/doctor/cancelAppointment',
-  patientStatusChange:data=>`/doctor/patientStatusChange?bookingId=${data.bookingId}&status=${data.status}`,
+  patientStatusChange: data =>
+    `/doctor/patientStatusChange?bookingId=${data.bookingId}&status=${data.status}`,
   //rating
   getAllRating: '/clinic/getAllRating',
   getAppointment: '/doctor/getMyAppointmentList',
@@ -66,33 +79,34 @@ export const END_POINT = {
   aboutUs: type => `/doctor/getTermAndCondAndPrivacyAndPolicy?type=${type}`,
   contactUs: '/admin/getContactUs',
   addStaff: '/admin/addDoctorStaff',
-  blockStaff: data => `/admin/blockDoctorRole?id=${data.userId}&status=${data.status}`,
+  blockStaff: data =>
+    `/admin/block_admin?id=${data.userId}&status=${data.status}`,
   getStaff: '/admin/getAllDoctorStaff',
   deleteStaff: 'admin/getAllAdmin',
 
-  createStaff:'/admin/addAdmin',
-  createRole:'/admin/role/add_role',
-  getcreatedStaff:'/admin/getAllAdmin',
-  getcreatedRole:'/admin/role/get_all_role',
-  getAllModules:data=>`/admin/module/get_all_module?type=doctorModule&languageType=${data}`,
-  blockRole: data => `/admin/role/blockRole?id=${data.id}&status=${data.status}`,
+  createStaff: '/admin/addAdmin',
+  createRole: '/admin/role/add_role',
+  getcreatedStaff: '/admin/getAllAdmin',
+  getcreatedRole: '/admin/role/get_all_role',
+  getAllModules: data =>
+    `/admin/module/get_all_module?type=doctorModule&languageType=${data}`,
+  blockRole: data =>
+    `/admin/role/blockRole?id=${data.id}&status=${data.status}`,
 
-
-  perchasePlan: "/doctor/processPayment",
-  transactionHistory: "/doctor/getAllTransactionList",
-  activeSubscriptionTransactionHistory:'',
-  createOrder: data => `/doctor/create-order?currency=${data.currency}&amount=${data.amount}`,
+  perchasePlan: '/doctor/processPayment',
+  transactionHistory: '/doctor/getAllTransactionList',
+  activeSubscriptionTransactionHistory: '',
+  createOrder: data =>
+    `/doctor/create-order?currency=${data.currency}&amount=${data.amount}`,
   captureOrder: '/doctor/addWalletNew',
-  NotificatioHistory: "/doctor/getHistoryNotification",
+  NotificatioHistory: '/doctor/getHistoryNotification',
   deleteNotification: id => `/doctor/clearNotification?id=${id}`,
 
-  addExpertise:'/doctor/addDoctorExpertise',
-  getExpertise:data=>`/doctor/doctorExpertiseByDoctorId?doctorId=${data.id}&languageType=${data.appLanguage}`,
-  appRating:'/clinic/addAppRating'
-}
-
-
-
+  addExpertise: '/doctor/addDoctorExpertise',
+  getExpertise: data =>
+    `/doctor/doctorExpertiseByDoctorId?doctorId=${data.id}&languageType=${data.appLanguage}`,
+  appRating: '/clinic/addAppRating',
+};
 
 // staff add :
 // http://72.167.33.207:4001/admin-Service/swagger-ui/index.html#/admin-controller/addAdmin

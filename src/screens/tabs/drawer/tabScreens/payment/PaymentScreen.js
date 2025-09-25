@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, {useState, useEffect, useCallback, useRef} from 'react';
 import {
   View,
   Text,
@@ -12,25 +12,38 @@ import {
   ActivityIndicator,
   Pressable,
 } from 'react-native';
-import { I18nManager } from 'react-native';
-import { PaymentStyles } from './PaymentStyles';
-import { useTranslation } from '../../../../../components/customhooks';
-import { Colors, Images } from '../../../../../assets';
-import { FloatingBackgroundCard } from '../../../../../components/card';
-import { ListingCard } from '../../../../../components/card';
-import { TransactionItem } from './TransactionItem';
+import {I18nManager} from 'react-native';
+import {PaymentStyles} from './PaymentStyles';
+import {useTranslation} from '../../../../../components/customhooks';
+import {Colors, Images} from '../../../../../assets';
+import {FloatingBackgroundCard} from '../../../../../components/card';
+import {ListingCard} from '../../../../../components/card';
+import {TransactionItem} from './TransactionItem';
 import WebView from 'react-native-webview';
 import queryString from 'query-string';
-import { AddBalanceModal, Loader, TransactionFilterModal } from '../../../../../components/modal';
-import { formatDateYYYYMMDD, formatDateDDMMYYYY } from '../../../agenda/components/calendarHelpers';
-import { connect } from 'react-redux';
-import { CaptureOrderAction, ClearPaymentStatus, CreateOrderAction, GetTransactionAction, } from '../../../../../Redux/actions';
-import { UpdateUserInfo } from '../../../../../Redux/actions';
-import { CustomDropdown } from '../../../../../components/dropdown';
+import {
+  AddBalanceModal,
+  CustomAlertModal,
+  Loader,
+  TransactionFilterModal,
+} from '../../../../../components/modal';
+import {
+  formatDateYYYYMMDD,
+  formatDateDDMMYYYY,
+} from '../../../agenda/components/calendarHelpers';
+import {connect} from 'react-redux';
+import {
+  CaptureOrderAction,
+  ClearPaymentStatus,
+  CreateOrderAction,
+  GetTransactionAction,
+} from '../../../../../Redux/actions';
+import {UpdateUserInfo} from '../../../../../Redux/actions';
+import {CustomDropdown} from '../../../../../components/dropdown';
 import moment from 'moment';
 import AppWrapper from '../../../../../components/AppWrapper';
-import { WindowHeight as wp } from '../../../../../assets';
-const SuccessModal = ({ visible, onClose }) => (
+import {WindowHeight as wp} from '../../../../../assets';
+const SuccessModal = ({visible, onClose}) => (
   <Modal transparent visible={visible} animationType="fade">
     <View style={PaymentStyles.modalOverlay}>
       <View style={PaymentStyles.modalContent}>
@@ -43,7 +56,7 @@ const SuccessModal = ({ visible, onClose }) => (
   </Modal>
 );
 
-const FailureModal = ({ visible, onClose }) => (
+const FailureModal = ({visible, onClose}) => (
   <Modal transparent visible={visible} animationType="fade">
     <View style={PaymentStyles.modalOverlay}>
       <View style={PaymentStyles.modalContent}>
@@ -70,7 +83,8 @@ const PaymentScreen = props => {
   const [activeTab, setActiveTab] = useState(t('My'));
   const [customAmount, setCustomAmount] = useState('');
   const [amount, setAmount] = useState('');
-  const [isAddBalanceModalVisible, setIsAddBalanceModalVisible] = useState(false)
+  const [isAddBalanceModalVisible, setIsAddBalanceModalVisible] =
+    useState(false);
   const [successModalVisible, setSuccessModalVisible] = useState(false);
   const [failureModalVisible, setFailureModalVisible] = useState(false);
   const [isFilterModalVisible, setIsFilterModalVisible] = useState(false);
@@ -81,13 +95,20 @@ const PaymentScreen = props => {
   const [expandedItems, setExpandedItems] = useState({});
   const [expandedItemId, setExpandedItemId] = useState(null);
   const [clinicForTeam, setClinicForTeam] = useState({
-    id: props.userData?.clinicResponseList?.length > 0 ? props.userData?.clinicResponseList[0]?.id : 0,
-    clinicName: props.userData?.clinicResponseList?.length > 0 ? props.userData?.clinicResponseList[0]?.clinicName : t('Self'),
+    id:
+      props.userData?.clinicResponseList?.length > 0
+        ? props.userData?.clinicResponseList[0]?.id
+        : 0,
+    clinicName:
+      props.userData?.clinicResponseList?.length > 0
+        ? props.userData?.clinicResponseList[0]?.clinicName
+        : t('Self'),
   });
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
+  const [alertModalVisible, setAlertModalVisible] = useState(false);
 
-  const renderTransaction = ({ item }) => (
+  const renderTransaction = ({item}) => (
     <ListingCard customStyles={PaymentStyles.ListingCard}>
       <TransactionItem
         item={item}
@@ -97,7 +118,7 @@ const PaymentScreen = props => {
     </ListingCard>
   );
 
-  const showFullDetail = (item) => {
+  const showFullDetail = item => {
     setExpandedItemId(prevId => (prevId === item.id ? null : item.id));
   };
 
@@ -105,7 +126,7 @@ const PaymentScreen = props => {
     if (isCreatingOrder) return;
 
     if (!amount || parseFloat(amount) <= 0) {
-      alert("Please enter a valid amount.");
+      alert('Please enter a valid amount.');
       return;
     }
     setIsCreatingOrder(true);
@@ -116,19 +137,18 @@ const PaymentScreen = props => {
     try {
       const req = {
         amount: amount,
-        currency: "USD",
+        currency: 'USD',
       };
       await props.CreateOrderAction(req);
-
     } catch (error) {
       console.error('[PaymentScreen] CreateOrder failed:', error);
-      alert("Failed to create PayPal order.");
+      alert('Failed to create PayPal order.');
     } finally {
       setIsCreatingOrder(false);
     }
   };
 
-  const onUrlChange = (webviewState) => {
+  const onUrlChange = webviewState => {
     const url = webviewState?.url;
     const isPageLoaded = webviewState?.loading === false;
 
@@ -138,7 +158,7 @@ const PaymentScreen = props => {
 
     if (url.includes('example.com/return') || url.includes('paypal-success')) {
       const urlValues = queryString.parseUrl(url);
-      const { token, PayerID } = urlValues.query;
+      const {token, PayerID} = urlValues.query;
 
       if (token && PayerID) {
         console.log('[JUGAAD] Detected success from PayPal. Token:', token);
@@ -161,7 +181,7 @@ const PaymentScreen = props => {
     setHasCaptured(false);
   };
 
-  const paymentSuccess = async (orderId) => {
+  const paymentSuccess = async orderId => {
     if (!orderId || captureOnceRef.current) return;
 
     captureOnceRef.current = true;
@@ -187,8 +207,8 @@ const PaymentScreen = props => {
   };
 
   const clearReducer = async () => {
-    await props.ClearPaymentStatus()
-  }
+    await props.ClearPaymentStatus();
+  };
 
   const clearPaypalState = () => {
     console.log('[PaymentScreen] Clearing PayPal payment state...');
@@ -198,10 +218,11 @@ const PaymentScreen = props => {
   const updateUserData = useCallback(async () => {
     const req = {
       doctorId: props?.userId,
-      doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.adminResponsePayload?.id : 0,
-      appLanguage: props.appLanguage?.toLowerCase()
-
-    }
+      doctorStaffId: props?.userData?.doctorStaff
+        ? props?.userData?.adminResponsePayload?.id
+        : 0,
+      appLanguage: props.appLanguage?.toLowerCase(),
+    };
     await props.UpdateUserInfo(req);
   }, [props.userId, props.UpdateUserInfo]);
 
@@ -221,36 +242,36 @@ const PaymentScreen = props => {
       cId = clinicForTeam?.id;
     }
     if (sDate && eDate) {
-      sDate = formatDateYYYYMMDD(moment(startDate, "DD-MM-YYYY").toDate());
-      eDate = formatDateYYYYMMDD(moment(endDate, "DD-MM-YYYY").toDate());
+      sDate = formatDateYYYYMMDD(moment(startDate, 'DD-MM-YYYY').toDate());
+      eDate = formatDateYYYYMMDD(moment(endDate, 'DD-MM-YYYY').toDate());
     }
     const reqParam = {
-      "pageIndex": 0,
-      "pageSize": 500,
-      "searchText": "",
-      "direction": "desc",
-      "filterByFieldName": "",
-      "clinicId": cId,
-      "doctorId": props.userId,
-      "patientId": 0,
-      "userType": "DOCTOR",
-      "fromDate": sDate,
-      "toDate": eDate,
-      "appLanguage": props.appLanguage?.toLowerCase()
-    }
-    await props.GetTransactionAction(reqParam)
-  }
+      pageIndex: 0,
+      pageSize: 500,
+      searchText: '',
+      direction: 'desc',
+      filterByFieldName: '',
+      clinicId: cId,
+      doctorId: props.userId,
+      patientId: 0,
+      userType: 'DOCTOR',
+      fromDate: sDate,
+      toDate: eDate,
+      appLanguage: props.appLanguage?.toLowerCase(),
+    };
+    await props.GetTransactionAction(reqParam);
+  };
 
   const refresh = () => {
     fetchTransactions(startDate, endDate);
-  }
+  };
 
   const userDataUpdate = () => {
     fetchBalance();
-  }
+  };
 
   useEffect(() => {
-    refresh()
+    refresh();
   }, [clinicForTeam, activeTab]);
 
   useEffect(() => {
@@ -266,7 +287,7 @@ const PaymentScreen = props => {
       clearPaypalState();
       setSuccessModalVisible(true);
       refresh();
-      userDataUpdate()
+      userDataUpdate();
       setTimeout(() => {
         captureOnceRef.current = false;
         setIsAddBalanceModalVisible(false);
@@ -296,11 +317,13 @@ const PaymentScreen = props => {
     }
   }, [props.captureOrderResponseCode]);
 
-  const renderClinics = ({ item }) => (
+  const renderClinics = ({item}) => (
     <View style={PaymentStyles.clinicCard}>
       <View style={PaymentStyles.cardContent}>
         <Text style={PaymentStyles.clinicValue}>{item.clinicName}</Text>
-        <Text style={PaymentStyles.contentValue}>{item.address} {item.country}</Text>
+        <Text style={PaymentStyles.contentValue}>
+          {item.address} {item.country}
+        </Text>
       </View>
       <View style={PaymentStyles.feesArea}>
         <View style={PaymentStyles.feesHolder}>
@@ -308,7 +331,7 @@ const PaymentScreen = props => {
         </View>
       </View>
     </View>
-  )
+  );
 
   return (
     <AppWrapper>
@@ -349,10 +372,10 @@ const PaymentScreen = props => {
                     {
                       transform: [
                         {
-                          scaleX: I18nManager.isRTL ? -1 : 1
-                        }
-                      ]
-                    }
+                          scaleX: I18nManager.isRTL ? -1 : 1,
+                        },
+                      ],
+                    },
                   ]}
                 />
               </TouchableOpacity>
@@ -362,22 +385,20 @@ const PaymentScreen = props => {
             </View>
           </View>
 
-
           <Modal visible={!!paypalUrl} onRequestClose={onClosePaypalModal}>
-            <TouchableOpacity onPress={onClosePaypalModal} style={{ margin: 24 }}>
+            <TouchableOpacity onPress={onClosePaypalModal} style={{margin: 24}}>
               <Text>{t('Close')}</Text>
             </TouchableOpacity>
 
             <WebView
-              source={{ uri: paypalUrl }}
+              source={{uri: paypalUrl}}
               onNavigationStateChange={onUrlChange}
             />
           </Modal>
 
           <View style={PaymentStyles.bottomView}>
             <FloatingBackgroundCard>
-              {
-                props?.userData?.clinicResponseList?.length > 0 &&
+              {props?.userData?.clinicResponseList?.length > 0 && (
                 <View style={PaymentStyles.tabSwitchContainer}>
                   <TouchableOpacity
                     style={[
@@ -385,9 +406,9 @@ const PaymentScreen = props => {
                       activeTab === t('My') && PaymentStyles.activeTab,
                     ]}
                     onPress={() => {
-                      setActiveTab(t('My'))
-                      setStartDate("")
-                      setEndDate("")
+                      setActiveTab(t('My'));
+                      setStartDate('');
+                      setEndDate('');
                     }}>
                     <Text
                       style={[
@@ -404,14 +425,15 @@ const PaymentScreen = props => {
                       activeTab === t('Clinic') && PaymentStyles.activeTab,
                     ]}
                     onPress={() => {
-                      setActiveTab(t('Clinic'))
-                      setStartDate("")
-                      setEndDate("")
+                      setActiveTab(t('Clinic'));
+                      setStartDate('');
+                      setEndDate('');
                     }}>
                     <Text
                       style={[
                         PaymentStyles.tabText,
-                        activeTab === t('Clinic') && PaymentStyles.activeTabText,
+                        activeTab === t('Clinic') &&
+                          PaymentStyles.activeTabText,
                       ]}>
                       {t('Clinic')}
                     </Text>
@@ -422,9 +444,9 @@ const PaymentScreen = props => {
                       activeTab === t('Fees') && PaymentStyles.activeTab,
                     ]}
                     onPress={() => {
-                      setActiveTab(t('Fees'))
-                      setStartDate("")
-                      setEndDate("")
+                      setActiveTab(t('Fees'));
+                      setStartDate('');
+                      setEndDate('');
                     }}>
                     <Text
                       style={[
@@ -435,13 +457,10 @@ const PaymentScreen = props => {
                     </Text>
                   </TouchableOpacity>
                 </View>
-              }
+              )}
 
-              {activeTab === t('Clinic')
-                &&
-                props?.userData?.clinicResponseList?.length > 0
-                &&
-                (
+              {activeTab === t('Clinic') &&
+                props?.userData?.clinicResponseList?.length > 0 && (
                   <CustomDropdown
                     heading={t('SelectClinic')}
                     placeholder={t('Select')}
@@ -454,13 +473,12 @@ const PaymentScreen = props => {
                     // height={'23%'}
                     borderRadius={10}
                     containerstyle={{
-                      marginTop: '2%'
+                      marginTop: '2%',
                     }}
                   />
                 )}
 
-              {
-                activeTab === t('My') &&
+              {activeTab === t('My') && (
                 <View style={PaymentStyles.balanceCard}>
                   <View style={PaymentStyles.balanceLeft}>
                     <Image
@@ -468,7 +486,9 @@ const PaymentScreen = props => {
                       style={PaymentStyles.walletIcon}
                     />
                     <View>
-                      <Text style={PaymentStyles.balanceText}>$ {props?.userData?.walletBalance}</Text>
+                      <Text style={PaymentStyles.balanceText}>
+                        $ {props?.userData?.walletBalance}
+                      </Text>
                       <Text style={PaymentStyles.balanceLabel}>
                         {t('AvailableBalance')}
                       </Text>
@@ -476,67 +496,76 @@ const PaymentScreen = props => {
                   </View>
                   <TouchableOpacity
                     onPress={() => {
-                      setIsAddBalanceModalVisible(true)
-                      setStartDate("")
-                      setEndDate("")
+                      if (props?.userData?.doctorStaff) {
+                        if (props.permissions?.['mypayment']?.add === true) {
+                          setIsAddBalanceModalVisible(true);
+                          setStartDate('');
+                          setEndDate('');
+                        } else {
+                          setAlertModalVisible(true);
+                        }
+                      } else {
+                        setIsAddBalanceModalVisible(true);
+                        setStartDate('');
+                        setEndDate('');
+                      }
                     }}
                     style={PaymentStyles.addBalanceBtn}>
-                    <Text style={PaymentStyles.addBalanceText}>{t('AddBalance')}</Text>
+                    <Text style={PaymentStyles.addBalanceText}>
+                      {t('AddBalance')}
+                    </Text>
                   </TouchableOpacity>
                 </View>
-              }
-              {
-                (activeTab === t('My') || activeTab === t('Clinic')) &&
+              )}
+              {(activeTab === t('My') || activeTab === t('Clinic')) && (
                 <View style={PaymentStyles.transactionList}>
                   <View style={PaymentStyles.transactionContainer}>
                     <Text style={PaymentStyles.transactionHeader}>
-                      {activeTab == t('My') ? t('MyTransaction') : t('ClinicTransactions')}
+                      {activeTab == t('My')
+                        ? t('MyTransaction')
+                        : t('ClinicTransactions')}
                     </Text>
-                    <Pressable
-                      onPress={() => setIsFilterModalVisible(true)}
-                    >
+                    <Pressable onPress={() => setIsFilterModalVisible(true)}>
                       <Image
                         source={Images.filterIcon}
                         style={PaymentStyles.filterIcon}
                       />
                     </Pressable>
                   </View>
-                  {props.trasactionData?.length > 0 ?
+                  {props.trasactionData?.length > 0 ? (
                     <FlatList
                       data={props.trasactionData || []}
                       renderItem={renderTransaction}
                       keyExtractor={item => item.id?.toString()}
                       showsVerticalScrollIndicator={false}
                     />
-                    :
+                  ) : (
                     <View style={PaymentStyles.NoDataFoundContainer}>
                       <Image
                         source={Images.nodatafound}
                         style={PaymentStyles.NoDataFound}
                       />
                     </View>
-                  }
-
+                  )}
                 </View>
-              }
+              )}
 
-              {
-                (activeTab === t('Fees') && props.userData?.clinicResponseList?.length > 0) &&
-                <View style={PaymentStyles.transactionList}>
-                  <FlatList
-                    data={props.userData?.clinicResponseList}
-                    // data={json}
-                    keyExtractor={(item) => item?.id?.toString() }
-                    showsVerticalScrollIndicator={false}
-                    renderItem={renderClinics}
-                    contentContainerStyle={{
-                      paddingBottom: wp * 30 / 100,
-                    }}
-                  />
-                </View>
-              }
+              {activeTab === t('Fees') &&
+                props.userData?.clinicResponseList?.length > 0 && (
+                  <View style={PaymentStyles.transactionList}>
+                    <FlatList
+                      data={props.userData?.clinicResponseList}
+                      // data={json}
+                      keyExtractor={item => item?.id?.toString()}
+                      showsVerticalScrollIndicator={false}
+                      renderItem={renderClinics}
+                      contentContainerStyle={{
+                        paddingBottom: (wp * 30) / 100,
+                      }}
+                    />
+                  </View>
+                )}
             </FloatingBackgroundCard>
-
           </View>
 
           <AddBalanceModal
@@ -547,8 +576,8 @@ const PaymentScreen = props => {
               console.log('[PaymentScreen] AddBalanceModal closed by user');
               setIsAddBalanceModalVisible(false);
               setAmount('');
-              setStartDate("")
-              setEndDate("")
+              setStartDate('');
+              setEndDate('');
             }}
             onPressPaypal={onPressPaypal}
             isLoading={props.loading}
@@ -563,36 +592,36 @@ const PaymentScreen = props => {
             visible={failureModalVisible}
             onClose={() => setFailureModalVisible(false)}
           />
-          <Loader
-            visible={props.updateLoading || props.loading}
-          />
+          <Loader visible={props.updateLoading || props.loading} />
           <TransactionFilterModal
             today={today}
             visible={isFilterModalVisible}
             onPressSuccess={(tempStartDate, tempEndDate) => {
-              setIsFilterModalVisible(false)
-              fetchTransactions(tempStartDate, tempEndDate)
+              setIsFilterModalVisible(false);
+              fetchTransactions(tempStartDate, tempEndDate);
             }}
             onClose={() => {
-              setStartDate("")
-              setEndDate("")
-              setIsFilterModalVisible(false)
+              setStartDate('');
+              setEndDate('');
+              setIsFilterModalVisible(false);
             }}
-            onClose2={() =>
-              setIsFilterModalVisible(false)
-            }
+            onClose2={() => setIsFilterModalVisible(false)}
             startDate={startDate}
             endDate={endDate}
             setStartDate={setStartDate}
             setEndDate={setEndDate}
           />
-
+          <CustomAlertModal
+            visible={alertModalVisible}
+            onClose={() => setAlertModalVisible(false)}
+            heading={t('AccessDenied')}
+            subheading={t('NoPermissionForThisAction')}
+          />
         </ImageBackground>
       </SafeAreaView>
     </AppWrapper>
   );
 };
-
 
 const mapStateToProps = state => {
   return {
@@ -607,7 +636,8 @@ const mapStateToProps = state => {
     errMsg: state.paymentReducer.errMsg,
 
     transactionResponseCode: state.paymentReducer.transactionResponseCode,
-    trasactionData: state.paymentReducer.trasactionData?.transactionMasterResponseList,
+    trasactionData:
+      state.paymentReducer.trasactionData?.transactionMasterResponseList,
 
     createOrderResponseCode: state.paymentReducer.createOrderResponseCode,
     createOrderData: state.paymentReducer.createOrderData,
@@ -616,6 +646,7 @@ const mapStateToProps = state => {
     captureOrderData: state.paymentReducer.captureOrderData,
 
     appLanguage: state.authReducer.appLanguage,
+        permissions: state.authReducer.permissions,
 
   };
 };
@@ -625,6 +656,6 @@ const mapDispatchToProps = {
   GetTransactionAction,
   CreateOrderAction,
   CaptureOrderAction,
-  ClearPaymentStatus
+  ClearPaymentStatus,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(PaymentScreen);

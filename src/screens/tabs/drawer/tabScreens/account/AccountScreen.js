@@ -1278,7 +1278,10 @@ const AccountScreen = props => {
                           heading={t('Fees')}
                           placeholder={t('EnterFees')}
                           value={fees}
-                          onChangeText={setFees}
+                          // onChangeText={setFees}
+                          onChangeText={text =>
+                            setFees(text.replace(/[^0-9]/g, ''))
+                          }
                           type="fees"
                           width="95%"
                           isEditable={false}
