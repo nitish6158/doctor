@@ -147,8 +147,6 @@ const MyAgenda = props => {
     },
   ]);
 
-  
-
   const [clinic, setClinic] = useState({
     id: props.GlobalSelectedClinicId || 0,
     clinicName: props.GlobalSelectedClinicName || '',
@@ -164,10 +162,8 @@ const MyAgenda = props => {
 
   const [isPrevMonthDisabled, setIsPrevMonthDisabled] = useState(false);
 
-// location: autoFillType === 'offline' ? autoFillLocation : '',
-// locationId: autoFillType === 'offline' ? autoFillLocationId : 0,
-
-
+  // location: autoFillType === 'offline' ? autoFillLocation : '',
+  // locationId: autoFillType === 'offline' ? autoFillLocationId : 0,
 
   // Handlers
   const handleMonthChange = month => {
@@ -542,8 +538,6 @@ const MyAgenda = props => {
                         }
                         setSlots(updated);
                       }}
-
-                      
                       add15Minutes={add15Minutes}
                       handleAddAvailability={handleAddAvailability}
                       permissions={props.permissions}
@@ -808,12 +802,16 @@ const MyAgenda = props => {
                             if (
                               props.permissions?.['agenda']?.addAction === true
                             ) {
+                              setSelectedExpertise([]);
+                              setSelectedExpertiseColor('');
                               setAddAvailabilityInProgress(true);
                             } else {
                               setAlertModalVisible(true);
                               return;
                             }
                           } else {
+                            setSelectedExpertise([]); // reset for non-staff too
+                            setSelectedExpertiseColor('');
                             setAddAvailabilityInProgress(true);
                           }
                         }}
