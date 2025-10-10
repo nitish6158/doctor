@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useRef} from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   SafeAreaView,
   StyleSheet,
@@ -12,15 +12,19 @@ import {
   Image,
   BackHandler,
   AppState,
+  Modal,
 } from 'react-native';
-import {OTSession, OTPublisher, OTSubscriber} from 'opentok-react-native';
-
+import { OTSession, OTPublisher, OTSubscriber } from 'opentok-react-native';
 import { Colors } from '../../../assets';
 import { Images } from '../../../assets';
-import { horizontalScale,verticalScale } from '../../../utility/DimensionConstant';
+import { verticalScale ,horizontalScale} from '../../../utility/DimensionConstant';
+import ChatScreen from './ChatScreen';
+import FloatingChatHeader from './SwipeHeader';
 var appId = '9d62dbe3-5323-457c-b36c-3eb32d53b86a';
-var sessionId = "1_MX4xNmRjM2Y3Ni0zMGM1LTRkOGEtYWI0ZS1mM2NhMDIyZTgzNWN-fjE3NDY1MzIxMzg2Nzh-dThQVDU0ZVBGcFFnb1pqeXgxRlgwN0Frfn5-"
-var token = "eyJhbGciOiJSUzI1NiJ9.eyJhcHBsaWNhdGlvbl9pZCI6IjE2ZGMzZjc2LTMwYzUtNGQ4YS1hYjRlLWYzY2EwMjJlODM1YyIsImlhdCI6MTc0NjUzMjEzOSwianRpIjoiMTZkYzNmNzYtMzBjNS00ZDhhLWFiNGUtZjNjYTAyMmU4MzVjIiwic2NvcGUiOiJzZXNzaW9uLmNvbm5lY3QiLCJzZXNzaW9uX2lkIjoiMV9NWDR4Tm1Sak0yWTNOaTB6TUdNMUxUUmtPR0V0WVdJMFpTMW1NMk5oTURJeVpUZ3pOV04tZmpFM05EWTFNekl4TXpnMk56aC1kVGhRVkRVMFpWQkdjRkZuYjFwcWVYZ3hSbGd3TjBGcmZuNS0iLCJyb2xlIjoicHVibGlzaGVyIiwiaW5pdGlhbF9sYXlvdXRfY2xhc3NfbGlzdCI6IiJ9.i7C2DcGGPzoGrP0R7CDViXOWhGYU9q0zN6CyWpB0obqS4sfHOko40K2XDCWZr6dzv_JtGMuW8RN30WdSkbtz9N3wcZ8heE3IEWZJWEFKmFlB7Z50aRMjusKWvCEfN5wfnfZjhyBmgL3JRlJJRxvzBnkJUVodLhfBZC9EjsZhpNQ428xq7F9w4F5DFWrB1Qlak-_kLWCMQLYgiX9uaKQ8kA1y3exLZS5tjLUNUL4GVIceaOEy1b_hu8NMVcZ58xZFURYcORftzdVZAKTkLSYqjMeB1lmviP5IuRM55c0Z09RvrN_VMw0-ZsF7JIAAcsluwmXump5yVpNOHQ0A-Az1mw"
+var sessionId =
+  '1_MX4xNmRjM2Y3Ni0zMGM1LTRkOGEtYWI0ZS1mM2NhMDIyZTgzNWN-fjE3NDY1MzIxMzg2Nzh-dThQVDU0ZVBGcFFnb1pqeXgxRlgwN0Frfn5-';
+var token =
+  'eyJhbGciOiJSUzI1NiJ9.eyJhcHBsaWNhdGlvbl9pZCI6IjE2ZGMzZjc2LTMwYzUtNGQ4YS1hYjRlLWYzY2EwMjJlODM1YyIsImlhdCI6MTc0NjUzMjEzOSwianRpIjoiMTZkYzNmNzYtMzBjNS00ZDhhLWFiNGUtZjNjYTAyMmU4MzVjIiwic2NvcGUiOiJzZXNzaW9uLmNvbm5lY3QiLCJzZXNzaW9uX2lkIjoiMV9NWDR4Tm1Sak0yWTNOaTB6TUdNMUxUUmtPR0V0WVdJMFpTMW1NMk5oTURJeVpUZ3pOV04tZmpFM05EWTFNekl4TXpnMk56aC1kVGhRVkRVMFpWQkdjRkZuYjFwcWVYZ3hSbGd3TjBGcmZuNS0iLCJyb2xlIjoicHVibGlzaGVyIiwiaW5pdGlhbF9sYXlvdXRfY2xhc3NfbGlzdCI6IiJ9.i7C2DcGGPzoGrP0R7CDViXOWhGYU9q0zN6CyWpB0obqS4sfHOko40K2XDCWZr6dzv_JtGMuW8RN30WdSkbtz9N3wcZ8heE3IEWZJWEFKmFlB7Z50aRMjusKWvCEfN5wfnfZjhyBmgL3JRlJJRxvzBnkJUVodLhfBZC9EjsZhpNQ428xq7F9w4F5DFWrB1Qlak-_kLWCMQLYgiX9uaKQ8kA1y3exLZS5tjLUNUL4GVIceaOEy1b_hu8NMVcZ58xZFURYcORftzdVZAKTkLSYqjMeB1lmviP5IuRM55c0Z09RvrN_VMw0-ZsF7JIAAcsluwmXump5yVpNOHQ0A-Az1mw';
 const VideoCall = props => {
   const session = props.route.params;
   console.log('loggggg', session);
@@ -30,6 +34,7 @@ const VideoCall = props => {
   const [cameraPosition, setCameraPosition] = useState('front');
   const [sessionStream, setSessionStream] = useState(false);
   const [publisherStrem, setPublisherStrem] = useState(false);
+  const [showChat, setShowChat] = useState(false);
   const [timewatch, setTimewatch] = useState(false);
   const [reversetimer, setReversetimer] = useState(
     session.sessionRemainingTime == null ? 2700 : session.sessionRemainingTime,
@@ -226,7 +231,6 @@ const VideoCall = props => {
         sessionId={session.sessionIdTokBox}
         token={session.tokBoxTokenPublisher}
         eventHandlers={sessionEventHandlers}>
-       
         <OTSubscriber
           style={styles.subscriber}
           eventHandlers={{
@@ -244,7 +248,6 @@ const VideoCall = props => {
             cameraPosition: cameraPosition,
           }}
         />
-     
       </OTSession>
       {/* <OTSession
         apiKey={API_KEY}
@@ -294,7 +297,9 @@ const VideoCall = props => {
             <Image style={styles.icon} source={Images.offvideo} />
           )}
         </TouchableOpacity>
-
+        <TouchableOpacity onPress={() => setShowChat(true)}>
+          <Image style={styles.icon} source={Images.icon_chat2} />
+        </TouchableOpacity>
         {/* <Button title="Share Screen" onPress={handleShareScreen} /> */}
       </View>
       {/* {Timerstart && (
@@ -306,6 +311,41 @@ const VideoCall = props => {
           </View>
         </View>
       )} */}
+      <Modal
+        visible={showChat}
+        animationType="slide"
+        transparent={true}
+        onRequestClose={() => setShowChat(false)}>
+        <>
+
+          <View style={styles.overlay}>
+
+            {/* Header */}
+
+
+            {/* Chat UI */}
+            <ChatScreen
+              route={{
+                params: {
+                  appointmentId: session.appointmentId,
+                  currentUserId: session.currentUserId,
+                  currentUserName: session.currentUserName,
+                  otherUserId: session.otherUserId,
+                  otherUserName: session.otherUserName,
+                  backHandller: () => setShowChat(false),
+                },
+              }}
+              embedded={true}
+              onClose={() => setShowChat(false)}
+            />
+            <FloatingChatHeader
+              otherUserName={session.otherUserName}
+              onClose={() => setShowChat(false)}
+            />
+          </View>
+
+        </>
+      </Modal>
     </SafeAreaView>
   );
 };
@@ -326,11 +366,18 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: Colors.red,
   },
+  overlay: {
+    flex: 1,
+    backgroundColor: 'white',
+    // justifyContent: 'flex-end',
+
+
+  },
   publisher: {
     width: horizontalScale(390),
-   
+
     height: verticalScale(450),
-  
+
     // position: 'absolute',
     // bottom: 100,
 
@@ -339,7 +386,7 @@ const styles = StyleSheet.create({
   },
   subscriber: {
     width: horizontalScale(390),
-   
+
     height: verticalScale(450),
   },
   reversetimer: {

@@ -20,6 +20,7 @@ import { LowBalanceModal } from "./LowBalanceModal";
 import { TransactionFilterModal } from "./TransactionFilterModal";
 import { CustomAlertModal } from "./CustomAlertModal";
 import { BlockUserModal } from "./BlockUserModal";
+import { QuestionWarningModal } from "./QuestionWarningModal";
 export {
     SuccessModal,
     LogoutModal,
@@ -43,4 +44,5 @@ export {
     TransactionFilterModal,
     CustomAlertModal,
     BlockUserModal,
+    QuestionWarningModal
 }

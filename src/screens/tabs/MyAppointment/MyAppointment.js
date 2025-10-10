@@ -388,8 +388,10 @@ const MyAppointment = props => {
                               otherUserName: item?.patientResponse?.fullName,
                             });
                             return;
-                          } else {
+                          } else if (item?.appointmentMode == 'Video') {
                             props.navigation.navigate('VideoCall', session);
+                          } else {
+                            props.navigation.navigate('VoiceCall', session);
                           }
                         }}
                         style={styles.join}>

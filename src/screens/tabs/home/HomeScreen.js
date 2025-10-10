@@ -44,17 +44,21 @@ import {UnderReviewView} from './components/UnderReviewView';
 import AppWrapper from '../../../components/AppWrapper';
 import {PendingProfile} from './components/PendingProfile';
 import {RejectedProfile} from './components/RejectedProfile';
-
+import moment from 'moment';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {
   askNotificationPermissionOnce,
   capitalize,
 } from '../../../utility/Helperfunction';
 import {SubscriptionCase} from './components/SubscriptionCase';
+import firestore from '@react-native-firebase/firestore';
+
 const HomeScreen = props => {
   const t = useTranslation();
   const [buttonHeaderHeight, setButtonHeaderHeight] = useState(0);
   const insets = useSafeAreaInsets();
+  const [chatData, setChatData] = useState([]);
+  const [chatLoading, setChatLoading] = useState(true);
   const statusBarHeight = Platform.OS === 'android' ? insets.top : 0;
   const [refreshing, setRefreshing] = useState(false);
   const [imageInProgress, setImageInProgress] = useState(false);
@@ -179,6 +183,7 @@ const HomeScreen = props => {
               setModalVisible={setModalVisible}
               setSubHeading={setSubHeading}
               permissions={props.permissions}
+              chatDataLength={chatData?.length || 0}
             />
           ) : (
             <SubscriptionCase
@@ -279,7 +284,49 @@ const HomeScreen = props => {
       />
     );
   };
+  useEffect(() => {
+    if (!props?.userId) return;
 
+    const unsubscribe = firestore()
+      .collection('chats')
+      .where('participants', 'array-contains', String(props?.userId))
+      .orderBy('lastMessageTime', 'desc')
+      .onSnapshot(
+        snapshot => {
+          const chatList = snapshot.docs.map(doc => {
+            const data = doc.data();
+            return {
+              id: doc.id,
+              appointmentId: data.appointmentId,
+              doctorId: data.doctorId,
+              patientId: data.patientId,
+              doctorName: data.doctorName,
+              patientName: data.patientName,
+              lastMessage: data.lastMessage,
+              date: formatTimestamp(data.lastMessageTime),
+              image: Images.doctorImage,
+            };
+          });
+
+          setChatData(chatList);
+          setChatLoading(false);
+        },
+        error => {
+          console.error('Firestore error:', error);
+          setChatLoading(false);
+        },
+      );
+
+    return () => unsubscribe();
+  }, [props?.userId]);
+
+  const formatTimestamp = timestamp => {
+    if (!timestamp?.seconds) return '';
+    const date = new Date(
+      timestamp.seconds * 1000 + timestamp.nanoseconds / 1000000,
+    );
+    return moment(date).format('DD MMM YYYY, h:mm A');
+  };
   return (
     <AppWrapper>
       <ImageBackground
@@ -570,5 +617,3 @@ const mapDispatchToProps = {
   GetExpertiseAction,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(HomeScreen);
-
-

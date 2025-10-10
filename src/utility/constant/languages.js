@@ -1447,6 +1447,12 @@ export const Languages = {
     AR: 'إضافة موقع',
     FN: 'Ajouter un emplacement',
   },
+  AddQuestions: {
+  EN: 'Add Questions',
+  AR: 'إضافة أسئلة',
+  FN: 'Ajouter des questions',
+},
+
 
   AdminWillGiveReason: {
     EN: 'Admin will give a reason',
@@ -2040,6 +2046,18 @@ export const Languages = {
     AR: 'يرجى إضافة موقعك.',
     FN: 'Veuillez ajouter votre emplacement.',
   },
+  NoQuestionsAdded: {
+  EN: 'You have not added your questions yet.',
+  AR: 'لم تقم بإضافة أسئلتك بعد.',
+  FN: 'Vous n’avez pas encore ajouté vos questions.',
+},
+
+PleaseAddQuestions: {
+  EN: 'Please add your questions.',
+  AR: 'يرجى إضافة أسئلتك.',
+  FN: 'Veuillez ajouter vos questions.',
+},
+
 
   BlockSlotConfirmation: {
     EN: 'Do You Want to Block this Slot?',

@@ -10,23 +10,28 @@ import {
   Image,
   StyleSheet,
   View,
+  I18nManager,
 } from 'react-native';
 import {DocumentPicker} from '@react-native-documents/picker';
 import {launchImageLibrary} from 'react-native-image-picker';
 import RNFS from 'react-native-fs';
 import FileViewer from 'react-native-file-viewer';
-import { Colors } from '../../../assets';
-const ChatScreen = ({route}) => {
+import {Colors, WindowWidth as wp, Images} from '../../../assets';
+import {capitalize} from '../../../utility/Helperfunction';
+import { useNavigation } from '@react-navigation/native';
+
+const ChatScreen = props => {
   const {
     appointmentId,
     currentUserId,
     currentUserName,
     otherUserId,
     otherUserName,
-  } = route.params;
-
+    image,
+  } = props?.route.params;
   const chatId = String(appointmentId);
   const [messages, setMessages] = useState([]);
+  const navigation = useNavigation();
 
   // useEffect(() => {
   //   const unsubscribe = firestore()
@@ -94,9 +99,9 @@ const ChatScreen = ({route}) => {
             lastMessage:
               messageData.text || (messageData.image ? '📷 Image' : '📄 File'),
             lastMessageTime: messageData.createdAt,
-            doctorId:String(currentUserId), // doctor is "other" user
+            doctorId: String(currentUserId), // doctor is "other" user
             doctorName: currentUserName,
-            patientId:  String(otherUserId),
+            patientId: String(otherUserId),
             patientName: otherUserName,
           },
           {merge: true},
@@ -240,6 +245,33 @@ const ChatScreen = ({route}) => {
       renderActions={renderActions}
       renderMessage={renderMessage}
     /> */}
+      <View style={styles.header}>
+        <TouchableOpacity
+          style={styles.backIconContainer}
+          // onPress={() => props?.navigation.goBack()}
+            onPress={() => navigation.goBack()}
+
+          >
+          <Image
+            source={Images.back_Icon}
+            style={[
+              styles.backIcon,
+              {
+                transform: [{scaleX: I18nManager.isRTL ? -1 : 1}],
+              },
+            ]}
+          />
+        </TouchableOpacity>
+        <View style={styles.circle}>
+          <Image
+            source={image ? image : Images.patientMale}
+            style={styles.profileImage}
+            resizeMode="contain"
+          />
+        </View>
+
+        <Text style={styles.headerTitle}>{capitalize(otherUserName)}</Text>
+      </View>
       <GiftedChat
         messages={messages}
         user={{
@@ -257,6 +289,41 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: Colors.white,
     flex: 1,
+  },
+  circle: {
+    marginLeft: 5,
+    padding: 5,
+    borderWidth: 1,
+    borderColor: Colors.white,
+    borderRadius: (wp * 50) / 100,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  profileImage: {
+    width: (wp * 8) / 100,
+    height: (wp * 8) / 100,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 25,
+    backgroundColor: Colors.blue,
+    borderBottomWidth: 1,
+    borderColor: Colors.lightblue7,
+  },
+  backIconContainer: {
+    padding: 5,
+  },
+  backIcon: {
+    width: 24,
+    height: 24,
+    resizeMode: 'contain',
+  },
+  headerTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginLeft: 10,
+    color: Colors.white,
   },
 });
 export default ChatScreen;

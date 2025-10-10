@@ -29,6 +29,8 @@ export const Images = {
   expertise: require('./images/expertise.png'),
   patientMale: require('./images/patientMale.png'),
   patientFeMale: require('./images/patientFeMale.png'),
+  blueTelephoneIcon: require('./images/ion_call.png'),
+  cut: require('./images/cut.png'),
 
   back_Icon: require('./icons/Back_Icon.png'),
   locatiion123: require('./icons/locatiion123.png'),

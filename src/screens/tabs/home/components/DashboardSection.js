@@ -14,6 +14,7 @@ export const DashboardSection = ({
   setModalVisible,
   permissions,
   setSubHeading,
+  chatDataLength,
 }) => (
   <View style={HomeStyles.customStylesforFloting}>
     <View style={HomeStyles.dashboardtextContainer}>
@@ -36,8 +37,8 @@ export const DashboardSection = ({
         {
           icon: Images.icon_chat2,
           label: 'Chat',
-          total: 0,
-          subTotal: 0,
+          total: chatDataLength,
+          subTotal: chatDataLength,
           subLabel: 'New',
           navigateTo: 'ChatCallHistoryScreen',
           access:

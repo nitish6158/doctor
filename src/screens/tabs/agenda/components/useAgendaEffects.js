@@ -86,7 +86,6 @@ export const useAgendaEffects = ({
       showToastModal(errMsg);
       props.ClearAgendaStatus();
       setReason('');
-
     }
 
     if (blockAvailabilityInProgress) {

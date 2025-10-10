@@ -32,6 +32,8 @@ import AppointmentDetail from '../screens/tabs/MyAppointment/AppointmentDetail';
 import EditAccountScreen from '../screens/tabs/drawer/tabScreens/account/EditAccountScreen';
 import VideoCall from '../screens/tabs/MyAppointment/VideoCall';
 import ChatScreen from '../screens/tabs/MyAppointment/ChatScreen';
+import VoiceCall from '../screens/tabs/MyAppointment/VoiceCall';
+import FloatingChatHeader from '../screens/tabs/MyAppointment/SwipeHeader';
 import ChatHistory from '../screens/tabs/MyAppointment/ChatHistory';
 import ExpertiseScreen from '../screens/tabs/drawer/tabScreens/expertise/ExpertiseScreen';
 import SubscriptionScreen from '../screens/tabs/drawer/tabScreens/subscription/SubscriptionScreen';
@@ -190,6 +192,14 @@ const AppNavigator = () => {
         <Stack.Screen
           name="ChatScreen"
           component={ChatScreen}
+        />
+        <Stack.Screen
+          name="VoiceCall"
+          component={VoiceCall}
+        />
+        <Stack.Screen
+          name="FloatingChatHeader"
+          component={FloatingChatHeader}
         />
 
         <Stack.Screen

@@ -150,8 +150,9 @@ const MyAvailability = ({
           }}
         />
       </View>
+
       <View style={AgendaStyles.componentContainer}>
-        {myAvailabilityData ? (
+        {true ? (
           myAvailabilityData?.isBlockedByDay ? (
             <ListingCard customStyles={AgendaStyles.BlockedContainer}>
               <Image
@@ -193,41 +194,46 @@ const MyAvailability = ({
                   marginBottom: '1%',
                 }}
               />
-              <>
-                {myAvailabilityData?.onlineSlots?.length === 0 &&
-                myAvailabilityData?.offlineSlots?.length === 0 ? (
-                  showNoAvailabilityView()
-                ) : (
-                  <View style={{flex: 1}}>
-                    {myAvailabilityData?.onlineSlots?.length > 0 && (
-                      <AvailabilityList
-                        type="online"
-                        slots={myAvailabilityData.onlineSlots}
-                        date={myAvailabilityData.date}
-                        selectedSlot={selectedSlot}
-                        setSelectedSlot={setSelectedSlot}
-                        onDeletePress={onDeletePress}
-                        onEditPress={onEditPress}
-                        onRestorePress={onRestorePress}
-                        onBlockPress={onBlockPress}
-                      />
-                    )}
-                    {myAvailabilityData?.offlineSlots?.length > 0 && (
-                      <AvailabilityList
-                        type="offline"
-                        slots={myAvailabilityData.offlineSlots}
-                        date={myAvailabilityData.date}
-                        selectedSlot={selectedSlot}
-                        setSelectedSlot={setSelectedSlot}
-                        onDeletePress={onDeletePress}
-                        onEditPress={onEditPress}
-                        onRestorePress={onRestorePress}
-                        onBlockPress={onBlockPress}
-                      />
-                    )}
-                  </View>
-                )}
-              </>
+
+              {myAvailabilityData ? (
+                <>
+                  {myAvailabilityData?.onlineSlots?.length === 0 &&
+                  myAvailabilityData?.offlineSlots?.length === 0 ? (
+                    showNoAvailabilityView()
+                  ) : (
+                    <View style={{flex: 1}}>
+                      {myAvailabilityData?.onlineSlots?.length > 0 && (
+                        <AvailabilityList
+                          type="online"
+                          slots={myAvailabilityData.onlineSlots}
+                          date={myAvailabilityData.date}
+                          selectedSlot={selectedSlot}
+                          setSelectedSlot={setSelectedSlot}
+                          onDeletePress={onDeletePress}
+                          onEditPress={onEditPress}
+                          onRestorePress={onRestorePress}
+                          onBlockPress={onBlockPress}
+                        />
+                      )}
+                      {myAvailabilityData?.offlineSlots?.length > 0 && (
+                        <AvailabilityList
+                          type="offline"
+                          slots={myAvailabilityData.offlineSlots}
+                          date={myAvailabilityData.date}
+                          selectedSlot={selectedSlot}
+                          setSelectedSlot={setSelectedSlot}
+                          onDeletePress={onDeletePress}
+                          onEditPress={onEditPress}
+                          onRestorePress={onRestorePress}
+                          onBlockPress={onBlockPress}
+                        />
+                      )}
+                    </View>
+                  )}
+                </>
+              ) : (
+                !loading && showNoAvailabilityView()
+              )}
             </>
           )
         ) : (

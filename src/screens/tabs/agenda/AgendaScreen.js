@@ -36,6 +36,7 @@ import {
   BlockSlotModal,
   LocationWarningModal,
   CustomAlertModal,
+  QuestionWarningModal,
 } from '../../../components/modal';
 
 import {useTranslation} from '../../../components/customhooks';
@@ -49,7 +50,6 @@ import TopBar from './components/TopBar';
 import MyAvailability from './components/MyAvailability';
 import TeamAvailability from './components/TeamAvailability';
 import AddAvailabilitySection from './components/AddAvailabilitySection';
-
 import {useAgendaEffects} from './components/useAgendaEffects';
 import {
   formatDateDDMMYYYY,
@@ -81,6 +81,7 @@ const MyAgenda = props => {
   const [showAutoFillCard, setShowAutoFillCard] = useState(false);
 
   const [isLocationModalVisible, setIsLocationModalVisible] = useState(false);
+  const [isQuestionModalVisible, setIsQuestionModalVisible] = useState(false);
   const [isMyAvailabilityTabActive, setIsMyAvailabilityTabActive] =
     useState(true);
   const [addAvailabilityInProgress, setAddAvailabilityInProgress] =
@@ -269,6 +270,7 @@ const MyAgenda = props => {
       {fromTime: '', toTime: '', type: 'online', location: '', locationId: 0},
     ]);
     setReason('');
+    setSelectedExpertise([])
   };
 
   const showToastModal = msg => {
@@ -411,6 +413,15 @@ const MyAgenda = props => {
     errMsg: props.errMsg,
   });
 
+  useEffect(() => {
+    const questionList = props?.userData?.doctorPreAppointment?.questionList;
+
+    if (questionList && questionList?.length > 0) {
+    } else {
+      setIsQuestionModalVisible(true);
+    }
+
+  }, [props?.userData?.doctorPreAppointment]);
   return (
     <AppWrapper>
       <ImageBackground
@@ -821,31 +832,36 @@ const MyAgenda = props => {
                     </View>
                   ) : (
                     <View style={AgendaStyles.availabilityButton5}>
-                      <CustomButton
-                        title={t('AddAvailability')}
-                        width="100%"
-                        textStyle={{
-                          fontFamily: 'Fonts.Medium',
-                          fontSize: 16,
-                          color: Colors.white,
-                        }}
-                        onPress={() => {
-                          if (props?.userData?.doctorStaff) {
-                            if (
-                              props.permissions?.['agenda']?.addAction === true
-                            ) {
-                              setAddAvailabilityInProgress(true);
+                      {props.myAvailabilityData?.isBlockedByDay ? (
+                        <></>
+                      ) : (
+                        <CustomButton
+                          title={t('AddAvailability')}
+                          width="100%"
+                          textStyle={{
+                            fontFamily: 'Fonts.Medium',
+                            fontSize: 16,
+                            color: Colors.white,
+                          }}
+                          onPress={() => {
+                            if (props?.userData?.doctorStaff) {
+                              if (
+                                props.permissions?.['agenda']?.addAction ===
+                                true
+                              ) {
+                                setAddAvailabilityInProgress(true);
+                              } else {
+                                setAlertModalVisible(true);
+                                return;
+                              }
                             } else {
-                              setAlertModalVisible(true);
-                              return;
+                              setAddAvailabilityInProgress(true);
                             }
-                          } else {
-                            setAddAvailabilityInProgress(true);
-                          }
-                        }}
-                        // paddingVertical='0%'
-                        height={(wp * 13) / 100}
-                      />
+                          }}
+                          // paddingVertical='0%'
+                          height={(wp * 13) / 100}
+                        />
+                      )}
                     </View>
                   )}
                 </>
@@ -878,6 +894,18 @@ const MyAgenda = props => {
           onConfirm={() => {
             props?.navigation?.navigate('LocationScreen');
             setIsLocationModalVisible(false);
+          }}
+        />
+
+        <QuestionWarningModal
+          isModalOpen={isQuestionModalVisible}
+          // isModalOpen={true}
+          onClose={() => {
+            setIsQuestionModalVisible(false);
+          }}
+          onConfirm={() => {
+            props?.navigation?.navigate('MyquestionsScreen');
+            setIsQuestionModalVisible(false);
           }}
         />
 

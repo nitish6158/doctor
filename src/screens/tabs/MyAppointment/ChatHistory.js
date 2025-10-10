@@ -65,7 +65,8 @@ const ChatHistory = ({route, navigation}) => {
           </TouchableOpacity>
           <View style={styles.circle}>
             <Image
-              source={image ? image : Images.doctor3}
+              // source={image ? image : Images.doctor3}
+              source={image ? image : Images.patientMale}
               style={styles.profileImage}
               resizeMode="contain"
             />
@@ -94,7 +95,7 @@ const ChatHistory = ({route, navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.green,
     paddingBottom: (hp * 3) / 100,
   },
   circle: {
