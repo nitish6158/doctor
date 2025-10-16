@@ -33,6 +33,9 @@ export const RenderListAppointment = ({
   onChangePatientStatus,
   onStartConsultation,
   onCancelAppointment,
+  selectedStatus,
+  setData,
+  setmediamodal
 }) => {
   const [detailModalVisible, setDetailModalVisible] = useState(false);
   const t = useTranslation();
@@ -165,7 +168,9 @@ export const RenderListAppointment = ({
             <View style={styles.modeCont}>
               <Text style={styles.modeText}>{item.appointmentMode}</Text>
             </View>
-            <Text style={styles.expertiseNameText}>{item.expertise?.toString()}</Text>
+            <Text style={styles.expertiseNameText}>
+              {item.expertise?.toString()}
+            </Text>
             {/* <Text
               style={[
                 styles.expertiseNameText,
@@ -371,21 +376,81 @@ export const RenderListAppointment = ({
                 )}
 
               {/* Footer buttons */}
-              <View style={styles.footerRow}>
-                <TouchableOpacity
-                  style={styles.cancelButton}
-                  onPress={() => {
-                    setDetailModalVisible(false);
-                    onCancelAppointment?.(item);
-                  }}>
-                  <Text style={styles.cancelButtonText}>Cancel</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={styles.startButton}
-                  onPress={() => onStartConsultation?.(item)}>
-                  <Text style={styles.startButtonText}>Start Consultation</Text>
-                </TouchableOpacity>
-              </View>
+              {(selectedStatus === 1 || selectedStatus === 2) && (
+                <View style={styles.footerRow}>
+                  {selectedStatus === 1 && (
+                    <TouchableOpacity
+                      style={styles.cancelButton}
+                      onPress={() => {
+                        setDetailModalVisible(false);
+                        onCancelAppointment?.(item);
+                      }}>
+                      <Text style={styles.cancelButtonText}>Cancel</Text>
+                    </TouchableOpacity>
+                  )}
+                  {selectedStatus === 1 && (
+                    <TouchableOpacity
+                      style={styles.startButton}
+                      onPress={() => {
+                        onStartConsultation?.(item);
+                      }}>
+                      <Text style={styles.startButtonText}>
+                        Start Consultation
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+
+                  {selectedStatus === 2 && (
+                    <TouchableOpacity
+                      onPress={() => {
+                        setmediamodal(true),
+                          setData({
+                            clinicId: item.clinicResponse?.id,
+                            doctorId: item?.doctorResponse?.id,
+                            patientId: item?.patientResponse?.id,
+                            appointmentId: item.id,
+                          });
+                      }}
+                      style={{
+                        backgroundColor:
+                          item?.doctorPrescription &&
+                          item?.doctorPrescription != '' &&
+                          item?.doctorPrescription?.toLowerCase() != 'string'
+                            ? Colors.light_blue2
+                            : Colors.font_blue,
+                        paddingHorizontal: 10,
+                        height: verticalScale(50),
+                        borderRadius: radiusScale(10),
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        width: '100%',
+                      }}
+                      disabled={
+                        item?.doctorPrescription &&
+                        item?.doctorPrescription != '' &&
+                        item?.doctorPrescription?.toLowerCase() != 'string'
+                      }>
+                      <Text
+                        style={{
+                          color:
+                            item?.doctorPrescription &&
+                            item?.doctorPrescription != '' &&
+                            item?.doctorPrescription?.toLowerCase() != 'string'
+                              ? Colors.black
+                              : Colors.white,
+                          fontFamily: Fonts.Medium,
+                          fontSize: fontScale(16),
+                        }}>
+                        {item?.doctorPrescription &&
+                        item?.doctorPrescription != '' &&
+                        item?.doctorPrescription?.toLowerCase() != 'string'
+                          ? t('PrescriptionUploaded')
+                          : t('AddPrescription')}
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+                </View>
+              )}
             </View>
           </View>
         </View>

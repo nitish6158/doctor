@@ -349,7 +349,7 @@ const AppointmentDetail = props => {
       type: 'doctor',
     };
 
-    props.JoinSubmit(data, item, props.navigation, mode);
+    props.JoinSubmit(data, item, props.navigation, mode, completeAppointment,setIsSessionCompleted);
 
     // const session = {
     //   sessionIdTokBox: userdata?.sessionId,
@@ -473,10 +473,14 @@ const AppointmentDetail = props => {
                           }
                         : Images.patientIcon
                     }
-                    style={{width: 100, height: 100, borderRadius: 5,marginRight:'2%'}}
+                    style={{
+                      width: 100,
+                      height: 100,
+                      borderRadius: 5,
+                      marginRight: '2%',
+                    }}
                     resizeMode="cover"
                   />
-
                 </View>
                 <View style={styles.infoContainer}>
                   <View style={[styles.flexdrctnRow, styles.nameView]}>
@@ -685,7 +689,10 @@ const AppointmentDetail = props => {
                               tokBoxTokenPublisher: item?.token,
                               sessionRemainingTime: null,
                             };
-                            props.navigation.navigate('VideoCall', session);
+                            props.navigation.navigate('VideoCall', {
+                              session,
+                              completeAppointment,
+                            });
                           }}
                           style={[
                             styles.rescheduleButton,

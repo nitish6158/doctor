@@ -125,7 +125,14 @@ export const VerifyingOtpDoctor = reqParam => {
     }
   };
 };
-export const JoinSubmit = (reqParam, data, navigation, mode = 'online') => {
+export const JoinSubmit = (
+  reqParam,
+  data,
+  navigation,
+  mode = 'online',
+  completeAppointment = () => {},
+  setIsSessionCompleted = () => {} // default no-op
+) => {
   console.log('reqParam ', reqParam);
   return async (dispatch, getState) => {
     dispatch({type: APPOINTMENT.JOIN_APPOINTMENT_REQUEST});
@@ -158,12 +165,20 @@ export const JoinSubmit = (reqParam, data, navigation, mode = 'online') => {
               currentUserName: data?.doctorResponse?.firstName,
               otherUserId: data?.patientResponse?.id,
               otherUserName: data?.patientResponse?.fullName,
+              setIsSessionCompleted,
+              completeAppointment,
             });
             return;
           } else if (data?.appointmentMode == 'Video') {
-            navigation.navigate('VideoCall', session);
+            navigation.navigate('VideoCall', {
+              session,
+              completeAppointment,
+            });
           } else {
-            navigation.navigate('VoiceCall', session);
+            navigation.navigate('VoiceCall', {
+              session,
+              completeAppointment,
+            });
           }
           // if (item?.appointmentMode == 'Chat') {
           //   props.navigation.navigate('ChatScreen', {

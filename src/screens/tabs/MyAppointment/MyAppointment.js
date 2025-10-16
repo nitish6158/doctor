@@ -187,7 +187,7 @@ const MyAppointment = props => {
         tokBoxTokenPublisher: TOKEN,
         sessionRemainingTime: null,
       };
-      props.navigation.navigate('VideoCall', session);
+      props.navigation.navigate('VideoCall', {session, completeAppointment});
     } else {
       // Too early → show alert
       Alert.alert(
@@ -215,6 +215,22 @@ const MyAppointment = props => {
       : false;
     const timeRange = item?.appointmentTime; // assuming "01:00-01:15"
     // const [StartTime, endTime] = timeRange.split('-');
+
+    const completeAppointment = () => {
+      const share = item?.fees ? item.fees / 2 : 0;
+      const data = {
+        bookingId: item.id,
+        status: 2,
+        reason: '',
+        doctorId: item?.doctorResponse?.id,
+        clinicId: props.GlobalSelectedClinicId,
+        doctorShare: item?.clinicResponse == null ? share : 0,
+        clinicShare: item?.clinicResponse != null ? share : 0,
+        adminShare: share,
+      };
+      props.AppointmentStatusChange(data);
+    };
+
     return (
       <View style={styles.card}>
         <TouchableOpacity
@@ -389,9 +405,15 @@ const MyAppointment = props => {
                             });
                             return;
                           } else if (item?.appointmentMode == 'Video') {
-                            props.navigation.navigate('VideoCall', session);
+                            props.navigation.navigate('VideoCall', {
+                              session,
+                              completeAppointment,
+                            });
                           } else {
-                            props.navigation.navigate('VoiceCall', session);
+                            props.navigation.navigate('VoiceCall', {
+                              session,
+                              completeAppointment,
+                            });
                           }
                         }}
                         style={styles.join}>
@@ -930,6 +952,21 @@ const MyAppointment = props => {
     RefreshControldetail(status, selectedClinicId);
   }, []);
   const JoinPatient = userdata => {
+    const completeAppointment = () => {
+      const share = userdata?.fees ? userdata.fees / 2 : 0;
+      const data = {
+        bookingId: userdata.id,
+        status: 2,
+        reason: '',
+        doctorId: userdata?.doctorResponse?.id,
+        clinicId: props.GlobalSelectedClinicId,
+        doctorShare: userdata?.clinicResponse == null ? share : 0,
+        clinicShare: userdata?.clinicResponse != null ? share : 0,
+        adminShare: share,
+      };
+      props.AppointmentStatusChange(data);
+    };
+
     const data = {
       appointmentId: userdata.id,
       fromTime: userdata.appointmentStartingTime,
@@ -937,7 +974,14 @@ const MyAppointment = props => {
       type: 'doctor',
     };
 
-    props.JoinSubmit(data, userdata, props.navigation);
+    props.JoinSubmit(
+      data,
+      userdata,
+      props.navigation,
+      userdata.mode,
+      completeAppointment,
+    );
+
     setAppointmentdata(userdata);
     // const session = {
     //   sessionIdTokBox: userdata?.sessionId,
@@ -1096,6 +1140,9 @@ const MyAppointment = props => {
                   setIsFilterModalVisible(true);
                   setItemid(item);
                 }}
+                selectedStatus={selectedStatus}
+                setData={setData}
+                setmediamodal={setmediamodal}
               />
             )}
             nestedScrollEnabled={true}
