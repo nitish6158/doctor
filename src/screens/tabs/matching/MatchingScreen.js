@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useCallback, useRef} from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   View,
   Text,
@@ -10,18 +10,19 @@ import {
   RefreshControl,
   ActivityIndicator,
   Modal,
+  Alert,
 } from 'react-native';
-import {I18nManager} from 'react-native';
-import {MatchingStyles} from './MatchingStyles';
-import {FloatingBackgroundCard, ListingCard} from '../../../components/card';
+import { I18nManager } from 'react-native';
+import { MatchingStyles } from './MatchingStyles';
+import { FloatingBackgroundCard, ListingCard } from '../../../components/card';
 import {
   Images,
   opacityOfButton,
   WindowWidth as wp,
   Colors,
 } from '../../../assets';
-import {CustomButton, ToggleButton} from '../../../components/button';
-import {useTranslation} from '../../../components/customhooks';
+import { CustomButton, ToggleButton } from '../../../components/button';
+import { useTranslation } from '../../../components/customhooks';
 import {
   CustomDropdown,
   MultiSelectDropdown,
@@ -31,11 +32,11 @@ import {
   CustomDateInput,
   CustomTextInput,
 } from '../../../components/input';
-import {getRequest} from '../../../Redux/config';
-import {useFocusEffect} from '@react-navigation/native';
+import { getRequest } from '../../../Redux/config';
+import { useFocusEffect } from '@react-navigation/native';
 import WebView from 'react-native-webview';
 import queryString from 'query-string';
-import {useIsFocused} from '@react-navigation/native';
+import { useIsFocused } from '@react-navigation/native';
 
 import {
   addMatchingAction,
@@ -50,8 +51,8 @@ import {
   UpdateIsJobAddedAction,
   UpdateUserInfo,
 } from '../../../Redux/actions';
-import {connect} from 'react-redux';
-import {ToastMsg} from '../../../components/Toast';
+import { connect } from 'react-redux';
+import { ToastMsg } from '../../../components/Toast';
 import {
   AddBalanceModal,
   AvailabilityModal,
@@ -67,18 +68,18 @@ import {
   API_METHODS,
   ApiHandler,
 } from '../../../Redux/config';
-import {Plans} from './Plans';
+import { Plans } from './Plans';
 import AppWrapper from '../../../components/AppWrapper';
 import KeyboardAwareWrapper from '../drawer/tabScreens/account/KeyboardAwareWrapper';
-import {Languages} from '../../../utility/constant';
+import { Languages } from '../../../utility/constant';
 import moment from 'moment';
-import {GetCitiesByCountry} from '../../../Redux/actions/auth/SignupActions';
-import {Calendar} from 'react-native-calendars';
+import { GetCitiesByCountry } from '../../../Redux/actions/auth/SignupActions';
+import { Calendar } from 'react-native-calendars';
 import {
   toArabicNumerals,
   updateMarkedDates,
 } from '../agenda/components/calendarHelpers';
-
+import { useStripe } from '@stripe/stripe-react-native';
 const MatchingScreen = props => {
   const today = new Date().toISOString().split('T')[0];
   const isFocused = useIsFocused();
@@ -164,6 +165,9 @@ const MatchingScreen = props => {
   const [addByRange, setAddByRange] = useState(
     props?.getJobData?.availabilityType === 'RANGE' ? true : false,
   );
+  const stripeCaptureOnceRef = useRef(false);
+
+  const { initPaymentSheet, presentPaymentSheet } = useStripe();
 
   const [calendarKey, setCalendarKey] = useState(0);
   const [addAvailabilitySelectedDate, setAddAvailabilitySelectedDate] =
@@ -172,8 +176,8 @@ const MatchingScreen = props => {
   const [markedDates, setMarkedDates] = useState(
     props?.getJobData?.availabilityType === 'RANGE'
       ? {
-          [today]: {selected: true, selectedColor: Colors.blue},
-        }
+        [today]: { selected: true, selectedColor: Colors.blue },
+      }
       : updateMarkedDates(props?.getJobData?.availabilityPeriod),
   );
 
@@ -186,21 +190,21 @@ const MatchingScreen = props => {
   // );
 
   const [selectedDates, setSelectedDates] = useState(
-  props?.getJobData?.availabilityType === 'RANGE'
-    ? props?.getJobData?.availabilityPeriod || []
-    : [today],   // wrap in array
-);
+    props?.getJobData?.availabilityType === 'RANGE'
+      ? props?.getJobData?.availabilityPeriod || []
+      : [today],   // wrap in array
+  );
 
 
   const locale =
     props.appLanguage === 'AR'
       ? 'ar-EG'
       : props.appLanguage === 'FN'
-      ? 'fr-FR'
-      : 'en-US';
+        ? 'fr-FR'
+        : 'en-US';
 
   const renderHeader = date => {
-    const options = {month: 'long', year: 'numeric'};
+    const options = { month: 'long', year: 'numeric' };
     return (
       <Text style={MatchingStyles.monthName}>
         {new Date(date).toLocaleDateString(locale, options)}
@@ -213,7 +217,7 @@ const MatchingScreen = props => {
     const symbol = direction === 'left' ? '<<' : '>>';
     const visual = isRTL ? (direction === 'left' ? '>>' : '<<') : symbol;
     const alignStyle = {
-      transform: [{scaleX: isRTL ? -1 : 1}],
+      transform: [{ scaleX: isRTL ? -1 : 1 }],
       fontSize: 20,
       paddingHorizontal: 10,
     };
@@ -251,14 +255,14 @@ const MatchingScreen = props => {
     // });
 
     setSelectedDates(prev => {
-  const prevArray = Array.isArray(prev) ? prev : [prev];
-  const updated = prevArray.includes(dateStr)
-    ? prevArray.filter(d => d !== dateStr)
-    : [...prevArray, dateStr];
+      const prevArray = Array.isArray(prev) ? prev : [prev];
+      const updated = prevArray.includes(dateStr)
+        ? prevArray.filter(d => d !== dateStr)
+        : [...prevArray, dateStr];
 
-  setMarkedDates(updateMarkedDates(updated));
-  return updated;
-});
+      setMarkedDates(updateMarkedDates(updated));
+      return updated;
+    });
 
 
     // setMarkedDates(prev => {
@@ -305,7 +309,7 @@ const MatchingScreen = props => {
 
     if (url.includes('paypal-success') || url.includes('example.com/return')) {
       const urlValues = queryString.parseUrl(url);
-      const {token, PayerID} = urlValues.query;
+      const { token, PayerID } = urlValues.query;
 
       if (token && PayerID) {
         paymentSuccess(token);
@@ -326,7 +330,19 @@ const MatchingScreen = props => {
     }
   }, [props.captureOrderResponseCode, isFocused]);
 
-  const renderItem = ({item}) => (
+  useEffect(() => {
+    if (
+      props.captureOrderResponseCode &&
+      props.captureOrderResponseCode !== 200 &&
+      props.errMsg
+    ) {
+      stripeCaptureOnceRef.current = false;
+      ToastMsg(props.errMsg || 'Payment capture failed', 'bottom');
+      setPaypalUrl(null);
+    }
+  }, [props.captureOrderResponseCode]);
+
+  const renderItem = ({ item }) => (
     <ListingCard customStyles={MatchingStyles.listingCard}>
       <View style={MatchingStyles.detailContainer}>
         <View style={MatchingStyles.imageContainer}>
@@ -339,7 +355,7 @@ const MatchingScreen = props => {
           <Text style={MatchingStyles.title}>
             {item.title} / {item.specialty}
           </Text>
-          <View style={{flexDirection: 'row'}}>
+          <View style={{ flexDirection: 'row' }}>
             <Text style={MatchingStyles.subTitle}>{item.clinicName}</Text>
             <Text style={MatchingStyles.subTitle}>
               {' '}
@@ -524,7 +540,7 @@ const MatchingScreen = props => {
 
     const selectedProfile =
       (profile === 'Other' || profile === 'أخرى' || profile === 'Autre') &&
-      otherProfile
+        otherProfile
         ? otherProfile
         : profile;
 
@@ -657,7 +673,7 @@ const MatchingScreen = props => {
           : profile,
       specialization:
         props?.getJobData?.specialization &&
-        props?.getJobData?.specialization != ''
+          props?.getJobData?.specialization != ''
           ? props?.getJobData?.specialization
           : specialization,
       experience:
@@ -682,12 +698,12 @@ const MatchingScreen = props => {
           : jobType,
       availableFromDate:
         props?.getJobData?.availableFromDate &&
-        props?.getJobData?.availableFromDate != ''
+          props?.getJobData?.availableFromDate != ''
           ? props?.getJobData?.availableFromDate
           : startDate,
       availableToDate:
         props?.getJobData?.availableToDate &&
-        props?.getJobData?.availableToDate != ''
+          props?.getJobData?.availableToDate != ''
           ? props?.getJobData?.availableToDate
           : endDate,
 
@@ -721,8 +737,8 @@ const MatchingScreen = props => {
     setMarkedDates(
       props?.getJobData?.availabilityType === 'RANGE'
         ? {
-            [today]: {selected: true, selectedColor: Colors.blue},
-          }
+          [today]: { selected: true, selectedColor: Colors.blue },
+        }
         : updateMarkedDates(props?.getJobData?.availabilityPeriod),
     );
     setCalendarKey(prev => prev + 1);
@@ -777,6 +793,109 @@ const MatchingScreen = props => {
   //     props.navigation.navigate('PaymentScreen')
   // };
 
+  const onPressPayment = async () => {
+    setIsAddBalanceModalVisible(false);
+
+    if (!amount || parseFloat(amount) <= 0) return;
+
+    // 🔁 SWITCH HERE
+    if (Number(props.paymentMethod) === 1) {
+      // ✅ PayPal
+      onPressPaypal();
+    } else {
+      // setIsStripeModalVisible(true);
+      onCheckout();
+    }
+  };
+
+  const onCheckout = async () => {
+    try {
+      console.log('step 1 started');
+
+      const res = await fetch(`${BASE_URL}/doctor/create-intent`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${props.authToken}`,
+        },
+        body: JSON.stringify({
+          amount: Number(amount) * 100,
+          currency: 'usd',
+        }),
+      });
+
+      if (!res.ok) {
+        console.error('Stripe intent API failed', res.status);
+        Alert.alert('Payment failed', 'Unable to start payment');
+        return;
+      }
+
+      const data = await res.json();
+      console.log('step 2 started', data);
+
+      if (!data?.clientSecret || !data?.paymentIntentId) {
+        Alert.alert('Error', 'Invalid payment intent response');
+        return;
+      }
+
+
+      console.log('step 3 started');
+
+      const initResponse = await initPaymentSheet({
+        merchantDisplayName: 'DOCTOR APP',
+        paymentIntentClientSecret: data.clientSecret,
+        defaultBillingDetails: {
+          email: props.userData?.email,
+        },
+      });
+
+      if (initResponse.error) {
+        Alert.alert('Stripe init failed', initResponse.error.message);
+        return;
+      }
+
+      console.log('step 4 started');
+
+      const paymentResponse = await presentPaymentSheet();
+
+      if (paymentResponse.error) {
+        if (paymentResponse.error.code === 'Canceled') {
+          stripeCaptureOnceRef.current = false;
+          return;
+        }
+
+        Alert.alert(
+          `Error code: ${paymentResponse.error.code}`,
+          paymentResponse.error.message
+        );
+        return;
+      }
+
+      console.log('step 5 started – payment success');
+
+      // ✅ VERY IMPORTANT
+      await onStripeSuccess(data.paymentIntentId);
+
+    } catch (error) {
+      console.error('[Stripe Checkout Error]', error);
+      Alert.alert('Error', 'Stripe payment failed');
+    }
+  };
+  const onStripeSuccess = async (paymentIntentId) => {
+    if (!paymentIntentId || stripeCaptureOnceRef.current) return;
+
+    stripeCaptureOnceRef.current = true;
+    const req = {
+      id: props.userId,
+      amount: amount,
+      deductAmount: 0,
+      orderId: paymentIntentId,
+      payerEmail: props?.userData?.email,
+      paymentMethod: 'stripe',
+    };
+
+    await props.CaptureOrderAction(req);
+  };
   const onPressPaypal = async () => {
     setIsAddBalanceModalVisible(false);
     if (isCreatingOrder || !amount || parseFloat(amount) <= 0) return;
@@ -784,7 +903,7 @@ const MatchingScreen = props => {
     captureOnceRef.current = false;
     await props.ClearPaymentStatus();
     try {
-      const req = {amount: amount, currency: 'USD'};
+      const req = { amount: amount, currency: 'USD' };
       await props.CreateOrderAction(req);
     } catch (error) {
       console.error('[MatchingScreen] CreateOrder failed:', error);
@@ -943,7 +1062,7 @@ const MatchingScreen = props => {
                   ) : (
                     <FlatList
                       data={props.planData}
-                      renderItem={({item}) => (
+                      renderItem={({ item }) => (
                         <Plans item={item} handlePurchase={handlePurchase} />
                       )}
                       showsVerticalScrollIndicator={false}
@@ -968,8 +1087,8 @@ const MatchingScreen = props => {
                             addMatchingInProgess
                               ? setIsAddMatchingprogress(false)
                               : isEditing
-                              ? setIsEditing(false)
-                              : props.navigation.goBack();
+                                ? setIsEditing(false)
+                                : props.navigation.goBack();
                           }}>
                           <Image
                             source={Images.back_Icon}
@@ -1046,9 +1165,9 @@ const MatchingScreen = props => {
                                           maximumDate={
                                             endDate
                                               ? moment(
-                                                  endDate,
-                                                  'YYYY-MM-DD',
-                                                ).toDate()
+                                                endDate,
+                                                'YYYY-MM-DD',
+                                              ).toDate()
                                               : null
                                           }
                                           icon="calender"
@@ -1073,9 +1192,9 @@ const MatchingScreen = props => {
                                           minimumDate={
                                             startDate
                                               ? moment(
-                                                  startDate,
-                                                  'YYYY-MM-DD',
-                                                ).toDate()
+                                                startDate,
+                                                'YYYY-MM-DD',
+                                              ).toDate()
                                               : new Date()
                                           }
                                           icon="calender"
@@ -1097,9 +1216,9 @@ const MatchingScreen = props => {
                                         key={calendarKey}
                                         style={[
                                           MatchingStyles.calenderStyle,
-                                          {width: '100%'},
+                                          { width: '100%' },
                                         ]}
-                                        theme={{arrowColor: Colors.blue}}
+                                        theme={{ arrowColor: Colors.blue }}
                                         onMonthChange={handleMonthChange}
                                         current={addAvailabilitySelectedDate}
                                         onDayPress={
@@ -1113,7 +1232,7 @@ const MatchingScreen = props => {
                                         }
                                         // maxDate={endDat undefined}
                                         disableArrowLeft={isPrevMonthDisabled}
-                                        dayComponent={({date, state}) => {
+                                        dayComponent={({ date, state }) => {
                                           const isArabic =
                                             props?.appLanguage === 'AR';
                                           const dayNumber = isArabic
@@ -1134,15 +1253,15 @@ const MatchingScreen = props => {
                                           const bgColor = isSelected
                                             ? Colors.blue
                                             : isToday
-                                            ? Colors.lightblue6
-                                            : 'transparent';
+                                              ? Colors.lightblue6
+                                              : 'transparent';
 
                                           const textColor =
                                             isSelected || isToday
                                               ? 'white'
                                               : isDisabled
-                                              ? 'gray'
-                                              : 'black';
+                                                ? 'gray'
+                                                : 'black';
 
                                           return (
                                             <TouchableOpacity
@@ -1175,7 +1294,7 @@ const MatchingScreen = props => {
                                   )}
 
                                   <CustomDropdown
-                                    heading={t('SelectCountry123')}
+                                    heading={t('SelectCountry')}
                                     placeholder={t('Select')}
                                     selectedValue={country}
                                     onValueChange={setCountry}
@@ -1219,16 +1338,16 @@ const MatchingScreen = props => {
                                   {(profile === 'Other' ||
                                     profile === 'أخرى' ||
                                     profile === 'Autre') && (
-                                    <CustomTextInput
-                                      heading={t('ProfileName')}
-                                      placeholder={t('EnterProfileName')}
-                                      value={otherProfile}
-                                      onChangeText={setOtherProfile}
-                                      type="text"
-                                      width="100%"
-                                      required={true}
-                                    />
-                                  )}
+                                      <CustomTextInput
+                                        heading={t('ProfileName')}
+                                        placeholder={t('EnterProfileName')}
+                                        value={otherProfile}
+                                        onChangeText={setOtherProfile}
+                                        type="text"
+                                        width="100%"
+                                        required={true}
+                                      />
+                                    )}
                                   <CustomDropdown
                                     heading={t('Specialization')}
                                     placeholder={t('Select')}
@@ -1416,7 +1535,7 @@ const MatchingScreen = props => {
                                         <View
                                           style={[
                                             MatchingStyles.cardLowerView,
-                                            {backgroundColor: 'red'},
+                                            { backgroundColor: 'red' },
                                           ]}>
                                           <View style={MatchingStyles.part2}>
                                             <Text
@@ -1442,8 +1561,8 @@ const MatchingScreen = props => {
                                   )}
                                 </>
                                 {props?.getMyMatchingData &&
-                                props?.getMyMatchingData
-                                  ?.jobPostingResponseList ? (
+                                  props?.getMyMatchingData
+                                    ?.jobPostingResponseList ? (
                                   <>
                                     <FlatList
                                       data={
@@ -1484,7 +1603,7 @@ const MatchingScreen = props => {
                               {t('AddMatching')}
                             </Text>
                             <CustomDropdown
-                              heading={t('SelectCountry456')}
+                              heading={t('SelectCountry')}
                               placeholder={t('Select')}
                               selectedValue={country}
                               onValueChange={setCountry}
@@ -1525,16 +1644,16 @@ const MatchingScreen = props => {
                             {(profile === 'Other' ||
                               profile === 'أخرى' ||
                               profile === 'Autre') && (
-                              <CustomTextInput
-                                heading={t('ProfileName')}
-                                placeholder={t('EnterProfileName')}
-                                value={otherProfile}
-                                onChangeText={setOtherProfile}
-                                type="text"
-                                width="100%"
-                                required={true}
-                              />
-                            )}
+                                <CustomTextInput
+                                  heading={t('ProfileName')}
+                                  placeholder={t('EnterProfileName')}
+                                  value={otherProfile}
+                                  onChangeText={setOtherProfile}
+                                  type="text"
+                                  width="100%"
+                                  required={true}
+                                />
+                              )}
                             <CustomDropdown
                               heading={t('Specialization')}
                               placeholder={t('Select')}
@@ -1749,14 +1868,14 @@ const MatchingScreen = props => {
                           </Text>
                           {props?.getMyMatchingData?.jobPostingResponseList
                             ?.length > 0 && (
-                            <TouchableOpacity
-                              style={MatchingStyles.paymentButton}
-                              onPress={showPlans}>
-                              <Text style={MatchingStyles.paymentButtonText}>
-                                {t('MakePayment')}
-                              </Text>
-                            </TouchableOpacity>
-                          )}
+                              <TouchableOpacity
+                                style={MatchingStyles.paymentButton}
+                                onPress={showPlans}>
+                                <Text style={MatchingStyles.paymentButtonText}>
+                                  {t('MakePayment')}
+                                </Text>
+                              </TouchableOpacity>
+                            )}
                         </View>
                       ) : (
                         <ActivityIndicator
@@ -1791,8 +1910,8 @@ const MatchingScreen = props => {
                     addMatchingInProgess
                       ? setIsAddMatchingprogress(false)
                       : isEditing
-                      ? setIsEditing(false)
-                      : props.navigation.goBack();
+                        ? setIsEditing(false)
+                        : props.navigation.goBack();
                   }}>
                   <Image
                     source={Images.back_Icon}
@@ -1816,8 +1935,8 @@ const MatchingScreen = props => {
 
             <FloatingBackgroundCard customStyles={MatchingStyles.bottomView}>
               <ScrollView
-                style={{flex: 1}}
-                contentContainerStyle={{paddingBottom: 20}}
+                style={{ flex: 1 }}
+                contentContainerStyle={{ paddingBottom: 20 }}
                 showsVerticalScrollIndicator={false}>
                 {props?.isJobAdded == 1 ? (
                   <>
@@ -1913,9 +2032,9 @@ const MatchingScreen = props => {
                                 key={calendarKey}
                                 style={[
                                   MatchingStyles.calenderStyle,
-                                  {width: '100%'},
+                                  { width: '100%' },
                                 ]}
-                                theme={{arrowColor: Colors.blue}}
+                                theme={{ arrowColor: Colors.blue }}
                                 onMonthChange={handleMonthChange}
                                 current={addAvailabilitySelectedDate}
                                 onDayPress={handleAddAvailabilityDaySelect}
@@ -1925,7 +2044,7 @@ const MatchingScreen = props => {
                                 minDate={new Date().toISOString().split('T')[0]}
                                 maxDate={endDate || undefined}
                                 disableArrowLeft={isPrevMonthDisabled}
-                                dayComponent={({date, state}) => {
+                                dayComponent={({ date, state }) => {
                                   const isArabic = props?.appLanguage === 'AR';
                                   const dayNumber = isArabic
                                     ? toArabicNumerals(date.day)
@@ -1942,15 +2061,15 @@ const MatchingScreen = props => {
                                   const bgColor = isSelected
                                     ? Colors.blue
                                     : isToday
-                                    ? Colors.lightblue6
-                                    : 'transparent';
+                                      ? Colors.lightblue6
+                                      : 'transparent';
 
                                   const textColor =
                                     isSelected || isToday
                                       ? 'white'
                                       : isDisabled
-                                      ? 'gray'
-                                      : 'black';
+                                        ? 'gray'
+                                        : 'black';
 
                                   return (
                                     <TouchableOpacity
@@ -1981,7 +2100,7 @@ const MatchingScreen = props => {
                           )}
 
                           <CustomDropdown
-                            heading={t('SelectCountry000')}
+                            heading={t('SelectCountry')}
                             placeholder={t('Select')}
                             selectedValue={country}
                             onValueChange={setCountry}
@@ -2022,16 +2141,16 @@ const MatchingScreen = props => {
                           {(profile === 'Other' ||
                             profile === 'أخرى' ||
                             profile === 'Autre') && (
-                            <CustomTextInput
-                              heading={t('ProfileName')}
-                              placeholder={t('EnterProfileName')}
-                              value={otherProfile}
-                              onChangeText={setOtherProfile}
-                              type="text"
-                              width="100%"
-                              required={true}
-                            />
-                          )}
+                              <CustomTextInput
+                                heading={t('ProfileName')}
+                                placeholder={t('EnterProfileName')}
+                                value={otherProfile}
+                                onChangeText={setOtherProfile}
+                                type="text"
+                                width="100%"
+                                required={true}
+                              />
+                            )}
                           <CustomDropdown
                             heading={t('Specialization')}
                             placeholder={t('Select')}
@@ -2235,7 +2354,7 @@ const MatchingScreen = props => {
                           )}
                         </>
                         {props?.getMyMatchingData &&
-                        props?.getMyMatchingData?.jobPostingResponseList ? (
+                          props?.getMyMatchingData?.jobPostingResponseList ? (
                           <>
                             <FlatList
                               data={
@@ -2272,7 +2391,7 @@ const MatchingScreen = props => {
                   <View
                     style={[
                       MatchingStyles.formContainer,
-                      {alignSelf: 'center'},
+                      { alignSelf: 'center' },
                     ]}>
                     <Text style={MatchingStyles.heading}>
                       {t('AddMatching')}
@@ -2351,9 +2470,9 @@ const MatchingScreen = props => {
                           key={calendarKey}
                           style={[
                             MatchingStyles.calenderStyle,
-                            {width: '100%'},
+                            { width: '100%' },
                           ]}
-                          theme={{arrowColor: Colors.blue}}
+                          theme={{ arrowColor: Colors.blue }}
                           onMonthChange={handleMonthChange}
                           current={addAvailabilitySelectedDate}
                           onDayPress={handleAddAvailabilityDaySelect}
@@ -2363,7 +2482,7 @@ const MatchingScreen = props => {
                           minDate={new Date().toISOString().split('T')[0]}
                           maxDate={endDate || undefined}
                           disableArrowLeft={isPrevMonthDisabled}
-                          dayComponent={({date, state}) => {
+                          dayComponent={({ date, state }) => {
                             const isArabic = props?.appLanguage === 'AR';
                             const dayNumber = isArabic
                               ? toArabicNumerals(date.day)
@@ -2379,15 +2498,15 @@ const MatchingScreen = props => {
                             const bgColor = isSelected
                               ? Colors.blue
                               : isToday
-                              ? Colors.lightblue6
-                              : 'transparent';
+                                ? Colors.lightblue6
+                                : 'transparent';
 
                             const textColor =
                               isSelected || isToday
                                 ? 'white'
                                 : isDisabled
-                                ? 'gray'
-                                : 'black';
+                                  ? 'gray'
+                                  : 'black';
 
                             return (
                               <TouchableOpacity
@@ -2417,7 +2536,7 @@ const MatchingScreen = props => {
                       </View>
                     )}
                     <CustomDropdown
-                      heading={t('SelectCountry789')}
+                      heading={t('SelectCountry')}
                       placeholder={t('Select')}
                       selectedValue={country}
                       onValueChange={setCountry}
@@ -2458,16 +2577,16 @@ const MatchingScreen = props => {
                     {(profile === 'Other' ||
                       profile === 'أخرى' ||
                       profile === 'Autre') && (
-                      <CustomTextInput
-                        heading={t('ProfileName')}
-                        placeholder={t('EnterProfileName')}
-                        value={otherProfile}
-                        onChangeText={setOtherProfile}
-                        type="text"
-                        width="100%"
-                        required={true}
-                      />
-                    )}
+                        <CustomTextInput
+                          heading={t('ProfileName')}
+                          placeholder={t('EnterProfileName')}
+                          value={otherProfile}
+                          onChangeText={setOtherProfile}
+                          type="text"
+                          width="100%"
+                          required={true}
+                        />
+                      )}
                     <CustomDropdown
                       heading={t('Specialization')}
                       placeholder={t('Select')}
@@ -2622,7 +2741,7 @@ const MatchingScreen = props => {
             setIsAddBalanceModalVisible(false);
             setAmount('');
           }}
-          onPressPaypal={onPressPaypal}
+          onPressPaypal={onPressPayment}
           isLoading={isLoading}
           editable={false}
           heading={true}
@@ -2659,12 +2778,12 @@ const MatchingScreen = props => {
         <Modal visible={!!paypalUrl} onRequestClose={() => setPaypalUrl(null)}>
           <TouchableOpacity
             onPress={() => setPaypalUrl(null)}
-            style={{margin: 24}}>
+            style={{ margin: 24 }}>
             <Text>{t('Close')}</Text>
           </TouchableOpacity>
           <WebView
             ref={webviewRef}
-            source={{uri: paypalUrl}}
+            source={{ uri: paypalUrl }}
             onNavigationStateChange={onUrlChange}
           />
         </Modal>
@@ -2698,6 +2817,9 @@ const mapStateToProps = state => {
     totalMatchingloading: state.matchingReducer.totalMatchingloading,
     getCitiesByCountryData: state.authReducer.getCitiesByCountryData,
     permissions: state.authReducer.permissions,
+
+    paymentMethod: state.authReducer.userData?.paymentMethod,
+    authToken: state.authReducer.authToken,
   };
 };
 

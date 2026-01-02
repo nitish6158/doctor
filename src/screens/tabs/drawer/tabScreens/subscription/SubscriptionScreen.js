@@ -10,6 +10,7 @@ import {
     I18nManager,
     Modal,
     ActivityIndicator,
+    Alert
 } from 'react-native';
 import AppWrapper from '../../../../../components/AppWrapper';
 import { Images } from '../../../../../assets';
@@ -36,7 +37,8 @@ import queryString from 'query-string';
 import { ToastMsg } from '../../../../../components/Toast';
 import { useIsFocused } from '@react-navigation/native';
 import CurrentSubscription from './CurrentSubscription';
-
+import { useStripe } from '@stripe/stripe-react-native';
+import { BASE_URL } from '../../../../../Redux/config';
 const SubscriptionScreen = (props) => {
     const t = useTranslation();
     const isFocused = useIsFocused();
@@ -50,9 +52,12 @@ const SubscriptionScreen = (props) => {
     const [isCreatingOrder, setIsCreatingOrder] = useState(false);
     const captureOnceRef = useRef(false);
     const webviewRef = useRef(null);
+    const stripeCaptureOnceRef = useRef(false);
+
     //
     const [showCurrentSubscription, setShowCurrentSubscription] = useState(!hideCurrentSubscription)
     const [showApplicationPlan, setShowApplicationPlan] = useState(true)
+    const { initPaymentSheet, presentPaymentSheet } = useStripe();
 
     const fetchAllPlans = async () => {
         const req = {
@@ -101,6 +106,109 @@ const SubscriptionScreen = (props) => {
             setIsCreatingOrder(false);
         }
     };
+
+    const onPressPayment = async () => {
+        setIsAddBalanceModalVisible(false);
+
+        if (!amount || parseFloat(amount) <= 0) return;
+
+        // 🔁 SWITCH HERE
+        if (Number(props.paymentMethod) === 1) {
+            // ✅ PayPal
+            onPressPaypal();
+        } else {
+            // setIsStripeModalVisible(true);
+            onCheckout();
+        }
+    };
+
+    const onCheckout = async () => {
+        try {
+            console.log('step 1 started');
+
+            const res = await fetch(`${BASE_URL}/doctor/create-intent`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${props.authToken}`,
+                },
+                body: JSON.stringify({
+                    amount: Number(amount) * 100,
+                    currency: 'usd',
+                }),
+            });
+
+            if (!res.ok) {
+                console.error('Stripe intent API failed', res.status);
+                Alert.alert('Payment failed', 'Unable to start payment');
+                return;
+            }
+
+            const data = await res.json();
+            console.log('step 2 started', data);
+
+            if (!data?.clientSecret || !data?.paymentIntentId) {
+                Alert.alert('Error', 'Invalid payment intent response');
+                return;
+            }
+
+
+            console.log('step 3 started');
+
+            const initResponse = await initPaymentSheet({
+                merchantDisplayName: 'DOCTOR APP',
+                paymentIntentClientSecret: data.clientSecret,
+            });
+
+            if (initResponse.error) {
+                Alert.alert('Stripe init failed', initResponse.error.message);
+                return;
+            }
+
+            console.log('step 4 started');
+
+            const paymentResponse = await presentPaymentSheet();
+
+            if (paymentResponse.error) {
+                if (paymentResponse.error.code === 'Canceled') {
+                    stripeCaptureOnceRef.current = false;
+                    return;
+                }
+
+                Alert.alert(
+                    `Error code: ${paymentResponse.error.code}`,
+                    paymentResponse.error.message
+                );
+                return;
+            }
+
+            console.log('step 5 started – payment success');
+
+            // ✅ VERY IMPORTANT
+            await onStripeSuccess(data.paymentIntentId);
+
+        } catch (error) {
+            console.error('[Stripe Checkout Error]', error);
+            Alert.alert('Error', 'Stripe payment failed');
+        }
+    };
+    const onStripeSuccess = async (paymentIntentId) => {
+        if (!paymentIntentId || stripeCaptureOnceRef.current) return;
+
+        stripeCaptureOnceRef.current = true;
+        const req = {
+            id: props.userId,
+            amount: amount,
+            deductAmount: 0,
+            orderId: paymentIntentId,
+            payerEmail: props?.userData?.email,
+            paymentMethod: 'stripe',
+        };
+
+        await props.CaptureOrderAction(req);
+    };
+
+
     const paymentSuccess = async (orderId) => {
         if (!orderId || captureOnceRef.current) return;
 
@@ -188,6 +296,18 @@ const SubscriptionScreen = (props) => {
             updateUserData();
         }
     }, [props.captureOrderResponseCode, isFocused]);
+    useEffect(() => {
+        if (
+            props.captureOrderResponseCode &&
+            props.captureOrderResponseCode !== 200 &&
+            props.errMsg
+        ) {
+            stripeCaptureOnceRef.current = false;
+            ToastMsg(props.errMsg || 'Payment capture failed', 'bottom');
+            setPaypalUrl(null);
+        }
+    }, [props.captureOrderResponseCode]);
+
     useEffect(() => {
         if (props?.perchasePlanResponseCode && props.perchasePlanResponseCode === 200) {
             updateUserData();
@@ -372,7 +492,7 @@ const SubscriptionScreen = (props) => {
                         setIsAddBalanceModalVisible(false);
                         setAmount('');
                     }}
-                    onPressPaypal={onPressPaypal}
+                    onPressPaypal={onPressPayment}
                     editable={false}
                     heading={true}
                     walletBalance={props?.userData?.walletBalance}
@@ -394,6 +514,7 @@ const SubscriptionScreen = (props) => {
                     onClose={() => setIsPerchaseModalVisible(false)}
                     type={"payment"}
                 />
+
             </ImageBackground>
         </AppWrapper>);
 };
@@ -418,6 +539,8 @@ const mapStateToProps = state => ({
     trasactionData: state.paymentReducer.trasactionData?.transactionMasterResponseList,
     trasactionDataLoading: state.paymentReducer.loading,
 
+    paymentMethod: state.authReducer.userData?.paymentMethod,
+    authToken: state.authReducer.authToken,
 });
 
 const mapDispatchToProps = {

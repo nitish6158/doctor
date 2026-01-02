@@ -198,6 +198,12 @@ export const Languages = {
     AR: 'اختر الخبرة',
     FN: 'Choisir une expertise',
   },
+  
+SelectAvailabilityType: {
+  EN: 'Select Availability Type',
+  AR: 'اختر نوع التوفر',
+  FN: 'Choisir le type de disponibilité',
+},
 
   AddNewExpertise: {
     EN: 'Add New Expertise',

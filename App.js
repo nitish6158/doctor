@@ -1,5 +1,5 @@
 import 'react-native-gesture-handler';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import AppNavigator from './src/navigation/AppNavigator';
 import { View } from 'react-native';
@@ -14,7 +14,12 @@ import SplashScreen from 'react-native-splash-screen';
 import { firebapushnotification } from './src/components/firebase/FirebasePushNotification';
 import { configureCalendarLocales } from './src/utility/constant';
 
+import { StripeProvider } from '@stripe/stripe-react-native';
+
+
 const App = () => {
+  const [publishableKey, setPublishableKey] = useState('pk_test_51SeuG5JCsGA4CzGbreokqhWBpjEHQI2Acv4p8SAbERl9jWg5H58gako0lEtFtZrbHc7uT9EtaIQdMgX5ZCZK6qS100Ow2k869H');
+
   useEffect(() => {
     configureCalendarLocales();
     firebapushnotification.requestUserPermission();
@@ -27,9 +32,11 @@ const App = () => {
       <PersistGate loading={null} persistor={persistor}>
         <GestureHandlerRootView style={{ flex: 1 }}>
           <CustomStatusBar />
-          <View style={{ flex: 1 }}>
-            <AppNavigator />
-          </View>
+          <StripeProvider publishableKey={publishableKey}>
+            <View style={{ flex: 1 }}>
+              <AppNavigator />
+            </View>
+          </StripeProvider>
         </GestureHandlerRootView>
       </PersistGate>
     </Provider>

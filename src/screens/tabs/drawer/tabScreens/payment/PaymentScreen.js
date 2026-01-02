@@ -494,7 +494,7 @@ const PaymentScreen = props => {
                       </Text>
                     </View>
                   </View>
-                  <TouchableOpacity
+                  {/* <TouchableOpacity
                     onPress={() => {
                       if (props?.userData?.doctorStaff) {
                         if (props.permissions?.['mypayment']?.add === true) {
@@ -514,7 +514,7 @@ const PaymentScreen = props => {
                     <Text style={PaymentStyles.addBalanceText}>
                       {t('AddBalance')}
                     </Text>
-                  </TouchableOpacity>
+                  </TouchableOpacity> */}
                 </View>
               )}
               {(activeTab === t('My') || activeTab === t('Clinic')) && (
