@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -56,7 +56,7 @@ export const CustomDateInput = ({
     <View
       style={[
         styles.container,
-        {width, marginVertical, paddingVertical, borderRadius},
+        { width, marginVertical, paddingVertical, borderRadius },
       ]}>
       <TouchableOpacity
         style={styles.iconWrapper}
@@ -68,7 +68,7 @@ export const CustomDateInput = ({
       </TouchableOpacity>
 
       <TouchableOpacity
-        style={{flex: 1}}
+        style={{ flex: 1 }}
         onPress={() => editable && setShow(true)}>
         <Text style={styles.input}>{value || placeholder}</Text>
       </TouchableOpacity>
@@ -79,16 +79,78 @@ export const CustomDateInput = ({
         </TouchableOpacity>
       ) : null}
 
-      {show && (
+      {/* ANDROID */}
+      {show && Platform.OS === 'android' && (
         <DateTimePicker
           value={parsedDate}
           mode="date"
-          display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+          display="default"
           onChange={handleDateSelect}
           minimumDate={minimumDate}
           maximumDate={maximumDate}
         />
       )}
+
+      {/* IOS */}
+      {Platform.OS === 'ios' && (
+        <Modal
+          transparent
+          animationType="slide"
+          visible={show}
+          onRequestClose={() => setShow(false)}
+        >
+          <TouchableOpacity
+            activeOpacity={1}
+            onPress={() => setShow(false)}
+            style={{
+              flex: 1,
+              justifyContent: 'flex-end',
+              backgroundColor: 'rgba(0,0,0,0.4)',
+            }}
+          >
+            <TouchableOpacity activeOpacity={1}>
+              <View
+                style={{
+                  backgroundColor: '#fff',
+                  padding: 20,
+                  borderTopLeftRadius: 16,
+                  borderTopRightRadius: 16,
+                }}
+              >
+                <DateTimePicker
+                  value={parsedDate}
+                  mode="date"
+                  display="spinner"
+                  minimumDate={minimumDate}
+                  maximumDate={maximumDate}
+                  onChange={(event, date) => {
+                    if (date) {
+                      const formatted = moment(date).format('DD-MM-YYYY');
+                      onDateChange && onDateChange(formatted);
+                    }
+                  }}
+                />
+
+                <TouchableOpacity
+                  onPress={() => setShow(false)}
+                  style={{
+                    marginTop: 16,
+                    padding: 14,
+                    backgroundColor: Colors.blue,
+                    borderRadius: 10,
+                    alignItems: 'center',
+                  }}
+                >
+                  <Text style={{ color: Colors.white, fontWeight: '600' }}>
+                    Done
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </TouchableOpacity>
+          </TouchableOpacity>
+        </Modal>
+      )}
+
     </View>
   );
 };

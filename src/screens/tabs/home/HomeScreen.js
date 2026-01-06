@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useCallback} from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   View,
   ScrollView,
@@ -20,13 +20,13 @@ import {
   WindowWidth as wp,
   Images,
 } from '../../../assets';
-import {HomeStyles} from './HomeStyles';
-import {CustomButton} from '../../../components/button';
-import {FloatingBackgroundCard} from '../../../components/card';
-import {connect} from 'react-redux';
-import {useTranslation} from '../../../components/customhooks';
-import {useFocusEffect} from '@react-navigation/native';
-import {BankModal, CustomAlertModal, Loader} from '../../../components/modal';
+import { HomeStyles } from './HomeStyles';
+import { CustomButton } from '../../../components/button';
+import { FloatingBackgroundCard } from '../../../components/card';
+import { connect } from 'react-redux';
+import { useTranslation } from '../../../components/customhooks';
+import { useFocusEffect } from '@react-navigation/native';
+import { BankModal, CustomAlertModal, Loader } from '../../../components/modal';
 import {
   UpdateUserInfo,
   UpdateClinicIdAction,
@@ -35,22 +35,22 @@ import {
   ClearStatusOfRequestIndividual,
   GetExpertiseAction,
 } from '../../../Redux/actions';
-import {FILE_BASE_URL} from '../../../Redux/config';
+import { FILE_BASE_URL } from '../../../Redux/config';
 import ClinicDropdownItem from './components/ClinicDropdownItem';
-import {CompleteProfileView} from './components/CompleteProfileView';
-import {DashboardSection} from './components/DashboardSection';
-import {RequestAccountView} from './components/RequestAccountView';
-import {UnderReviewView} from './components/UnderReviewView';
+import { CompleteProfileView } from './components/CompleteProfileView';
+import { DashboardSection } from './components/DashboardSection';
+import { RequestAccountView } from './components/RequestAccountView';
+import { UnderReviewView } from './components/UnderReviewView';
 import AppWrapper from '../../../components/AppWrapper';
-import {PendingProfile} from './components/PendingProfile';
-import {RejectedProfile} from './components/RejectedProfile';
+import { PendingProfile } from './components/PendingProfile';
+import { RejectedProfile } from './components/RejectedProfile';
 import moment from 'moment';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   askNotificationPermissionOnce,
   capitalize,
 } from '../../../utility/Helperfunction';
-import {SubscriptionCase} from './components/SubscriptionCase';
+import { SubscriptionCase } from './components/SubscriptionCase';
 import firestore from '@react-native-firebase/firestore';
 
 const HomeScreen = props => {
@@ -73,7 +73,7 @@ const HomeScreen = props => {
     ...(props.userData?.clinicResponseList?.filter(
       item => item?.id !== selectedClinicId,
     ) || []),
-    {id: 0, clinicName: t('Self')},
+    { id: 0, clinicName: t('Self') },
   ]);
   const openMenu = () => {
     setMenuVisible(true);
@@ -104,7 +104,7 @@ const HomeScreen = props => {
     }, []),
   );
 
-  const renderClinicName = ({item}) => (
+  const renderClinicName = ({ item }) => (
     <ClinicDropdownItem
       item={item}
       selectedClinicId={selectedClinicId}
@@ -333,11 +333,11 @@ const HomeScreen = props => {
         source={Images.backgroundImage}
         style={HomeStyles.background}
         resizeMode="cover">
-        <View style={{flex: 1}}>
+        <View style={{ flex: 1 }}>
           <View
             style={HomeStyles.buttonHeader}
             onLayout={event => {
-              const {height} = event.nativeEvent.layout;
+              const { height } = event.nativeEvent.layout;
               setButtonHeaderHeight(height);
             }}>
             <View
@@ -372,7 +372,7 @@ const HomeScreen = props => {
                     </TouchableOpacity>
                   )}
                 </View>
-                <View style={{flexDirection: 'row'}}>
+                <View style={{ flexDirection: 'row' }}>
                   <TouchableOpacity
                     onPress={() => {
                       if (props?.userData?.doctorStaff) {
@@ -465,12 +465,22 @@ const HomeScreen = props => {
                   <Image
                     source={
                       props?.userData?.image && props?.userData?.image != ''
-                        ? {uri: userProfilePicture}
+                        ? { uri: userProfilePicture }
                         : Images.Thumbnail
                     }
                     style={HomeStyles.doctorImageNew}
-                    onLoadStart={() => setImageInProgress(true)}
-                    onLoadEnd={() => setImageInProgress(false)}
+                    onLoadStart={() => {
+                      setImageInProgress(true);
+                    }}
+                    onLoad={() => {
+                      setImageInProgress(false);
+                    }}
+                    onLoadEnd={() => {
+                      setImageInProgress(false);
+                    }}
+                    onError={() => {
+                      setImageInProgress(false);
+                    }}
                     resizeMode="cover"
                   />
                   {imageInProgress && (
@@ -498,7 +508,7 @@ const HomeScreen = props => {
               <View style={HomeStyles.textContainer}>
                 {props?.userData && (
                   <Text
-                    style={[HomeStyles.doctorName, {flexWrap: 'wrap'}]}
+                    style={[HomeStyles.doctorName, { flexWrap: 'wrap' }]}
                     numberOfLines={2}>
                     {`${t('DoctorTitle')} ${capitalize(
                       props?.userData?.firstName,
@@ -513,9 +523,9 @@ const HomeScreen = props => {
               </View>
             </View>
 
-            <View style={[{flex: 1}, HomeStyles.startFrmoBottom]}>
+            <View style={[{ flex: 1 }, HomeStyles.startFrmoBottom]}>
               {!props.userData?.doctorClinicProfileCompleted &&
-              props.GlobalSelectedClinicId !== 0 ? (
+                props.GlobalSelectedClinicId !== 0 ? (
                 <CompleteProfileView t={t} onPress={handleContractDetails} />
               ) : (
                 renderBottomContent()
@@ -555,7 +565,7 @@ const HomeScreen = props => {
                 //   ) || []),
                 // ]}
                 data={[
-                  {id: 0, clinicName: t('Self')},
+                  { id: 0, clinicName: t('Self') },
                   ...(props.userData?.clinicResponseList?.filter(
                     item => item?.id !== selectedClinicId,
                   ) || []),

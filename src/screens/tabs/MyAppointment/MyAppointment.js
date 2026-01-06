@@ -396,13 +396,22 @@ const MyAppointment = props => {
                             apiKey: appId,
                           };
                           if (item?.appointmentMode == 'Chat') {
-                            props.navigation.navigate('ChatScreen', {
+                            props.navigation.navigate('ChatHistory', {
                               appointmentId: item?.id,
                               currentUserId: item?.doctorResponse?.id,
+                              image: item?.doctorResponse?.image,
                               currentUserName: item?.doctorResponse?.firstName,
                               otherUserId: item?.patientResponse?.id,
                               otherUserName: item?.patientResponse?.fullName,
                             });
+                            // props.navigation.navigate('ChatHistory', {
+                            //   appointmentId: chat.appointmentId,
+                            //   currentUserId: props?.userId,
+                            //   image: chat.image,
+                            //   currentUserName: chat.doctorName,
+                            //   otherUserId: chat.patientId,
+                            //   otherUserName: chat.patientName,
+                            // });
                             return;
                           } else if (item?.appointmentMode == 'Video') {
                             props.navigation.navigate('VideoCall', {

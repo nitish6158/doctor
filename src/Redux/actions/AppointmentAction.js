@@ -131,7 +131,7 @@ export const JoinSubmit = (
   navigation,
   mode = 'online',
   completeAppointment = () => {},
-  setIsSessionCompleted = () => {} // default no-op
+  setIsSessionCompleted = () => {}, // default no-op
 ) => {
   console.log('reqParam ', reqParam);
   return async (dispatch, getState) => {
@@ -159,9 +159,10 @@ export const JoinSubmit = (
             otherUserName: data?.patientResponse?.fullName,
           };
           if (data?.appointmentMode == 'Chat') {
-            navigation.navigate('ChatScreen', {
+            navigation.navigate('ChatHistory', {
               appointmentId: data?.id,
               currentUserId: data?.doctorResponse?.id,
+              image: data?.doctorResponse?.image,
               currentUserName: data?.doctorResponse?.firstName,
               otherUserId: data?.patientResponse?.id,
               otherUserName: data?.patientResponse?.fullName,
@@ -180,20 +181,7 @@ export const JoinSubmit = (
               completeAppointment,
             });
           }
-          // if (item?.appointmentMode == 'Chat') {
-          //   props.navigation.navigate('ChatScreen', {
-          //     appointmentId: item?.id,
-          //     currentUserId: item?.doctorResponse?.id,
-          //     currentUserName: item?.doctorResponse?.firstName,
-          //     otherUserId: item?.patientResponse?.id,
-          //     otherUserName: item?.patientResponse?.fullName,
-          //   });
-          //   return;
-          // } else if (item?.appointmentMode == 'Video') {
-          //   props.navigation.navigate('VideoCall', session);
-          // } else {
-          //   props.navigation.navigate('VoiceCall', session);
-          // }
+
         }
       } else {
         dispatch({

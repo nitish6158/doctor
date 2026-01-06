@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useRef} from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -8,15 +8,15 @@ import {
   ActivityIndicator,
   Linking,
 } from 'react-native';
-import {I18nManager} from 'react-native';
-import {Images} from '../../../../../assets';
+import { I18nManager } from 'react-native';
+import { Images } from '../../../../../assets';
 import {
   Cameragallery,
   Loader,
   SuccessModal,
 } from '../../../../../components/modal';
-import {AccountStyle} from './AccountStyles';
-import {FloatingBackgroundCard} from '../../../../../components/card';
+import { AccountStyle } from './AccountStyles';
+import { FloatingBackgroundCard } from '../../../../../components/card';
 import * as IBAN from 'iban';
 import {
   CustomButton,
@@ -32,13 +32,13 @@ import {
   DateOfBirth,
   DateOfBirthPicker,
 } from '../../../../../components/input';
-import {WindowWidth as wp} from '../../../../../assets';
+import { WindowWidth as wp } from '../../../../../assets';
 import {
   CustomDropdown,
   MultiSelectDropdown,
 } from '../../../../../components/dropdown';
-import {useTranslation} from '../../../../../components/customhooks';
-import {useFileUpload} from '../../../../../components/customhooks';
+import { useTranslation } from '../../../../../components/customhooks';
+import { useFileUpload } from '../../../../../components/customhooks';
 import {
   API_METHODS,
   ApiHandler,
@@ -46,11 +46,11 @@ import {
   END_POINT,
   PAYPAL_URL,
 } from '../../../../../Redux/config';
-import {SignupStyles} from '../../../../auth/signup/SignupStyles';
-import {Colors, ResponsiveFont, Fonts} from '../../../../../assets';
-import {usePdfDownloader, useApi} from '../../../../../components/customhooks';
-import {FILE_BASE_URL} from '../../../../../Redux/config';
-import {BankFormStyles} from '../bankDetailsForm/BankFormStyles';
+import { SignupStyles } from '../../../../auth/signup/SignupStyles';
+import { Colors, ResponsiveFont, Fonts } from '../../../../../assets';
+import { usePdfDownloader, useApi } from '../../../../../components/customhooks';
+import { FILE_BASE_URL } from '../../../../../Redux/config';
+import { BankFormStyles } from '../bankDetailsForm/BankFormStyles';
 import {
   AddExpertiseAction,
   AddLocationAction,
@@ -65,26 +65,26 @@ import {
   UpdateUserInfo,
   UpdateUserProfileAction,
 } from '../../../../../Redux/actions';
-import {connect} from 'react-redux';
-import {getRequest} from '../../../../../Redux/config';
+import { connect } from 'react-redux';
+import { getRequest } from '../../../../../Redux/config';
 import {
   handleMediaSelection,
   scrollToInput,
 } from '../../../../../utility/Helperfunction';
-import {useMediaSelectorAndUploader} from '../../../../../components/customhooks';
-import {ToastMsg} from '../../../../../components/Toast';
-import {validatePhoneNumber} from '../../../../../utility/Validator';
+import { useMediaSelectorAndUploader } from '../../../../../components/customhooks';
+import { ToastMsg } from '../../../../../components/Toast';
+import { validatePhoneNumber } from '../../../../../utility/Validator';
 import {
   validateFirstName,
   validateLastName,
   validateEmail,
 } from '../../../../../utility/Validator';
 import AppWrapper from '../../../../../components/AppWrapper';
-import {validateSiren} from '../../../../../utility/Validator';
-import {validateNationalIDOrIqama} from '../../../../../utility/Validator';
+import { validateSiren } from '../../../../../utility/Validator';
+import { validateNationalIDOrIqama } from '../../../../../utility/Validator';
 import KeyboardAwareWrapper from './KeyboardAwareWrapper';
-import {ClearLocationStatus} from '../../../../../Redux/actions/LocationAction';
-import {Languages} from '../../../../../utility/constant';
+import { ClearLocationStatus } from '../../../../../Redux/actions/LocationAction';
+import { Languages } from '../../../../../utility/constant';
 
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
@@ -98,15 +98,15 @@ const AccountScreen = props => {
   const [imageInProgress, setImageInProgress] = useState(false);
 
   const genderOptions = [
-    {label: t('Male'), icon: Images.male},
-    {label: t('Female'), icon: Images.female},
-    {label: t('Other'), icon: Images.other},
+    { label: t('Male'), icon: Images.male },
+    { label: t('Female'), icon: Images.female },
+    { label: t('Other'), icon: Images.other },
   ];
 
   const sectorOptions = [
-    {label: 'Private', icon: Images.Online_Icon},
-    {label: 'Public', icon: Images.Online_Icon},
-    {label: 'Both', icon: Images.Online_Icon},
+    { label: 'Private', icon: Images.Online_Icon },
+    { label: 'Public', icon: Images.Online_Icon },
+    { label: 'Both', icon: Images.Online_Icon },
   ];
 
   const {
@@ -139,7 +139,7 @@ const AccountScreen = props => {
       name: 'something',
     } || {},
   );
-  const {uploadFile, loading, fileUrl, error} = useFileUpload(
+  const { uploadFile, loading, fileUrl, error } = useFileUpload(
     END_POINT.fileUpload,
   );
   const [uploadedFile, setUploadedFile] = useState('');
@@ -217,7 +217,7 @@ const AccountScreen = props => {
   const setProfileImageInReducer = async data => {
     await props.ImageAction(data);
   };
-  const {handleImageUpload, isUploading} = useMediaSelectorAndUploader(
+  const { handleImageUpload, isUploading } = useMediaSelectorAndUploader(
     uploadedUrl => {
       if (mediamodal) {
         if (openModalForProfile) {
@@ -254,7 +254,7 @@ const AccountScreen = props => {
       showBankCode: ['FRANCE', 'GERMANY'].includes(upperCountry), // optional for Gulf
     };
   };
-  const {showIban, showSirenNo, showNationalId, showBankCode} =
+  const { showIban, showSirenNo, showNationalId, showBankCode } =
     getVisibleFields(country);
 
   useEffect(() => {
@@ -573,7 +573,7 @@ const AccountScreen = props => {
   };
 
   const handleActions = async () => {
-    setApiStatus({user: null, bank: null, contract: null});
+    setApiStatus({ user: null, bank: null, contract: null });
     // handleBankDetails();
     handleUserDetail();
   };
@@ -593,7 +593,7 @@ const AccountScreen = props => {
         // do nothing here; the existing validations already ask for it
       } else {
         // No contract needed → we’re done
-        setApiStatus({user: 200, bank: 200, contract: 200});
+        setApiStatus({ user: 200, bank: 200, contract: 200 });
       }
     }
   }, [
@@ -607,14 +607,14 @@ const AccountScreen = props => {
   const handleUserDetail = async () => {
     const selectedProfile =
       (profile === 'Other' || profile === 'أخرى' || profile === 'Autre') &&
-      otherProfile
+        otherProfile
         ? otherProfile
         : profile;
     const selectedSpeciality =
       (specialization === 'Other' ||
         specialization === 'أخرى' ||
         specialization === 'Autre') &&
-      otherSpeciality
+        otherSpeciality
         ? otherSpeciality
         : specialization;
     const reqParams = {
@@ -654,8 +654,8 @@ const AccountScreen = props => {
     const cleanedPhone = phone.replace(/^0+/, '');
     const bankId =
       props.userData?.bankDetailsResponse?.id !== null &&
-      props.userData?.bankDetailsResponse?.id !== undefined &&
-      props.userData?.bankDetailsResponse?.id !== 0
+        props.userData?.bankDetailsResponse?.id !== undefined &&
+        props.userData?.bankDetailsResponse?.id !== 0
         ? props.userData.bankDetailsResponse.id
         : 0;
 
@@ -663,7 +663,7 @@ const AccountScreen = props => {
       (bankAccountType === 'Other' ||
         bankAccountType === 'أخرى' ||
         bankAccountType === 'Autre') &&
-      bankAccountTypeOther
+        bankAccountTypeOther
         ? bankAccountTypeOther
         : bankAccountType;
 
@@ -739,7 +739,7 @@ const AccountScreen = props => {
 
     props.navigation.reset({
       index: 1,
-      routes: [{name: 'DrawerNavigator'}],
+      routes: [{ name: 'DrawerNavigator' }],
     });
 
     if (!props.contractLoading && !props.loading && !props.Bankloading) {
@@ -776,15 +776,15 @@ const AccountScreen = props => {
   };
 
   useEffect(() => {
-    const {user, bank, contract} = apiStatus;
+    const { user, bank, contract } = apiStatus;
     const allLoaded =
       props.userData?.doctorClinicProfileCompleted &&
-      props.userData?.isContractSend == 1
+        props.userData?.isContractSend == 1
         ? [user, bank, contract].every(status => status !== null)
         : [user, bank].every(status => status !== null);
     const allSuccessful =
       props.userData?.doctorClinicProfileCompleted &&
-      props.userData?.isContractSend == 1
+        props.userData?.isContractSend == 1
         ? user === 200 && bank === 200 && contract === 200
         : user === 200 && bank === 200;
     if (allLoaded) {
@@ -983,8 +983,8 @@ const AccountScreen = props => {
       fees: fees,
       appLanguage: props.appLanguage?.toLowerCase(),
       expertiseName: [
-        {expertiseName: expertise1, color: '#000000'},
-        {expertiseName: expertise2, color: '#000000'},
+        { expertiseName: expertise1, color: '#000000' },
+        { expertiseName: expertise2, color: '#000000' },
       ],
     };
     await props.AddLocationAction(reqParam);
@@ -1006,8 +1006,8 @@ const AccountScreen = props => {
       doctorId: props?.userData?.id,
       languageType: props?.appLanguage || 'en',
       expertiseName: [
-        {expertiseName: expertise1, color: '#000000'}, // default blue
-        {expertiseName: expertise2, color: '#000000'},
+        { expertiseName: expertise1, color: '#000000' }, // default blue
+        { expertiseName: expertise2, color: '#000000' },
       ],
     };
     props.AddExpertiseAction(payload);
@@ -1020,7 +1020,7 @@ const AccountScreen = props => {
 
   useEffect(() => {
     if (scrollRef.current) {
-      scrollRef.current.scrollTo({y: 0, animated: false});
+      scrollRef.current.scrollTo({ y: 0, animated: false });
     }
   }, [selectedStep]);
 
@@ -1058,7 +1058,7 @@ const AccountScreen = props => {
         </View>
 
         <FloatingBackgroundCard customStyles={AccountStyle.floatingCard}>
-          <View style={{flex: 1, width: '100%', alignItems: 'center'}}>
+          <View style={{ flex: 1, width: '100%', alignItems: 'center' }}>
             <View style={AccountStyle.blankSpace}></View>
             <View style={AccountStyle.workingSpace}>
               <MultiStepToggle
@@ -1066,7 +1066,7 @@ const AccountScreen = props => {
                 onToggle={index => setSelectedStep(index)}
                 steps={
                   props.userData?.doctorClinicProfileCompleted &&
-                  props.userData?.isContractSend == 1
+                    props.userData?.isContractSend == 1
                     ? ['Personnal', 'Professional', 'Contract', 'Bank']
                     : ['Personnal', 'Professional', 'Bank']
                 }
@@ -1163,7 +1163,7 @@ const AccountScreen = props => {
                           marginVertical="0%"
                         />
                       )}
-                    <View style={{marginVertical: '1%'}}>
+                    <View style={{ marginVertical: '1%' }}>
                       <View
                         style={{
                           flexDirection: 'row',
@@ -1187,7 +1187,7 @@ const AccountScreen = props => {
                             style={[
                               SignupStyles.selectGender,
                               selectedGender === option.label &&
-                                SignupStyles.selectedGender,
+                              SignupStyles.selectedGender,
                             ]}
                             onPress={() => setSelectedGender(option.label)}>
                             <Image
@@ -1222,17 +1222,17 @@ const AccountScreen = props => {
                     {(profile === 'Other' ||
                       profile === 'أخرى' ||
                       profile === 'Autre') && (
-                      <CustomTextInput
-                        heading={t('ProfileName')}
-                        placeholder={t('EnterProfileName')}
-                        value={otherProfile}
-                        onChangeText={setOtherProfile}
-                        type="text"
-                        width="95%"
-                        required={true}
-                        scrollRef={scrollRef}
-                      />
-                    )}
+                        <CustomTextInput
+                          heading={t('ProfileName')}
+                          placeholder={t('EnterProfileName')}
+                          value={otherProfile}
+                          onChangeText={setOtherProfile}
+                          type="text"
+                          width="95%"
+                          required={true}
+                          scrollRef={scrollRef}
+                        />
+                      )}
                     <CustomDropdown
                       heading={t('SelectSpecialization')}
                       placeholder={t('Select')}
@@ -1257,21 +1257,21 @@ const AccountScreen = props => {
                     {(specialization === 'Other' ||
                       specialization === 'أخرى' ||
                       specialization === 'Autre') && (
-                      <CustomTextInput
-                        heading={t('specialization')}
-                        placeholder={t('EnterSpecialization')}
-                        value={otherSpeciality}
-                        onChangeText={setOtherSpeciality}
-                        type="text"
-                        width="95%"
-                        required={true}
-                        marginVertical={'0%'}
-                        customstyles={{
-                          // backgroundColor: 'green',
-                          marginTop: '3%',
-                        }}
-                      />
-                    )}
+                        <CustomTextInput
+                          heading={t('specialization')}
+                          placeholder={t('EnterSpecialization')}
+                          value={otherSpeciality}
+                          onChangeText={setOtherSpeciality}
+                          type="text"
+                          width="95%"
+                          required={true}
+                          marginVertical={'0%'}
+                          customstyles={{
+                            // backgroundColor: 'green',
+                            marginTop: '3%',
+                          }}
+                        />
+                      )}
                     {!(props.userData?.locationResponseList?.length > 0) &&
                       props.GlobalSelectedClinicId == 0 && (
                         <CustomTextInput
@@ -1330,7 +1330,7 @@ const AccountScreen = props => {
                           style={[
                             SignupStyles.selectGender,
                             selectedSector === option.label &&
-                              SignupStyles.selectedGender,
+                            SignupStyles.selectedGender,
                           ]}
                           onPress={() => setSelectedSector(option.label)}>
                           <Image
@@ -1472,7 +1472,7 @@ const AccountScreen = props => {
                       width="95%"
                       type="country"
                       required={true}
-                      containerstyle={{marginTop: '2%'}}
+                      containerstyle={{ marginTop: '2%' }}
                     />
                     <CustomTextInput
                       heading={t('AccountHolderName')}
@@ -1524,17 +1524,17 @@ const AccountScreen = props => {
                     {(bankAccountType === 'Other' ||
                       bankAccountType === 'أخرى' ||
                       bankAccountType === 'Autre') && (
-                      <CustomTextInput
-                        heading={t('YourAccountType')}
-                        placeholder={t('EnterAccountType')}
-                        value={bankAccountTypeOther}
-                        onChangeText={setBankAccountTypeOther}
-                        type="text"
-                        width="95%"
-                        required={true}
-                        scrollRef={scrollRef}
-                      />
-                    )}
+                        <CustomTextInput
+                          heading={t('YourAccountType')}
+                          placeholder={t('EnterAccountType')}
+                          value={bankAccountTypeOther}
+                          onChangeText={setBankAccountTypeOther}
+                          type="text"
+                          width="95%"
+                          required={true}
+                          scrollRef={scrollRef}
+                        />
+                      )}
 
                     <CustomTextInput
                       heading={t('BankAddress')}
@@ -1620,8 +1620,8 @@ const AccountScreen = props => {
 
               <View style={AccountStyle.buttonContainer}>
                 {selectedStep == 'Personnal' ||
-                selectedStep == 'Professional' ||
-                selectedStep == 'Contract' ? (
+                  selectedStep == 'Professional' ||
+                  selectedStep == 'Contract' ? (
                   <CustomButton
                     title={t('Next')}
                     onPress={() => handleNextPage()}
@@ -1646,17 +1646,28 @@ const AccountScreen = props => {
               </View>
             </View>
             <View style={AccountStyle.header1}>
-              <View style={{position: 'relative'}}>
+              <View style={{ position: 'relative' }}>
                 <Image
                   source={
                     profileImage && profileImage != ''
                       ? {
-                          uri: FILE_BASE_URL + profileImage,
-                        }
+                        uri: FILE_BASE_URL + profileImage,
+                      }
                       : Images.Thumbnail
                   }
-                  onLoadStart={() => setImageInProgress(true)}
-                  onLoadEnd={() => setImageInProgress(false)}
+
+                  onLoadStart={() => {
+                    setImageInProgress(true);
+                  }}
+                  onLoad={() => {
+                    setImageInProgress(false);
+                  }}
+                  onLoadEnd={() => {
+                    setImageInProgress(false);
+                  }}
+                  onError={() => {
+                    setImageInProgress(false);
+                  }}
                   style={AccountStyle.profilePic}
                 />
                 {imageInProgress && (
@@ -1690,13 +1701,11 @@ const AccountScreen = props => {
                 </TouchableOpacity>
               </View>
               <Text style={AccountStyle.profileName}>
-                {`${
-                  props?.userData?.firstName?.charAt(0).toUpperCase() +
+                {`${props?.userData?.firstName?.charAt(0).toUpperCase() +
                   props?.userData?.firstName?.slice(1).toLowerCase()
-                } ${
-                  props?.userData?.lastName?.charAt(0).toUpperCase() +
+                  } ${props?.userData?.lastName?.charAt(0).toUpperCase() +
                   props?.userData?.lastName?.slice(1).toLowerCase()
-                }`}
+                  }`}
               </Text>
             </View>
           </View>

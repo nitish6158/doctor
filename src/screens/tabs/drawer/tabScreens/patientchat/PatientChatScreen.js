@@ -27,7 +27,13 @@ const PatientChatScreen = props => {
   const [chatLoading, setChatLoading] = useState(true);
   const t = useTranslation();
   const [refreshingChat, setRefreshingChat] = useState(false);
-
+  const formatTimestamp = timestamp => {
+    if (!timestamp?.seconds) return '';
+    const date = new Date(
+      timestamp.seconds * 1000 + timestamp.nanoseconds / 1000000,
+    );
+    return moment(date).format('DD MMM YYYY, h:mm A');
+  };
   useEffect(() => {
     if (!props?.userId) return;
 
@@ -64,22 +70,21 @@ const PatientChatScreen = props => {
     return () => unsubscribe();
   }, [props?.userId]);
 
-  const formatTimestamp = timestamp => {
-    if (!timestamp?.seconds) return '';
-    const date = new Date(
-      timestamp.seconds * 1000 + timestamp.nanoseconds / 1000000,
-    );
-    return moment(date).format('DD MMM YYYY, h:mm A');
-  };
-
   const openChat = chat => {
-    props.navigation.navigate('PatientChatHistoryScreen', {
+    const currentUserName =
+      chat.patientId === props.userId ? chat.patientName : chat.doctorName;
+    const otherUserName =
+      chat.patientId === props.userId ? chat.doctorName : chat.patientName;
+    const otherUserId =
+      chat.patientId === props.userId ? chat.doctorId : chat.patientId;
+
+    props.navigation.navigate('ChatHistory', {
       appointmentId: chat.appointmentId,
       currentUserId: props?.userId,
       image: chat.image,
-      currentUserName: chat.doctorName,
-      otherUserId: chat.patientId,
-      otherUserName: chat.patientName,
+      currentUserName,
+      otherUserId,
+      otherUserName,
     });
   };
 

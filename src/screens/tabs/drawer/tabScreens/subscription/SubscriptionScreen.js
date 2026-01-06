@@ -54,6 +54,7 @@ const SubscriptionScreen = (props) => {
     const webviewRef = useRef(null);
     const stripeCaptureOnceRef = useRef(false);
 
+    const [stripeLoading, setStripeLoading] = useState(false);
     //
     const [showCurrentSubscription, setShowCurrentSubscription] = useState(!hideCurrentSubscription)
     const [showApplicationPlan, setShowApplicationPlan] = useState(true)
@@ -126,6 +127,9 @@ const SubscriptionScreen = (props) => {
         try {
             console.log('step 1 started');
 
+            setStripeLoading(true)
+
+
             const res = await fetch(`${BASE_URL}/doctor/create-intent`, {
                 method: 'POST',
                 headers: {
@@ -137,6 +141,8 @@ const SubscriptionScreen = (props) => {
                     currency: 'usd',
                 }),
             });
+
+            setStripeLoading(false)
 
             if (!res.ok) {
                 console.error('Stripe intent API failed', res.status);
@@ -190,6 +196,8 @@ const SubscriptionScreen = (props) => {
         } catch (error) {
             console.error('[Stripe Checkout Error]', error);
             Alert.alert('Error', 'Stripe payment failed');
+        } finally {
+            setStripeLoading(false)
         }
     };
     const onStripeSuccess = async (paymentIntentId) => {
@@ -464,8 +472,8 @@ const SubscriptionScreen = (props) => {
                                 </>
                             )}
                             {
-                                props?.loading &&
-                                <Loader visible={props.loading} />
+                                (props?.loading || stripeLoading) &&
+                                <Loader visible={props.loading || stripeLoading} />
                             }
                         </View>
                     </View>

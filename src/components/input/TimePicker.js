@@ -1,93 +1,198 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, Platform, Alert } from 'react-native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  Platform,
+  Alert,
+  Modal,
+} from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import moment from 'moment';
 import { Colors } from '../../assets';
 import { useTranslation } from '../customhooks';
+import { useSelector } from 'react-redux';
 
 export const TimePicker = ({
   value,
   onChange,
-  label = "Select Time",
+  label = 'Select Time',
   width = '48%',
   minTime = null,
   editable = true,
   disablePastTime = false,
   selectedDate = null,
-
 }) => {
-  const [show, setShow] = useState(false);
-  const [selectedTime, setSelectedTime] = useState(value ? moment(value, 'HH:mm').toDate() : new Date());
   const t = useTranslation();
+
+  const appLanguage = useSelector(state => state.authReducer.appLanguage);
+  const iosLocale =
+    appLanguage === 'AR' ? 'ar_EG' :
+      appLanguage === 'FN' ? 'fr_FR' :
+        'en_GB';
+
+  const [show, setShow] = useState(false);
+  const [tempTime, setTempTime] = useState(
+    value ? moment(value, 'HH:mm').toDate() : new Date()
+  );
+  const handleCancel = () => {
+    // Reset tempTime back to original value
+    if (value) {
+      setTempTime(moment(value, 'HH:mm').toDate());
+    } else {
+      setTempTime(new Date());
+    }
+    setShow(false);
+  };
 
   useEffect(() => {
     if (value) {
-      const parsed = moment(value, 'HH:mm').toDate();
-      setSelectedTime(parsed);
+      setTempTime(moment(value, 'HH:mm').toDate());
     }
   }, [value]);
 
-  const handleChange = (event, date) => {
-    setShow(false);
-    if (date) {
-      const formattedTime = moment(date).format('HH:mm');
+  const validateAndConfirm = date => {
+    const formattedTime = moment(date).format('HH:mm');
 
-      if (formattedTime === value) return;
-
-      // Prevent same start and end time
-      if (minTime && formattedTime === minTime) {
-        Alert.alert(t('InvalidTime'), `${t('StartTimeAndEndTimeCannotBeSame')}`);
-        return;
-      }
-
-      // Prevent selecting time before minTime
-      if (minTime && moment(date).isBefore(moment(minTime, 'HH:mm'))) {
-        Alert.alert(t('InvalidTime'), `${t('SelectTimeAfter')} ${minTime}`);
-        return;
-      }
-
-      // ✅ NEW: Prevent selecting past time if flag is true
-      if (disablePastTime && selectedDate) {
-        const selectedDateTime = moment(`${selectedDate} ${moment(date).format('HH:mm')}`, 'YYYY-MM-DD HH:mm');
-        if (selectedDateTime.isBefore(moment())) {
-          Alert.alert(t('InvalidTime'), t('CannotSelectPastTime'));
-          return;
-        }
-      }
-
-
-      setSelectedTime(date);
-      onChange && onChange(formattedTime);
+    if (minTime && formattedTime === minTime) {
+      Alert.alert(t('InvalidTime'), t('StartTimeAndEndTimeCannotBeSame'));
+      return;
     }
+
+    if (minTime && moment(date).isBefore(moment(minTime, 'HH:mm'))) {
+      Alert.alert(t('InvalidTime'), `${t('SelectTimeAfter')} ${minTime}`);
+      return;
+    }
+
+    if (disablePastTime && selectedDate) {
+      const selectedDateTime = moment(
+        `${selectedDate} ${formattedTime}`,
+        'YYYY-MM-DD HH:mm'
+      );
+      if (selectedDateTime.isBefore(moment())) {
+        Alert.alert(t('InvalidTime'), t('CannotSelectPastTime'));
+        return;
+      }
+    }
+
+    onChange && onChange(formattedTime);
+    setShow(false);
   };
 
   return (
     <View style={{ width }}>
       <Text style={{ marginBottom: 6, color: Colors.black }}>{label}</Text>
+
       <TouchableOpacity
-        onPress={() => setShow(true)}
+        onPress={() => editable && setShow(true)}
+        disabled={!editable}
         style={{
           borderWidth: 1.5,
           borderColor: Colors.light_blue2,
           padding: 12,
           borderRadius: 10,
-          backgroundColor: Colors.white
+          backgroundColor: Colors.white,
         }}
-        disabled={!editable}
       >
         <Text style={{ color: Colors.black }}>
           {value || 'HH:MM'}
         </Text>
       </TouchableOpacity>
 
-      {show && (
+      {/* ANDROID */}
+      {show && Platform.OS === 'android' && (
         <DateTimePicker
-          value={selectedTime}
+          value={tempTime}
           mode="time"
           is24Hour={true}
-          onChange={handleChange}
-          display={Platform.OS === 'ios' ? 'spinner' : 'spinner'}
+          display="spinner"
+          onChange={(event, date) => {
+            setShow(false);
+            if (date) validateAndConfirm(date);
+          }}
         />
+      )}
+
+      {/* IOS */}
+      {Platform.OS === 'ios' && (
+        <Modal
+          transparent
+          animationType="slide"
+          visible={show}
+          onRequestClose={() => setShow(false)}
+        >
+          <TouchableOpacity
+            activeOpacity={1}
+            onPress={handleCancel}
+            style={{
+              flex: 1,
+              justifyContent: 'flex-end',
+              backgroundColor: 'rgba(0,0,0,0.4)',
+            }}
+          >
+
+            <TouchableOpacity activeOpacity={1}>
+              <View
+                style={{
+                  backgroundColor: '#fff',
+                  padding: 20,
+                  borderTopLeftRadius: 16,
+                  borderTopRightRadius: 16,
+                }}
+              >
+                <DateTimePicker
+                  value={tempTime}
+                  mode="time"
+                  display="spinner"
+                  is24Hour={true}
+                  locale={iosLocale}
+                  onChange={(event, date) => {
+                    if (date) setTempTime(date);
+                  }}
+                />
+
+
+
+                <View style={{ flexDirection: 'row', marginTop: 16 }}>
+                  <TouchableOpacity
+                    onPress={handleCancel}
+                    style={{
+                      flex: 1,
+                      padding: 14,
+                      marginRight: 8,
+                      borderRadius: 10,
+                      borderWidth: 1,
+                      borderColor: Colors.blue,
+                      alignItems: 'center',
+                    }}
+                  >
+                    <Text style={{ color: Colors.blue, fontWeight: '600' }}>
+                      {t('Cancel')}
+                    </Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    onPress={() => validateAndConfirm(tempTime)}
+                    style={{
+                      flex: 1,
+                      padding: 14,
+                      backgroundColor: Colors.blue,
+                      borderRadius: 10,
+                      alignItems: 'center',
+                    }}
+                  >
+                    <Text style={{ color: Colors.white, fontWeight: '600' }}>
+                      {t('Done')}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+
+
+              </View>
+            </TouchableOpacity>
+
+          </TouchableOpacity>
+        </Modal>
       )}
     </View>
   );

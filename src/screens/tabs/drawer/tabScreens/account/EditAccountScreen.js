@@ -957,9 +957,21 @@ const EditAccountScreen = props => {
                       }
                       : Images.Thumbnail
                   }
-                  onLoadStart={() => setImageInProgress(true)}
-                  onLoadEnd={() => setImageInProgress(false)}
+
                   style={AccountStyle.profilePic}
+
+                  onLoadStart={() => {
+                      setImageInProgress(true);
+                    }}
+                    onLoad={() => {
+                      setImageInProgress(false);
+                    }}
+                    onLoadEnd={() => {
+                      setImageInProgress(false);
+                    }}
+                    onError={() => {
+                      setImageInProgress(false);
+                    }}
                 />
                 {imageInProgress && (
                   <ActivityIndicator
