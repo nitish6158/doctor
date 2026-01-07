@@ -28,12 +28,13 @@ const LanguageScreen = props => {
   const t = useTranslation();
   const [selectedLanguage, setSelectedLanguage] = useState(props.appLanguage);
 
+
   const handleLanguage = async () => {
     if (selectedLanguage !== props.appLanguage) {
-      await props.LanguageAction(selectedLanguage);
+     await props.LanguageAction(selectedLanguage);
     }
-    props.navigation.navigate('DrawerNavigator');
   };
+
 
   return (
     <AppWrapper>

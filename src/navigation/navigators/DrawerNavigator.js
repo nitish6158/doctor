@@ -1,5 +1,6 @@
 // navigation/DrawerNavigator.js
 import React from 'react';
+import { I18nManager } from 'react-native';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import BottomTabNavigator from './BottomTabNavigator';
 import DrawerContent from '../../screens/tabs/drawer/DrawerContent';
@@ -9,14 +10,16 @@ const Drawer = createDrawerNavigator();
 const DrawerNavigator = () => {
   return (
     <Drawer.Navigator
+      detachInactiveScreens={false}
       screenOptions={{
         headerShown: false,
-        drawerType: 'front',
+        drawerType: 'slide',
         swipeEnabled: false,
+        drawerPosition: I18nManager.isRTL ? 'right' : 'left',
         drawerStyle: {
           width: wp * 65 / 100,
         },
-         overlayColor: Colors.shadow
+        overlayColor: Colors.shadow
       }}
       drawerContent={(props) => <DrawerContent {...props} />}
     >

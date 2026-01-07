@@ -1,5 +1,5 @@
-import {AUTH} from '../../config/types';
-import {I18nManager} from 'react-native';
+import { AUTH } from '../../config/types';
+import { I18nManager } from 'react-native';
 import {
   setCalendarLocale,
   configureCalendarLocales,
@@ -7,6 +7,7 @@ import {
 configureCalendarLocales(); // ensure all locales are available early
 const initialState = {
   appLanguage: I18nManager.isRTL ? 'AR' : 'EN',
+  isAppBooting: false,
   appName: 'Medicine',
   profileImageUrl: null,
   loginStatus: false,
@@ -62,6 +63,17 @@ const authReducer = (state = initialState, action) => {
       return {
         ...state,
         appLanguage: action.payload,
+      };
+    case AUTH.APP_BOOT_START:
+      return {
+        ...state,
+        isAppBooting: true,
+      };
+
+    case AUTH.APP_BOOT_END:
+      return {
+        ...state,
+        isAppBooting: false,
       };
     case AUTH.SET_IMAGE:
       return Object.assign({}, state, {
@@ -213,7 +225,7 @@ const authReducer = (state = initialState, action) => {
         authToken: null,
         userData: null,
         userId: null,
-          permissions: null,
+        permissions: null,
         userName: null,
         individual: null,
         email: null,
