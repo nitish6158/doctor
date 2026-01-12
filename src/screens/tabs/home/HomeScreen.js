@@ -61,7 +61,7 @@ const HomeScreen = props => {
   const [chatLoading, setChatLoading] = useState(true);
   const statusBarHeight = Platform.OS === 'android' ? insets.top : 0;
   const [refreshing, setRefreshing] = useState(false);
-  const [imageInProgress, setImageInProgress] = useState(false);
+  const [imageInProgress, setImageInProgress] = useState(true);
 
   const userProfilePicture = FILE_BASE_URL + props?.profileImageUrl;
   const [menuVisible, setMenuVisible] = useState(false);
@@ -469,18 +469,12 @@ const HomeScreen = props => {
                         : Images.Thumbnail
                     }
                     style={HomeStyles.doctorImageNew}
-                    onLoadStart={() => {
-                      setImageInProgress(true);
-                    }}
-                    onLoad={() => {
-                      setImageInProgress(false);
-                    }}
+
+
                     onLoadEnd={() => {
                       setImageInProgress(false);
                     }}
-                    onError={() => {
-                      setImageInProgress(false);
-                    }}
+
                     resizeMode="cover"
                   />
                   {imageInProgress && (
@@ -508,7 +502,7 @@ const HomeScreen = props => {
               <View style={HomeStyles.textContainer}>
                 {props?.userData && (
                   <Text
-                    style={[HomeStyles.doctorName, { flexWrap: 'wrap' }]}
+                    style={[HomeStyles.doctorName, { flexWrap: 'wrap',textAlign:'left' }]}
                     numberOfLines={2}>
                     {`${t('DoctorTitle')} ${capitalize(
                       props?.userData?.firstName,

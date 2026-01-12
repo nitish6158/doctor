@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View, I18nManager, ActivityIndicator, Platform } from 'react-native';
+import { View, I18nManager, ActivityIndicator, Platform, Alert } from 'react-native';
 
 import AppNavigator from './navigation/AppNavigator';
 import { useDispatch, useSelector } from 'react-redux';
@@ -22,12 +22,13 @@ const RootApp = () => {
       I18nManager.forceRTL(shouldBeRTL);
 
       setTimeout(() => {
+        dispatch({ type: AUTH.APP_BOOT_END });
         if (Platform.OS === 'ios') {
-           RNRestart.restart(); 
+          RNRestart.restart();
         } else {
-          RNRestart.restart(); 
+          RNRestart.restart();
         }
-      }, 100);
+      }, Platform.OS === 'ios' ? 200 : 100);
     }
   }, [appLanguage]);
 

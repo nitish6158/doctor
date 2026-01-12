@@ -40,7 +40,6 @@ import { useIsFocused } from '@react-navigation/native';
 
 import {
   addMatchingAction,
-  CaptureOrderAction,
   ClearPaymentStatus,
   ClearStatusMatching,
   CreateOrderAction,
@@ -158,14 +157,12 @@ const MatchingScreen = props => {
   // payment specific state
   const [paypalUrl, setPaypalUrl] = useState(null);
   const [isCreatingOrder, setIsCreatingOrder] = useState(false);
-  const captureOnceRef = useRef(false);
   const webviewRef = useRef(null);
   const [slotType, setSlotType] = useState('');
   const [availabilityType, setAvailabilityType] = useState('');
   const [addByRange, setAddByRange] = useState(
     props?.getJobData?.availabilityType === 'RANGE' ? true : false,
   );
-  const stripeCaptureOnceRef = useRef(false);
 
   const { initPaymentSheet, presentPaymentSheet } = useStripe();
 
@@ -281,30 +278,12 @@ const MatchingScreen = props => {
     }
   }, [props.createOrderData, isFocused]);
 
-  const paymentSuccess = async orderId => {
-    if (!orderId || captureOnceRef.current) return;
 
-    captureOnceRef.current = true;
 
-    const req = {
-      id: props.userId,
-      amount: amount,
-      deductAmount: 0,
-      orderId: orderId,
-      payerEmail: props?.userData?.email,
-    };
-
-    try {
-      await props.CaptureOrderAction(req);
-    } catch (err) {
-      console.error('[MatchingScreen] CaptureOrder failed:', err);
-    }
-  };
-
-  const onUrlChange = webviewState => {
+  const onUrlChange = async (webviewState) => {
     const url = webviewState?.url;
 
-    if (!url || webviewState?.loading === true || captureOnceRef.current)
+    if (!url || webviewState?.loading === true)
       return;
 
     if (url.includes('paypal-success') || url.includes('example.com/return')) {
@@ -312,8 +291,15 @@ const MatchingScreen = props => {
       const { token, PayerID } = urlValues.query;
 
       if (token && PayerID) {
-        paymentSuccess(token);
+        setPaypalUrl(null);
+
+        // Just refresh
+        await updateUserData();
+        await fetchTransactions();
+
+        handleExecute(selectedPlan);
       }
+
     }
 
     if (url.includes('paypal-cancel') || url.includes('example.com/cancel')) {
@@ -321,26 +307,6 @@ const MatchingScreen = props => {
     }
   };
 
-  useEffect(() => {
-    if (isFocused && props.captureOrderResponseCode === 200) {
-      setIsAddBalanceModalVisible(false);
-      setPaypalUrl(null);
-      handleExecute(selectedPlan); // Open plan confirmation modal
-      updateUserData();
-    }
-  }, [props.captureOrderResponseCode, isFocused]);
-
-  useEffect(() => {
-    if (
-      props.captureOrderResponseCode &&
-      props.captureOrderResponseCode !== 200 &&
-      props.errMsg
-    ) {
-      stripeCaptureOnceRef.current = false;
-      ToastMsg(props.errMsg || 'Payment capture failed', 'bottom');
-      setPaypalUrl(null);
-    }
-  }, [props.captureOrderResponseCode]);
 
   const renderItem = ({ item }) => (
     <ListingCard customStyles={MatchingStyles.listingCard}>
@@ -821,6 +787,12 @@ const MatchingScreen = props => {
         body: JSON.stringify({
           amount: Number(amount) * 100,
           currency: 'usd',
+          id: props?.userId,
+          userType: "DOCTOR",
+          deductAmount: 0,
+          orderId: "",
+          payerEmail: props?.userData?.email,
+          paymentMethod: props?.paymentMethod,
         }),
       });
 
@@ -844,6 +816,7 @@ const MatchingScreen = props => {
       const initResponse = await initPaymentSheet({
         merchantDisplayName: 'DOCTOR APP',
         paymentIntentClientSecret: data.clientSecret,
+        returnURL: 'doctor://stripe-redirect',
         defaultBillingDetails: {
           email: props.userData?.email,
         },
@@ -860,7 +833,6 @@ const MatchingScreen = props => {
 
       if (paymentResponse.error) {
         if (paymentResponse.error.code === 'Canceled') {
-          stripeCaptureOnceRef.current = false;
           return;
         }
 
@@ -874,33 +846,20 @@ const MatchingScreen = props => {
       console.log('step 5 started – payment success');
 
       // ✅ VERY IMPORTANT
-      await onStripeSuccess(data.paymentIntentId);
 
+      await updateUserData();
+      await fetchTransactions();
+      handleExecute(selectedPlan);
     } catch (error) {
       console.error('[Stripe Checkout Error]', error);
       Alert.alert('Error', 'Stripe payment failed');
     }
   };
-  const onStripeSuccess = async (paymentIntentId) => {
-    if (!paymentIntentId || stripeCaptureOnceRef.current) return;
 
-    stripeCaptureOnceRef.current = true;
-    const req = {
-      id: props.userId,
-      amount: amount,
-      deductAmount: 0,
-      orderId: paymentIntentId,
-      payerEmail: props?.userData?.email,
-      paymentMethod: 'stripe',
-    };
-
-    await props.CaptureOrderAction(req);
-  };
   const onPressPaypal = async () => {
     setIsAddBalanceModalVisible(false);
     if (isCreatingOrder || !amount || parseFloat(amount) <= 0) return;
     setIsCreatingOrder(true);
-    captureOnceRef.current = false;
     await props.ClearPaymentStatus();
     try {
       const req = { amount: amount, currency: 'USD' };
@@ -2813,7 +2772,6 @@ const mapStateToProps = state => {
     addPaymentData: state.paymentReducer.addPaymentData,
     perchasePlanData: state.paymentReducer.perchasePlanData,
     createOrderData: state.paymentReducer.createOrderData,
-    captureOrderResponseCode: state.paymentReducer.captureOrderResponseCode,
     totalMatchingloading: state.matchingReducer.totalMatchingloading,
     getCitiesByCountryData: state.authReducer.getCitiesByCountryData,
     permissions: state.authReducer.permissions,
@@ -2834,7 +2792,6 @@ const mapDispatchToProps = {
   PerchaseAction,
   ClearPaymentStatus,
   CreateOrderAction,
-  CaptureOrderAction,
   GetCitiesByCountry,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(MatchingScreen);

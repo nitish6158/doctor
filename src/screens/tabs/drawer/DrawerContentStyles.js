@@ -27,7 +27,7 @@ export const DrawerContentStyles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: Colors.red,
-        width: '50%',
+        maxWidth: '60%',
         paddingVertical: '3%'
     },
     logoutText: {

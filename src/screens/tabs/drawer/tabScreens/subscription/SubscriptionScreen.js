@@ -19,7 +19,6 @@ import { AvailabilityModal, Loader, LowBalanceModal, PerchasePlanModal } from '.
 import { useTranslation } from '../../../../../components/customhooks';
 import { connect } from 'react-redux';
 import {
-    CaptureOrderAction,
     ClearPaymentStatus,
     ClearStatusMatching,
     CreateOrderAction,
@@ -50,9 +49,7 @@ const SubscriptionScreen = (props) => {
     const [isPaymentSuccessModalVisible, setPaymentSuccessModalVisible] = useState(false)
     const [paypalUrl, setPaypalUrl] = useState(null);
     const [isCreatingOrder, setIsCreatingOrder] = useState(false);
-    const captureOnceRef = useRef(false);
     const webviewRef = useRef(null);
-    const stripeCaptureOnceRef = useRef(false);
 
     const [stripeLoading, setStripeLoading] = useState(false);
     //
@@ -96,7 +93,6 @@ const SubscriptionScreen = (props) => {
         setIsAddBalanceModalVisible(false)
         if (isCreatingOrder || !amount || parseFloat(amount) <= 0) return;
         setIsCreatingOrder(true);
-        captureOnceRef.current = false;
         await props.ClearPaymentStatus();
         try {
             const req = { amount: amount, currency: "USD" };
@@ -139,6 +135,13 @@ const SubscriptionScreen = (props) => {
                 body: JSON.stringify({
                     amount: Number(amount) * 100,
                     currency: 'usd',
+                    id: props?.userId,
+                    userType: "DOCTOR",
+                    deductAmount: 0,
+                    orderId: "",
+                    payerEmail: props?.userData?.email,
+                    paymentMethod: props?.paymentMethod,
+
                 }),
             });
 
@@ -164,6 +167,8 @@ const SubscriptionScreen = (props) => {
             const initResponse = await initPaymentSheet({
                 merchantDisplayName: 'DOCTOR APP',
                 paymentIntentClientSecret: data.clientSecret,
+                returnURL: 'doctor://stripe-redirect',
+
             });
 
             if (initResponse.error) {
@@ -176,10 +181,8 @@ const SubscriptionScreen = (props) => {
             const paymentResponse = await presentPaymentSheet();
 
             if (paymentResponse.error) {
-                if (paymentResponse.error.code === 'Canceled') {
-                    stripeCaptureOnceRef.current = false;
-                    return;
-                }
+
+                if (paymentResponse.error.code === 'Canceled') return;
 
                 Alert.alert(
                     `Error code: ${paymentResponse.error.code}`,
@@ -191,7 +194,12 @@ const SubscriptionScreen = (props) => {
             console.log('step 5 started – payment success');
 
             // ✅ VERY IMPORTANT
-            await onStripeSuccess(data.paymentIntentId);
+
+            await updateUserData();
+            await fetchTransactions();
+
+            // Open plan confirmation
+            handleExecute(selectedPlan);
 
         } catch (error) {
             console.error('[Stripe Checkout Error]', error);
@@ -200,54 +208,28 @@ const SubscriptionScreen = (props) => {
             setStripeLoading(false)
         }
     };
-    const onStripeSuccess = async (paymentIntentId) => {
-        if (!paymentIntentId || stripeCaptureOnceRef.current) return;
-
-        stripeCaptureOnceRef.current = true;
-        const req = {
-            id: props.userId,
-            amount: amount,
-            deductAmount: 0,
-            orderId: paymentIntentId,
-            payerEmail: props?.userData?.email,
-            paymentMethod: 'stripe',
-        };
-
-        await props.CaptureOrderAction(req);
-    };
 
 
-    const paymentSuccess = async (orderId) => {
-        if (!orderId || captureOnceRef.current) return;
 
-        captureOnceRef.current = true;
-
-        const req = {
-            id: props.userId,
-            amount: amount,
-            deductAmount: 0,
-            orderId: orderId,
-            payerEmail: props?.userData?.email,
-        };
-
-        try {
-            await props.CaptureOrderAction(req);
-        } catch (err) {
-            console.error('[SubscriptionScreen] CaptureOrder failed:', err);
-        }
-    };
-    const onUrlChange = (webviewState) => {
+    const onUrlChange = async (webviewState) => {
         const url = webviewState?.url;
 
-        if (!url || webviewState?.loading === true || captureOnceRef.current) return;
+        if (!url || webviewState?.loading === true) return;
 
         if (url.includes('paypal-success') || url.includes('example.com/return')) {
             const urlValues = queryString.parseUrl(url);
             const { token, PayerID } = urlValues.query;
 
             if (token && PayerID) {
-                paymentSuccess(token);
+                setPaypalUrl(null);
+
+                // Just refresh
+                await updateUserData();
+                await fetchTransactions();
+
+                handleExecute(selectedPlan);
             }
+
         }
 
         if (url.includes('paypal-cancel') || url.includes('example.com/cancel')) {
@@ -296,25 +278,7 @@ const SubscriptionScreen = (props) => {
             setPaypalUrl(props.createOrderData.approvalUrl);
         }
     }, [props.createOrderData, isFocused]);
-    useEffect(() => {
-        if (isFocused && props.captureOrderResponseCode === 200) {
-            setIsAddBalanceModalVisible(false);
-            setPaypalUrl(null);
-            handleExecute(selectedPlan); // Open plan confirmation modal
-            updateUserData();
-        }
-    }, [props.captureOrderResponseCode, isFocused]);
-    useEffect(() => {
-        if (
-            props.captureOrderResponseCode &&
-            props.captureOrderResponseCode !== 200 &&
-            props.errMsg
-        ) {
-            stripeCaptureOnceRef.current = false;
-            ToastMsg(props.errMsg || 'Payment capture failed', 'bottom');
-            setPaypalUrl(null);
-        }
-    }, [props.captureOrderResponseCode]);
+
 
     useEffect(() => {
         if (props?.perchasePlanResponseCode && props.perchasePlanResponseCode === 200) {
@@ -542,7 +506,6 @@ const mapStateToProps = state => ({
     addPaymentData: state.paymentReducer.addPaymentData,
     perchasePlanData: state.paymentReducer.perchasePlanData,
     createOrderData: state.paymentReducer.createOrderData,
-    captureOrderResponseCode: state.paymentReducer.captureOrderResponseCode,
 
     trasactionData: state.paymentReducer.trasactionData?.transactionMasterResponseList,
     trasactionDataLoading: state.paymentReducer.loading,
@@ -556,7 +519,6 @@ const mapDispatchToProps = {
     PerchaseAction,
     ClearPaymentStatus,
     CreateOrderAction,
-    CaptureOrderAction,
     UpdateUserInfo,
     ClearStatusMatching,
     GetTransactionAction,

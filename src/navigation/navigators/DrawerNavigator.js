@@ -8,14 +8,15 @@ import { Colors, WindowWidth as wp } from '../../assets';
 const Drawer = createDrawerNavigator();
 
 const DrawerNavigator = () => {
+  const isRTL = I18nManager.isRTL;
   return (
     <Drawer.Navigator
       detachInactiveScreens={false}
       screenOptions={{
         headerShown: false,
-        drawerType: 'slide',
+        drawerType: 'front',
         swipeEnabled: false,
-        drawerPosition: I18nManager.isRTL ? 'right' : 'left',
+        drawerPosition: 'left',
         drawerStyle: {
           width: wp * 65 / 100,
         },
