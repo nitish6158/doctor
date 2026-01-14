@@ -9,7 +9,6 @@ import CustomStatusBar from './src/components/status_bar/CustomStatusBar';
 if (__DEV__) {
   import('./ReactronConfig').then(() => console.log('Reactotron Configured'));
 }
-import SplashScreen from 'react-native-splash-screen';
 import { firebapushnotification } from './src/components/firebase/FirebasePushNotification';
 import { configureCalendarLocales } from './src/utility/constant';
 
@@ -32,7 +31,7 @@ const App = () => {
           await BootSplash.hide({ fade: true });
         });
       } else {
-        SplashScreen.hide();
+        await BootSplash.hide({ fade: true });
       }
     };
     init();
