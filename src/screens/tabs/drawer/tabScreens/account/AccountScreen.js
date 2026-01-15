@@ -726,7 +726,7 @@ const AccountScreen = props => {
 
     successModalTimer.current = setTimeout(() => {
       handleModalClose();
-    }, 2000);
+    }, 3000);
   };
 
   const ClearStatusLocation = async () => {
@@ -1735,7 +1735,7 @@ const AccountScreen = props => {
         />
         <SuccessModal
           heading={t('Success')}
-          subHeading={t('ProfileUpdatedSuccessfully')}
+          subHeading={t('StripeEmailVerification')}
           isModalOpen={successModalVisible}
           onClose={handleModalClose}
         />

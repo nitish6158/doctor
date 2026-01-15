@@ -198,12 +198,12 @@ export const Languages = {
     AR: 'اختر الخبرة',
     FN: 'Choisir une expertise',
   },
-  
-SelectAvailabilityType: {
-  EN: 'Select Availability Type',
-  AR: 'اختر نوع التوفر',
-  FN: 'Choisir le type de disponibilité',
-},
+
+  SelectAvailabilityType: {
+    EN: 'Select Availability Type',
+    AR: 'اختر نوع التوفر',
+    FN: 'Choisir le type de disponibilité',
+  },
 
   AddNewExpertise: {
     EN: 'Add New Expertise',
@@ -1103,6 +1103,42 @@ SelectAvailabilityType: {
     FN: 'Profil mis à jour avec succès',
   },
 
+  StripeEmailVerification: {
+    EN: 'Please check your email to create your Stripe account.',
+    AR: 'يرجى التحقق من بريدك الإلكتروني لإنشاء حساب Stripe الخاص بك.',
+    FN: 'Veuillez vérifier votre e-mail pour créer votre compte Stripe.',
+  },
+  WeHaveSentOtp: {
+    EN: 'We have sent an OTP to your email.',
+    AR: 'لقد أرسلنا رمز التحقق إلى بريدك الإلكتروني.',
+    FN: 'Nous avons envoyé un code OTP à votre e-mail.',
+  },
+  EnterOtp: {
+    EN: 'Enter OTP',
+    AR: 'أدخل رمز التحقق',
+    FN: 'Entrez le code OTP',
+  },
+  OtpVerification: {
+    EN: 'OTP Verification',
+    AR: 'التحقق من رمز OTP',
+    FN: 'Vérification OTP',
+  },
+  Resend: {
+    EN: 'Resend',
+    AR: 'إعادة الإرسال',
+    FN: 'Renvoyer',
+  },
+  Verify: {
+    EN: 'Verify',
+    AR: 'تحقق',
+    FN: 'Vérifier',
+  },
+  SecondsShort: {
+    EN: 'sec',
+    AR: 'ث',
+    FN: 's',
+  },
+
   UploadFailed: {
     EN: 'Upload failed',
     AR: 'فشل التحميل',
@@ -1454,10 +1490,10 @@ SelectAvailabilityType: {
     FN: 'Ajouter un emplacement',
   },
   AddQuestions: {
-  EN: 'Add Questions',
-  AR: 'إضافة أسئلة',
-  FN: 'Ajouter des questions',
-},
+    EN: 'Add Questions',
+    AR: 'إضافة أسئلة',
+    FN: 'Ajouter des questions',
+  },
 
 
   AdminWillGiveReason: {
@@ -2053,16 +2089,16 @@ SelectAvailabilityType: {
     FN: 'Veuillez ajouter votre emplacement.',
   },
   NoQuestionsAdded: {
-  EN: 'You have not added your questions yet.',
-  AR: 'لم تقم بإضافة أسئلتك بعد.',
-  FN: 'Vous n’avez pas encore ajouté vos questions.',
-},
+    EN: 'You have not added your questions yet.',
+    AR: 'لم تقم بإضافة أسئلتك بعد.',
+    FN: 'Vous n’avez pas encore ajouté vos questions.',
+  },
 
-PleaseAddQuestions: {
-  EN: 'Please add your questions.',
-  AR: 'يرجى إضافة أسئلتك.',
-  FN: 'Veuillez ajouter vos questions.',
-},
+  PleaseAddQuestions: {
+    EN: 'Please add your questions.',
+    AR: 'يرجى إضافة أسئلتك.',
+    FN: 'Veuillez ajouter vos questions.',
+  },
 
 
   BlockSlotConfirmation: {
@@ -2622,10 +2658,10 @@ PleaseAddQuestions: {
     FN: 'Soi',
   },
   BlockRecurring: {
-  EN: 'Block Recurring',
-  AR: 'حظر متكرر',
-  FN: 'Bloquer Récurrent',
-},
+    EN: 'Block Recurring',
+    AR: 'حظر متكرر',
+    FN: 'Bloquer Récurrent',
+  },
 
   CancelAppointments: {
     EN: 'Cancel Appointment',

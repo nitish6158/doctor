@@ -45,6 +45,7 @@
     "react-native-color-picker": "^0.6.0",
     "react-native-compressor": "^1.13.0",
     "react-native-config": "^1.5.5",
+    "react-native-confirmation-code-field": "^8.0.1",
     "react-native-file-viewer": "^2.1.5",
     "react-native-fs": "^2.20.0",
     "react-native-gesture-handler": "^2.24.0",

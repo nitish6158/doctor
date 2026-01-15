@@ -84,9 +84,12 @@ import {
   ClearExpertieseReducerAction,
 } from './ExpertiseAction';
 import { AppRatingAction } from './AppRatingAction';
+import { ResendOtpAction ,VerifyOtpAction} from './auth/OTPAction';
 export {
   LanguageAction,
   UpdateIsVerifiedAction,
+  ResendOtpAction,
+  VerifyOtpAction,
   LoginAction,
   SignupAction,
   ChangePassowordAction,
