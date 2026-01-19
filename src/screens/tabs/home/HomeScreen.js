@@ -375,6 +375,9 @@ const HomeScreen = props => {
                 <View style={{ flexDirection: 'row' }}>
                   <TouchableOpacity
                     onPress={() => {
+                      if (!props?.userData?.suscribed)
+                        return (setSubHeading(t('UnlockWithSubscription')), setModalVisible(true));
+
                       if (props?.userData?.doctorStaff) {
                         if (
                           props.permissions?.['mychatcallhistory']?.view ===
@@ -405,6 +408,9 @@ const HomeScreen = props => {
                   <TouchableOpacity
                     style={HomeStyles.notificationButtonContainer}
                     onPress={() => {
+                      if (!props?.userData?.suscribed)
+                        return (setSubHeading(t('UnlockWithSubscription')), setModalVisible(true));
+
                       if (props?.userData?.doctorStaff) {
                         if (
                           props.permissions?.['mynotifications']?.view === true
@@ -502,7 +508,7 @@ const HomeScreen = props => {
               <View style={HomeStyles.textContainer}>
                 {props?.userData && (
                   <Text
-                    style={[HomeStyles.doctorName, { flexWrap: 'wrap',textAlign:'left' }]}
+                    style={[HomeStyles.doctorName, { flexWrap: 'wrap', textAlign: 'left' }]}
                     numberOfLines={2}>
                     {`${t('DoctorTitle')} ${capitalize(
                       props?.userData?.firstName,

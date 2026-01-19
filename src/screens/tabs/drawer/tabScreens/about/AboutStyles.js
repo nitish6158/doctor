@@ -44,12 +44,14 @@ export const AboutStyles = StyleSheet.create({
     color: Colors.white,
     fontSize: ResponsiveFont(28),
     fontFamily: Fonts.Bold,
+     textAlign:'left'
   },
   appTitle: {
     fontSize: ResponsiveFont(28),
     fontFamily: Fonts.Bold,
     color: Colors.primary,
     marginTop: '2%',
+     textAlign:'left'
   },
   appTitleDot: {
     color: Colors.red,
@@ -62,11 +64,13 @@ export const AboutStyles = StyleSheet.create({
     marginBottom: '5%',
     textAlign: 'right',
     width: (wp * 30) / 100,
+     textAlign:'left'
   },
   descriptionText: {
     fontSize: ResponsiveFont(13),
     color: Colors.gray,
     marginBottom: '5%',
+     textAlign:'left'
   },
   part2: {
     width: '90%',
@@ -82,23 +86,27 @@ export const AboutStyles = StyleSheet.create({
     fontFamily: Fonts.Bold,
     fontSize: ResponsiveFont(16),
     color: Colors.black,
+     textAlign:'left'
   },
   faqQuestion: {
     fontFamily: Fonts.SemiBold,
     fontSize: ResponsiveFont(18),
     color: Colors.black,
     marginHorizontal: wp * 4 / 100,
+     textAlign:'left'
   },
   content: {
     fontFamily: Fonts.Regular,
     fontSize: ResponsiveFont(14),
     color: Colors.light_black,
     marginHorizontal: wp * 4 / 100,
+     textAlign:'left'
   },
   faqAnswer: {
     fontSize: ResponsiveFont(12),
     color: Colors.gray,
     marginTop: '1%',
+     textAlign:'left'
   },
   questionMarkIcon: {
     width: (wp * 6) / 100,
@@ -150,6 +158,7 @@ export const AboutStyles = StyleSheet.create({
     fontFamily: Fonts.Medium,
     fontSize: ResponsiveFont(22),
     color: Colors.white,
+     textAlign:'left'
   },
   whiteCard: {
     flex: 1,

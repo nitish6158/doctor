@@ -1138,6 +1138,12 @@ export const Languages = {
     AR: 'ث',
     FN: 's',
   },
+  
+  EmailVerificationSent: {
+    EN: 'A verification email has been sent. Please verify and log in to continue.',
+    AR: 'تم إرسال رسالة تحقق. يرجى التحقق وتسجيل الدخول للمتابعة.',
+    FN: 'Un e-mail de vérification a été envoyé. Veuillez vérifier et vous connecter pour continuer.',
+  },
 
   UploadFailed: {
     EN: 'Upload failed',

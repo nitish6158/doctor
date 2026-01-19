@@ -145,9 +145,10 @@ const SubscriptionScreen = (props) => {
                 }),
             });
 
-            setStripeLoading(false)
 
             if (!res.ok) {
+                setStripeLoading(false)
+
                 console.error('Stripe intent API failed', res.status);
                 Alert.alert('Payment failed', 'Unable to start payment');
                 return;
@@ -157,6 +158,7 @@ const SubscriptionScreen = (props) => {
             console.log('step 2 started', data);
 
             if (!data?.clientSecret || !data?.paymentIntentId) {
+                setStripeLoading(false)
                 Alert.alert('Error', 'Invalid payment intent response');
                 return;
             }
@@ -168,10 +170,10 @@ const SubscriptionScreen = (props) => {
                 merchantDisplayName: 'DOCTOR APP',
                 paymentIntentClientSecret: data.clientSecret,
                 returnURL: 'doctor://stripe-redirect',
-
             });
 
             if (initResponse.error) {
+                setStripeLoading(false)
                 Alert.alert('Stripe init failed', initResponse.error.message);
                 return;
             }
@@ -181,6 +183,7 @@ const SubscriptionScreen = (props) => {
             const paymentResponse = await presentPaymentSheet();
 
             if (paymentResponse.error) {
+                setStripeLoading(false)
 
                 if (paymentResponse.error.code === 'Canceled') return;
 

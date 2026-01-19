@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   Image,
   View,
@@ -7,21 +7,21 @@ import {
   StyleSheet,
   Platform,
 } from 'react-native';
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import HomeScreen from '../../screens/tabs/home/HomeScreen';
 import MyAppointment from '../../screens/tabs/MyAppointment/MyAppointment';
 import AgendaScreen from '../../screens/tabs/agenda/AgendaScreen';
 import MatchingScreen from '../../screens/tabs/matching/MatchingScreen';
-import {useSelector} from 'react-redux';
+import { useSelector } from 'react-redux';
 import {
   Colors,
   Images,
   WindowHeight as hp,
   WindowWidth as wp,
 } from '../../assets';
-import {useTranslation} from '../../components/customhooks';
-import {useDrawerStatus} from '@react-navigation/drawer';
-import {CustomAlertModal} from '../../components/modal';
+import { useTranslation } from '../../components/customhooks';
+import { useDrawerStatus } from '@react-navigation/drawer';
+import { CustomAlertModal } from '../../components/modal';
 const Tab = createBottomTabNavigator();
 const tabIcons = {
   HomeScreen: {
@@ -46,7 +46,7 @@ const tabIcons = {
   },
 };
 
-const TabBarIcon = ({routeName, focused, disabled}) => (
+const TabBarIcon = ({ routeName, focused, disabled }) => (
   <Image
     source={focused ? tabIcons[routeName].active : tabIcons[routeName].inactive}
     style={{
@@ -58,7 +58,7 @@ const TabBarIcon = ({routeName, focused, disabled}) => (
   />
 );
 
-const BottomTabNavigator = ({navigation}) => {
+const BottomTabNavigator = ({ navigation }) => {
   const t = useTranslation();
   const isDrawerOpen = useDrawerStatus() === 'open';
   const [modalVisible, setModalVisible] = useState(false);
@@ -98,12 +98,12 @@ const BottomTabNavigator = ({navigation}) => {
   return (
     <>
       <Tab.Navigator
-        screenOptions={({route}) => ({
+        screenOptions={({ route }) => ({
           headerShown: false,
           tabBarShowLabel: false,
           tabBarHideOnKeyboard: true,
 
-          tabBarIcon: ({focused}) => (
+          tabBarIcon: ({ focused }) => (
             <TabBarIcon
               routeName={route.name}
               focused={route.name === 'DrawerScreen' ? isDrawerOpen : focused}
@@ -122,6 +122,9 @@ const BottomTabNavigator = ({navigation}) => {
                 activeOpacity={0.8}
                 onPress={() => {
                   if (isDisabled) return;
+                  if (props.accessibilityState?.selected) {
+                    return;
+                  }
                   if (userData?.doctorClinicProfileCompleted) {
                     if (isProtected && !allowAccess(route.name)) {
                       if (!userData?.doctorStaff) {
@@ -160,7 +163,7 @@ const BottomTabNavigator = ({navigation}) => {
         <Tab.Screen
           name="AgendaScreen"
           component={AgendaScreen}
-          options={{unmountOnBlur: true}}
+          options={{ unmountOnBlur: true }}
         />
         <Tab.Screen name="MatchingScreen" component={MatchingScreen} />
         <Tab.Screen

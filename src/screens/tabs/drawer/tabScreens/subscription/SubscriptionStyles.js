@@ -41,6 +41,7 @@ export const SubscriptionStyles = StyleSheet.create({
         fontFamily: Fonts.Medium,
         fontSize: ResponsiveFont(22),
         color: Colors.white,
+        textAlign: 'left'
     },
     floaterContainer: {
         flex: 1,
@@ -107,27 +108,32 @@ export const SubscriptionStyles = StyleSheet.create({
         fontFamily: Fonts.SemiBold,
         fontSize: ResponsiveFont(18),
         color: Colors.black,
+        textAlign: 'left'
     },
     planName: {
         fontFamily: Fonts.SemiBold,
         fontSize: ResponsiveFont(16),
         color: Colors.black,
+        textAlign: 'left'
     },
     planDis: {
         fontFamily: Fonts.SemiBold,
         fontSize: ResponsiveFont(12),
         color: Colors.black,
+        textAlign: 'left'
     },
     planPrice: {
         fontFamily: Fonts.Bold,
         fontSize: ResponsiveFont(18),
         color: Colors.font_blue,
         maxWidth: '40%',
+        textAlign: 'left'
     },
     planDur: {
         fontFamily: Fonts.Bold,
         fontSize: ResponsiveFont(12),
         color: Colors.black,
+        textAlign: 'left'
     },
     cardContainer: {
         width: '100%',
@@ -150,5 +156,6 @@ export const SubscriptionStyles = StyleSheet.create({
         fontFamily: Fonts.SemiBold,
         fontSize: ResponsiveFont(18),
         color: Colors.white,
+        textAlign: 'left'
     },
 });

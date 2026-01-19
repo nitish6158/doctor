@@ -334,8 +334,8 @@ const SignupScreen = props => {
     setIsmodal(true);
     // Auto-close the modal after 2.5 seconds
     autoDismissTimer.current = setTimeout(() => {
-      handleSuccessModalClose();
-    }, 1500);
+      // handleSuccessModalClose();
+    }, 3500);
   };
 
   const handleSuccessModalClose = () => {
@@ -343,7 +343,7 @@ const SignupScreen = props => {
     clearTimeout(autoDismissTimer.current); // Clear if user closed manually
     props.navigation.reset({
       index: 0,
-      routes: [{name: 'DrawerNavigator'}],
+      routes: [{name: 'LoginScreen'}],
     });
   };
 
@@ -863,7 +863,7 @@ const SignupScreen = props => {
 
             <SuccessModal
               heading={t('SignUpSuccessful')}
-              subHeading={t('welcomeToMedicineApp')}
+              subHeading={t('EmailVerificationSent')}
               isModalOpen={isModal}
               onClose={handleSuccessModalClose} // Manual close support
             />
