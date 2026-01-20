@@ -180,7 +180,7 @@ const MyAgenda = props => {
   };
 
   const handleAddAvailability = async () => {
-    if (!selectedExpertise) {
+    if (!selectedExpertise || selectedExpertise.length==0) {
       return showToastModal(t('PleaseSelectExpertise'));
     }
     console.log(slots);

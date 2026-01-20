@@ -61,7 +61,7 @@ const TOKEN =
 const MyAppointment = props => {
   const dispatch = useDispatch();
   const selectedClinicId = useSelector(state => state.authReducer.glocalClinic);
-  var appId = '9d62dbe3-5323-457c-b36c-3eb32d53b86a';
+  var appId = '391d4ba5-97f1-4426-b14f-472a943182c7';
   const t = useTranslation();
   const {handleImageUpload, isUploading} = useMediaSelectorAndUploader(
     uploadedUrl => {

@@ -21,7 +21,7 @@ import {Images} from '../../../assets';
 import {horizontalScale, verticalScale} from '../../utils/DimensionConstant';
 import FloatingChatHeader from './SwipeHeader';
 import ChatScreen from './ChatScreen';
-var appId = '9d62dbe3-5323-457c-b36c-3eb32d53b86a';
+var appId = '391d4ba5-97f1-4426-b14f-472a943182c7';
 var sessionId =
   '1_MX4xNmRjM2Y3Ni0zMGM1LTRkOGEtYWI0ZS1mM2NhMDIyZTgzNWN-fjE3NDY1MzIxMzg2Nzh-dThQVDU0ZVBGcFFnb1pqeXgxRlgwN0Frfn5-';
 var token =
