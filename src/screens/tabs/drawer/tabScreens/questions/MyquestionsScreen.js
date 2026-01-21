@@ -37,7 +37,7 @@ import {
 } from '../../../../../Redux/actions';
 import { connect } from 'react-redux';
 import AppWrapper from '../../../../../components/AppWrapper';
-
+import { useLanguage } from '../../../../../context/LanguageContext';
 const sampleQuestions = [
   {
     id: '1',
@@ -58,6 +58,8 @@ const sampleQuestions = [
 
 const MyquestionsScreen = props => {
   const t = useTranslation();
+    const { appLanguage } = useLanguage();
+
   const [isEditMode, setIsEditMode] = useState(false);
   const [modalType, setModalType] = useState('');
   const [editingQuestionId, setEditingQuestionId] = useState(null);
@@ -93,7 +95,7 @@ const MyquestionsScreen = props => {
         id: props?.userData?.doctorPreAppointment?.id || 0,
         doctorId: props.userId,
         appointmentQuestionList: newQuestionList,
-        appLanguage: props.appLanguage?.toLowerCase(),
+        appLanguage: appLanguage?.toLowerCase(),
       };
       if (isEditMode) {
         setModalType('questionerUpdated');
@@ -131,7 +133,7 @@ const MyquestionsScreen = props => {
       id: props?.userData?.doctorPreAppointment?.id || 0,
       doctorId: props.userId,
       appointmentQuestionList: filteredQuestions,
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
 
     };
 
@@ -249,7 +251,7 @@ const MyquestionsScreen = props => {
     const req = {
       doctorId: props?.userId,
       doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.adminResponsePayload?.id : 0,
-      appLanguage: props.appLanguage?.toLowerCase()
+      appLanguage: appLanguage?.toLowerCase()
 
     }
     await props.UpdateUserInfo(req);
@@ -440,7 +442,6 @@ const mapStateToProps = state => {
     addQuestionerResponseCode: state.questionerReducer.addQuestionerResponseCode,
     addQuestionerData: state.questionerReducer.addQuestionerData,
     errMsg: state.questionerReducer.errMsg,
-    appLanguage: state.authReducer.appLanguage,
     permissions: state.authReducer.permissions,
 
   };

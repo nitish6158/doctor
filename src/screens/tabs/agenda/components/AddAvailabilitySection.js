@@ -17,7 +17,7 @@ import {CustomTextInput, TimePicker} from '../../../../components/input';
 import {useTranslation} from '../../../../components/customhooks';
 import {CustomDropdown, MultiSelectDropdown} from '../../../../components/dropdown';
 import {toArabicNumerals} from './calendarHelpers';
-
+import { useLanguage } from '../../../../context/LanguageContext';
 const AddAvailabilitySection = ({
   appLanguage,
   calendarKey,
@@ -65,6 +65,7 @@ const AddAvailabilitySection = ({
   setSelectedExpertiseColor,
 }) => {
   const t = useTranslation();
+
   const locale =
     appLanguage === 'AR' ? 'ar-EG' : appLanguage === 'FN' ? 'fr-FR' : 'en-US';
   const renderHeader = date => {

@@ -23,15 +23,17 @@ import {
 import { LanguageAction } from '../../../../../Redux/actions';
 import { connect } from 'react-redux';
 import AppWrapper from '../../../../../components/AppWrapper';
-
+import { useLanguage } from '../../../../../context/LanguageContext';
 const LanguageScreen = props => {
   const t = useTranslation();
-  const [selectedLanguage, setSelectedLanguage] = useState(props.appLanguage);
+  const { appLanguage, changeLanguage } = useLanguage();
+
+  const [selectedLanguage, setSelectedLanguage] = useState(appLanguage);
 
 
   const handleLanguage = async () => {
-    if (selectedLanguage !== props.appLanguage) {
-     await props.LanguageAction(selectedLanguage);
+    if (selectedLanguage !== appLanguage) {
+      changeLanguage(selectedLanguage);
     }
   };
 
@@ -140,7 +142,6 @@ const mapStateToProps = state => {
     loading: state.authReducer.loading,
     errMsg: state.authReducer.errMsg,
     responseCode: state.authReducer.responseCode,
-    appLanguage: state.authReducer.appLanguage,
   };
 };
 

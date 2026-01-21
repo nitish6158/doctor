@@ -17,7 +17,7 @@ import { AboutUsAction } from '../../../../../Redux/actions';
 import { htmlparse } from '../../../../../utility/Validator';
 import { Loader } from '../../../../../components/modal';
 import AppWrapper from '../../../../../components/AppWrapper';
-
+import { useLanguage } from '../../../../../context/LanguageContext';
 const types = [
   'Terms and Condition',
   'Privacy and Policy',
@@ -38,8 +38,9 @@ const PolicyScreen = (props) => {
   const t = useTranslation();
   const [expandedCard, setExpandedCard] = useState(types[0]);
   const fetchedCards = useRef(new Set());
+  const { appLanguage } = useLanguage();
 
-  const { appLanguage, data, loading } = props;
+  const {  data, loading } = props;
 
   const languageKey = useMemo(() => {
     switch (appLanguage?.toLowerCase()) {
@@ -188,7 +189,6 @@ const mapStateToProps = (state) => ({
   responseCode: state.aboutUsReducer.responseCode,
   errMsg: state.aboutUsReducer.errMsg,
   data: state.aboutUsReducer.data,
-  appLanguage: state.authReducer.appLanguage,
   appName: state.authReducer.appName,
 });
 

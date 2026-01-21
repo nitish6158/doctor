@@ -61,12 +61,15 @@ import { useFileUpload } from '../../../../../components/customhooks';
 import AppWrapper from '../../../../../components/AppWrapper';
 import KeyboardAwareWrapper from './KeyboardAwareWrapper';
 import { GetCitiesByCountry } from '../../../../../Redux/actions/auth/SignupActions';
+import { useLanguage } from '../../../../../context/LanguageContext';
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
   // lineHeight: ResponsiveFont(49),
 };
 const EditAccountScreen = props => {
   const t = useTranslation();
+    const { appLanguage } = useLanguage();
+
   const scrollRef = useRef(null);
   const [imageInProgress, setImageInProgress] = useState(false);
 
@@ -87,7 +90,8 @@ const EditAccountScreen = props => {
     user: null,
   });
   const [selectedStep, setSelectedStep] = useState('Personnal');
-  const lang = props?.appLanguage?.toLowerCase();
+
+  const lang = appLanguage?.toLowerCase();
   const [specializationArr, setSpecializationArr] = useState(null);
   const [profileArr, setProfileArr] = useState(null);
   const [languageArr, setLanguageArr] = useState(null);
@@ -179,7 +183,7 @@ const EditAccountScreen = props => {
   const fetchDoctorCountry = async () => {
     try {
       const data = await getRequest(
-        END_POINT.getCountry(props?.appLanguage?.toLowerCase()),
+        END_POINT.getCountry(appLanguage?.toLowerCase()),
       );
       if (data && data?.data) {
         setCountryArr(data?.data);
@@ -345,9 +349,9 @@ const EditAccountScreen = props => {
       mrnDoc: props?.userData?.mrnDoc,
       mrnImage: props?.userData?.mrnImage,
       cv: props?.userData?.cv,
-      language: props.appLanguage?.toLowerCase(),
+      language: appLanguage?.toLowerCase(),
       id: props.userId,
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
     };
     // console.log(reqParams)
     await props.UpdateUserProfileAction(reqParams);
@@ -381,7 +385,7 @@ const EditAccountScreen = props => {
       doctorStaffId: props?.userData?.doctorStaff
         ? props?.userData?.adminResponsePayload?.id
         : 0,
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
     };
     await props.UpdateUserInfo(req);
   };
@@ -475,7 +479,7 @@ const EditAccountScreen = props => {
 
   const fetchCities = async () => {
     await props.GetCitiesByCountry({
-      type: props.appLanguage?.toLowerCase(),
+      type: appLanguage?.toLowerCase(),
       countryId: countryId,
     });
   };
@@ -1060,7 +1064,6 @@ const mapStateToProps = state => {
     responseCode: state.authReducer.responseCode,
     userData: state.authReducer.userData,
     userId: state.authReducer.userId,
-    appLanguage: state.authReducer.appLanguage,
     updateUseResponseCode: state.authReducer.updateUseResponseCode,
     profileImageUrl: state.authReducer.profileImageUrl,
     getCitiesByCountryData: state.authReducer.getCitiesByCountryData,

@@ -31,7 +31,7 @@ import {
 import {format} from 'date-fns';
 import CustomTextInput from '../../../components/CustomTextinput';
 import AppButton from '../../../components/CustomButton';
-
+import { useLanguage } from '../../../context/LanguageContext';
 import {
   useMediaSelectorAndUploader,
   useTranslation,
@@ -60,6 +60,8 @@ const TOKEN =
 
 const MyAppointment = props => {
   const dispatch = useDispatch();
+    const { appLanguage } = useLanguage();
+
   const selectedClinicId = useSelector(state => state.authReducer.glocalClinic);
   var appId = '391d4ba5-97f1-4426-b14f-472a943182c7';
   const t = useTranslation();
@@ -803,7 +805,7 @@ const MyAppointment = props => {
       patientId: 0,
       clinicId: clinicId,
       type: '',
-      languageType: props?.appLanguage?.toLowerCase(),
+      languageType: appLanguage?.toLowerCase(),
     };
 
     props.AppointmentData(data);
@@ -848,7 +850,7 @@ const MyAppointment = props => {
   //     patientId: 0,
   //     clinicId: clinicId,
   //     type: '',
-  //     languageType: props?.appLanguage?.toLowerCase(),
+  //     languageType: appLanguage?.toLowerCase(),
   //   };
 
   //   props.AppointmentData(data);
@@ -866,7 +868,7 @@ const MyAppointment = props => {
       patientId: 0,
       clinicId: clinicId,
       type: '',
-      languageType: props?.appLanguage?.toLowerCase(),
+      languageType: appLanguage?.toLowerCase(),
     };
 
     props.AppointmentData(data);
@@ -909,7 +911,7 @@ const MyAppointment = props => {
         patientId: item?.patientResponse?.id ?? 0,
         reason: reasion || '',
         status: 5,
-        languageType: props.appLanguage?.toLowerCase() || 'en',
+        languageType: appLanguage?.toLowerCase() || 'en',
       };
       console.log(
         'Cancelllllllllllllllllllllllllllllllllllllll reqParam:',
@@ -924,7 +926,7 @@ const MyAppointment = props => {
       //   patientId: item?.patientResponse?.id,
       //   reason: reasion ? reasion : '',
       //   status: 5,
-      //   languageType: props.appLanguage?.toLowerCase(),
+      //   languageType: appLanguage?.toLowerCase(),
       // };
       CancelAndRefundToPatient(reqParam);
     } else {
@@ -1350,7 +1352,6 @@ const mapStateToProps = state => {
       state.appointmentReducer?.cancelAppointmentResponse,
     joinSubmitData: state.appointmentReducer?.joinSubmitData,
     loading: state.appointmentReducer?.loading,
-    appLanguage: state.authReducer.appLanguage,
     GlobalSelectedClinicId: state.authReducer.selectedClinicId,
     appointmentListData: state.appointmentReducer?.appointmentListData,
     getDatapatientStatusChange:

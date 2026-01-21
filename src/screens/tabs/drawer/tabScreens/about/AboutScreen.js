@@ -17,7 +17,7 @@ import { AboutUsAction } from '../../../../../Redux/actions';
 import { htmlparse } from '../../../../../utility/Validator';
 import { Loader } from '../../../../../components/modal';
 import AppWrapper from '../../../../../components/AppWrapper';
-
+import { useLanguage } from '../../../../../context/LanguageContext';
 const types = [
   'Terms and Condition',
   'Privacy and Policy',
@@ -38,6 +38,8 @@ const typeKeyMap = {
 
 const AboutScreen = (props) => {
   const t = useTranslation();
+    const { appLanguage } = useLanguage();
+
   const [cleanedContent, setCleanedContent] = useState(t('NoDataFound'))
 
   useEffect(() => {
@@ -50,10 +52,10 @@ const AboutScreen = (props) => {
   useEffect(() => {
     if (props.responseCode === 200) {
       let rawContent =
-        props?.appLanguage?.toLowerCase() == 'en' ?
+        appLanguage?.toLowerCase() == 'en' ?
           props?.data?.[types[2]]?.englishContent
           :
-          props?.appLanguage?.toLowerCase() == 'fn'
+          appLanguage?.toLowerCase() == 'fn'
             ?
             props?.data?.[types[2]]?.franchContent
             :
@@ -135,7 +137,6 @@ const mapStateToProps = (state) => ({
   responseCode: state.aboutUsReducer.responseCode,
   errMsg: state.aboutUsReducer.errMsg,
   data: state.aboutUsReducer.data,
-  appLanguage: state.authReducer.appLanguage,
   appName: state.authReducer.appName,
 });
 

@@ -32,8 +32,11 @@ import {connect} from 'react-redux';
 import {ToastMsg} from '../../../../../components/Toast';
 import WheelColorPicker from 'react-native-wheel-color-picker';
 import {Colors} from '../../../../../assets';
+import { useLanguage } from '../../../../../context/LanguageContext';
 const ExpertiseScreen = props => {
   const t = useTranslation();
+    const { appLanguage } = useLanguage();
+
   const [expertiseArray, setExpertiseArray] = useState([]);
   // add one more state
   const [tempColor, setTempColor] = useState('#FF0000');
@@ -163,7 +166,7 @@ const ExpertiseScreen = props => {
   //   const payload = {
   //     id: props?.userData?.id,
   //     doctorId: props?.userData?.id,
-  //     languageType: props?.appLanguage || 'en',
+  //     languageType: appLanguage || 'en',
   //     expertiseName: updatedArray,
   //   };
   //   props.AddExpertiseAction(payload);
@@ -173,7 +176,7 @@ const ExpertiseScreen = props => {
     const payload = {
       id: props?.userData?.id,
       doctorId: props?.userData?.id,
-      languageType: props?.appLanguage || 'en',
+      languageType: appLanguage || 'en',
       expertiseName: updatedArray.map(item => ({
         expertiseName: item.name, // 👈 fix: backend wants "expertiseName"
         color: item.color,
@@ -266,7 +269,7 @@ const ExpertiseScreen = props => {
   useEffect(() => {
     props.GetExpertiseAction({
       id: props.userData?.id,
-      appLanguage: props.appLanguage || 'en',
+      appLanguage: appLanguage || 'en',
     });
   }, []);
 
@@ -296,7 +299,7 @@ const ExpertiseScreen = props => {
 
       props.GetExpertiseAction({
         id: props.userData?.id,
-        appLanguage: props.appLanguage || 'en',
+        appLanguage: appLanguage || 'en',
       });
 
       setLastAction(null);
@@ -646,7 +649,6 @@ const ExpertiseScreen = props => {
 const mapStateToProps = state => ({
   userData: state.authReducer.userData,
   userId: state.authReducer.userId,
-  appLanguage: state.authReducer.appLanguage,
   addExpertiseData: state.expertiseReducer.addExpertiseData,
   addExpertiseResponseCode: state.expertiseReducer.addExpertiseResponseCode,
   getExpertiseData:

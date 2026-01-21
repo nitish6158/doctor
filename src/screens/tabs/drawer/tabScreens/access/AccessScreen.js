@@ -39,8 +39,11 @@ import AllStaff from './AllStaff';
 import RoleCreation from './RoleCreation';
 import StaffCreation from './StaffCreation';
 import {ToggleButton} from '../../../../../components/button';
+import { useLanguage } from '../../../../../context/LanguageContext';
 const AccessScreen = props => {
   const t = useTranslation();
+    const { appLanguage } = useLanguage();
+
   const [isRoleTabActive, setIsRoleTabActive] = useState(true);
   const [isRoleCraationTabActive, setIsRoleCraationTabActive] = useState(false);
   const [isStaffCreationTabActive, setIsStaffCreationTabActive] =
@@ -88,7 +91,7 @@ const AccessScreen = props => {
   useEffect(() => {
     if (props.getModulesData) {
       setModules(
-        props.getModulesData.map(m => ({
+        props?.getModulesData?.map(m => ({
           ...m,
           addAction: m.addAction || 0,
           updateAction: m.updateAction || 0,
@@ -102,7 +105,7 @@ const AccessScreen = props => {
   }, [props.getModulesData]);
 
   const fetchAllModules = async () => {
-    await props.FetchAllModulesAction(props.appLanguage?.toLowerCase());
+    await props.FetchAllModulesAction(appLanguage?.toLowerCase());
   };
 
   const fetchAllExistingRoles = async () => {
@@ -115,7 +118,7 @@ const AccessScreen = props => {
       filterByFieldName: '',
       clinicId: 0,
       doctorId: props?.userId,
-      languageType: props.appLanguage?.toLowerCase(),
+      languageType: appLanguage?.toLowerCase(),
     };
     await props.FetchCreatedRoleAction(reqParam);
   };
@@ -129,7 +132,7 @@ const AccessScreen = props => {
       filterByFieldName: '',
       clinicId: 0,
       doctorId: props?.userId,
-      languageType: props.appLanguage?.toLowerCase(),
+      languageType: appLanguage?.toLowerCase(),
     };
     await props.FetchCreatedStaffAction(reqParam);
   };
@@ -137,7 +140,7 @@ const AccessScreen = props => {
   const fetchDoctorCountry = async () => {
     try {
       const data = await getRequest(
-        END_POINT.getCountry(props?.appLanguage?.toLowerCase()),
+        END_POINT.getCountry(appLanguage?.toLowerCase()),
       );
       if (data && data?.data) {
         setCountryArr(data?.data);
@@ -270,7 +273,7 @@ const AccessScreen = props => {
       roleName,
       roleDescription: discription,
       moduleRequestList,
-      languageType: props?.appLanguage?.toLowerCase(),
+      languageType: appLanguage?.toLowerCase(),
       allModuleSelected: moduleRequestList.every(m => m.isAllActionSelect === 1)
         ? true
         : false,
@@ -320,7 +323,7 @@ const AccessScreen = props => {
       doctorId: props?.userId,
       mobileNo: phone,
       profile: profile?.roleName,
-      languageType: props?.appLanguage?.toLowerCase(),
+      languageType: appLanguage?.toLowerCase(),
       roleId: profile?.id, // selected profile's role id from  props?.getCreatedRoleData
       clinicId: 0,
     };
@@ -349,7 +352,7 @@ const AccessScreen = props => {
     setRoleName('');
     setDiscription('');
     setModules(
-      props.getModulesData.map(m => ({
+      props?.getModulesData?.map(m => ({
         ...m,
         addAction: m.addAction || 0,
         updateAction: m.updateAction || 0,
@@ -556,7 +559,7 @@ const AccessScreen = props => {
                             setRoleName('');
                             setDiscription('');
                             setModules(
-                              props.getModulesData.map(m => ({
+                              props?.getModulesData?.map(m => ({
                                 ...m,
                                 addAction: m.addAction || 0,
                                 updateAction: m.updateAction || 0,
@@ -589,7 +592,7 @@ const AccessScreen = props => {
                           setRoleName('');
                           setDiscription('');
                           setModules(
-                            props.getModulesData.map(m => ({
+                            props?.getModulesData?.map(m => ({
                               ...m,
                               addAction: m.addAction || 0,
                               updateAction: m.updateAction || 0,
@@ -682,7 +685,6 @@ const mapStateToProps = state => {
     errMsg: state.staffReducer.errMsg,
 
     userData: state.authReducer.userData,
-    appLanguage: state.authReducer.appLanguage,
     permissions: state.authReducer.permissions,
   };
 };

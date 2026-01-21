@@ -79,21 +79,24 @@ import {
   updateMarkedDates,
 } from '../agenda/components/calendarHelpers';
 import { useStripe } from '@stripe/stripe-react-native';
+import { useLanguage } from '../../../context/LanguageContext';
 const MatchingScreen = props => {
   const today = new Date().toISOString().split('T')[0];
+    const { appLanguage } = useLanguage();
+
   const isFocused = useIsFocused();
   const localizedJobTypes = Languages?.JobTypesArray?.map(
-    item => item[props.appLanguage],
+    item => item[appLanguage],
   );
   const localizedAvailableType = Languages?.DayTypesArray?.map(
-    item => item[props.appLanguage],
+    item => item[appLanguage],
   );
   const localizedContractTypes = Languages?.ContractTypesArray?.map(
-    item => item[props.appLanguage],
+    item => item[appLanguage],
   );
 
   const paymentDetails = props?.userData?.paymentDetails;
-  const lang = props?.appLanguage?.toLowerCase();
+  const lang = appLanguage?.toLowerCase();
   const t = useTranslation();
   const [countryArr, setCountryArr] = useState(null);
   const [countryId, setCountryId] = useState('');
@@ -194,9 +197,9 @@ const MatchingScreen = props => {
 
 
   const locale =
-    props.appLanguage === 'AR'
+    appLanguage === 'AR'
       ? 'ar-EG'
-      : props.appLanguage === 'FN'
+      : appLanguage === 'FN'
         ? 'fr-FR'
         : 'en-US';
 
@@ -210,7 +213,7 @@ const MatchingScreen = props => {
   };
 
   const renderArrow = direction => {
-    const isRTL = props.appLanguage === 'AR';
+    const isRTL = appLanguage === 'AR';
     const symbol = direction === 'left' ? '<<' : '>>';
     const visual = isRTL ? (direction === 'left' ? '>>' : '<<') : symbol;
     const alignStyle = {
@@ -361,7 +364,7 @@ const MatchingScreen = props => {
 
   const fetchCities = async () => {
     await props.GetCitiesByCountry({
-      type: props.appLanguage?.toLowerCase(),
+      type: appLanguage?.toLowerCase(),
       countryId: countryId,
     });
   };
@@ -383,7 +386,7 @@ const MatchingScreen = props => {
       doctorStaffId: props?.userData?.doctorStaff
         ? props?.userData?.adminResponsePayload?.id
         : 0,
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
     };
     await props.UpdateUserInfo(req);
   }, [props.userId, props.UpdateUserInfo]);
@@ -430,7 +433,7 @@ const MatchingScreen = props => {
   const fetchDoctorCountry = async () => {
     try {
       const data = await getRequest(
-        END_POINT.getCountry(props?.appLanguage?.toLowerCase()),
+        END_POINT.getCountry(appLanguage?.toLowerCase()),
       );
       if (data && data?.data) {
         setCountryArr(data?.data);
@@ -531,7 +534,7 @@ const MatchingScreen = props => {
     //   type: '',
     //   doctorId: props.userId,
     //   profile: selectedProfile,
-    //   appLanguage: props.appLanguage?.toLowerCase(),
+    //   appLanguage: appLanguage?.toLowerCase(),
 
     //   contractType: contractType,
     //   availableFromDate: startDate,
@@ -551,7 +554,7 @@ const MatchingScreen = props => {
       experience: experience,
       doctorId: props.userId,
       profile: selectedProfile,
-      languageType: props.appLanguage?.toLowerCase(), // ✅ rename key
+      languageType: appLanguage?.toLowerCase(), // ✅ rename key
       contractType: contractType,
       lookingFor: jobType,
       city: cities,
@@ -566,7 +569,7 @@ const MatchingScreen = props => {
       doctorStaffId: props?.userData?.doctorStaff
         ? props?.userData?.adminResponsePayload?.id
         : 0,
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
     };
     setModalText(editId ? t('MatchingUpdated') : t('MatchingAdded'));
     console.log(
@@ -589,13 +592,13 @@ const MatchingScreen = props => {
   const fetchJobData = async () => {
     const req = {
       id: props.userId,
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
     };
     await props.getMyJobData(req);
   };
   const fetchAllPlans = async () => {
     const req = {
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
       subscriptionType: 'CLINICSUBSCRIPTION',
     };
     await props.getAllPlans(req);
@@ -648,7 +651,7 @@ const MatchingScreen = props => {
           : experience,
       // "type": props?.getJobData?.type ? props?.getJobData?.type : consultationType,
       type: props?.getJobData?.type ? props?.getJobData?.type : '',
-      languageType: props?.appLanguage?.toLowerCase(),
+      languageType: appLanguage?.toLowerCase(),
       doctorId: props.userId,
       city:
         props?.getJobData?.city && props?.getJobData?.city != ''
@@ -1167,7 +1170,7 @@ const MatchingScreen = props => {
                                       style={{
                                         width: '100%',
                                         direction:
-                                          props.appLanguage === 'AR'
+                                          appLanguage === 'AR'
                                             ? 'rtl'
                                             : 'ltr',
                                       }}>
@@ -1193,7 +1196,7 @@ const MatchingScreen = props => {
                                         disableArrowLeft={isPrevMonthDisabled}
                                         dayComponent={({ date, state }) => {
                                           const isArabic =
-                                            props?.appLanguage === 'AR';
+                                            appLanguage === 'AR';
                                           const dayNumber = isArabic
                                             ? toArabicNumerals(date.day)
                                             : date.day;
@@ -1985,7 +1988,7 @@ const MatchingScreen = props => {
                               style={{
                                 width: '100%',
                                 direction:
-                                  props.appLanguage === 'AR' ? 'rtl' : 'ltr',
+                                  appLanguage === 'AR' ? 'rtl' : 'ltr',
                               }}>
                               <Calendar
                                 key={calendarKey}
@@ -2004,7 +2007,7 @@ const MatchingScreen = props => {
                                 maxDate={endDate || undefined}
                                 disableArrowLeft={isPrevMonthDisabled}
                                 dayComponent={({ date, state }) => {
-                                  const isArabic = props?.appLanguage === 'AR';
+                                  const isArabic = appLanguage === 'AR';
                                   const dayNumber = isArabic
                                     ? toArabicNumerals(date.day)
                                     : date.day;
@@ -2423,7 +2426,7 @@ const MatchingScreen = props => {
                       <View
                         style={{
                           width: '100%',
-                          direction: props.appLanguage === 'AR' ? 'rtl' : 'ltr',
+                          direction: appLanguage === 'AR' ? 'rtl' : 'ltr',
                         }}>
                         <Calendar
                           key={calendarKey}
@@ -2442,7 +2445,7 @@ const MatchingScreen = props => {
                           maxDate={endDate || undefined}
                           disableArrowLeft={isPrevMonthDisabled}
                           dayComponent={({ date, state }) => {
-                            const isArabic = props?.appLanguage === 'AR';
+                            const isArabic = appLanguage === 'AR';
                             const dayNumber = isArabic
                               ? toArabicNumerals(date.day)
                               : date.day;
@@ -2756,7 +2759,6 @@ const mapStateToProps = state => {
     userId: state.authReducer.userId,
     userData: state.authReducer.userData,
     loading: state.matchingReducer.loading,
-    appLanguage: state.authReducer.appLanguage,
     isJobAdded: state.authReducer.isJobAdded,
     addMatchingData: state.matchingReducer.addMatchingData,
     getJobData: state.matchingReducer.getJobData,

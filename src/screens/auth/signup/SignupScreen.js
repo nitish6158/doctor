@@ -49,6 +49,7 @@ import {SignupAction, ClearStatusSignup} from '../../../Redux/actions';
 import {firebapushnotification} from '../../../components/firebase/FirebasePushNotification';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {GetCitiesByCountry} from '../../../Redux/actions/auth/SignupActions';
+import { useLanguage } from '../../../context/LanguageContext';
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
   lineHeight: ResponsiveFont(49),
@@ -77,8 +78,10 @@ const formatUri = uri => {
 };
 const SignupScreen = props => {
   const t = useTranslation();
+    const { appLanguage } = useLanguage();
+
   const autoDismissTimer = useRef(null);
-  const lang = props?.appLanguage?.toLowerCase();
+  const lang = appLanguage?.toLowerCase();
   const [specializationArr, setSpecializationArr] = useState(null);
   const [profileArr, setProfileArr] = useState(null);
   const [responseData, setResponseData] = useState(null);
@@ -241,7 +244,7 @@ const SignupScreen = props => {
       country: country,
       city: selectedCity,
       address: address,
-      language: props.appLanguage?.toLowerCase(),
+      language: appLanguage?.toLowerCase(),
       gender: selectedGender,
       fees: '',
       code: selectedCode?.code,
@@ -249,7 +252,7 @@ const SignupScreen = props => {
       // mrnImage: uploadPicMRN,
       mrnImage: '',
       sector: selectedSector,
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
       deviceToken,
       deviceType: Platform.OS,
     };
@@ -416,7 +419,7 @@ const SignupScreen = props => {
   };
   const fetchCities = async () => {
     await props.GetCitiesByCountry({
-      type: props.appLanguage?.toLowerCase(),
+      type: appLanguage?.toLowerCase(),
       countryId: countryId,
     });
   };
@@ -433,7 +436,7 @@ const SignupScreen = props => {
   const fetchDoctorCountry = async () => {
     try {
       const data = await getRequest(
-        END_POINT.getCountry(props?.appLanguage?.toLowerCase()),
+        END_POINT.getCountry(appLanguage?.toLowerCase()),
       );
       if (data && data?.data) {
         setCountryArr(data?.data);
@@ -906,7 +909,6 @@ const mapStateToProps = state => {
     loading: state.authReducer.loading,
     errMsg: state.authReducer.errMsg,
     responseCode: state.authReducer.responseCode,
-    appLanguage: state.authReducer.appLanguage,
     data: state.authReducer.data,
     getCitiesByCountryData: state.authReducer.getCitiesByCountryData,
   };

@@ -3,6 +3,7 @@ import {
   Image,
   View,
   TouchableOpacity,
+  I18nManager,
   Alert,
   StyleSheet,
   Platform,
@@ -98,6 +99,8 @@ const BottomTabNavigator = ({ navigation }) => {
   return (
     <>
       <Tab.Navigator
+            key={I18nManager.isRTL ? 'rtl-nav' : 'ltr-nav'}
+      
         screenOptions={({ route }) => ({
           headerShown: false,
           tabBarShowLabel: false,

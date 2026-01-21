@@ -12,7 +12,7 @@ import moment from 'moment';
 import { Colors } from '../../assets';
 import { useTranslation } from '../customhooks';
 import { useSelector } from 'react-redux';
-
+import { useLanguage } from '../../context/LanguageContext';
 export const TimePicker = ({
   value,
   onChange,
@@ -24,8 +24,7 @@ export const TimePicker = ({
   selectedDate = null,
 }) => {
   const t = useTranslation();
-
-  const appLanguage = useSelector(state => state.authReducer.appLanguage);
+  const { appLanguage } = useLanguage();
   const iosLocale =
     appLanguage === 'AR' ? 'ar_EG' :
       appLanguage === 'FN' ? 'fr_FR' :

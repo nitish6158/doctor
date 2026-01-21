@@ -6,7 +6,7 @@ import {
 } from '../../../utility/constant';
 configureCalendarLocales(); // ensure all locales are available early
 const initialState = {
-  appLanguage: I18nManager.isRTL ? 'AR' : 'EN',
+  appLanguage: 'EN',
   isAppBooting: false,
   appName: 'Medicine',
   profileImageUrl: null,
@@ -383,7 +383,6 @@ const authReducer = (state = initialState, action) => {
       });
 
     default:
-      setCalendarLocale(state.appLanguage);
       return state;
   }
 };

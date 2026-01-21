@@ -16,9 +16,8 @@ import { StripeProvider } from '@stripe/stripe-react-native';
 import RootApp from './src/RootApp';
 import { AUTH } from './src/Redux/config';
 import BootSplash from "react-native-bootsplash";
-
+import { LanguageProvider } from './src/context/LanguageContext';
 const App = () => {
-  const [publishableKey, setPublishableKey] = useState('pk_test_51SeuG5JCsGA4CzGbreokqhWBpjEHQI2Acv4p8SAbERl9jWg5H58gako0lEtFtZrbHc7uT9EtaIQdMgX5ZCZK6qS100Ow2k869H');
 
   useEffect(() => {
     const init = async () => {
@@ -47,13 +46,9 @@ const App = () => {
           store.dispatch({ type: AUTH.APP_BOOT_END });
         }}
       >
-
-        <GestureHandlerRootView style={{ flex: 1 }}>
-          <CustomStatusBar />
-          <StripeProvider publishableKey={publishableKey}>
-            <RootApp />
-          </StripeProvider>
-        </GestureHandlerRootView>
+        <LanguageProvider>
+          <RootApp/>           
+        </LanguageProvider>
       </PersistGate>
     </Provider>
   );

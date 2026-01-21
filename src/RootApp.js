@@ -5,51 +5,35 @@ import AppNavigator from './navigation/AppNavigator';
 import { useDispatch, useSelector } from 'react-redux';
 import RNRestart from 'react-native-restart';
 import { AUTH } from './Redux/config';
-
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import CustomStatusBar from './components/status_bar/CustomStatusBar';
+import { StripeProvider } from '@stripe/stripe-react-native';
+import { useLanguage } from './context/LanguageContext';
 const RootApp = () => {
-  const dispatch = useDispatch();
-  const appLanguage = useSelector(s => s.authReducer.appLanguage);
-  const isAppBooting = useSelector(s => s.authReducer.isAppBooting);
+  const publishableKey = 'pk_test_51SeuG5JCsGA4CzGbreokqhWBpjEHQI2Acv4p8SAbERl9jWg5H58gako0lEtFtZrbHc7uT9EtaIQdMgX5ZCZK6qS100Ow2k869H';
 
+  const { isReady } = useLanguage();
 
-  useEffect(() => {
-    const shouldBeRTL = appLanguage === 'AR';
-
-    if (I18nManager.isRTL !== shouldBeRTL) {
-      dispatch({ type: AUTH.APP_BOOT_START });
-
-      I18nManager.allowRTL(true);
-      I18nManager.forceRTL(shouldBeRTL);
-
-      setTimeout(() => {
-        dispatch({ type: AUTH.APP_BOOT_END });
-        if (Platform.OS === 'ios') {
-          RNRestart.restart();
-        } else {
-          RNRestart.restart();
-        }
-      }, Platform.OS === 'ios' ? 200 : 100);
-    }
-  }, [appLanguage]);
-
-  if (isAppBooting) {
+  if (!isReady) {
     return (
-      <View style={{
-        flex: 1,
-        backgroundColor: '#fff',
-        justifyContent: 'center',
-        alignItems: 'center'
-      }}>
-        <ActivityIndicator size="large" />
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <ActivityIndicator />
       </View>
     );
   }
 
   return (
-    <View style={{ flex: 1 }}>
-      <AppNavigator />
-    </View>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <CustomStatusBar />
+      <StripeProvider publishableKey={publishableKey}>
+        <View style={{ flex: 1 }}>
+          <AppNavigator key={I18nManager.isRTL ? 'rtl' : 'ltr'}/>
+        </View>
+      </StripeProvider>
+    </GestureHandlerRootView>
   );
 };
+
+
 
 export default RootApp;

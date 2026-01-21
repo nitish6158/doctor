@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useCallback} from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   View,
   Text,
@@ -8,7 +8,7 @@ import {
   Image,
   KeyboardAvoidingView,
 } from 'react-native';
-import {I18nManager} from 'react-native';
+import { I18nManager } from 'react-native';
 import {
   Images,
   Colors,
@@ -16,14 +16,14 @@ import {
   Fonts,
   ResponsiveFont,
 } from '../../../../../assets';
-import {LocationStyles} from './LocationStyles';
-import {MyquestionsStyles} from '../questions/MyquestionsStyles';
+import { LocationStyles } from './LocationStyles';
+import { MyquestionsStyles } from '../questions/MyquestionsStyles';
 import {
   FloatingBackgroundCard,
   ListingCard,
 } from '../../../../../components/card';
-import {CustomButton} from '../../../../../components/button';
-import {useTransition} from 'react';
+import { CustomButton } from '../../../../../components/button';
+import { useTransition } from 'react';
 import {
   AddLocationModal,
   AvailabilityModal,
@@ -36,13 +36,14 @@ import {
   GetLocationAction,
   UpdateUserInfo,
 } from '../../../../../Redux/actions';
-import {connect} from 'react-redux';
-import {ToastMsg} from '../../../../../components/Toast';
+import { connect } from 'react-redux';
+import { ToastMsg } from '../../../../../components/Toast';
 import {
   ClearLocationStatus,
   DeleteLocationAction,
 } from '../../../../../Redux/actions/LocationAction';
-import {useTranslation} from '../../../../../components/customhooks';
+import { useTranslation } from '../../../../../components/customhooks';
+import { useLanguage } from '../../../../../context/LanguageContext';
 const locations = [
   {
     id: '1',
@@ -82,6 +83,8 @@ const locations = [
 
 const LocationScreen = props => {
   const t = useTranslation();
+  const { appLanguage } = useLanguage();
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLocationAddModalOpen, setIsLocationAddModalOpen] = useState(false);
   const [isLocationUpdateModalOpen, setIsLocationUpdateModalOpen] =
@@ -98,7 +101,7 @@ const LocationScreen = props => {
   const [selectedExpertise, setSelectedExpertise] = useState([]);
   const [alertModalVisible, setAlertModalVisible] = useState(false);
 
-  const renderItem = ({item}) => (
+  const renderItem = ({ item }) => (
     <ListingCard customStyles={LocationStyles.card1}>
       <View style={LocationStyles.firstBox}>
         <View style={LocationStyles.ButtonContainer}>
@@ -122,7 +125,7 @@ const LocationScreen = props => {
         </Text>
 
         {item.expertiseName && item.expertiseName.length > 0 && (
-          <View style={{flexDirection: 'row', flexWrap: 'wrap', marginTop: 4}}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 4 }}>
             {item.expertiseName.map((exp, idx) => (
               <View
                 key={idx}
@@ -134,7 +137,7 @@ const LocationScreen = props => {
                   marginRight: 6,
                   marginTop: 4,
                 }}>
-                <Text style={{color: 'white', fontSize: 12}}>
+                <Text style={{ color: 'white', fontSize: 12 }}>
                   {exp.expertiseName}
                 </Text>
               </View>
@@ -166,7 +169,7 @@ const LocationScreen = props => {
 
         {props?.getLocationData?.length > 1 && (
           <TouchableOpacity
-            style={[LocationStyles.ButtonContainer, {marginTop: '5%'}]}
+            style={[LocationStyles.ButtonContainer, { marginTop: '5%' }]}
             onPress={() => {
               setIsDeleteModalVisible(true), setIdForDelete(item.id);
             }}>
@@ -215,7 +218,7 @@ const LocationScreen = props => {
       buildingName: buildingDetail,
       address: address,
       fees: fees,
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
       expertiseName: formattedExpertise, // ✅ now matches backend payload
     };
 
@@ -263,7 +266,7 @@ const LocationScreen = props => {
   //     buildingName: buildingDetail,
   //     address: address,
   //     fees: fees,
-  //     appLanguage: props.appLanguage?.toLowerCase(),
+  //     appLanguage: appLanguage?.toLowerCase(),
   //   };
   //   onAddNewLocation(reqParam);
   // };
@@ -296,7 +299,7 @@ const LocationScreen = props => {
       doctorStaffId: props?.userData?.doctorStaff
         ? props?.userData?.adminResponsePayload?.id
         : 0,
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
     };
     await props.UpdateUserInfo(req);
   }, [props.userId]);
@@ -504,10 +507,9 @@ const mapStateToProps = state => {
     // getLocationData: state.locationReducer.getLocationData,
     getLocationData: state.authReducer.userData?.locationResponseList,
     deleteLocationData: state.locationReducer.deleteLocationData,
-    appLanguage: state.authReducer.appLanguage,
     getExpertiseData:
       state.expertiseReducer.getExpertiseData?.expertiseName || [],
-          permissions: state.authReducer.permissions,
+    permissions: state.authReducer.permissions,
 
   };
 };

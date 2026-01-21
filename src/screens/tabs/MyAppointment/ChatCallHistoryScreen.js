@@ -281,7 +281,6 @@ const mapStateToProps = state => {
         GlobalSelectedClinicId: state.authReducer.selectedClinicId,
         GlobalSelectedClinicName: state.authReducer.selectedClinicName,
         userId: state.authReducer.userId,
-        appLanguage: state.authReducer.appLanguage,
         callData: state.appointmentReducer.callData,
         loadingOfCall: state.appointmentReducer.loading,
     };

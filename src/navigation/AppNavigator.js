@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import {I18nManager} from 'react-native';
 import { useNavigationContainerRef } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -81,6 +82,7 @@ const AppNavigator = () => {
 
   return (
     <NavigationContainer
+      key={I18nManager.isRTL ? 'rtl-nav' : 'ltr-nav'}
       ref={navigationRef}
       onReady={() => {
         isNavigationReady.current = true;
@@ -111,6 +113,8 @@ const AppNavigator = () => {
           component={AuthStack}
         />
         <Stack.Screen
+              key={I18nManager.isRTL ? 'rtl-nav' : 'ltr-nav'}
+
           name="DrawerNavigator"
           component={DrawerNavigator}
         />

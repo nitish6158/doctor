@@ -54,6 +54,7 @@ import {Dispatch} from 'react';
 import AppWrapper from '../../../components/AppWrapper';
 import {convertTo12HourFormat} from '../../../utility/Helperfunction';
 import {ToastMsg} from '../../../components/Toast';
+import { useLanguage } from '../../../context/LanguageContext';
 const SESSION_ID =
   '1_MX5hYjMyN2YyZS1hODZlLTRhMDQtYmZjZC0wYWM0MWM0MzFhZDJ-fjE3MjI5NDQ2Mjk4MDB-VDllWVdGOGRtUnZ2emlRcnhZMHhqcENWfn5-';
 const TOKEN =
@@ -62,6 +63,8 @@ const TOKEN =
 const AppointmentDetail = props => {
   const dispatch = useDispatch();
   const t = useTranslation();
+    const { appLanguage } = useLanguage();
+
   const item = props?.route?.params?.item;
   const [isSessionCompleted, setIsSessionCompleted] = useState(false);
 
@@ -186,7 +189,7 @@ const AppointmentDetail = props => {
     await props.GetPreAppointmentQuestions({
       userId: props.userId,
       patientId: item?.patientResponse?.id,
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
     });
   };
 
@@ -267,7 +270,7 @@ const AppointmentDetail = props => {
         patientId: item?.patientResponse?.id,
         reason: reasion ? reasion : '',
         status: 5,
-        languageType: props.appLanguage?.toLowerCase(),
+        languageType: appLanguage?.toLowerCase(),
       };
       CancelAndRefundToPatient(reqParam);
     } else {
@@ -974,7 +977,6 @@ const mapStateToProps = state => {
     OtpVerify: state.appointmentReducer?.OtpVerify,
     loading: state.appointmentReducer?.loading,
     GlobalSelectedClinicId: state.authReducer.selectedClinicId,
-    appLanguage: state.authReducer.appLanguage,
   };
 };
 

@@ -85,7 +85,7 @@ import { validateNationalIDOrIqama } from '../../../../../utility/Validator';
 import KeyboardAwareWrapper from './KeyboardAwareWrapper';
 import { ClearLocationStatus } from '../../../../../Redux/actions/LocationAction';
 import { Languages } from '../../../../../utility/constant';
-
+import { useLanguage } from '../../../../../context/LanguageContext';
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
 };
@@ -120,9 +120,10 @@ const AccountScreen = props => {
     bank: null,
     contract: null,
   });
+  const { appLanguage } = useLanguage();
 
   const [selectedStep, setSelectedStep] = useState('Personnal');
-  const lang = props?.appLanguage?.toLowerCase();
+  const lang = appLanguage?.toLowerCase();
   const [specializationArr, setSpecializationArr] = useState(null);
   const [profileArr, setProfileArr] = useState(null);
   const [languageArr, setLanguageArr] = useState(null);
@@ -161,7 +162,7 @@ const AccountScreen = props => {
   const [pdfUrl, setPdfUrl] = useState(null);
   const [selectedSector, setSelectedSector] = useState(props?.userData?.sector);
   const localizedAccountTypes = Languages?.BankAccountTypes?.map(
-    item => item[props.appLanguage],
+    item => item[appLanguage],
   );
 
   const [expertise1, setExpetise1] = useState('');
@@ -298,7 +299,7 @@ const AccountScreen = props => {
   const fetchDoctorCountry = async () => {
     try {
       const data = await getRequest(
-        END_POINT.getCountry(props?.appLanguage?.toLowerCase()),
+        END_POINT.getCountry(appLanguage?.toLowerCase()),
       );
       if (data && data?.data) {
         setCountryArr(data?.data);
@@ -628,7 +629,7 @@ const AccountScreen = props => {
       country: country,
       city: props?.userData?.city,
       address: permanenetAddress,
-      language: props.appLanguage?.toLowerCase(),
+      language: appLanguage?.toLowerCase(),
       gender: selectedGender,
       code: selectedCode?.code,
       experience: experience,
@@ -644,7 +645,7 @@ const AccountScreen = props => {
       mrnDoc: mrnDoc,
       // "mrnImage": mrnImage,
       mrnImage: '',
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
     };
     // console.log(reqParams)
     await props.UpdateUserProfileAction(reqParams);
@@ -684,7 +685,7 @@ const AccountScreen = props => {
       swiftBicCode: swiftBicCode,
       sirenNo: sirenNo,
       id: bankId,
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
     };
     // console.log(reqParam)
     await props.BankFormAction(reqParam);
@@ -829,7 +830,7 @@ const AccountScreen = props => {
       doctorStaffId: props?.userData?.doctorStaff
         ? props?.userData?.adminResponsePayload?.id
         : 0,
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
     };
     await props.UpdateUserInfo(req);
   };
@@ -968,7 +969,7 @@ const AccountScreen = props => {
   //     buildingName: '',
   //     address: permanenetAddress,
   //     fees: fees,
-  //     appLanguage: props.appLanguage?.toLowerCase(),
+  //     appLanguage: appLanguage?.toLowerCase(),
   //   };
   //   await props.AddLocationAction(reqParam);
   // };
@@ -981,7 +982,7 @@ const AccountScreen = props => {
       buildingName: '',
       address: permanenetAddress,
       fees: fees,
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
       expertiseName: [
         { expertiseName: expertise1, color: '#000000' },
         { expertiseName: expertise2, color: '#000000' },
@@ -994,7 +995,7 @@ const AccountScreen = props => {
   //   const payload = {
   //     id: props?.userData?.id,
   //     doctorId: props?.userData?.id,
-  //     languageType: props?.appLanguage || 'en',
+  //     languageType: appLanguage || 'en',
   //     expertiseName: [expertise1, expertise2],
   //   };
   //   props.AddExpertiseAction(payload);
@@ -1004,7 +1005,7 @@ const AccountScreen = props => {
     const payload = {
       id: props?.userData?.id,
       doctorId: props?.userData?.id,
-      languageType: props?.appLanguage || 'en',
+      languageType:appLanguage || 'en',
       expertiseName: [
         { expertiseName: expertise1, color: '#000000' }, // default blue
         { expertiseName: expertise2, color: '#000000' },
@@ -1755,7 +1756,6 @@ const mapStateToProps = state => {
     userId: state.authReducer.userId,
     authToken: state.authReducer.authToken,
     userName: state.authReducer.userName,
-    appLanguage: state.authReducer.appLanguage,
     userProfileUpdateLoading: state.authReducer.updateLoading,
     updateUseResponseCode: state.authReducer.updateUseResponseCode,
 

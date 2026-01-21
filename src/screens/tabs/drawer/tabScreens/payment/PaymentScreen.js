@@ -43,6 +43,7 @@ import {CustomDropdown} from '../../../../../components/dropdown';
 import moment from 'moment';
 import AppWrapper from '../../../../../components/AppWrapper';
 import {WindowHeight as wp} from '../../../../../assets';
+import { useLanguage } from '../../../../../context/LanguageContext';
 const SuccessModal = ({visible, onClose}) => (
   <Modal transparent visible={visible} animationType="fade">
     <View style={PaymentStyles.modalOverlay}>
@@ -71,6 +72,8 @@ const FailureModal = ({visible, onClose}) => (
 
 const PaymentScreen = props => {
   const t = useTranslation();
+    const { appLanguage } = useLanguage();
+
   const captureOnceRef = useRef(false);
   const [paypalUrl, setPaypalUrl] = useState(null);
   useEffect(() => {
@@ -221,7 +224,7 @@ const PaymentScreen = props => {
       doctorStaffId: props?.userData?.doctorStaff
         ? props?.userData?.adminResponsePayload?.id
         : 0,
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
     };
     await props.UpdateUserInfo(req);
   }, [props.userId, props.UpdateUserInfo]);
@@ -257,7 +260,7 @@ const PaymentScreen = props => {
       userType: 'DOCTOR',
       fromDate: sDate,
       toDate: eDate,
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
     };
     await props.GetTransactionAction(reqParam);
   };
@@ -645,7 +648,6 @@ const mapStateToProps = state => {
     captureOrderResponseCode: state.paymentReducer.captureOrderResponseCode,
     captureOrderData: state.paymentReducer.captureOrderData,
 
-    appLanguage: state.authReducer.appLanguage,
         permissions: state.authReducer.permissions,
 
   };

@@ -38,8 +38,11 @@ import { useIsFocused } from '@react-navigation/native';
 import CurrentSubscription from './CurrentSubscription';
 import { useStripe } from '@stripe/stripe-react-native';
 import { BASE_URL } from '../../../../../Redux/config';
+import { useLanguage } from '../../../../../context/LanguageContext';
 const SubscriptionScreen = (props) => {
     const t = useTranslation();
+      const { appLanguage } = useLanguage();
+
     const isFocused = useIsFocused();
     const hideCurrentSubscription = props?.route?.params?.hideCurrentSubscription;
     const [selectedPlan, setSelectedPlan] = useState(null)
@@ -59,7 +62,7 @@ const SubscriptionScreen = (props) => {
 
     const fetchAllPlans = async () => {
         const req = {
-            appLanguage: props.appLanguage?.toLowerCase(),
+            appLanguage: appLanguage?.toLowerCase(),
             "subscriptionType": "DOCTORAPPSUBSCRIPTION",
         }
         await props.getAllPlans(req)
@@ -245,7 +248,7 @@ const SubscriptionScreen = (props) => {
             doctorStaffId: props?.userData?.doctorStaff
                 ? props?.userData?.adminResponsePayload?.id
                 : 0,
-            appLanguage: props.appLanguage?.toLowerCase()
+            appLanguage: appLanguage?.toLowerCase()
         };
         await props.UpdateUserInfo(req);
     }, [props.userId, props.UpdateUserInfo]);
@@ -270,7 +273,7 @@ const SubscriptionScreen = (props) => {
             ],
             "fromDate": "",
             "toDate": "",
-            "appLanguage": props.appLanguage?.toLowerCase()
+            "appLanguage": appLanguage?.toLowerCase()
         }
         await props.GetTransactionAction(reqParam)
     }
@@ -501,7 +504,6 @@ const mapStateToProps = state => ({
     responseCodePlan: state.matchingReducer.responseCodePlan,
     loading: state.matchingReducer.loading,
     planData: state.matchingReducer.planData,
-    appLanguage: state.authReducer.appLanguage,
 
     addPaymentResponseCode: state.paymentReducer.addPaymentResponseCode,
     perchasePlanResponseCode: state.paymentReducer.perchasePlanResponseCode,

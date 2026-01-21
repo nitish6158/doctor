@@ -62,11 +62,12 @@ import {useFocusEffect} from '@react-navigation/native';
 import AppWrapper from '../../../components/AppWrapper';
 import BlockAvailabilitySection from './components/BlockAvailabilitySection';
 import {BlockByRangeAction} from '../../../Redux/actions/AvailabilityAction';
-
+import { useLanguage } from '../../../context/LanguageContext';
 const MyAgenda = props => {
   const t = useTranslation();
   const inputRef = useRef(null);
   const scrollRef = useRef(null);
+  const { appLanguage } = useLanguage();
 
   const today = new Date().toISOString().split('T')[0];
   const TIME_DURATION = 15;
@@ -256,7 +257,7 @@ const MyAgenda = props => {
       // expertise: selectedExpertise,
       expertiseName: formattedExpertise, // ✅ now matches backend payload
       color: selectedExpertiseColor,
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
     };
 
     // console.log(req,'reqqqqqqqqqqqqqqqqqqqqqqqqqqqq')
@@ -281,14 +282,14 @@ const MyAgenda = props => {
   const fetchMyAvailability = async () => {
     const date = formatDateDDMMYYYY(selectedDate);
     let languageType =
-      props?.appLanguage?.toUpperCase() == 'FN'
+      appLanguage?.toUpperCase() == 'FN'
         ? 'FR'
-        : props?.appLanguage?.toUpperCase();
+        : appLanguage?.toUpperCase();
     await props.getAvailabilityAction({
       doctorId: props.userId,
       clinicId: props.GlobalSelectedClinicId,
       date,
-      languageType: props.appLanguage?.toLowerCase(),
+      languageType: appLanguage?.toLowerCase(),
       expertise: selectedExpertiseForList,
     });
   };
@@ -299,7 +300,7 @@ const MyAgenda = props => {
       doctorId: props.userId,
       clinicId: clinicForTeam.id,
       date,
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
     });
   };
 
@@ -483,7 +484,7 @@ const MyAgenda = props => {
                   addAvailabilityInProgress ? (
                     <AddAvailabilitySection
                       calendarKey={calendarKey}
-                      appLanguage={props.appLanguage}
+                      appLanguage={appLanguage}
                       locationArr={props.userData?.locationResponseList || []}
                       setIsLocationModalVisible={setIsLocationModalVisible}
                       GlobalSelectedClinicId={props.GlobalSelectedClinicId}
@@ -655,7 +656,7 @@ const MyAgenda = props => {
                       loading={props.loading}
                       calendarKey={calendarKey}
                       selectedDate={selectedDate}
-                      appLanguage={props.appLanguage}
+                      appLanguage={appLanguage}
                       permissions={props.permissions}
                       userId={props.userId}
                       onDaySelect={day => {
@@ -713,7 +714,7 @@ const MyAgenda = props => {
                 ) : (
                   <TeamAvailability
                     calendarKey={calendarKey}
-                    appLanguage={props.appLanguage}
+                    appLanguage={appLanguage}
                     clinicForTeam={clinicForTeam}
                     onClinicChange={setClinicForTeam}
                     clinicOptions={props.userData?.clinicResponseList || []}
@@ -750,7 +751,7 @@ const MyAgenda = props => {
                   doctorId={props.userId}
                   GlobalSelectedClinicId={props.GlobalSelectedClinicId}
                   calendarKey={calendarKey}
-                  appLanguage={props.appLanguage}
+                  appLanguage={appLanguage}
                   markedDates={markedDates}
                   handleBlockAvailabilityDaySelect={day => {
                     const dateStr = day.dateString;
@@ -966,7 +967,6 @@ const mapStateToProps = state => ({
   GlobalSelectedClinicId: state.authReducer.selectedClinicId,
   GlobalSelectedClinicName: state.authReducer.selectedClinicName,
   GlobalClinic: state.authReducer.globalClinic,
-  appLanguage: state.authReducer.appLanguage,
   getExpertiseData:
     state.expertiseReducer.getExpertiseData?.expertiseName || [],
   permissions: state.authReducer.permissions,

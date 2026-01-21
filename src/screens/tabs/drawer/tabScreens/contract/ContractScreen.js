@@ -126,7 +126,6 @@ const ContractScreen = (props) => {
 
 const mapStateToProps = (state) => ({
     userData: state.authReducer.userData,
-    appLanguage: state.authReducer.appLanguage,
 });
 
 export default connect(mapStateToProps)(ContractScreen);

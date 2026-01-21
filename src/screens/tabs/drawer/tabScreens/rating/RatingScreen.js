@@ -23,9 +23,10 @@ import { GetAllRatingAction } from '../../../../../Redux/actions';
 import { connect } from 'react-redux';
 import { Loader } from '../../../../../components/modal';
 import AppWrapper from '../../../../../components/AppWrapper';
-
+import { useLanguage } from '../../../../../context/LanguageContext';
 const RatingScreen = props => {
   const t = useTranslation();
+  const { appLanguage } = useLanguage();
 
   const ratingData = [
     { id: '1', rating: 4 },
@@ -91,7 +92,7 @@ const RatingScreen = props => {
       filterByFieldName: "",
       clinicId: 0,
       doctorId: props.userId,
-      laguageType: props?.appLanguage?.toLowerCase()
+      laguageType: appLanguage?.toLowerCase()
     };
     await props.GetAllRatingAction(reqParam);
   };
@@ -186,7 +187,6 @@ const mapStateToProps = state => ({
   getRatingResponseCode: state.getAllRatingReducer.getRatingResponseCode,
   userData: state.authReducer.userData,
   userId: state.authReducer.userId,
-  appLanguage: state.authReducer.appLanguage,
 
 });
 

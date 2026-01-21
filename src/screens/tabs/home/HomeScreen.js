@@ -52,9 +52,11 @@ import {
 } from '../../../utility/Helperfunction';
 import { SubscriptionCase } from './components/SubscriptionCase';
 import firestore from '@react-native-firebase/firestore';
-
+import { useLanguage } from '../../../context/LanguageContext';
 const HomeScreen = props => {
   const t = useTranslation();
+    const { appLanguage } = useLanguage();
+
   const [buttonHeaderHeight, setButtonHeaderHeight] = useState(0);
   const insets = useSafeAreaInsets();
   const [chatData, setChatData] = useState([]);
@@ -119,7 +121,7 @@ const HomeScreen = props => {
       doctorStaffId: props?.userData?.doctorStaff
         ? props?.userData?.adminResponsePayload?.id
         : 0,
-      appLanguage: props.appLanguage?.toLowerCase(),
+      appLanguage: appLanguage?.toLowerCase(),
     };
     await props.UpdateUserInfo(req);
   }, [props.userId, props.UpdateUserInfo, props.individualRequestStatus]);
@@ -146,7 +148,7 @@ const HomeScreen = props => {
     }
     props.GetExpertiseAction({
       id: props.userData?.id,
-      appLanguage: props.appLanguage || 'en',
+      appLanguage: appLanguage || 'en',
     });
   }, []);
   const clearStatus = async () => {
@@ -609,7 +611,6 @@ const mapStateToProps = state => {
     individual: state.authReducer.individual,
     allClinics: state.getAllClinicReducer.data,
     profileImageUrl: state.authReducer.profileImageUrl,
-    appLanguage: state.authReducer.appLanguage,
     individualRequestLoading: state.authReducer.individualRequestLoading,
     individualRequestStatus: state.authReducer.individualRequestStatus,
     countObject: state.HomeReducer.data,

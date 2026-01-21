@@ -58,18 +58,20 @@ import { CustomDropdown } from '../../../../../components/dropdown';
 import AppWrapper from '../../../../../components/AppWrapper';
 import { Languages } from '../../../../../utility/constant';
 import { WindowWidth as wp } from '../../../../../assets';
+import { useLanguage } from '../../../../../context/LanguageContext';
 const NexttextStyle = {
     fontSize: ResponsiveFont(18),
     lineHeight: ResponsiveFont(49),
 }
 const BankFormScreen = (props) => {
-    const t = useTranslation()
+    const t = useTranslation();
+      const { appLanguage } = useLanguage();
     const [isModal, setIsmodal] = useState(false);
     const [alertModalVisible, setAlertModalVisible] = useState(false);
     const [fullName, setFullName] = useState(props?.bankDetailsResponse?.doctorName);
     const [bankAccountNumber, setBankAccountNumber] = useState(props?.bankDetailsResponse?.accountNumber);
     const [paypalEmail, setPaypalEmail] = useState(props?.userData?.bankDetailsResponse?.email);
-    const localizedAccountTypes = Languages?.BankAccountTypes?.map(item => item[props.appLanguage]);
+    const localizedAccountTypes = Languages?.BankAccountTypes?.map(item => item[appLanguage]);
 
     const [bankName, setBankName] = useState(props?.bankDetailsResponse?.bankName);
     const [bankAccountType, setBankAccountType] = useState(props?.bankDetailsResponse?.accountType);
@@ -101,7 +103,7 @@ const BankFormScreen = (props) => {
     };
     const fetchDoctorCountry = async () => {
         try {
-            const data = await getRequest(END_POINT.getCountry(props?.appLanguage?.toLowerCase()));
+            const data = await getRequest(END_POINT.getCountry(appLanguage?.toLowerCase()));
             if (data && data?.data) {
                 setCountryArr(data?.data)
             }
@@ -228,7 +230,7 @@ const BankFormScreen = (props) => {
             "swiftBicCode": swiftBicCode,
             "sirenNo": sirenNo,
             "id": bankId,
-            "appLanguage": props.appLanguage?.toLowerCase(),
+            "appLanguage": appLanguage?.toLowerCase(),
 
         }
         // console.log(reqParam)
@@ -242,7 +244,7 @@ const BankFormScreen = (props) => {
         const req = {
             doctorId: props?.userId,
             doctorStaffId: props?.userData?.doctorStaff ? props?.userData?.adminResponsePayload?.id : 0,
-            appLanguage: props.appLanguage?.toLowerCase()
+            appLanguage: appLanguage?.toLowerCase()
 
         }
         await props.UpdateUserInfo(req);
@@ -659,7 +661,6 @@ const mapStateToProps = state => {
         userId: state.authReducer.userId,
         authToken: state.authReducer.authToken,
         userName: state.authReducer.userName,
-        appLanguage: state.authReducer.appLanguage,
         errMsg: state.bankReducer.errMsg,
         bankDetailsResponse: state.authReducer.userData?.bankDetailsResponse,
         userData: state.authReducer?.userData,

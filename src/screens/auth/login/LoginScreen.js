@@ -18,13 +18,15 @@ import {
     ClearErrorStatus,
     UpdateClinicIdAction,
 } from '../../../Redux/actions';
-
+import { useLanguage } from '../../../context/LanguageContext';
 const LogintextStyle = {
     fontSize: ResponsiveFont(18),
     // lineHeight: ResponsiveFont(49),
 }
 const LoginScreen = (props) => {
     const t = useTranslation();
+      const { appLanguage } = useLanguage();
+
     const autoDismissTimer = useRef(null);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -103,7 +105,7 @@ const LoginScreen = (props) => {
             password,
             deviceToken,
             deviceType: Platform.OS,
-            appLanguage: props.appLanguage?.toLowerCase(),
+            appLanguage: appLanguage?.toLowerCase(),
 
         };
         console.log(reqParams)
@@ -308,7 +310,6 @@ const mapStateToProps = state => {
         errMsg: state.authReducer.errMsg,
         responseCode: state.authReducer.responseCodeLogin,
         userData: state.authReducer.userData,
-        appLanguage: state.authReducer.appLanguage,
     };
 };
 

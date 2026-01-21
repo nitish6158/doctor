@@ -1,7 +1,8 @@
-import { useSelector } from 'react-redux';
 import { Languages } from '../../utility/constant';
+import { useLanguage } from '../../context/LanguageContext';
 const useTranslation = () => {
-  const appLanguage = useSelector(state => state.authReducer.appLanguage);
+
+  const { appLanguage } = useLanguage();
 
   return (key) => {
     return Languages[key]?.[appLanguage] || key;

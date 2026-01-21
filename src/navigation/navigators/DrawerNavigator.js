@@ -11,12 +11,13 @@ const DrawerNavigator = () => {
   const isRTL = I18nManager.isRTL;
   return (
     <Drawer.Navigator
-      detachInactiveScreens={false}
+      // detachInactiveScreens={false}
+      key={I18nManager.isRTL ? 'rtl-nav' : 'ltr-nav'}
+
       screenOptions={{
         headerShown: false,
         drawerType: 'front',
         swipeEnabled: false,
-        drawerPosition: 'left',
         drawerStyle: {
           width: wp * 65 / 100,
         },
