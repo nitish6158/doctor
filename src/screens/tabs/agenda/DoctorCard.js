@@ -53,7 +53,7 @@ const DoctorCard = ({ item }) => {
                         }]}>
                             <Text style={[AgendaStyles.tabText,{
                                 color :  slot.type?.toLowerCase() == 'online' ? Colors.blue : Colors.shadowBlue
-                            }]}>{slot.fromTime + "-" + slot.toTime}</Text>
+                            }]}>{slot.fromTime} - {slot.toTime}</Text>
                         </View>
                     ))}
                 </View>

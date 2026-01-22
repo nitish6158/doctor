@@ -1,12 +1,11 @@
 import React from 'react';
-import {View, Text, FlatList, Image, TouchableOpacity} from 'react-native';
-import {Images, Colors, WindowWidth, ResponsiveFont} from '../../../assets';
-import {AgendaStyles} from './AgendaStyles';
-import {ListingCard} from '../../../components/card';
-import {ToastMsg} from '../../../components/Toast';
-import {useTranslation} from '../../../components/customhooks';
-import {convertTo12HourFormat} from '../../../utility/Helperfunction';
-
+import { View, Text, FlatList, Image, TouchableOpacity } from 'react-native';
+import { Images, Colors, WindowWidth, ResponsiveFont } from '../../../assets';
+import { AgendaStyles } from './AgendaStyles';
+import { ListingCard } from '../../../components/card';
+import { ToastMsg } from '../../../components/Toast';
+import { useTranslation } from '../../../components/customhooks';
+import { convertTo12HourFormat } from '../../../utility/Helperfunction';
 export const AvailabilityList = ({
   type, // 'online' or 'offline'
   slots,
@@ -34,7 +33,7 @@ export const AvailabilityList = ({
         // step 2: drop cards with no slots left
         .filter(item => item.timeSlots && item.timeSlots.length > 0)}
       keyExtractor={(item, index) => `${item.clinicId}_${index}`}
-      renderItem={({item}) => {
+      renderItem={({ item }) => {
         const isSelectedCard =
           selectedSlot?.clinicId === item.clinicId &&
           selectedSlot?.mode === type;
@@ -46,11 +45,11 @@ export const AvailabilityList = ({
           <ListingCard
             customStyles={[
               AgendaStyles.card,
-              {width: (WindowWidth * 95) / 100, padding: '0%'},
+              { width: (WindowWidth * 95) / 100, padding: '0%' },
             ]}>
             <View style={AgendaStyles.availabilityCard}>
               <View
-                style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+                style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                 <View style={AgendaStyles.availabilityinfo}>
                   <Text style={AgendaStyles.date}>{date}</Text>
                   <View style={AgendaStyles.modeButton}>
@@ -90,8 +89,8 @@ export const AvailabilityList = ({
                             ? Colors.shadowBlue
                             : Colors.red4,
                         },
-                        item?.isBooked && {backgroundColor: Colors.green},
-                        isSelected && {backgroundColor: Colors.lightblue3},
+                        item?.isBooked && { backgroundColor: Colors.green },
+                        isSelected && { backgroundColor: Colors.lightblue3 },
                         // {backgroundColor: 'red'},
                         type === 'online' && {
                           paddingVertical: 12,
@@ -111,17 +110,19 @@ export const AvailabilityList = ({
                       }}>
                       <View
                         style={{
-                          flexDirection: 'row',
+                          // flexDirection: 'row',
+                          // alignItems: 'center',
+                          // width: '85%',
+                          // paddingHorizontal: '5%',
+
+                          flex: 1,
+                          justifyContent: 'center',
                           alignItems: 'center',
-                          width: '85%',
-                          paddingHorizontal: '5%',
                         }}>
                         {/* Time Slot */}
                         <Text style={AgendaStyles.tabText}>
-                          {convertTo12HourFormat(slot.startTime)} -{' '}
-                          {convertTo12HourFormat(slot.endTime)}
+                          {slot.startTime} - {slot.endTime}
                         </Text>
-
                         {/* Booking Limit Badge */}
                       </View>
                       {type === 'offline' && slot?.bookingLimit != null && (
@@ -159,11 +160,11 @@ export const AvailabilityList = ({
                 <View
                   style={[
                     AgendaStyles.addressContainer2,
-                    {alignItems: 'flex-start'},
+                    { alignItems: 'flex-start' },
                   ]}>
                   <Image
                     source={Images.icon_map}
-                    style={[AgendaStyles.iconStyle3, {marginTop: 5}]}
+                    style={[AgendaStyles.iconStyle3, { marginTop: 5 }]}
                   />
                   <Text style={AgendaStyles.address3}>{item.location}</Text>
                 </View>
@@ -173,11 +174,11 @@ export const AvailabilityList = ({
                     <View
                       style={[
                         AgendaStyles.addressContainer2,
-                        {alignItems: 'flex-start'},
+                        { alignItems: 'flex-start' },
                       ]}>
                       <Image
                         source={Images.icon_map}
-                        style={[AgendaStyles.iconStyle3, {marginTop: 5}]}
+                        style={[AgendaStyles.iconStyle3, { marginTop: 5 }]}
                       />
                       <Text style={AgendaStyles.address3}>{item.address}</Text>
                     </View>
@@ -191,7 +192,7 @@ export const AvailabilityList = ({
                   onPress={() => {
                     const slotToDelete =
                       selectedSlot?.clinicId === item.clinicId &&
-                      selectedSlot?.mode === type
+                        selectedSlot?.mode === type
                         ? selectedSlot
                         : null;
 
@@ -211,7 +212,7 @@ export const AvailabilityList = ({
                   onPress={() => {
                     const slotToEdit =
                       selectedSlot?.clinicId === item.clinicId &&
-                      selectedSlot?.mode === type
+                        selectedSlot?.mode === type
                         ? selectedSlot
                         : null;
 
@@ -296,7 +297,7 @@ export const AvailabilityList = ({
       }}
       scrollEnabled={false}
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{alignItems: 'center', width: '100%'}}
+      contentContainerStyle={{ alignItems: 'center', width: '100%' }}
     />
   );
 };

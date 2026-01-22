@@ -375,7 +375,7 @@ const HomeScreen = props => {
                   )}
                 </View>
                 <View style={{ flexDirection: 'row' }}>
-                  <TouchableOpacity
+                  {/* <TouchableOpacity
                     onPress={() => {
                       if (!props?.userData?.suscribed)
                         return (setSubHeading(t('UnlockWithSubscription')), setModalVisible(true));
@@ -406,7 +406,7 @@ const HomeScreen = props => {
                       source={Images.icon_chat}
                       style={HomeStyles.iconStyle}
                     />
-                  </TouchableOpacity>
+                  </TouchableOpacity> */}
                   <TouchableOpacity
                     style={HomeStyles.notificationButtonContainer}
                     onPress={() => {
