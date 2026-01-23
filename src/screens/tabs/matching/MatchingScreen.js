@@ -82,7 +82,7 @@ import { useStripe } from '@stripe/stripe-react-native';
 import { useLanguage } from '../../../context/LanguageContext';
 const MatchingScreen = props => {
   const today = new Date().toISOString().split('T')[0];
-    const { appLanguage } = useLanguage();
+  const { appLanguage } = useLanguage();
 
   const isFocused = useIsFocused();
   const localizedJobTypes = Languages?.JobTypesArray?.map(
@@ -298,7 +298,6 @@ const MatchingScreen = props => {
 
         // Just refresh
         await updateUserData();
-        await fetchTransactions();
 
         handleExecute(selectedPlan);
       }
@@ -851,7 +850,6 @@ const MatchingScreen = props => {
       // ✅ VERY IMPORTANT
 
       await updateUserData();
-      await fetchTransactions();
       handleExecute(selectedPlan);
     } catch (error) {
       console.error('[Stripe Checkout Error]', error);
@@ -1321,8 +1319,8 @@ const MatchingScreen = props => {
                                     containerstyle={{
                                       marginVertical: '1%',
                                     }}
-                                    editable={false}
-                                    iconInable={false}
+                                    editable={true}
+                                    iconInable={true}
                                     required={true}
                                   />
                                   <CustomTextInput
@@ -1627,8 +1625,8 @@ const MatchingScreen = props => {
                               containerstyle={{
                                 marginVertical: '1%',
                               }}
-                              editable={false}
-                              iconInable={false}
+                              editable={true}
+                              iconInable={true}
                               required={true}
                             />
                             <CustomTextInput
@@ -1664,6 +1662,18 @@ const MatchingScreen = props => {
                               selectedValue={jobType}
                               onValueChange={setJobType}
                               options={localizedJobTypes}
+                              width="100%"
+                              containerstyle={{
+                                marginVertical: '2%',
+                              }}
+                              required={true}
+                            />
+                            <CustomDropdown
+                              heading={t('SelectAvailabilityType')}
+                              placeholder={t('Select')}
+                              selectedValue={availabilityTypeFullDay}
+                              onValueChange={setavailabilityTypeFullDay}
+                              options={localizedAvailableType}
                               width="100%"
                               containerstyle={{
                                 marginVertical: '2%',
@@ -2124,8 +2134,8 @@ const MatchingScreen = props => {
                             containerstyle={{
                               marginVertical: '1%',
                             }}
-                            editable={false}
-                            iconInable={false}
+                            editable={true}
+                            iconInable={true}
                             required={true}
                           />
                           <CustomTextInput
@@ -2161,6 +2171,18 @@ const MatchingScreen = props => {
                             selectedValue={jobType}
                             onValueChange={setJobType}
                             options={localizedJobTypes}
+                            width="100%"
+                            containerstyle={{
+                              marginVertical: '2%',
+                            }}
+                            required={true}
+                          />
+                          <CustomDropdown
+                            heading={t('SelectAvailabilityType')}
+                            placeholder={t('Select')}
+                            selectedValue={availabilityTypeFullDay}
+                            onValueChange={setavailabilityTypeFullDay}
+                            options={localizedAvailableType}
                             width="100%"
                             containerstyle={{
                               marginVertical: '2%',
@@ -2560,8 +2582,8 @@ const MatchingScreen = props => {
                       containerstyle={{
                         marginVertical: '1%',
                       }}
-                      editable={false}
-                      iconInable={false}
+                      editable={true}
+                      iconInable={true}
                       required={true}
                     />
                     <CustomTextInput

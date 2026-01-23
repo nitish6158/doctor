@@ -57,3 +57,29 @@ export const utcTimeOnlyToLocal = time => {
     .local()
     .format('HH:mm');
 };
+
+
+
+export const isWithinConsultationWindow = ({
+  appointmentDate,
+  startTime,
+  endTime,
+}) => {
+  if (!appointmentDate || !startTime || !endTime) return false;
+
+  // Combine date + time
+  const sessionStart = moment(
+    `${appointmentDate} ${startTime}`,
+    'YYYY-MM-DD HH:mm',
+  );
+
+  const sessionEnd = moment(
+    `${appointmentDate} ${endTime}`,
+    'YYYY-MM-DD HH:mm',
+  );
+
+  const enableFrom = moment(sessionStart).subtract(15, 'minutes');
+  const now = moment();
+
+  return now.isSameOrAfter(enableFrom) && now.isBefore(sessionEnd);
+};

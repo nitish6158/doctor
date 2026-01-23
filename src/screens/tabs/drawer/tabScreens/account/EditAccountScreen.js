@@ -68,7 +68,7 @@ const NexttextStyle = {
 };
 const EditAccountScreen = props => {
   const t = useTranslation();
-    const { appLanguage } = useLanguage();
+  const { appLanguage } = useLanguage();
 
   const scrollRef = useRef(null);
   const [imageInProgress, setImageInProgress] = useState(false);
@@ -100,7 +100,11 @@ const EditAccountScreen = props => {
   const [lastName, setLastName] = useState(props?.userData?.lastName);
   const [email, setEmail] = useState(props?.userData?.email);
   const [country, setCountry] = useState(props?.userData?.country);
-  const [selectedCity, setSelectCity] = useState(props?.userData?.city);
+  const [selectedCity, setSelectCity] = useState(
+    props?.userData?.city
+      ? { cityName: props.userData.city }
+      : null
+  );
   const [countryId, setCountryId] = useState('');
 
   const [phone, setPhone] = useState(props?.userData?.mobileNo);
@@ -332,7 +336,7 @@ const EditAccountScreen = props => {
       profile: selectedProfile,
       specialization: selectedSpeciality,
       country: country,
-      city: selectedCity,
+      city: selectedCity?.cityName ? selectedCity?.cityName : selectedCity ,
       address: address,
       gender: selectedGender,
       code: selectedCode?.code,
@@ -352,7 +356,7 @@ const EditAccountScreen = props => {
       language: appLanguage?.toLowerCase(),
       id: props.userId,
       appLanguage: appLanguage?.toLowerCase(),
-      
+
     };
     // console.log(reqParams)
     await props.UpdateUserProfileAction(reqParams);
@@ -966,17 +970,17 @@ const EditAccountScreen = props => {
                   style={AccountStyle.profilePic}
 
                   onLoadStart={() => {
-                      setImageInProgress(true);
-                    }}
-                    onLoad={() => {
-                      setImageInProgress(false);
-                    }}
-                    onLoadEnd={() => {
-                      setImageInProgress(false);
-                    }}
-                    onError={() => {
-                      setImageInProgress(false);
-                    }}
+                    setImageInProgress(true);
+                  }}
+                  onLoad={() => {
+                    setImageInProgress(false);
+                  }}
+                  onLoadEnd={() => {
+                    setImageInProgress(false);
+                  }}
+                  onError={() => {
+                    setImageInProgress(false);
+                  }}
                 />
                 {imageInProgress && (
                   <ActivityIndicator

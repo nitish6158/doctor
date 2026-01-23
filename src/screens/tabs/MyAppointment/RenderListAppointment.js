@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -17,7 +17,7 @@ import {
   ResponsiveFont,
 } from '../../../assets';
 import moment from 'moment';
-import {FILE_BASE_URL} from '../../../Redux/config';
+import { FILE_BASE_URL } from '../../../Redux/config';
 import {
   verticalScale,
   radiusScale,
@@ -26,7 +26,8 @@ import {
   horizontalMarginScale,
   fontScale,
 } from '../../../utility/DimensionConstant';
-import {useTranslation} from '../../../components/customhooks';
+import { useTranslation } from '../../../components/customhooks';
+import { isWithinConsultationWindow } from '../../../utility/timezoneUtils';
 export const RenderListAppointment = ({
   item,
   expertiseList = [],
@@ -38,7 +39,14 @@ export const RenderListAppointment = ({
   setmediamodal
 }) => {
   const [detailModalVisible, setDetailModalVisible] = useState(false);
+  const [timeTick, setTimeTick] = useState(Date.now());
+
   const t = useTranslation();
+  const canStartConsultation = isWithinConsultationWindow({
+    appointmentDate: item?.appointmentDate,
+    startTime: item?.appointmentStartingTime,
+    endTime: item?.appointmentEndingTime,
+  });
 
   const matchedExpertise = expertiseList.find(
     exp => exp.name?.toLowerCase() === item?.expertise?.toLowerCase(),
@@ -62,6 +70,13 @@ export const RenderListAppointment = ({
   useEffect(() => {
     setLocalStatus(item?.patientStatus);
   }, [item?.patientStatus]);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTimeTick(Date.now()); // force re-render
+    }, 60 * 1000); // every 1 minute
+
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <View style={styles.container}>
@@ -75,8 +90,8 @@ export const RenderListAppointment = ({
               source={Images.back_Icon}
               style={[
                 styles.icon,
-                {tintColor: Colors.blue, alignSelf: 'center'},
-                {transform: [{rotate: '270deg'}]},
+                { tintColor: Colors.blue, alignSelf: 'center' },
+                { transform: [{ rotate: '270deg' }] },
               ]}
               resizeMode="contain"
             />
@@ -85,7 +100,7 @@ export const RenderListAppointment = ({
             </Text>
           </View>
         </View>
-        <View style={[styles.colorIndicatorCont, {borderColor}]} />
+        <View style={[styles.colorIndicatorCont, { borderColor }]} />
       </View>
       <TouchableOpacity
         activeOpacity={0.8}
@@ -101,24 +116,24 @@ export const RenderListAppointment = ({
                     item.patientStatus === 1
                       ? '#22C55E' // Arrived
                       : item.patientStatus === 2
-                      ? '#6B7280' // Left
-                      : item.patientStatus === 3
-                      ? '#3B82F6' // Inside
-                      : item.patientStatus === 4
-                      ? '#F59E0B' // Waiting
-                      : '#9CA3AF', // Default (Gray for unknown)
+                        ? '#6B7280' // Left
+                        : item.patientStatus === 3
+                          ? '#3B82F6' // Inside
+                          : item.patientStatus === 4
+                            ? '#F59E0B' // Waiting
+                            : '#9CA3AF', // Default (Gray for unknown)
                 },
               ]}>
               <Text style={styles.statusButtonText45}>
                 {item.patientStatus === 1
                   ? 'Patient Arrived'
                   : item.patientStatus === 2
-                  ? 'Patient Left'
-                  : item.patientStatus === 3
-                  ? 'Inside Consultation'
-                  : item.patientStatus === 4
-                  ? 'Waiting'
-                  : 'Patient is not arrived'}
+                    ? 'Patient Left'
+                    : item.patientStatus === 3
+                      ? 'Inside Consultation'
+                      : item.patientStatus === 4
+                        ? 'Waiting'
+                        : 'Patient is not arrived'}
               </Text>
             </View>
 
@@ -148,9 +163,9 @@ export const RenderListAppointment = ({
             </View> */}
           </View>
         )}
-        <View style={[styles.detailContView, {borderColor}]}>
+        <View style={[styles.detailContView, { borderColor }]}>
           <View style={styles.detailHolder}>
-            <View style={{marginLeft: '2%'}}>
+            <View style={{ marginLeft: '2%' }}>
               <Text>{item.patientResponse?.fullName}</Text>
             </View>
             {item.appointmentType == 'Offline' && (
@@ -183,7 +198,7 @@ export const RenderListAppointment = ({
             style={styles.buttonHolder}>
             <Image
               source={Images.arrowRightGray}
-              style={[styles.icon, {tintColor: borderColor}]}
+              style={[styles.icon, { tintColor: borderColor }]}
               resizeMode="contain"
             />
           </TouchableOpacity>
@@ -203,7 +218,7 @@ export const RenderListAppointment = ({
               onPress={() => setDetailModalVisible(false)}>
               <Image
                 source={Images.icon_cross}
-                style={{width: (wp * 5) / 100, height: (wp * 5) / 100}}
+                style={{ width: (wp * 5) / 100, height: (wp * 5) / 100 }}
                 resizeMode="contain"
               />
             </TouchableOpacity>
@@ -214,14 +229,14 @@ export const RenderListAppointment = ({
 
               {/* Patient info row */}
               <View style={styles.patientRow}>
-                <View style={{position: 'relative'}}>
+                <View style={{ position: 'relative' }}>
                   <Image
                     source={
                       item?.patientResponse?.image
-                        ? {uri: FILE_BASE_URL + item?.patientResponse?.image}
+                        ? { uri: FILE_BASE_URL + item?.patientResponse?.image }
                         : item?.patientResponse?.gender === 'male'
-                        ? Images.patientMale
-                        : Images.patientFeMale
+                          ? Images.patientMale
+                          : Images.patientFeMale
                     }
                     style={styles.patientImage}
                     onLoadStart={() => setImageLoading(true)}
@@ -304,10 +319,10 @@ export const RenderListAppointment = ({
                   <Text style={styles.sectionTitle}>Select Patient Status</Text>
                   <View style={styles.statusRow}>
                     {[
-                      {label: 'Arrived', status: 1},
-                      {label: 'Left', status: 2},
-                      {label: 'Consultation', status: 3},
-                      {label: 'Waiting', status: 4},
+                      { label: 'Arrived', status: 1 },
+                      { label: 'Left', status: 2 },
+                      { label: 'Consultation', status: 3 },
+                      { label: 'Waiting', status: 4 },
                     ].map(btn => {
                       const isActive = localStatus === btn.status;
                       return (
@@ -315,7 +330,7 @@ export const RenderListAppointment = ({
                           key={btn.status}
                           style={[
                             styles.statusButton,
-                            isActive && {backgroundColor: Colors.font_blue},
+                            isActive && { backgroundColor: Colors.font_blue },
                           ]}
                           onPress={() => {
                             setLocalStatus(btn.status);
@@ -376,16 +391,24 @@ export const RenderListAppointment = ({
                   )}
                   {selectedStatus === 1 && (
                     <TouchableOpacity
-                      style={styles.startButton}
+                      style={[
+                        styles.startButton,
+                        !canStartConsultation && {
+                          backgroundColor: Colors.gray,
+                        },
+                      ]}
+                      disabled={!canStartConsultation}
                       onPress={() => {
                         onStartConsultation?.(item);
                       }}>
-                      <Text style={styles.startButtonText}>
+                      <Text
+                        style={
+                          styles.startButtonText
+                        }>
                         Start Consultation
                       </Text>
                     </TouchableOpacity>
                   )}
-
                   {selectedStatus === 2 && (
                     <TouchableOpacity
                       onPress={() => {
@@ -400,8 +423,8 @@ export const RenderListAppointment = ({
                       style={{
                         backgroundColor:
                           item?.doctorPrescription &&
-                          item?.doctorPrescription != '' &&
-                          item?.doctorPrescription?.toLowerCase() != 'string'
+                            item?.doctorPrescription != '' &&
+                            item?.doctorPrescription?.toLowerCase() != 'string'
                             ? Colors.light_blue2
                             : Colors.font_blue,
                         paddingHorizontal: 10,
@@ -420,16 +443,16 @@ export const RenderListAppointment = ({
                         style={{
                           color:
                             item?.doctorPrescription &&
-                            item?.doctorPrescription != '' &&
-                            item?.doctorPrescription?.toLowerCase() != 'string'
+                              item?.doctorPrescription != '' &&
+                              item?.doctorPrescription?.toLowerCase() != 'string'
                               ? Colors.black
                               : Colors.white,
                           fontFamily: Fonts.Medium,
                           fontSize: fontScale(16),
                         }}>
                         {item?.doctorPrescription &&
-                        item?.doctorPrescription != '' &&
-                        item?.doctorPrescription?.toLowerCase() != 'string'
+                          item?.doctorPrescription != '' &&
+                          item?.doctorPrescription?.toLowerCase() != 'string'
                           ? t('PrescriptionUploaded')
                           : t('AddPrescription')}
                       </Text>
@@ -582,16 +605,16 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     marginRight: 15,
   },
-  patientName: {fontSize: ResponsiveFont(14), fontFamily: Fonts.SemiBold},
-  patientId: {fontSize: ResponsiveFont(14), color: Colors.gray},
-  patientDate: {fontSize: 14, color: Colors.gray},
+  patientName: { fontSize: ResponsiveFont(14), fontFamily: Fonts.SemiBold },
+  patientId: { fontSize: ResponsiveFont(14), color: Colors.gray },
+  patientDate: { fontSize: 14, color: Colors.gray },
   addressRow: {
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: 5,
     width: '80%',
   },
-  addressIcon: {width: 15, height: 15, marginRight: 5},
+  addressIcon: { width: 15, height: 15, marginRight: 5 },
   addressText: {
     fontSize: ResponsiveFont(14),
     color: Colors.black,

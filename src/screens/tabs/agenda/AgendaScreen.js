@@ -1,4 +1,4 @@
-import React, {useState, useCallback, useEffect, useRef} from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import {
   View,
   ScrollView,
@@ -8,8 +8,8 @@ import {
   ImageBackground,
   Text,
 } from 'react-native';
-import {CustomButton} from '../../../components/button';
-import {connect} from 'react-redux';
+import { CustomButton } from '../../../components/button';
+import { connect } from 'react-redux';
 import moment from 'moment';
 import {
   AddAvailabilityAction,
@@ -22,7 +22,7 @@ import {
   RestoreSlotAction,
   RestoreDateAction,
 } from '../../../Redux/actions';
-import {WindowWidth as wp} from '../../../assets';
+import { WindowWidth as wp } from '../../../assets';
 import {
   AvailabilityModal,
   DeleteSlotModal,
@@ -36,18 +36,18 @@ import {
   QuestionWarningModal,
 } from '../../../components/modal';
 
-import {useTranslation} from '../../../components/customhooks';
-import {FloatingBackgroundCard} from '../../../components/card';
-import {ToggleButton} from '../../../components/button';
+import { useTranslation } from '../../../components/customhooks';
+import { FloatingBackgroundCard } from '../../../components/card';
+import { ToggleButton } from '../../../components/button';
 
-import {AgendaStyles} from './AgendaStyles';
-import {Images, Colors} from '../../../assets';
+import { AgendaStyles } from './AgendaStyles';
+import { Images, Colors } from '../../../assets';
 
 import TopBar from './components/TopBar';
 import MyAvailability from './components/MyAvailability';
 import TeamAvailability from './components/TeamAvailability';
 import AddAvailabilitySection from './components/AddAvailabilitySection';
-import {useAgendaEffects} from './components/useAgendaEffects';
+import { useAgendaEffects } from './components/useAgendaEffects';
 import {
   formatDateDDMMYYYY,
   add15Minutes,
@@ -55,10 +55,10 @@ import {
   formatMonthYear,
   generateWeekDates,
 } from './components/calendarHelpers';
-import {useFocusEffect} from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
 import AppWrapper from '../../../components/AppWrapper';
 import BlockAvailabilitySection from './components/BlockAvailabilitySection';
-import {BlockByRangeAction} from '../../../Redux/actions/AvailabilityAction';
+import { BlockByRangeAction } from '../../../Redux/actions/AvailabilityAction';
 import { useLanguage } from '../../../context/LanguageContext';
 const MyAgenda = props => {
   const t = useTranslation();
@@ -97,7 +97,7 @@ const MyAgenda = props => {
   const [isRepeat, setIsRepeat] = useState(1);
   const [selectedDates, setSelectedDates] = useState([today]);
   const [markedDates, setMarkedDates] = useState({
-    [today]: {selected: true, selectedColor: Colors.blue},
+    [today]: { selected: true, selectedColor: Colors.blue },
   });
 
   const [selectedExpertise, setSelectedExpertise] = useState([]);
@@ -178,8 +178,10 @@ const MyAgenda = props => {
   };
 
   const handleAddAvailability = async () => {
-    if (!selectedExpertise || selectedExpertise.length==0) {
-      return showToastModal(t('PleaseSelectExpertise'));
+    if (props?.getExpertiseData && props?.getExpertiseData?.length > 0) {
+      if ((!selectedExpertise || selectedExpertise.length == 0)) {
+        return showToastModal(t('PleaseSelectExpertise'));
+      }
     }
     console.log(slots);
     const now = moment();
@@ -265,7 +267,7 @@ const MyAgenda = props => {
     setAddAvailabilityInProgress(false);
     setIsRepeat(1);
     setSlots([
-      {fromTime: '', toTime: '', type: 'online', location: '', locationId: 0},
+      { fromTime: '', toTime: '', type: 'online', location: '', locationId: 0 },
     ]);
     setReason('');
     setSelectedExpertise([])
@@ -311,7 +313,7 @@ const MyAgenda = props => {
   };
   const scrollToTop = () => {
     if (scrollRef.current) {
-      scrollRef.current.scrollTo({y: 0, animated: false});
+      scrollRef.current.scrollTo({ y: 0, animated: false });
     }
   };
 
@@ -332,7 +334,7 @@ const MyAgenda = props => {
 
       setIsRepeat(1);
       setSelectedDates([today]);
-      setMarkedDates({[today]: {selected: true, selectedColor: Colors.blue}});
+      setMarkedDates({ [today]: { selected: true, selectedColor: Colors.blue } });
 
       setWeekInitialized(false);
       setSelectedSlot(null);
@@ -349,7 +351,7 @@ const MyAgenda = props => {
       setSelectedBlockStartDate(formatDateDDMMYYYY(today));
       setSelectedBlockEndDate(formatDateDDMMYYYY(today));
       setSlots([
-        {fromTime: '', toTime: '', type: 'online', location: '', locationId: 0},
+        { fromTime: '', toTime: '', type: 'online', location: '', locationId: 0 },
       ]);
 
       setModalVisible(false);
@@ -413,8 +415,7 @@ const MyAgenda = props => {
   useEffect(() => {
     const questionList = props?.userData?.doctorPreAppointment?.questionList;
 
-    if (questionList && questionList?.length > 0) {
-    } else {
+    if (!(questionList) && !(questionList?.length > 0) && props.userData) {
       setIsQuestionModalVisible(true);
     }
 
@@ -446,7 +447,7 @@ const MyAgenda = props => {
             <ScrollView
               ref={scrollRef}
               style={AgendaStyles.scrollveiwContainer}
-              contentContainerStyle={{flexGrow: 1, paddingBottom: '50%'}}
+              contentContainerStyle={{ flexGrow: 1, paddingBottom: '50%' }}
               showsVerticalScrollIndicator={false}
               nestedScrollEnabled
               refreshControl={
@@ -532,7 +533,7 @@ const MyAgenda = props => {
                       getExpertiseData={props.getExpertiseData}
                       handleMonthChange={handleMonthChange}
                       isPrevMonthDisabled={isPrevMonthDisabled}
-                      calenderTheme={{arrowColor: Colors.blue}}
+                      calenderTheme={{ arrowColor: Colors.blue }}
                       clinicName={props.GlobalSelectedClinicName}
                       slots={slots}
                       setSlots={setSlots}
@@ -672,7 +673,7 @@ const MyAgenda = props => {
                       }}
                       isPrevMonthDisabled={isPrevMonthDisabled}
                       handleMonthChange={handleMonthChange}
-                      calenderTheme={{arrowColor: Colors.blue}}
+                      calenderTheme={{ arrowColor: Colors.blue }}
                       myAvailabilityData={props.myAvailabilityData}
                       onPressRestoreByDate={async obj => {
                         await props.RestoreDateAction(obj);
@@ -720,7 +721,7 @@ const MyAgenda = props => {
                     }
                     isPrevMonthDisabled={isPrevMonthDisabled}
                     handleMonthChange={handleMonthChange}
-                    calenderTheme={{arrowColor: Colors.blue}}
+                    calenderTheme={{ arrowColor: Colors.blue }}
                     teamAvailabilityList={props.teamAvailabilityListData}
                   />
                 ))}
@@ -755,7 +756,7 @@ const MyAgenda = props => {
                   }}
                   handleMonthChange={handleMonthChange}
                   isPrevMonthDisabled={isPrevMonthDisabled}
-                  calenderTheme={{arrowColor: Colors.blue}}
+                  calenderTheme={{ arrowColor: Colors.blue }}
                   blockStartTime={blockStartTime}
                   setBlockStartTime={setBlockStartTime}
                   blockEndTime={blockEndTime}
@@ -770,13 +771,13 @@ const MyAgenda = props => {
               !blockAvailabilityInProgress && (
                 <>
                   {props.myAvailabilityData?.onlineSlots?.length > 0 ||
-                  props.myAvailabilityData?.offlineSlots?.length > 0 ? (
+                    props.myAvailabilityData?.offlineSlots?.length > 0 ? (
                     <View style={AgendaStyles.availabilityButton5}>
                       <CustomButton
                         title={t('BlockAvailability')}
                         textStyle={[
                           AgendaStyles.buttonText,
-                          {color: Colors.blue},
+                          { color: Colors.blue },
                         ]}
                         width="48%"
                         // onPress={() => setBlockAvailabilityInProgress(true)}

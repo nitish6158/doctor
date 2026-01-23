@@ -6,6 +6,18 @@ import {
   BASE_URL,
 } from '../config';
 import { convertSlotToUTC, localToUTC, utcToLocalTime, utcTimeOnlyToLocal } from '../../utility/timezoneUtils';
+
+const normalizeAvailabilitySlots = (slots = [], date) =>
+  slots.map(slot => ({
+    ...slot,
+    timeSlots: slot.timeSlots.map(timeSlot => ({
+      ...timeSlot,
+      startTime: utcToLocalTime(date, timeSlot.startTime),
+      endTime: utcToLocalTime(date, timeSlot.endTime),
+    })),
+  }));
+
+
 export const getAvailabilityAction = data => {
   console.log(data);
   return async (dispatch, getState) => {
@@ -25,20 +37,12 @@ export const getAvailabilityAction = data => {
         const apiData = response.data.data;
         const date = apiData.date;
 
-        const updatedOnlineSlots = apiData.onlineSlots.map(slot => ({
-          ...slot,
-          timeSlots: slot.timeSlots.map(timeSlot => ({
-            ...timeSlot,
-            startTime: utcToLocalTime(date, timeSlot.startTime),
-            endTime: utcToLocalTime(date, timeSlot.endTime),
-          })),
-        }));
-
         const updatedResponse = {
           ...response.data,
           data: {
             ...apiData,
-            onlineSlots: updatedOnlineSlots,
+            onlineSlots: normalizeAvailabilitySlots(apiData.onlineSlots, date),
+            offlineSlots: normalizeAvailabilitySlots(apiData.offlineSlots, date),
           },
         };
 
@@ -47,6 +51,7 @@ export const getAvailabilityAction = data => {
           payload: updatedResponse,
         });
       }
+
       else {
         dispatch({
           type: AVAILABILITY.GET_AVAILABILITY_FAIL,
@@ -67,10 +72,11 @@ export const getAvailabilityAction = data => {
 };
 
 export const AddAvailabilityAction = data => {
+  console.log('request AddAvailabilityAction:', data)
   return async (dispatch, getState) => {
     dispatch({ type: AVAILABILITY.ADD_AVAILABILITY_REQUEST });
 
-    const date = data.dateArray?.[0]; // assuming single date per payload
+    const date = data.dateArray?.[0];
 
     const utcSlots = data.timeSlots.map(slot =>
       convertSlotToUTC(date, slot),

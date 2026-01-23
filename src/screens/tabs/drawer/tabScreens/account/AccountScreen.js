@@ -731,7 +731,7 @@ const AccountScreen = props => {
 
     successModalTimer.current = setTimeout(() => {
       handleModalClose();
-    }, 3000);
+    }, 8000);
   };
 
   const ClearStatusLocation = async () => {
