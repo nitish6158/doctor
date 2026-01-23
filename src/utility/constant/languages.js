@@ -216,6 +216,11 @@ export const Languages = {
     AR: 'هل تحتاج إلى حساب PayPal؟ أنشئ واحدًا هنا!',
     FN: 'Besoin d’un compte PayPal ? Créez-en un ici !',
   },
+  NeedStripeAccount: {
+    EN: 'Need a Stripe account? Create one here!',
+    AR: 'هل تحتاج إلى حساب Stripe؟ أنشئ واحدًا هنا!',
+    FN: 'Besoin d’un compte Stripe ? Créez-en un ici !',
+  },
 
   UploadCV: {
     EN: 'Upload CV',
@@ -1138,7 +1143,7 @@ export const Languages = {
     AR: 'ث',
     FN: 's',
   },
-  
+
   EmailVerificationSent: {
     EN: 'A verification email has been sent. Please verify and log in to continue.',
     AR: 'تم إرسال رسالة تحقق. يرجى التحقق وتسجيل الدخول للمتابعة.',
@@ -1267,11 +1272,22 @@ export const Languages = {
     AR: 'أدخل عنوان بريدك الإلكتروني في PayPal.',
     FN: 'Entrez votre adresse e-mail PayPal.',
   },
+  EnterStripeEmail: {
+  EN: 'Enter your Stripe email address.',
+  AR: 'أدخل عنوان بريدك الإلكتروني في Stripe.',
+  FN: 'Entrez votre adresse e-mail Stripe.',
+},
+
   PayPalEmailAddress: {
     EN: 'PayPal Email Address',
     AR: 'عنوان البريد الإلكتروني في PayPal',
     FN: 'Adresse e-mail PayPal',
   },
+StripeEmailAddress: {
+  EN: 'Stripe Email Address',
+  AR: 'عنوان البريد الإلكتروني في Stripe',
+  FN: 'Adresse e-mail Stripe',
+},
 
   MyLocations: {
     EN: 'My Locations',

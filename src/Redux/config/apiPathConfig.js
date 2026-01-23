@@ -5,6 +5,8 @@ export const SERVER_URL = 'http://72.167.33.207';
 export const TERM_CONDITIONS = '/medier-website/termsandcondition';
 export const PRIVACY_POLICY = '/medier-website/privacyandpolicy';
 export const PAYPAL_URL = 'https://www.paypal.com/signup';
+export const STRIPE_URL = 'https://dashboard.stripe.com/register';
+
 
 export const END_POINT = {
   login: '/authController/login',
@@ -32,11 +34,6 @@ export const END_POINT = {
   addAvailability: '/doctor/add_Availability',
   // getAvailability: '/doctor/getAllDoctorAvailability',
   getAvailability: '/doctor/viewAllDoctorAvailabilityIST',
-  blockAvailabilityByDate: '/doctor/blockDoctorAvailabilityByDate',
-  blockAvailabilityByDateAndClinic:
-    '/doctor/blockClinicDoctorAvailabilityByDate',
-  blockAvailabilityByTime: '/doctor/blockDoctorAvailabilityByDateAndSlot',
-  blockAvailabilityByTimeSlot: '/doctor/blockDoctorAvailabilityByDateAndSlot',
   teamAvailabilityList: '/doctor/teamAvailabilityInClinic',
   editSlot: '/doctor/updateAvailability',
   deleteSlot: '/doctor/deleteAvailability',

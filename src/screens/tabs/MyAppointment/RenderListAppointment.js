@@ -69,9 +69,7 @@ export const RenderListAppointment = ({
         <View style={styles.slotDetailCont}>
           <View style={styles.slotDetailCont2}>
             <Text style={styles.startTimeCont}>
-              {moment(item?.appointmentStartingTime, 'HH:mm:ss').format(
-                'h:mm A',
-              )}
+              {item?.appointmentStartingTime}
             </Text>
             <Image
               source={Images.back_Icon}
@@ -83,7 +81,7 @@ export const RenderListAppointment = ({
               resizeMode="contain"
             />
             <Text style={styles.startTimeCont}>
-              {moment(item?.appointmentEndingTime, 'HH:mm:ss').format('h:mm A')}
+              {item?.appointmentEndingTime}
             </Text>
           </View>
         </View>
@@ -238,16 +236,6 @@ export const RenderListAppointment = ({
                     />
                   )}
                 </View>
-                {/* <Image
-                  source={
-                    item?.patientResponse?.image
-                      ? {uri: FILE_BASE_URL + item?.patientResponse?.image}
-                      : item?.patientResponse?.gender === 'male'
-                      ? Images.patientMale
-                      : Images.patientFeMale
-                  }
-                  style={styles.patientImage}
-                /> */}
                 <View>
                   <Text style={styles.patientName}>
                     {item?.patientResponse?.fullName}
@@ -258,9 +246,7 @@ export const RenderListAppointment = ({
                       ? 'Today'
                       : item?.appointmentDate}{' '}
                     |{' '}
-                    {moment(item?.appointmentStartingTime, 'HH:mm:ss').format(
-                      'h:mm A',
-                    )}
+                    {item?.appointmentStartingTime}
                   </Text>
                   {item?.appointmentType === 'Offline' && (
                     <View style={styles.addressRow}>

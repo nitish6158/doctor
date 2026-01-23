@@ -37,7 +37,6 @@ export const useAgendaEffects = ({
   setEditModalOpen,
   setRemoveSlotModalVisible,
   selectedDateForTeamAvailability,
-  responseCodeOfBlockAvailabilityByDate,
   errMsg,
 }) => {
   const today = new Date().toISOString().split("T")[0];
@@ -106,12 +105,9 @@ export const useAgendaEffects = ({
   }, [
     selectedDate,
     props.responseCodeOfAddAvailability,
-    props.responseCodeOfBlockAvailabilityByTimeSlotId,
     props.responseCodeOfRestoreSlot,
     props.responseCodeOfRestoreDate,
     props.responseCodeOfDeleteSlot,
-    responseCodeOfBlockAvailabilityByDate,
-    props.responseCodeOfBlockAvailabilityByTime,
     props.responseCodeOfEditSlot,
     props.GlobalSelectedClinicId,
     selectedExpertiseForList
@@ -133,20 +129,7 @@ export const useAgendaEffects = ({
   ]);
 
   useEffect(() => {
-    if (
-      props.responseCodeOfBlockAvailabilityByTimeSlotId === 200 ||
-      responseCodeOfBlockAvailabilityByDate === 200
-    ) {
-      setBlockAvailabilityInProgress(false);
-      setBlockStartTime('');
-      setBlockEndTime('');
-      setReason('');
-      setBlockTimeSlotId(null);
-      setSelectedBlockStartDate(formatedDate(selectedDate));
-      setSelectedBlockEndDate(formatedDate(selectedDate));
-      setSelectedSlot(null);
-    }
-
+    
     if (
       props.responseCodeOfRestoreSlot === 200 ||
       props.responseCodeOfEditSlot === 200 ||
@@ -161,7 +144,6 @@ export const useAgendaEffects = ({
       props.ClearAgendaStatus();
     }
   }, [
-    props.responseCodeOfBlockAvailabilityByTimeSlotId,
     props.responseCodeOfRestoreSlot,
     props.responseCodeOfEditSlot,
     props.responseCodeOfDeleteSlot,

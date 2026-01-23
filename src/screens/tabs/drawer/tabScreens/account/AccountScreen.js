@@ -45,6 +45,7 @@ import {
   BASE_URL,
   END_POINT,
   PAYPAL_URL,
+  STRIPE_URL,
 } from '../../../../../Redux/config';
 import { SignupStyles } from '../../../../auth/signup/SignupStyles';
 import { Colors, ResponsiveFont, Fonts } from '../../../../../assets';
@@ -208,6 +209,8 @@ const AccountScreen = props => {
   const [swiftBicCode, setSwiftBicCode] = useState(
     props?.userData?.bankDetailsResponse?.swiftBicCode,
   );
+  const [selectedCity, setSelectCity] = useState(props?.userData?.city);
+
   const [sirenNo, setSirenNo] = useState(
     props?.userData?.bankDetailsResponse?.sirenNo,
   );
@@ -646,6 +649,7 @@ const AccountScreen = props => {
       // "mrnImage": mrnImage,
       mrnImage: '',
       appLanguage: appLanguage?.toLowerCase(),
+      city: selectedCity,
     };
     // console.log(reqParams)
     await props.UpdateUserProfileAction(reqParams);
@@ -1005,7 +1009,7 @@ const AccountScreen = props => {
     const payload = {
       id: props?.userData?.id,
       doctorId: props?.userData?.id,
-      languageType:appLanguage || 'en',
+      languageType: appLanguage || 'en',
       expertiseName: [
         { expertiseName: expertise1, color: '#000000' }, // default blue
         { expertiseName: expertise2, color: '#000000' },
@@ -1444,16 +1448,22 @@ const AccountScreen = props => {
                 {selectedStep == 'Bank' && (
                   <>
                     <CustomTextInput
-                      heading={t('PayPalEmailAddress')}
-                      placeholder={t('EnterPayPalEmail')}
+                      heading={Number(props.paymentMethod) === 1 ? t('PayPalEmailAddress') : t('StripeEmailAddress')}
+                      placeholder={Number(props.paymentMethod) === 1 ? t('EnterPayPalEmail') : t('EnterStripeEmail')}
                       value={paypalEmail}
                       onChangeText={setPaypalEmail}
                       type="email"
                       width="95%"
                       required={true}
-                      paypaltext={t('NeedPayPalAccount')}
+                      paypaltext={Number(props.paymentMethod) === 1 ? t('NeedPayPalAccount') : t('NeedStripeAccount')}
                       isPaypal={true}
-                      onPressCreateAccount={() => Linking.openURL(PAYPAL_URL)}
+                      onPressCreateAccount={() => {
+                        if (Number(props.paymentMethod) === 1) {
+                          Linking.openURL(PAYPAL_URL)
+                        } else {
+                          Linking.openURL(STRIPE_URL)
+                        }
+                      }}
                     />
 
                     <View style={AccountStyle.saprator} />
@@ -1773,6 +1783,8 @@ const mapStateToProps = state => {
     addLocationData: state.locationReducer.addLocationData,
 
     profileImageUrl: state.authReducer.profileImageUrl,
+    paymentMethod: state.authReducer.userData?.paymentMethod,
+
   };
 };
 const mapDispatchToProps = {

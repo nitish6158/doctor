@@ -352,6 +352,7 @@ const EditAccountScreen = props => {
       language: appLanguage?.toLowerCase(),
       id: props.userId,
       appLanguage: appLanguage?.toLowerCase(),
+      
     };
     // console.log(reqParams)
     await props.UpdateUserProfileAction(reqParams);

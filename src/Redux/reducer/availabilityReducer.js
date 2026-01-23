@@ -3,9 +3,6 @@ import { AVAILABILITY } from '../config/types';
 const initialState = {
   responseCodeOfAddAvailability: null,
   responseCodeOfGetAvailability: null,
-  responseCodeOfBlockAvailabilityByDate: null,
-  responseCodeOfBlockAvailabilityByTime: null,
-  responseCodeOfBlockAvailabilityByTimeSlotId: null,
   responseCodeOfTeamAvailabilityList: null,
   responseCodeOfEditSlot: null,
   responseCodeOfDeleteSlot: null,
@@ -16,9 +13,6 @@ const initialState = {
   loading: false,
   data: null,
   myAvailabilityData: null,
-  blockByDateData: null,
-  blockByTimeData: null,
-  blockByTimeSlotIdData: null,
   teamAvailabilityListData: null,
   EditSlotData: null,
   DeleteSlotData: null,
@@ -72,75 +66,6 @@ const availabilityReducer = (state = initialState, action) => {
         loading: false,
         myAvailabilityData: action?.payload?.data,
       });
-
-    case AVAILABILITY.BLOCK_AVAILABILITY_BY_DATE_REQUEST:
-      return Object.assign({}, state, {
-        responseCodeOfBlockAvailabilityByDate: null,
-        errMsg: null,
-        loading: true,
-        blockByDateData: null
-      });
-    case AVAILABILITY.BLOCK_AVAILABILITY_BY_DATE_SUCCESS:
-      return Object.assign({}, state, {
-        responseCodeOfBlockAvailabilityByDate: action?.payload?.status,
-        errMsg: action?.payload?.message,
-        loading: false,
-        blockByDateData: action?.payload?.data,
-      });
-    case AVAILABILITY.BLOCK_AVAILABILITY_BY_DATE_FAIL:
-      return Object.assign({}, state, {
-        responseCodeOfBlockAvailabilityByDate: action?.payload?.status,
-        errMsg: action?.payload?.message,
-        loading: false,
-        blockByDateData: null
-      });
-
-    
-
-    case AVAILABILITY.BLOCK_AVAILABILITY_BY_TIME_REQUEST:
-      return Object.assign({}, state, {
-        responseCodeOfBlockAvailabilityByTime: null,
-        errMsg: null,
-        loading: true,
-        blockByTimeData: null
-      });
-    case AVAILABILITY.BLOCK_AVAILABILITY_BY_TIME_SUCCESS:
-      return Object.assign({}, state, {
-        responseCodeOfBlockAvailabilityByTime: action?.payload?.status,
-        errMsg: action?.payload?.message,
-        loading: false,
-        blockByTimeData: action?.payload?.data,
-      });
-    case AVAILABILITY.BLOCK_AVAILABILITY_BY_TIME_FAIL:
-      return Object.assign({}, state, {
-        responseCodeOfBlockAvailabilityByTime: action?.payload?.status,
-        errMsg: action?.payload?.message,
-        loading: false,
-        blockByTimeData: null
-      });
-
-    case AVAILABILITY.BLOCK_AVAILABILITY_BY_TIME_SLOT_REQUEST:
-      return Object.assign({}, state, {
-        responseCodeOfBlockAvailabilityByTimeSlotId: null,
-        errMsg: null,
-        loading: true,
-        blockByTimeSlotIdData: null
-      });
-    case AVAILABILITY.BLOCK_AVAILABILITY_BY_TIME_SLOT_SUCCESS:
-      return Object.assign({}, state, {
-        responseCodeOfBlockAvailabilityByTimeSlotId: action?.payload?.status,
-        errMsg: action?.payload?.message,
-        loading: false,
-        blockByTimeSlotIdData: action?.payload?.data,
-      });
-    case AVAILABILITY.BLOCK_AVAILABILITY_BY_TIME_SLOT_FAIL:
-      return Object.assign({}, state, {
-        responseCodeOfBlockAvailabilityByTimeSlotId: action?.payload?.status,
-        errMsg: action?.payload?.message,
-        loading: false,
-        blockByTimeSlotIdData: null
-      });
-
 
 
     case AVAILABILITY.TEAM_AVAILABILITY_LIST_REQUEST:
@@ -283,9 +208,6 @@ const availabilityReducer = (state = initialState, action) => {
 
         responseCodeOfAddAvailability: null,
         responseCodeOfGetAvailability: null,
-        responseCodeOfBlockAvailabilityByDate: null,
-        responseCodeOfBlockAvailabilityByTime: null,
-        responseCodeOfBlockAvailabilityByTimeSlotId: null,
         responseCodeOfTeamAvailabilityList: null,
         responseCodeOfEditSlot: null,
         responseCodeOfDeleteSlot: null,

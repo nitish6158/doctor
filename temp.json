@@ -1,46 +1,69 @@
 {
-  "id": 18,
-  "country": "France",
-  "address": "Lal bagh palace , bhopal ",
-  "specialization": "Dental Specialist",
-  "experience": "5",
-  "doctorId": 149,
-  "profile": "DOCTOR",
+  "id": 179,
+  "firstName": "ram",
+  "lastName": "kumar",
+  "dateOfBirth": "24-01-2001",
+  "profile": "AUDIOLOGIST",
+  "cv": "/doctorandpatient/b9e33591-925d-435b-8cbd-921d5816dbc7.pdf",
+  "specialization": "Brain Specialist",
+  "country": "Saudi Arabia",
+  "address": "test",
+  "gender": "Male",
+  "experience": "2",
+  "description": "test",
+  "image": "/doctorandpatient/465e7e61-d6cd-4c06-b999-a0edeb1c3f4f.jpg",
+  "fees": "200",
+  "code": "+966",
+  "clinicId": 0,
+  "password": "Doctor@gmail.net45",
+  "email": "verma123@mailinator.com",
+  "mobileNo": "66694556867587",
+  "knowLanguages": [
+    "English",
+    "Arabic"
+  ],
+  "sector": "Private",
+  "clinicFees": "",
+  "mrnDoc": "/doctorandpatient/16c28e98-8487-414b-9e83-42b40950beab.pdf",
+  "mrnImage": "",
+  "language": "en",
   "languageType": "en",
-  "contractType": "Part Time",
-  "lookingFor": "Short Term Job",
-  "city": [
-    "Marseille",
-    "Paris"
-  ],
-  "type": "online",
-  "availabilityPeriod": [
-    {
-      "2025-09-05": {
-        "selected": true,
-        "selectedColor": "#0099FF"
-      },
-      "2025-09-10": {
-        "selected": true,
-        "selectedColor": "#0099FF"
-      },
-      "2025-09-11": {
-        "selected": true,
-        "selectedColor": "#0099FF"
-      },
-      "2025-09-19": {
-        "selected": true,
-        "selectedColor": "#0099FF"
-      }
-    }
-  ],
-  "slotType": "Full Day",
-  "availabilityType": "DATES"
+  "doctorClinicProfileCompleted": true
 }
 
-[
-  "2025-09-05",
-  "2025-09-10",
-  "2025-09-11",
-  "2025-09-19",
-]
+
+
+
+{
+  "firstName": "ram",
+  "lastName": "kumar",
+  "password": "Test@123",
+  "email": "verma123@mailinator.com",
+  "mobileNo": "66694556867587",
+  "profile": "AUDIOLOGIST",
+  "cv": "/doctorandpatient/b9e33591-925d-435b-8cbd-921d5816dbc7.pdf",
+  "specialization": "Brain Specialist",
+  "country": "Saudi Arabia",
+  "address": "test",
+  "language": "en",
+  "gender": "Male",
+  "code": "+966",
+  "mrnDoc": "/doctorandpatient/16c28e98-8487-414b-9e83-42b40950beab.pdf",
+  "mrnImage": "",
+  "sector": "Private",
+  "clinicId": 0,
+  "id": 0,
+  "experience": "",
+  "review": "",
+  "description": "",
+  "image": "",
+  "fees": "",
+  "clinicFees": "",
+  "dateOfBirth": "",
+  "knowLanguages": [],
+  "languageType": "en",
+  "doctorClinicProfileCompleted": true,
+  "deviceToken": "cs40PL8oSYWv65QyUqwq2V:APA91bGT5JrgbU3YNq-iZGFWumMldyoucvbx7tt_oJchh5DETkkGoiPa5qCtKw6M2v8V7gfjiR9GFlX-GoYvwyS3CWVpEA2DT3m9ZdZVnbhZv12Zq3Vt77U",
+  "deviceType": "android",
+  "city": "Riyadh"
+}

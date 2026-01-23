@@ -14,14 +14,11 @@ import moment from 'moment';
 import {
   AddAvailabilityAction,
   getAvailabilityAction,
-  BlockAvailabilityByDateAction,
   BlockAvailabilityByTimeAction,
   TeamAvailabilityListAction,
   ClearAgendaStatus,
   EditSlotAction,
   DeleteSlotAction,
-  BlockAvailabilityByFutureTimeAction,
-  BlockAvailabilityByTimeSlotIDAction,
   RestoreSlotAction,
   RestoreDateAction,
 } from '../../../Redux/actions';
@@ -409,8 +406,7 @@ const MyAgenda = props => {
     setRemoveSlotModalVisible,
     setBlockSlotModalVisible,
     selectedDateForTeamAvailability,
-    responseCodeOfBlockAvailabilityByDate:
-      props.responseCodeOfBlockAvailabilityByDate,
+
     errMsg: props.errMsg,
   });
 
@@ -952,10 +948,6 @@ const mapStateToProps = state => ({
   loading: state.availabilityReducer.loading,
   responseCodeOfAddAvailability:
     state.availabilityReducer.responseCodeOfAddAvailability,
-  responseCodeOfBlockAvailabilityByDate:
-    state.availabilityReducer.responseCodeOfBlockAvailabilityByDate,
-  responseCodeOfBlockAvailabilityByTimeSlotId:
-    state.availabilityReducer.responseCodeOfBlockAvailabilityByTimeSlotId,
   responseCodeOfEditSlot: state.availabilityReducer.responseCodeOfEditSlot,
   responseCodeOfDeleteSlot: state.availabilityReducer.responseCodeOfDeleteSlot,
   responseCodeOfRestoreSlot:
@@ -975,14 +967,11 @@ const mapStateToProps = state => ({
 const mapDispatchToProps = {
   AddAvailabilityAction,
   getAvailabilityAction,
-  BlockAvailabilityByDateAction,
   BlockAvailabilityByTimeAction,
   TeamAvailabilityListAction,
   ClearAgendaStatus,
   EditSlotAction,
   DeleteSlotAction,
-  BlockAvailabilityByFutureTimeAction,
-  BlockAvailabilityByTimeSlotIDAction,
   RestoreSlotAction,
   RestoreDateAction,
   BlockByRangeAction,

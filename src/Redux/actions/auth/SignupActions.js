@@ -107,7 +107,7 @@ export const UpdateUserProfileAction = data => {
       language: data.language,
       languageType: data.appLanguage,
       doctorClinicProfileCompleted: true,
-      city: data.city?.cityName,
+      city: data.city,
     };
 
     const method = API_METHODS.POST;
