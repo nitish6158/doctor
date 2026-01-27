@@ -502,11 +502,19 @@ const AccountScreen = props => {
     }
 
     if (paypalEmail == '' || !paypalEmail) {
-      ToastMsg(t('EnterPayPalEmail'), 'bottom');
+      if (Number(props.paymentMethod) === 1) {
+        ToastMsg(t('EnterPayPalEmail'), 'bottom');
+      } else {
+        ToastMsg(t('EnterStripeEmail'), 'bottom');
+      }
       return false;
     }
     if (!validateEmail(paypalEmail)) {
-      ToastMsg(t('ValidPayPalEmail'), 'bottom');
+      if (Number(props.paymentMethod) === 1) {
+        ToastMsg(t('ValidPayPalEmail'), 'bottom');
+      } else {
+        ToastMsg(t('ValidStripeEmail'), 'bottom');
+      }
       return false;
     }
 

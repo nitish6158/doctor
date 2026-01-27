@@ -968,6 +968,11 @@ export const Languages = {
     AR: 'أدخل بريدًا إلكترونيًا صالحًا مرتبطًا بحسابك في PayPal',
     FN: 'Entrez une adresse e-mail valide associée à votre compte PayPal',
   },
+  ValidStripeEmail: {
+    EN: 'Enter a valid email linked to your Stripe account',
+    AR: 'أدخل بريدًا إلكترونيًا صالحًا مرتبطًا بحسابك في Stripe',
+    FN: 'Entrez une adresse e-mail valide associée à votre compte Stripe',
+  },
 
   PleasePassword: {
     EN: 'Please enter your password',
@@ -1273,21 +1278,21 @@ export const Languages = {
     FN: 'Entrez votre adresse e-mail PayPal.',
   },
   EnterStripeEmail: {
-  EN: 'Enter your Stripe email address.',
-  AR: 'أدخل عنوان بريدك الإلكتروني في Stripe.',
-  FN: 'Entrez votre adresse e-mail Stripe.',
-},
+    EN: 'Enter your Stripe email address.',
+    AR: 'أدخل عنوان بريدك الإلكتروني في Stripe.',
+    FN: 'Entrez votre adresse e-mail Stripe.',
+  },
 
   PayPalEmailAddress: {
     EN: 'PayPal Email Address',
     AR: 'عنوان البريد الإلكتروني في PayPal',
     FN: 'Adresse e-mail PayPal',
   },
-StripeEmailAddress: {
-  EN: 'Stripe Email Address',
-  AR: 'عنوان البريد الإلكتروني في Stripe',
-  FN: 'Adresse e-mail Stripe',
-},
+  StripeEmailAddress: {
+    EN: 'Stripe Email Address',
+    AR: 'عنوان البريد الإلكتروني في Stripe',
+    FN: 'Adresse e-mail Stripe',
+  },
 
   MyLocations: {
     EN: 'My Locations',

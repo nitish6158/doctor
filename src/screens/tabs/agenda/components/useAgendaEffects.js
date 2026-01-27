@@ -17,6 +17,7 @@ export const useAgendaEffects = ({
   blockAvailabilityInProgress,
   props,
   handleDiscard,
+  handleCloseBlockSection,
   showToastModal,
   setBlockAvailabilityInProgress,
   selectedSlot,
@@ -177,4 +178,19 @@ export const useAgendaEffects = ({
       }
     );
   }, []);
+
+  useEffect(()=>{
+     if (
+      props.responseCodeOfBlockByRange === 200 &&
+      errMsg
+    ) {
+      handleCloseBlockSection();
+      props.ClearAgendaStatus();
+    } else if (errMsg) {
+      showToastModal(errMsg);
+      props.ClearAgendaStatus();
+      setReason('');
+    }
+
+  },[props.responseCodeOfBlockByRange,])
 };

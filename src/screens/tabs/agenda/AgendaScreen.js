@@ -273,6 +273,20 @@ const MyAgenda = props => {
     setSelectedExpertise([])
   };
 
+  const handleCloseBlockSection = () => {
+    setSelectedWeekDays([]);
+    setBlockDate(new Date());
+    setBlockStartDate('')
+    setBlockEndDate('')
+    setBlockByTimeActive(true)
+    setSelectedStep('BlockByTime')
+    setReason('')
+    setReasonForDate('')
+    setReasonForTime('')
+    setBlockStartTime('')
+    setBlockEndTime('')
+  };
+
   const showToastModal = msg => {
     setModalMessage(msg);
     setModalVisible(true);
@@ -387,6 +401,7 @@ const MyAgenda = props => {
     blockAvailabilityInProgress,
     props,
     handleDiscard,
+    handleCloseBlockSection,
     showToastModal,
     setBlockAvailabilityInProgress,
     selectedSlot,
@@ -963,6 +978,9 @@ const mapStateToProps = state => ({
   getExpertiseData:
     state.expertiseReducer.getExpertiseData?.expertiseName || [],
   permissions: state.authReducer.permissions,
+
+  responseCodeOfBlockByRange:
+    state.availabilityReducer.responseCodeOfBlockByRange,
 });
 
 const mapDispatchToProps = {

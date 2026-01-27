@@ -65,7 +65,7 @@ const NexttextStyle = {
 }
 const BankFormScreen = (props) => {
     const t = useTranslation();
-      const { appLanguage } = useLanguage();
+    const { appLanguage } = useLanguage();
     const [isModal, setIsmodal] = useState(false);
     const [alertModalVisible, setAlertModalVisible] = useState(false);
     const [fullName, setFullName] = useState(props?.bankDetailsResponse?.doctorName);
@@ -384,7 +384,7 @@ const BankFormScreen = (props) => {
                                 // editable={false}
                                 />
                                 <CustomTextInput
-                                    heading={t('PayPalEmailAddress')}
+                                    heading={Number(props.paymentMethod) === 1 ? t('PayPalEmailAddress') : t('StripeEmailAddress')}
                                     placeholder={t('EnterPayPalEmail')}
                                     value={paypalEmail}
                                     onChangeText={setPaypalEmail}
@@ -665,6 +665,7 @@ const mapStateToProps = state => {
         bankDetailsResponse: state.authReducer.userData?.bankDetailsResponse,
         userData: state.authReducer?.userData,
         permissions: state.authReducer.permissions,
+        paymentMethod: state.authReducer.userData?.paymentMethod,
 
     };
 };
