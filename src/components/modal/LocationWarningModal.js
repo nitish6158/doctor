@@ -32,7 +32,7 @@ export const LocationWarningModal = ({
           <Text style={styles.headingcontainer2}>{t('PleaseAddLocation')}</Text>
 
           <View style={styles.buttonContainer}>
-            <CustomButton
+            {/* <CustomButton
               title={t('Cancel')}
               onPress={onClose}
               style={styles.buttonStyles}
@@ -40,7 +40,7 @@ export const LocationWarningModal = ({
               textColor={Colors.light_blue}
               fontSize={13}
               marginVertical='3%'
-            />
+            /> */}
             <CustomButton
               title={t('AddLocation')}
               onPress={

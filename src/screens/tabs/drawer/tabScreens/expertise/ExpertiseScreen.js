@@ -1,5 +1,5 @@
 //import liraries
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   ScrollView,
@@ -12,30 +12,30 @@ import {
   Modal,
 } from 'react-native';
 import AppWrapper from '../../../../../components/AppWrapper';
-import {Images} from '../../../../../assets';
-import {ExpertiseStyles} from './ExpertiseStyles';
-import {WindowWidth as wp} from '../../../../../assets';
+import { Images } from '../../../../../assets';
+import { ExpertiseStyles } from './ExpertiseStyles';
+import { WindowWidth as wp } from '../../../../../assets';
 import {
   AvailabilityModal,
   BlockUserModal,
   CustomAlertModal,
   Loader,
 } from '../../../../../components/modal';
-import {useTranslation} from '../../../../../components/customhooks';
-import {CustomTextInput} from '../../../../../components/input';
+import { useTranslation } from '../../../../../components/customhooks';
+import { CustomTextInput } from '../../../../../components/input';
 import {
   AddExpertiseAction,
   ClearExpertieseReducerAction,
   GetExpertiseAction,
 } from '../../../../../Redux/actions';
-import {connect} from 'react-redux';
-import {ToastMsg} from '../../../../../components/Toast';
+import { connect } from 'react-redux';
+import { ToastMsg } from '../../../../../components/Toast';
 import WheelColorPicker from 'react-native-wheel-color-picker';
-import {Colors} from '../../../../../assets';
+import { Colors } from '../../../../../assets';
 import { useLanguage } from '../../../../../context/LanguageContext';
 const ExpertiseScreen = props => {
   const t = useTranslation();
-    const { appLanguage } = useLanguage();
+  const { appLanguage } = useLanguage();
 
   const [expertiseArray, setExpertiseArray] = useState([]);
   // add one more state
@@ -58,7 +58,7 @@ const ExpertiseScreen = props => {
 
   const handleInputChange = (text, index) => {
     const newArray = [...expertiseArray];
-    newArray[index] = {...newArray[index], name: text};
+    newArray[index] = { ...newArray[index], name: text };
     setExpertiseArray(newArray);
   };
 
@@ -72,7 +72,28 @@ const ExpertiseScreen = props => {
     setColorPickerVisible(true);
   };
 
-  const renderExperties = ({item, index}) => {
+  const usedExpertiseSet = React.useMemo(() => {
+    const set = new Set();
+
+    (props.locationResponseList || []).forEach(location => {
+      (location.expertiseName || []).forEach(exp => {
+        if (exp?.expertiseName) {
+          set.add(exp.expertiseName.trim().toLowerCase());
+        }
+      });
+    });
+
+    return set;
+  }, [props.locationResponseList]);
+
+  const isExpertiseUsed = (expertiseName) => {
+    if (!expertiseName) return false;
+    return usedExpertiseSet.has(expertiseName.trim().toLowerCase());
+  };
+
+
+  const renderExperties = ({ item, index }) => {
+    const usedInLocation = isExpertiseUsed(item.name);
     return (
       <View style={ExpertiseStyles.inputCont}>
         {/* Expertise text input */}
@@ -80,18 +101,18 @@ const ExpertiseScreen = props => {
           placeholder={t('Enter')}
           value={item.name}
           onChangeText={text => handleInputChange(text, index)}
-          deleteIconEnable={item.name}
+          deleteIconEnable={!usedInLocation}
           onPressDelete={() => {
             if (props?.userData?.doctorStaff) {
               if (props.permissions?.['myexpertise']?.delete === true) {
-                setSelectedExpertise({...item, index});
+                setSelectedExpertise({ ...item, index });
                 setConformationModalVisible(true);
               } else {
                 setAlertModalVisible(true);
                 return false;
               }
             } else {
-              setSelectedExpertise({...item, index});
+              setSelectedExpertise({ ...item, index });
               setConformationModalVisible(true);
             }
           }}
@@ -202,7 +223,7 @@ const ExpertiseScreen = props => {
     // Map safely
     const trimmedExpertise = safeArray.map(item => {
       if (!item) {
-        return {name: '', color: Colors.blue}; // fallback if item is null/undefined
+        return { name: '', color: Colors.blue }; // fallback if item is null/undefined
       }
       return {
         ...item,
@@ -277,8 +298,8 @@ const ExpertiseScreen = props => {
     if (props.getExpertiseData && Array.isArray(props.getExpertiseData)) {
       const expertise = props.getExpertiseData.map(item =>
         typeof item === 'string'
-          ? {name: item, color: Colors.blue}
-          : {name: item.name, color: item.color || Colors.blue},
+          ? { name: item, color: Colors.blue }
+          : { name: item.name, color: item.color || Colors.blue },
       );
       setExpertiseArray(expertise); // ✅ no fallback empty item
     } else {
@@ -321,7 +342,7 @@ const ExpertiseScreen = props => {
 
     const normalized = rawArray.map(item => {
       if (typeof item === 'string') {
-        return {name: item, color: Colors.blue};
+        return { name: item, color: Colors.blue };
       }
       return {
         name: item.name || item.expertiseName || '',
@@ -371,7 +392,7 @@ const ExpertiseScreen = props => {
 
         <View style={ExpertiseStyles.bottomView}>
           <ScrollView
-            contentContainerStyle={{flexGrow: 1}}
+            contentContainerStyle={{ flexGrow: 1 }}
             showsVerticalScrollIndicator={false}>
             <View style={ExpertiseStyles.floaterContainer}>
               <View style={ExpertiseStyles.templateImg}>
@@ -414,7 +435,7 @@ const ExpertiseScreen = props => {
                 </TouchableOpacity> */}
               </View>
               {props?.getExpertiseData &&
-              props?.getExpertiseData?.length > 0 ? (
+                props?.getExpertiseData?.length > 0 ? (
                 <FlatList
                   data={expertiseArray}
                   renderItem={renderExperties}
@@ -527,10 +548,10 @@ const ExpertiseScreen = props => {
                   noSnap={true}
                   row={false}
                   swatches={false}
-                  style={{flex: 1, width: '100%', height: 200}} // 👈 IMPORTANT
+                  style={{ flex: 1, width: '100%', height: 200 }} // 👈 IMPORTANT
                 />
               </View>
-              <View style={{width: '100%', alignItems: 'flex-start'}}>
+              <View style={{ width: '100%', alignItems: 'flex-start' }}>
                 <Text style={ExpertiseStyles.SavedColor}>Saved Colors:</Text>
               </View>
 
@@ -594,7 +615,7 @@ const ExpertiseScreen = props => {
                   // merge old expertise with new one
                   const updatedArray = [
                     ...expertiseArray,
-                    {name: newExpertise.trim(), color: tempColor},
+                    { name: newExpertise.trim(), color: tempColor },
                   ];
 
                   setLastAction('add');
@@ -605,7 +626,7 @@ const ExpertiseScreen = props => {
                   setTempColor(Colors.blue);
                   setColorPickerVisible(false);
                 }}
-                style={[ExpertiseStyles.button, {width: '100%'}]}>
+                style={[ExpertiseStyles.button, { width: '100%' }]}>
                 <Text style={ExpertiseStyles.buttonText}>
                   {t('AddExpertise')}
                 </Text>
@@ -648,6 +669,7 @@ const ExpertiseScreen = props => {
 
 const mapStateToProps = state => ({
   userData: state.authReducer.userData,
+  locationResponseList: state.authReducer.userData?.locationResponseList,
   userId: state.authReducer.userId,
   addExpertiseData: state.expertiseReducer.addExpertiseData,
   addExpertiseResponseCode: state.expertiseReducer.addExpertiseResponseCode,

@@ -2109,7 +2109,17 @@ export const Languages = {
     AR: 'لم تقم بإضافة مواقعك بعد للتوافر دون اتصال.',
     FN: 'Vous n’avez pas encore ajouté vos emplacements pour les disponibilités hors ligne.',
   },
+  NoExpertiseAddedForLocation: {
+    EN: 'This selected expertise is not associated with any location you have created.',
+    AR: 'هذه الخبرة المحددة غير مرتبطة بأي موقع قمت بإنشائه.',
+    FN: 'Cette spécialité sélectionnée n’est associée à aucun emplacement que vous avez créé.',
+  },
 
+  PleaseAddExpertiseToLocation: {
+    EN: 'Please add this expertise to your locations to create availability.',
+    AR: 'يرجى إضافة هذه الخبرة إلى مواقعك لإنشاء التوافر.',
+    FN: 'Veuillez ajouter cette spécialité à vos emplacements pour créer une disponibilité.',
+  },
   PleaseAddLocation: {
     EN: 'Please add your location.',
     AR: 'يرجى إضافة موقعك.',

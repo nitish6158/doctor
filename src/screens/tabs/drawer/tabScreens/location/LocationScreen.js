@@ -434,7 +434,7 @@ const LocationScreen = props => {
               }
             }}
             style={LocationStyles.ButtonStyle}>
-            <Text style={LocationStyles.buttonText}>11{t('AddNewLocation')}</Text>
+            <Text style={LocationStyles.buttonText}>{t('AddNewLocation')}</Text>
           </TouchableOpacity>
         </FloatingBackgroundCard>
       </View>
@@ -470,7 +470,7 @@ const LocationScreen = props => {
         }}
         onConfirmDelete={onConfirmDelete}
       />
-      <Loader visible={props.loading} />
+      <Loader visible={props.loading || props.tempLoad} />
       {/* <AvailabilityModal
                 isModalOpen={isLocationAddModalOpen}
                 onClose={() => (setIsLocationAddModalOpen(false))}
@@ -497,6 +497,7 @@ const mapStateToProps = state => {
   return {
     userId: state.authReducer.userId,
     userData: state.authReducer?.userData,
+    tempLoad: state.authReducer?.tempLoad,
     loading: state.locationReducer.loading,
     addLocationResponseCode: state.locationReducer.addLocationResponseCode,
     deleteLocationResponseCode:

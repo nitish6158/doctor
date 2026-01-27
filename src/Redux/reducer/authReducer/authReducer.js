@@ -26,7 +26,7 @@ const initialState = {
   changePasswordResponseCode: null,
   errMsg: null,
   loading: false,
-
+  tempLoad: false,
   authToken: null,
   isVerified: null,
   status: null,
@@ -104,6 +104,7 @@ const authReducer = (state = initialState, action) => {
     case AUTH.UPDATE_ACCOUNT_REQUEST:
       return Object.assign({}, state, {
         updateLoading: false,
+        tempLoad: true,
       });
 
     case AUTH.UPDATE_ACCOUNT_SUCCESS:
@@ -125,10 +126,12 @@ const authReducer = (state = initialState, action) => {
         userType: action?.payload?.data?.userType,
         isJobAdded: action?.payload?.data?.isJobAdded,
         profileImageUrl: action?.payload?.data?.image,
+        tempLoad: false,
       });
     case AUTH.UPDATE_ACCOUNT_FAIL:
       return Object.assign({}, state, {
         updateLoading: false,
+        tempLoad: false,
       });
 
     case AUTH.LOGIN_REQUEST:

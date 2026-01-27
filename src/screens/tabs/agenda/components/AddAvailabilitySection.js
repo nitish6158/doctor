@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
@@ -7,16 +7,16 @@ import {
   TextInput,
   Pressable,
 } from 'react-native';
-import {LocaleConfig} from 'react-native-calendars';
-import {Calendar} from 'react-native-calendars';
-import {AgendaStyles} from '../AgendaStyles';
-import {Images, Colors} from '../../../../assets';
-import {CustomButton} from '../../../../components/button';
-import {ListingCard} from '../../../../components/card';
-import {CustomTextInput, TimePicker} from '../../../../components/input';
-import {useTranslation} from '../../../../components/customhooks';
-import {CustomDropdown, MultiSelectDropdown} from '../../../../components/dropdown';
-import {toArabicNumerals} from './calendarHelpers';
+import { LocaleConfig } from 'react-native-calendars';
+import { Calendar } from 'react-native-calendars';
+import { AgendaStyles } from '../AgendaStyles';
+import { Images, Colors } from '../../../../assets';
+import { CustomButton } from '../../../../components/button';
+import { ListingCard } from '../../../../components/card';
+import { CustomTextInput, TimePicker } from '../../../../components/input';
+import { useTranslation } from '../../../../components/customhooks';
+import { CustomDropdown, MultiSelectDropdown } from '../../../../components/dropdown';
+import { toArabicNumerals } from './calendarHelpers';
 import { useLanguage } from '../../../../context/LanguageContext';
 const AddAvailabilitySection = ({
   appLanguage,
@@ -27,6 +27,7 @@ const AddAvailabilitySection = ({
   GlobalClinic,
   addAvailabilitySelectedDate,
   autoFillStartTime,
+  setIsExpertiseModalVisible,
   inputRef,
   fillSlotTime,
   setFillSlotTime,
@@ -65,11 +66,44 @@ const AddAvailabilitySection = ({
   setSelectedExpertiseColor,
 }) => {
   const t = useTranslation();
+  const usedExpertiseSet = React.useMemo(() => {
+    const set = new Set();
+
+    (locationArr || []).forEach(loc => {
+      (loc.expertiseName || []).forEach(exp => {
+        if (exp?.expertiseName) {
+          set.add(exp.expertiseName.trim().toLowerCase());
+        }
+      });
+    });
+
+    return set;
+  }, [locationArr]);
+  const filterValidExpertise = selectedArray => {
+    if (!Array.isArray(selectedArray)) return [];
+
+    return selectedArray.filter(exp =>
+      usedExpertiseSet.has(
+        exp.expertiseName?.trim().toLowerCase(),
+      ),
+    );
+  };
+
+  const hasUnusedExpertise = selectedArray => {
+    if (!Array.isArray(selectedArray)) return false;
+
+    return selectedArray.some(
+      exp =>
+        !usedExpertiseSet.has(
+          exp.expertiseName?.trim().toLowerCase(),
+        ),
+    );
+  };
 
   const locale =
     appLanguage === 'AR' ? 'ar-EG' : appLanguage === 'FN' ? 'fr-FR' : 'en-US';
   const renderHeader = date => {
-    const options = {month: 'long', year: 'numeric'};
+    const options = { month: 'long', year: 'numeric' };
     return (
       <Text style={AgendaStyles.monthName}>
         {new Date(date).toLocaleDateString(locale, options)}
@@ -97,7 +131,7 @@ const AddAvailabilitySection = ({
     const symbol = direction === 'left' ? '<<' : '>>';
     const visual = isRTL ? (direction === 'left' ? '>>' : '<<') : symbol;
     const alignStyle = {
-      transform: [{scaleX: isRTL ? -1 : 1}],
+      transform: [{ scaleX: isRTL ? -1 : 1 }],
       fontSize: 20,
       paddingHorizontal: 10,
     };
@@ -140,7 +174,7 @@ const AddAvailabilitySection = ({
           renderArrow={renderArrow}
           minDate={new Date().toISOString().split('T')[0]}
           disableArrowLeft={isPrevMonthDisabled}
-          dayComponent={({date, state}) => {
+          dayComponent={({ date, state }) => {
             const isArabic = appLanguage === 'AR';
             const dayNumber = isArabic ? toArabicNumerals(date.day) : date.day;
 
@@ -152,8 +186,8 @@ const AddAvailabilitySection = ({
             const isActiveDay = isSelected
               ? Colors.blue
               : isToday
-              ? Colors.lightblue6
-              : 'transparent';
+                ? Colors.lightblue6
+                : 'transparent';
             const textColor =
               isSelected || isToday ? 'white' : isDisabled ? 'gray' : 'black';
 
@@ -198,7 +232,7 @@ const AddAvailabilitySection = ({
         </View>
       )}
       <View style={AgendaStyles.heading3}>
-        <Text style={AgendaStyles.slotText2}>{t('SelectRepeat')}</Text>
+        <Text style={[AgendaStyles.slotText2,{marginBottom:'2.5%'}]}>{t('SelectRepeat')}</Text>
         <View style={AgendaStyles.modeContainer}>
           {['NoRepeat', 'Date', 'Week'].map((label, index) => {
             const repeatValue = index + 1;
@@ -283,11 +317,20 @@ const AddAvailabilitySection = ({
             <MultiSelectDropdown
               heading={t('Expertise')}
               placeholder={t('Select')}
-              options={getExpertiseData || []} // 👈 Pass from redux or static array
+              options={getExpertiseData || []}
               selectedItems={selectedExpertise}
               onSelectionChange={selectedArray => {
-                setSelectedExpertise(selectedArray);
+                const hasInvalid = hasUnusedExpertise(selectedArray);
+
+                if (hasInvalid) {
+                  const validExpertise = filterValidExpertise(selectedArray);
+                  setSelectedExpertise(validExpertise);
+                  setIsExpertiseModalVisible(true);
+                } else {
+                  setSelectedExpertise(selectedArray);
+                }
               }}
+
               required={true}
               width="95%"
               type="expertise"
@@ -318,7 +361,7 @@ const AddAvailabilitySection = ({
                 keyboardType="number-pad"
                 style={[
                   AgendaStyles.inputWithSuffix,
-                  {paddingRight: 30, paddingLeft: 10},
+                  { paddingRight: 30, paddingLeft: 10 },
                 ]}
               />
 
@@ -332,7 +375,7 @@ const AddAvailabilitySection = ({
                     fontSize: 15,
                     color: Colors.blue,
                     top: '50%',
-                    transform: [{translateY: -10}],
+                    transform: [{ translateY: -10 }],
                   }}
                   pointerEvents="none" // Ensures tap passes through to Pressable
                 >
@@ -345,7 +388,7 @@ const AddAvailabilitySection = ({
               )}
             </Pressable>
           </View>
-          <ListingCard customStyles={{width: '95%', alignSelf: 'center'}}>
+          <ListingCard customStyles={{ width: '95%', alignSelf: 'center' }}>
             <View style={AgendaStyles.cardContainer}>
               <View style={AgendaStyles.modeContainer}>
                 {['online', 'offline'].map(type => (
@@ -485,14 +528,13 @@ const AddAvailabilitySection = ({
             </TouchableOpacity>
           </View>
 
-          <View style={{width: '100%', alignItems: 'center'}}>
+          <View style={{ width: '100%', alignItems: 'center' }}>
             {slots.map((slot, index) => (
-              <ListingCard key={index} customStyles={{width: '95%'}}>
+              <ListingCard key={index} customStyles={{ width: '95%' }}>
                 <View style={AgendaStyles.cardContainer}>
                   <View style={AgendaStyles.heading}>
-                    <Text style={AgendaStyles.slotText}>{`${t('TimeSlot')} ${
-                      index + 1
-                    }`}</Text>
+                    <Text style={AgendaStyles.slotText}>{`${t('TimeSlot')} ${index + 1
+                      }`}</Text>
                     <TouchableOpacity
                       onPress={() => {
                         const updated = [...slots];
@@ -516,7 +558,7 @@ const AddAvailabilitySection = ({
                             backgroundColor:
                               slot.type === type ? Colors.blue : Colors.white,
                           },
-                          type === 'online' && {marginHorizontal: 0},
+                          type === 'online' && { marginHorizontal: 0 },
                         ]}
                         onPress={() => {
                           if (

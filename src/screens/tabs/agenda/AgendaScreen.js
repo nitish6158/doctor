@@ -60,6 +60,7 @@ import AppWrapper from '../../../components/AppWrapper';
 import BlockAvailabilitySection from './components/BlockAvailabilitySection';
 import { BlockByRangeAction } from '../../../Redux/actions/AvailabilityAction';
 import { useLanguage } from '../../../context/LanguageContext';
+import { ExpertiseWarningModal } from '../../../components/modal/ExpertiseWarningModal';
 const MyAgenda = props => {
   const t = useTranslation();
   const inputRef = useRef(null);
@@ -79,6 +80,8 @@ const MyAgenda = props => {
   const [showAutoFillCard, setShowAutoFillCard] = useState(false);
 
   const [isLocationModalVisible, setIsLocationModalVisible] = useState(false);
+  const [isExpertiseModalVisible, setIsExpertiseModalVisible] = useState(false);
+
   const [isQuestionModalVisible, setIsQuestionModalVisible] = useState(false);
   const [isMyAvailabilityTabActive, setIsMyAvailabilityTabActive] =
     useState(true);
@@ -388,6 +391,7 @@ const MyAgenda = props => {
   useAgendaEffects({
     locationArr: props.userData?.locationResponseList || [],
     setIsLocationModalVisible,
+    setIsExpertiseModalVisible,
     isRepeat,
     addAvailabilitySelectedDate,
     setSelectedDates,
@@ -499,6 +503,7 @@ const MyAgenda = props => {
                       appLanguage={appLanguage}
                       locationArr={props.userData?.locationResponseList || []}
                       setIsLocationModalVisible={setIsLocationModalVisible}
+                      setIsExpertiseModalVisible={setIsExpertiseModalVisible}
                       GlobalSelectedClinicId={props.GlobalSelectedClinicId}
                       GlobalClinic={props.GlobalClinic}
                       addAvailabilitySelectedDate={addAvailabilitySelectedDate}
@@ -907,6 +912,16 @@ const MyAgenda = props => {
           onConfirm={() => {
             props?.navigation?.navigate('LocationScreen');
             setIsLocationModalVisible(false);
+          }}
+        />
+        <ExpertiseWarningModal
+          isModalOpen={isExpertiseModalVisible}
+          onClose={() => {
+            setIsExpertiseModalVisible(false);
+          }}
+          onConfirm={() => {
+            props?.navigation?.navigate('LocationScreen');
+            setIsExpertiseModalVisible(false);
           }}
         />
 
