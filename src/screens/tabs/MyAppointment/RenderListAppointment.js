@@ -100,7 +100,7 @@ export const RenderListAppointment = ({
             </Text>
           </View>
         </View>
-        <View style={[styles.colorIndicatorCont, { borderColor }]} />
+        <View style={[styles.colorIndicatorCont, { borderColor,backgroundColor:borderColor }]} />
       </View>
       <TouchableOpacity
         activeOpacity={0.8}
