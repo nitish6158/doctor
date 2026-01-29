@@ -114,6 +114,7 @@ const MatchingScreen = props => {
   const [address, setAddress] = useState(props?.userData?.address);
   const [country, setCountry] = useState(props?.userData?.country);
   const [experience, setExperience] = useState(props?.userData?.experience);
+  const [stripeLoading, setStripeLoading] = useState(false);
 
   const [cities, setCities] = useState(props?.getJobData?.city || []);
   const [startDate, setStartDate] = useState(
@@ -772,6 +773,7 @@ const MatchingScreen = props => {
       onPressPaypal();
     } else {
       // setIsStripeModalVisible(true);
+      setStripeLoading(true)
       onCheckout();
     }
   };
@@ -799,6 +801,7 @@ const MatchingScreen = props => {
       });
 
       if (!res.ok) {
+        setStripeLoading(false)
         console.error('Stripe intent API failed', res.status);
         Alert.alert('Payment failed', 'Unable to start payment');
         return;
@@ -808,6 +811,7 @@ const MatchingScreen = props => {
       console.log('step 2 started', data);
 
       if (!data?.clientSecret || !data?.paymentIntentId) {
+        setStripeLoading(false)
         Alert.alert('Error', 'Invalid payment intent response');
         return;
       }
@@ -825,6 +829,7 @@ const MatchingScreen = props => {
       });
 
       if (initResponse.error) {
+        setStripeLoading(false)
         Alert.alert('Stripe init failed', initResponse.error.message);
         return;
       }
@@ -834,6 +839,7 @@ const MatchingScreen = props => {
       const paymentResponse = await presentPaymentSheet();
 
       if (paymentResponse.error) {
+        setStripeLoading(false)
         if (paymentResponse.error.code === 'Canceled') {
           return;
         }
@@ -854,6 +860,8 @@ const MatchingScreen = props => {
     } catch (error) {
       console.error('[Stripe Checkout Error]', error);
       Alert.alert('Error', 'Stripe payment failed');
+    } finally {
+      setStripeLoading(false)
     }
   };
 
@@ -1018,7 +1026,7 @@ const MatchingScreen = props => {
                 <FloatingBackgroundCard
                   customStyles={MatchingStyles.bottomView}>
                   {props?.loading ? (
-                    <Loader visible={props?.loading} />
+                    <Loader visible={props?.loading || stripeLoading} />
                   ) : (
                     <FlatList
                       data={props.planData}
@@ -1792,7 +1800,7 @@ const MatchingScreen = props => {
                       type={'matching'}
                     />
 
-                    <Loader visible={props.loading} />
+                    <Loader visible={props.loading || stripeLoading} />
 
                     <MatchingDetailModal
                       visible={isMatchingModalVisible}
@@ -2705,7 +2713,7 @@ const MatchingScreen = props => {
               type={'matching'}
             />
 
-            <Loader visible={props.loading} />
+            <Loader visible={props.loading || stripeLoading} />
 
             <MatchingDetailModal
               visible={isMatchingModalVisible}

@@ -118,6 +118,7 @@ const SubscriptionScreen = (props) => {
             onPressPaypal();
         } else {
             // setIsStripeModalVisible(true);
+                    setStripeLoading(true)
             onCheckout();
         }
     };
@@ -126,7 +127,7 @@ const SubscriptionScreen = (props) => {
         try {
             console.log('step 1 started');
 
-            setStripeLoading(true)
+    
 
 
             const res = await fetch(`${BASE_URL}/doctor/create-intent`, {
