@@ -55,7 +55,7 @@ export const RenderListAppointment = ({
   const borderColor = item?.color || matchedExpertise?.color || Colors.blue;
 
   const [localStatus, setLocalStatus] = useState(item?.patientStatus);
-  const [imageLoading, setImageLoading] = useState(false);
+  const [imageLoading, setImageLoading] = useState(true);
 
   const openInBrowser = async fileUrl => {
     const supported = await Linking.canOpenURL(FILE_BASE_URL + fileUrl);
@@ -239,7 +239,6 @@ export const RenderListAppointment = ({
                           : Images.patientFeMale
                     }
                     style={styles.patientImage}
-                    onLoadStart={() => setImageLoading(true)}
                     onLoadEnd={() => setImageLoading(false)}
                     resizeMode="cover"
                   />
@@ -399,6 +398,7 @@ export const RenderListAppointment = ({
                       ]}
                       disabled={!canStartConsultation}
                       onPress={() => {
+                        setDetailModalVisible(false);
                         onStartConsultation?.(item);
                       }}>
                       <Text

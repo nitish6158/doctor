@@ -1,6 +1,6 @@
-import React, {useState, useRef, useEffect, useCallback} from 'react';
-import {useFocusEffect} from '@react-navigation/native';
-import {AnimatedCircularProgress} from 'react-native-circular-progress';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
+import { AnimatedCircularProgress } from 'react-native-circular-progress';
 import {
   Image,
   ImageBackground,
@@ -22,26 +22,26 @@ import {
   MyAppointmentInterface,
   renderItemInterface,
 } from './MyAppointmentInterface';
-import {Images} from '../../../assets';
+import { Images } from '../../../assets';
 import styles from './MyAppointmentStyle';
 
-import {Colors, Fonts} from '../../../assets';
+import { Colors, Fonts } from '../../../assets';
 import {
   fontScale,
   horizontalScale,
   radiusScale,
   verticalScale,
 } from '../../../utility/DimensionConstant';
-import {format} from 'date-fns';
+import { format } from 'date-fns';
 import CustomTextInput from '../../../components/CustomTextinput';
 import AppButton from '../../../components/CustomButton';
 
-import {useTranslation} from '../../../components/customhooks';
-import {Loader} from '../../../components/modal';
+import { useTranslation } from '../../../components/customhooks';
+import { Loader } from '../../../components/modal';
 import moment from 'moment';
-import {connect, useDispatch} from 'react-redux';
-import {AppointmentData} from '../../../Redux/actions';
-import {APPOINTMENT, FILE_BASE_URL} from '../../../Redux/config';
+import { connect, useDispatch } from 'react-redux';
+import { AppointmentData } from '../../../Redux/actions';
+import { APPOINTMENT, FILE_BASE_URL } from '../../../Redux/config';
 import {
   AppointmentStatusChange,
   CancelAppointmentFromDoctor,
@@ -50,10 +50,10 @@ import {
   JoinSubmit,
   VerifyingOtpDoctor,
 } from '../../../Redux/actions/AppointmentAction';
-import {Dispatch} from 'react';
+import { Dispatch } from 'react';
 import AppWrapper from '../../../components/AppWrapper';
-import {convertTo12HourFormat} from '../../../utility/Helperfunction';
-import {ToastMsg} from '../../../components/Toast';
+import { convertTo12HourFormat } from '../../../utility/Helperfunction';
+import { ToastMsg } from '../../../components/Toast';
 import { useLanguage } from '../../../context/LanguageContext';
 const SESSION_ID =
   '1_MX5hYjMyN2YyZS1hODZlLTRhMDQtYmZjZC0wYWM0MWM0MzFhZDJ-fjE3MjI5NDQ2Mjk4MDB-VDllWVdGOGRtUnZ2emlRcnhZMHhqcENWfn5-';
@@ -63,7 +63,7 @@ const TOKEN =
 const AppointmentDetail = props => {
   const dispatch = useDispatch();
   const t = useTranslation();
-    const { appLanguage } = useLanguage();
+  const { appLanguage } = useLanguage();
 
   const item = props?.route?.params?.item;
   const [isSessionCompleted, setIsSessionCompleted] = useState(false);
@@ -352,7 +352,7 @@ const AppointmentDetail = props => {
       type: 'doctor',
     };
 
-    props.JoinSubmit(data, item, props.navigation, mode, completeAppointment,setIsSessionCompleted);
+    props.JoinSubmit(data, item, props.navigation, mode, completeAppointment, setIsSessionCompleted);
 
     // const session = {
     //   sessionIdTokBox: userdata?.sessionId,
@@ -463,26 +463,34 @@ const AppointmentDetail = props => {
                     resizeMode="cover"
                   /> */}
                   <Image
+                    // source={
+                    //   item?.patientResponse?.image
+                    //     ? {
+                    //       uri: item.patientResponse.image.startsWith('http')
+                    //         ? item.patientResponse.image
+                    //         : `${FILE_BASE_URL}${item.patientResponse.image.startsWith('/')
+                    //           ? ''
+                    //           : '/'
+                    //         }${item.patientResponse.image}`,
+                    //     }
+                    //     : Images.patientIcon
+                    // }
+                    // style={{
+                    //   width: 100,
+                    //   height: 100,
+                    //   borderRadius: 5,
+                    //   marginRight: '2%',
+                    // }}
+                    resizeMode="cover"
+
                     source={
                       item?.patientResponse?.image
-                        ? {
-                            uri: item.patientResponse.image.startsWith('http')
-                              ? item.patientResponse.image
-                              : `${FILE_BASE_URL}${
-                                  item.patientResponse.image.startsWith('/')
-                                    ? ''
-                                    : '/'
-                                }${item.patientResponse.image}`,
-                          }
-                        : Images.patientIcon
+                        ? { uri: FILE_BASE_URL + item?.patientResponse?.image }
+                        : item?.patientResponse?.gender === 'male'
+                          ? Images.patientMale
+                          : Images.patientFeMale
                     }
-                    style={{
-                      width: 100,
-                      height: 100,
-                      borderRadius: 5,
-                      marginRight: '2%',
-                    }}
-                    resizeMode="cover"
+                    style={styles.patientImage}
                   />
                 </View>
                 <View style={styles.infoContainer}>
@@ -531,7 +539,7 @@ const AppointmentDetail = props => {
                         style={styles.adress}
                       />
                       <Text
-                        style={[styles.doctor, {fontSize: fontScale(14)}]}
+                        style={[styles.doctor, { fontSize: fontScale(14) }]}
                         numberOfLines={2}
                         ellipsizeMode="tail">
                         {item.doctorResponse?.address}
@@ -560,7 +568,7 @@ const AppointmentDetail = props => {
                       styles.dropDownIcon,
                       {
                         transform: questionModalVisible
-                          ? [{rotate: '180deg'}]
+                          ? [{ rotate: '180deg' }]
                           : '',
                       },
                     ]}
@@ -575,7 +583,7 @@ const AppointmentDetail = props => {
                     (item, index) => (
                       <View style={styles.questioncard} key={index}>
                         <View
-                          style={{flexDirection: 'row', alignItems: 'center'}}>
+                          style={{ flexDirection: 'row', alignItems: 'center' }}>
                           <View style={styles.indexview}>
                             <Text style={styles.indextext}>{index + 1}</Text>
                           </View>
@@ -604,7 +612,7 @@ const AppointmentDetail = props => {
                       styles.dropDownIcon,
                       {
                         transform: prescriptionModalVisible
-                          ? [{rotate: '180deg'}]
+                          ? [{ rotate: '180deg' }]
                           : '',
                       },
                     ]}
@@ -700,7 +708,7 @@ const AppointmentDetail = props => {
                           style={[
                             styles.rescheduleButton,
                             styles.rescheduleButton1,
-                            {width: '100%'},
+                            { width: '100%' },
                           ]}>
                           <Text style={styles.rescheduleText}>
                             {t('rejoin')}
@@ -719,13 +727,13 @@ const AppointmentDetail = props => {
                     tintColor={Colors.font_blue}
                     backgroundColor={Colors.light_gray}>
                     {() => (
-                      <Text style={{fontSize: 24}}>
+                      <Text style={{ fontSize: 24 }}>
                         {diffInSeconds - secondsPassed}s
                       </Text>
                     )}
                   </AnimatedCircularProgress>
 
-                  <View style={{marginTop: 30}}>
+                  <View style={{ marginTop: 30 }}>
                     {isRunning ? (
                       <View
                         style={{
@@ -834,7 +842,7 @@ const AppointmentDetail = props => {
                 required={true}
               />
               <AppButton
-                style={{marginTop: verticalScale(70)}}
+                style={{ marginTop: verticalScale(70) }}
                 title={t('CancelAppointments')}
                 onPress={() => AppointmentStatus(item.id, 5, 'cancel')}
               />
@@ -945,14 +953,14 @@ const AppointmentDetail = props => {
                 ))}
               </View>
               <AppButton
-                style={{marginTop: verticalScale(30)}}
+                style={{ marginTop: verticalScale(30) }}
                 title={t('StartConsultation')}
                 onPress={() => {
                   VerifyingOtp();
                 }}
-                // onPress={() => {
-                //   setTimerShow(true), setIsAboutDoctorModalVisible(false);
-                // }}
+              // onPress={() => {
+              //   setTimerShow(true), setIsAboutDoctorModalVisible(false);
+              // }}
               />
             </View>
           </View>

@@ -544,9 +544,11 @@ const MyAppointment = props => {
                 }
                 onStartConsultation={() => {
                   if (item.appointmentType === 'Offline') {
+                    
                     props.navigation.navigate('AppointmentDetail', {item});
                   } else {
-                    JoinPatient(item);
+                    // JoinPatient(item);
+                    props.navigation.navigate('AppointmentDetail', {item});
                   }
                 }}
                 onCancelAppointment={() => {

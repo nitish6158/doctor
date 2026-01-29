@@ -96,7 +96,7 @@ const AccountScreen = props => {
   const [successModalVisible, setSuccessModalVisible] = useState(false);
   const t = useTranslation();
   const scrollRef = useRef(null);
-  const [imageInProgress, setImageInProgress] = useState(false);
+  const [imageInProgress, setImageInProgress] = useState(true);
 
   const genderOptions = [
     { label: t('Male'), icon: Images.male },
@@ -1674,17 +1674,7 @@ const AccountScreen = props => {
                       }
                       : Images.Thumbnail
                   }
-
-                  onLoadStart={() => {
-                    setImageInProgress(true);
-                  }}
-                  onLoad={() => {
-                    setImageInProgress(false);
-                  }}
                   onLoadEnd={() => {
-                    setImageInProgress(false);
-                  }}
-                  onError={() => {
                     setImageInProgress(false);
                   }}
                   style={AccountStyle.profilePic}

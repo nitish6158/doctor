@@ -17,6 +17,12 @@ const styles = StyleSheet.create({
   mainContainer: {
     flex: 1,
   },
+  patientImage: {
+    width: (wp * 24) / 100,
+    height: (wp * 24) / 100,
+    borderRadius: 5,
+    marginRight: 15,
+  },
   header: {
     height: verticalScale(100),
     justifyContent: 'space-between',
@@ -329,8 +335,8 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     // padding: 20,
     // borderRadius: radiusScale(30),
-    borderTopRightRadius:radiusScale(25),
-    borderTopLeftRadius:radiusScale(25),
+    borderTopRightRadius: radiusScale(25),
+    borderTopLeftRadius: radiusScale(25),
     width: '100%',
     // height: '85%',
     paddingVertical: verticalScale(30),
@@ -407,7 +413,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   pdfIcon: {
-     width: horizontalScale(40),
+    width: horizontalScale(40),
     height: verticalScale(40),
     marginRight: horizontalMarginScale(10),
   },
@@ -438,7 +444,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   downloadIcon: {
-     width: horizontalScale(40),
+    width: horizontalScale(40),
     height: verticalScale(40),
     borderRadius: radiusScale(10),
   },

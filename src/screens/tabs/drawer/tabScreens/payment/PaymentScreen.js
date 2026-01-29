@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useCallback, useRef} from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   View,
   Text,
@@ -12,13 +12,13 @@ import {
   ActivityIndicator,
   Pressable,
 } from 'react-native';
-import {I18nManager} from 'react-native';
-import {PaymentStyles} from './PaymentStyles';
-import {useTranslation} from '../../../../../components/customhooks';
-import {Colors, Images} from '../../../../../assets';
-import {FloatingBackgroundCard} from '../../../../../components/card';
-import {ListingCard} from '../../../../../components/card';
-import {TransactionItem} from './TransactionItem';
+import { I18nManager } from 'react-native';
+import { PaymentStyles } from './PaymentStyles';
+import { useTranslation } from '../../../../../components/customhooks';
+import { Colors, Images } from '../../../../../assets';
+import { FloatingBackgroundCard } from '../../../../../components/card';
+import { ListingCard } from '../../../../../components/card';
+import { TransactionItem } from './TransactionItem';
 import WebView from 'react-native-webview';
 import queryString from 'query-string';
 import {
@@ -31,20 +31,20 @@ import {
   formatDateYYYYMMDD,
   formatDateDDMMYYYY,
 } from '../../../agenda/components/calendarHelpers';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import {
   CaptureOrderAction,
   ClearPaymentStatus,
   CreateOrderAction,
   GetTransactionAction,
 } from '../../../../../Redux/actions';
-import {UpdateUserInfo} from '../../../../../Redux/actions';
-import {CustomDropdown} from '../../../../../components/dropdown';
+import { UpdateUserInfo } from '../../../../../Redux/actions';
+import { CustomDropdown } from '../../../../../components/dropdown';
 import moment from 'moment';
 import AppWrapper from '../../../../../components/AppWrapper';
-import {WindowHeight as wp} from '../../../../../assets';
+import { WindowHeight as wp } from '../../../../../assets';
 import { useLanguage } from '../../../../../context/LanguageContext';
-const SuccessModal = ({visible, onClose}) => (
+const SuccessModal = ({ visible, onClose }) => (
   <Modal transparent visible={visible} animationType="fade">
     <View style={PaymentStyles.modalOverlay}>
       <View style={PaymentStyles.modalContent}>
@@ -57,7 +57,7 @@ const SuccessModal = ({visible, onClose}) => (
   </Modal>
 );
 
-const FailureModal = ({visible, onClose}) => (
+const FailureModal = ({ visible, onClose }) => (
   <Modal transparent visible={visible} animationType="fade">
     <View style={PaymentStyles.modalOverlay}>
       <View style={PaymentStyles.modalContent}>
@@ -72,7 +72,7 @@ const FailureModal = ({visible, onClose}) => (
 
 const PaymentScreen = props => {
   const t = useTranslation();
-    const { appLanguage } = useLanguage();
+  const { appLanguage } = useLanguage();
 
   const captureOnceRef = useRef(false);
   const [paypalUrl, setPaypalUrl] = useState(null);
@@ -111,7 +111,7 @@ const PaymentScreen = props => {
   const [endDate, setEndDate] = useState('');
   const [alertModalVisible, setAlertModalVisible] = useState(false);
 
-  const renderTransaction = ({item}) => (
+  const renderTransaction = ({ item }) => (
     <ListingCard customStyles={PaymentStyles.ListingCard}>
       <TransactionItem
         item={item}
@@ -161,7 +161,7 @@ const PaymentScreen = props => {
 
     if (url.includes('example.com/return') || url.includes('paypal-success')) {
       const urlValues = queryString.parseUrl(url);
-      const {token, PayerID} = urlValues.query;
+      const { token, PayerID } = urlValues.query;
 
       if (token && PayerID) {
         console.log('[JUGAAD] Detected success from PayPal. Token:', token);
@@ -257,7 +257,7 @@ const PaymentScreen = props => {
       clinicId: cId,
       doctorId: props.userId,
       patientId: 0,
-      userType: 'DOCTOR',
+      userType: ['DOCTOR'],
       fromDate: sDate,
       toDate: eDate,
       appLanguage: appLanguage?.toLowerCase(),
@@ -320,7 +320,7 @@ const PaymentScreen = props => {
     }
   }, [props.captureOrderResponseCode]);
 
-  const renderClinics = ({item}) => (
+  const renderClinics = ({ item }) => (
     <View style={PaymentStyles.clinicCard}>
       <View style={PaymentStyles.cardContent}>
         <Text style={PaymentStyles.clinicValue}>{item.clinicName}</Text>
@@ -389,12 +389,12 @@ const PaymentScreen = props => {
           </View>
 
           <Modal visible={!!paypalUrl} onRequestClose={onClosePaypalModal}>
-            <TouchableOpacity onPress={onClosePaypalModal} style={{margin: 24}}>
+            <TouchableOpacity onPress={onClosePaypalModal} style={{ margin: 24 }}>
               <Text>{t('Close')}</Text>
             </TouchableOpacity>
 
             <WebView
-              source={{uri: paypalUrl}}
+              source={{ uri: paypalUrl }}
               onNavigationStateChange={onUrlChange}
             />
           </Modal>
@@ -436,7 +436,7 @@ const PaymentScreen = props => {
                       style={[
                         PaymentStyles.tabText,
                         activeTab === t('Clinic') &&
-                          PaymentStyles.activeTabText,
+                        PaymentStyles.activeTabText,
                       ]}>
                       {t('Clinic')}
                     </Text>
@@ -481,7 +481,7 @@ const PaymentScreen = props => {
                   />
                 )}
 
-              {activeTab === t('My') && (
+              {/* {activeTab === t('My') && (
                 <View style={PaymentStyles.balanceCard}>
                   <View style={PaymentStyles.balanceLeft}>
                     <Image
@@ -497,7 +497,7 @@ const PaymentScreen = props => {
                       </Text>
                     </View>
                   </View>
-                  {/* <TouchableOpacity
+                  <TouchableOpacity
                     onPress={() => {
                       if (props?.userData?.doctorStaff) {
                         if (props.permissions?.['mypayment']?.add === true) {
@@ -517,9 +517,9 @@ const PaymentScreen = props => {
                     <Text style={PaymentStyles.addBalanceText}>
                       {t('AddBalance')}
                     </Text>
-                  </TouchableOpacity> */}
+                  </TouchableOpacity>
                 </View>
-              )}
+              )} */}
               {(activeTab === t('My') || activeTab === t('Clinic')) && (
                 <View style={PaymentStyles.transactionList}>
                   <View style={PaymentStyles.transactionContainer}>
@@ -648,7 +648,7 @@ const mapStateToProps = state => {
     captureOrderResponseCode: state.paymentReducer.captureOrderResponseCode,
     captureOrderData: state.paymentReducer.captureOrderData,
 
-        permissions: state.authReducer.permissions,
+    permissions: state.authReducer.permissions,
 
   };
 };

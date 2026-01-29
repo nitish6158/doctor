@@ -338,15 +338,17 @@ export const RestoreSlotAction = data => {
 };
 
 export const BlockByRangeAction = data => {
+  console.log("Test Before BlockByRange :", data);
   return async (dispatch, getState) => {
     dispatch({ type: AVAILABILITY.BLOCK_BY_RANGE_REQUEST });
     console.log(data);
     const reqParam = {
       ...data,
-      fromTime: localToUTC(data.date, data.fromTime),
-      toTime: localToUTC(data.date, data.toTime),
+      fromTime: data?.fromTime ? localToUTC(data.date, data.fromTime) : "",
+      toTime: data?.toTime ? localToUTC(data.date, data.toTime) : "",
     };
     const method = API_METHODS.POST;
+    console.log("Test After BlockByRange :", reqParam);
     let endPoint =
       BASE_URL +
       (reqParam?.clinicId === 0

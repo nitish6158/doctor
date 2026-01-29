@@ -134,6 +134,7 @@ const DateOfBirthPicker = (
                 }}
                 maximumDate={maxDate}
                 minimumDate={minDate}
+                style={{alignSelf:'center'}}
               />
               <TouchableOpacity onPress={handleConfirm} style={styles.doneButton}>
                 <Text style={styles.doneButtonText}>{t('Done')}</Text>

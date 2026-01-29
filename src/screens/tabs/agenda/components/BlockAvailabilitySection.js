@@ -134,7 +134,7 @@ const BlockAvailabilitySection = ({
                   : date.day;
 
                 const dateStr = date.dateString;
-                const isSelected = markedDates[dateStr]?.selected;
+                const isSelected = blockDate === dateStr;
                 const isToday =
                   dateStr === new Date().toISOString().split('T')[0];
 

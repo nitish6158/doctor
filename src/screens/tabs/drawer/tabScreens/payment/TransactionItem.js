@@ -29,7 +29,7 @@ export const TransactionItem = ({ item, showFullDetail, shouldShowDetail }) => {
             </Text>
           </View>
         </View>
-        <Pressable
+        {item?.transactionId && <Pressable
           onPress={() => showFullDetail(item)}
         >
           <Image
@@ -43,6 +43,7 @@ export const TransactionItem = ({ item, showFullDetail, shouldShowDetail }) => {
             }]}
           />
         </Pressable>
+        }
       </View>
       {shouldShowDetail &&
         <View style={PaymentStyles.transactionItem3}>

@@ -83,3 +83,12 @@ export const isWithinConsultationWindow = ({
 
   return now.isSameOrAfter(enableFrom) && now.isBefore(sessionEnd);
 };
+
+export const utcDateTimeToLocal = (dateTime) => {
+  if (!dateTime) return dateTime;
+
+  return moment
+    .utc(dateTime, 'DD-MM-YYYY HH:mm:ss')
+    .local()
+    .format('DD-MM-YYYY HH:mm:ss');
+};

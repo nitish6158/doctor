@@ -129,6 +129,7 @@ export const CustomDateInput = ({
                       onDateChange && onDateChange(formatted);
                     }
                   }}
+                  style={{alignSelf:'center'}}
                 />
 
                 <TouchableOpacity

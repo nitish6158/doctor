@@ -121,7 +121,7 @@ const MyAgenda = props => {
   const [selectedStep, setSelectedStep] = useState(t('BlockByTime'));
 
   const [selectedWeekDays, setSelectedWeekDays] = useState([]);
-  const [blockDate, setBlockDate] = useState(new Date());
+  const [blockDate, setBlockDate] = useState(today);
   const [blockStartDate, setBlockStartDate] = useState('');
   const [blockEndDate, setBlockEndDate] = useState('');
   const [blockStartTime, setBlockStartTime] = useState('');
@@ -282,7 +282,7 @@ const MyAgenda = props => {
     setBlockStartDate('')
     setBlockEndDate('')
     setBlockByTimeActive(true)
-    setSelectedStep('BlockByTime')
+    setSelectedStep(t('BlockByTime'))
     setReason('')
     setReasonForDate('')
     setReasonForTime('')
