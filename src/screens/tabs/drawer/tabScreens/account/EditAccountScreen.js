@@ -336,7 +336,7 @@ const EditAccountScreen = props => {
       profile: selectedProfile,
       specialization: selectedSpeciality,
       country: country,
-      city: selectedCity?.cityName ? selectedCity?.cityName : selectedCity ,
+      city: selectedCity?.cityName ? selectedCity?.cityName : selectedCity,
       address: address,
       gender: selectedGender,
       code: selectedCode?.code,
@@ -1022,15 +1022,7 @@ const EditAccountScreen = props => {
           </View>
         </FloatingBackgroundCard>
 
-        <Loader
-          visible={
-            isUploading ||
-            loading ||
-            downloadLoading ||
-            props.loading ||
-            props.userProfileUpdateLoading
-          }
-        />
+
         <SuccessModal
           heading={t('Success')}
           subHeading={t('ProfileUpdatedSuccessfully')}
@@ -1057,6 +1049,35 @@ const EditAccountScreen = props => {
             setmediamodal(false);
           }}
         />
+        {/* <Loader
+          visible={
+            isUploading ||
+            loading ||
+            downloadLoading ||
+            props.loading ||
+            props.userProfileUpdateLoading
+          }
+        /> */}
+        {(isUploading ||
+          loading ||
+          downloadLoading ||
+          props.loading ||
+          props.userProfileUpdateLoading)
+          && (
+            <View style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundColor: Colors.shadow,
+              justifyContent: 'center',
+              alignItems: 'center',
+              zIndex: 999,
+            }}>
+              <ActivityIndicator size="large" color={Colors.white} />
+            </View>
+          )}
       </ImageBackground>
     </AppWrapper>
   );

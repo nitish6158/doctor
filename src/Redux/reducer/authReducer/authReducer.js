@@ -36,7 +36,7 @@ const initialState = {
   updateLoading: false,
 
   userData: null,
-  getCitiesByCountryData: null,
+  getCitiesByCountryData: [],
   userId: null,
   userName: null,
   email: null,
@@ -296,24 +296,24 @@ const authReducer = (state = initialState, action) => {
 
     case AUTH.GET_CITY_BY_COUNTRY_REQUEST:
       return Object.assign({}, state, {
-        getCitiesByCountryResponseCode: null,
+        // getCitiesByCountryResponseCode: null,
         errMsg: null,
         loading: true,
-        getCitiesByCountryData: null,
+        getCitiesByCountryData: [],
       });
     case AUTH.GET_CITY_BY_COUNTRY_SUCCESS:
       return Object.assign({}, state, {
-        getCitiesByCountryResponseCode: action?.payload?.status,
+        // getCitiesByCountryResponseCode: action?.payload?.status,
         // errMsg: action?.payload?.message,
         loading: false,
         getCitiesByCountryData: action?.payload?.data,
       });
     case AUTH.GET_CITY_BY_COUNTRY_FAIL:
       return Object.assign({}, state, {
-        getCitiesByCountryResponseCode: action?.payload?.status,
+        // getCitiesByCountryResponseCode: action?.payload?.status,
         // errMsg: action?.payload?.message,
         loading: false,
-        getCitiesByCountryData: null,
+        getCitiesByCountryData: [],
       });
 
     case AUTH.CHANGE_PASSWORD_REQUEST:

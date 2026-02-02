@@ -55,7 +55,7 @@ import firestore from '@react-native-firebase/firestore';
 import { useLanguage } from '../../../context/LanguageContext';
 const HomeScreen = props => {
   const t = useTranslation();
-    const { appLanguage } = useLanguage();
+  const { appLanguage } = useLanguage();
 
   const [buttonHeaderHeight, setButtonHeaderHeight] = useState(0);
   const insets = useSafeAreaInsets();
@@ -580,13 +580,7 @@ const HomeScreen = props => {
               />
             </View>
           )}
-          <Loader
-            visible={
-              props.individualRequestLoading ||
-              props.updateLoading ||
-              props.countLoading
-            }
-          />
+
           <CustomAlertModal
             visible={modalVisible}
             onClose={() => setModalVisible(false)}
@@ -594,6 +588,30 @@ const HomeScreen = props => {
             subheading={subHeading}
           />
         </View>
+        {/* <Loader
+          visible={
+            props.individualRequestLoading ||
+            props.updateLoading ||
+            props.countLoading
+          }
+        /> */}
+        {(props.individualRequestLoading ||
+          props.updateLoading ||
+          props.countLoading) && (
+            <View style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundColor: Colors.shadow,
+              justifyContent: 'center',
+              alignItems: 'center',
+              zIndex: 999,
+            }}>
+              <ActivityIndicator size="large" color={Colors.white} />
+            </View>
+          )}
       </ImageBackground>
     </AppWrapper>
   );

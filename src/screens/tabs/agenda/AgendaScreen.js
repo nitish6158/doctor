@@ -7,6 +7,7 @@ import {
   RefreshControl,
   ImageBackground,
   Text,
+  ActivityIndicator
 } from 'react-native';
 import { CustomButton } from '../../../components/button';
 import { connect } from 'react-redux';
@@ -273,21 +274,26 @@ const MyAgenda = props => {
       { fromTime: '', toTime: '', type: 'online', location: '', locationId: 0 },
     ]);
     setReason('');
-    setSelectedExpertise([])
+    if (selectedExpertise?.length) {
+      setSelectedExpertiseForList(selectedExpertise[0]?.expertiseName)
+    }
+    setSelectedExpertise([]);
   };
 
   const handleCloseBlockSection = () => {
     setSelectedWeekDays([]);
     setBlockDate(new Date());
-    setBlockStartDate('')
-    setBlockEndDate('')
-    setBlockByTimeActive(true)
-    setSelectedStep(t('BlockByTime'))
-    setReason('')
-    setReasonForDate('')
-    setReasonForTime('')
-    setBlockStartTime('')
-    setBlockEndTime('')
+    setBlockStartDate('');
+    setBlockEndDate('');
+    setBlockByTimeActive(true);
+    setSelectedStep(t('BlockByTime'));
+    setReason('');
+    setReasonForDate('');
+    setReasonForTime('');
+    setBlockStartTime('');
+    setBlockEndTime('');
+    setBlockAvailabilityInProgress(false);
+    setSelectedSlot(null);
   };
 
   const showToastModal = msg => {
@@ -966,7 +972,23 @@ const MyAgenda = props => {
           subheading={t('NoPermissionForThisAction')}
         />
 
-        <Loader visible={props.loading} />
+        {/* <Loader visible={props.loading} /> */}
+
+        {props.loading && (
+          <View style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: Colors.shadow,
+            justifyContent: 'center',
+            alignItems: 'center',
+            zIndex: 999,
+          }}>
+            <ActivityIndicator size="large" color={Colors.white} />
+          </View>
+        )}
       </ImageBackground>
     </AppWrapper>
   );

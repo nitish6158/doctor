@@ -205,7 +205,6 @@ const availabilityReducer = (state = initialState, action) => {
     case AVAILABILITY.CLEAR_ERROR_STATUS:
       return Object.assign({}, state, {
         errMsg: null,
-
         responseCodeOfAddAvailability: null,
         responseCodeOfGetAvailability: null,
         responseCodeOfTeamAvailabilityList: null,

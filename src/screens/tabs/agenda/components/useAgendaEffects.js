@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import moment from 'moment';
+import { ToastMsg } from '../../../../components/Toast';
 
 export const useAgendaEffects = ({
   locationArr,
@@ -83,7 +84,8 @@ export const useAgendaEffects = ({
       handleDiscard();
       props.ClearAgendaStatus();
     } else if (errMsg) {
-      showToastModal(errMsg);
+      // showToastModal(errMsg);
+      ToastMsg(errMsg, 'bottom')
       props.ClearAgendaStatus();
       setReason('');
     }
@@ -91,7 +93,6 @@ export const useAgendaEffects = ({
     if (blockAvailabilityInProgress) {
       setBlockAvailabilityInProgress(false);
       setReason('');
-
     }
 
     if (selectedSlot) {
@@ -130,7 +131,7 @@ export const useAgendaEffects = ({
   ]);
 
   useEffect(() => {
-    
+
     if (
       props.responseCodeOfRestoreSlot === 200 ||
       props.responseCodeOfEditSlot === 200 ||
@@ -179,18 +180,20 @@ export const useAgendaEffects = ({
     );
   }, []);
 
-  useEffect(()=>{
-     if (
+  useEffect(() => {
+    if (
       props.responseCodeOfBlockByRange === 200 &&
       errMsg
     ) {
+      ToastMsg(errMsg, 'bottom')
       handleCloseBlockSection();
       props.ClearAgendaStatus();
+      fetchMyAvailability();
     } else if (errMsg) {
-      showToastModal(errMsg);
+      // showToastModal(errMsg);
+      ToastMsg(errMsg, 'bottom')
       props.ClearAgendaStatus();
-      setReason('');
     }
 
-  },[props.responseCodeOfBlockByRange,])
+  }, [props.responseCodeOfBlockByRange,])
 };

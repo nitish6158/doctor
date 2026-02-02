@@ -1,4 +1,4 @@
-import React, {useState, useMemo, useEffect, useRef} from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -12,24 +12,25 @@ import {
   Keyboard,
   Linking,
   Pressable,
+  ActivityIndicator,
 } from 'react-native';
-import {SignupStyles} from './SignupStyles';
+import { SignupStyles } from './SignupStyles';
 import {
   AddressInput,
   CustomTextInput,
   MobileNumberInput,
 } from '../../../components/input';
-import {LoginStyles} from '../login/LoginStyles';
-import {ResponsiveFont, Colors, Images} from '../../../assets';
-import {CustomButton, UploadFileButton} from '../../../components/button';
-import {ProgressBar} from 'react-native-paper';
-import {CustomDropdown} from '../../../components/dropdown';
-import {SuccessModal, Loader, Cameragallery} from '../../../components/modal';
-import {connect} from 'react-redux';
-import {useTranslation} from '../../../components/customhooks';
-import {ToastMsg} from '../../../components/Toast';
-import {END_POINT} from '../../../Redux/config';
-import {getRequest} from '../../../Redux/config';
+import { LoginStyles } from '../login/LoginStyles';
+import { ResponsiveFont, Colors, Images } from '../../../assets';
+import { CustomButton, UploadFileButton } from '../../../components/button';
+import { ProgressBar } from 'react-native-paper';
+import { CustomDropdown } from '../../../components/dropdown';
+import { SuccessModal, Loader, Cameragallery } from '../../../components/modal';
+import { connect } from 'react-redux';
+import { useTranslation } from '../../../components/customhooks';
+import { ToastMsg } from '../../../components/Toast';
+import { END_POINT } from '../../../Redux/config';
+import { getRequest } from '../../../Redux/config';
 import {
   validateFirstName,
   validateLastName,
@@ -37,18 +38,18 @@ import {
   validatePhoneNumber,
   validatePassword,
 } from '../../../utility/Validator';
-import {useFileUpload} from '../../../components/customhooks';
+import { useFileUpload } from '../../../components/customhooks';
 import {
   PRIVACY_POLICY,
   TERM_CONDITIONS,
   SERVER_URL,
 } from '../../../Redux/config';
-import {useMediaSelectorAndUploader} from '../../../components/customhooks';
+import { useMediaSelectorAndUploader } from '../../../components/customhooks';
 // import { SignupAction, ClearStatusSignup } from '../../../Redux/actions/auth';
-import {SignupAction, ClearStatusSignup} from '../../../Redux/actions';
-import {firebapushnotification} from '../../../components/firebase/FirebasePushNotification';
+import { SignupAction, ClearStatusSignup } from '../../../Redux/actions';
+import { firebapushnotification } from '../../../components/firebase/FirebasePushNotification';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {GetCitiesByCountry} from '../../../Redux/actions/auth/SignupActions';
+import { GetCitiesByCountry } from '../../../Redux/actions/auth/SignupActions';
 import { useLanguage } from '../../../context/LanguageContext';
 const NexttextStyle = {
   fontSize: ResponsiveFont(18),
@@ -78,7 +79,7 @@ const formatUri = uri => {
 };
 const SignupScreen = props => {
   const t = useTranslation();
-    const { appLanguage } = useLanguage();
+  const { appLanguage } = useLanguage();
 
   const autoDismissTimer = useRef(null);
   const lang = appLanguage?.toLowerCase();
@@ -113,7 +114,7 @@ const SignupScreen = props => {
   // );
   const [selectedCode, setSelectedCode] = useState(null);
   // default to first from API
-  const {uploadFile, loading, fileUrl, error} = useFileUpload(
+  const { uploadFile, loading, fileUrl, error } = useFileUpload(
     END_POINT.fileUpload,
   );
   const [uploadedFile, setUploadedFile] = useState(null);
@@ -130,14 +131,14 @@ const SignupScreen = props => {
   const [selectedSector, setSelectedSector] = useState('');
 
   const genderOptions = [
-    {label: t('Male'), icon: Images.male},
-    {label: t('Female'), icon: Images.female},
-    {label: t('Other'), icon: Images.other},
+    { label: t('Male'), icon: Images.male },
+    { label: t('Female'), icon: Images.female },
+    { label: t('Other'), icon: Images.other },
   ];
   const sectorOptions = [
-    {label: t('private'), icon: Images.Online_Icon},
-    {label: t('public'), icon: Images.Online_Icon},
-    {label: t('both'), icon: Images.Online_Icon},
+    { label: t('private'), icon: Images.Online_Icon },
+    { label: t('public'), icon: Images.Online_Icon },
+    { label: t('both'), icon: Images.Online_Icon },
   ];
   const handleGoBack = () => {
     props.navigation.goBack();
@@ -221,14 +222,14 @@ const SignupScreen = props => {
     const cleanedPhone = phone.replace(/^0+/, ''); // remove leading zeros
     const selectedProfile =
       (profile === 'Other' || profile === 'أخرى' || profile === 'Autre') &&
-      otherProfile
+        otherProfile
         ? otherProfile
         : profile;
     const selectedSpeciality =
       (specialization === 'Other' ||
         specialization === 'أخرى' ||
         specialization === 'Autre') &&
-      otherSpeciality
+        otherSpeciality
         ? otherSpeciality
         : specialization;
     const reqParams = {
@@ -346,7 +347,7 @@ const SignupScreen = props => {
     clearTimeout(autoDismissTimer.current); // Clear if user closed manually
     props.navigation.reset({
       index: 0,
-      routes: [{name: 'LoginScreen'}],
+      routes: [{ name: 'LoginScreen' }],
     });
   };
 
@@ -501,7 +502,7 @@ const SignupScreen = props => {
               <TouchableOpacity
                 onPress={() => setStep(1)}
                 style={SignupStyles.headingName}>
-                <Text style={{...SignupStyles.pageName, color: Colors.blue}}>
+                <Text style={{ ...SignupStyles.pageName, color: Colors.blue }}>
                   {t('personnel')}
                 </Text>
               </TouchableOpacity>
@@ -616,8 +617,8 @@ const SignupScreen = props => {
                   width="100%"
                   required={true}
                 />
-                <View style={{marginVertical: '1%'}}>
-                  <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                <View style={{ marginVertical: '1%' }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Text style={SignupStyles.label}>{t('SelectGender')}</Text>
                     <Text style={SignupStyles.label3}>*</Text>
                   </View>
@@ -629,7 +630,7 @@ const SignupScreen = props => {
                         style={[
                           SignupStyles.selectGender,
                           selectedGender === option.label &&
-                            SignupStyles.selectedGender,
+                          SignupStyles.selectedGender,
                         ]}
                         onPress={() => setSelectedGender(option.label)}>
                         <Image source={option.icon} style={SignupStyles.icon} />
@@ -696,21 +697,21 @@ const SignupScreen = props => {
                 {(profile === 'Other' ||
                   profile === 'أخرى' ||
                   profile === 'Autre') && (
-                  <CustomTextInput
-                    heading={t('ProfileName')}
-                    placeholder={t('EnterProfileName')}
-                    value={otherProfile}
-                    onChangeText={setOtherProfile}
-                    type="text"
-                    width="100%"
-                    required={true}
-                    marginVertical={'0%'}
-                    customstyles={{
-                      // backgroundColor: 'green',
-                      marginTop: '3%',
-                    }}
-                  />
-                )}
+                    <CustomTextInput
+                      heading={t('ProfileName')}
+                      placeholder={t('EnterProfileName')}
+                      value={otherProfile}
+                      onChangeText={setOtherProfile}
+                      type="text"
+                      width="100%"
+                      required={true}
+                      marginVertical={'0%'}
+                      customstyles={{
+                        // backgroundColor: 'green',
+                        marginTop: '3%',
+                      }}
+                    />
+                  )}
                 <CustomDropdown
                   heading={t('SelectSpecialization')}
                   placeholder={t('Select')}
@@ -735,23 +736,23 @@ const SignupScreen = props => {
                 {(specialization === 'Other' ||
                   specialization === 'أخرى' ||
                   specialization === 'Autre') && (
-                  <CustomTextInput
-                    heading={t('specialization')}
-                    placeholder={t('EnterSpecialization')}
-                    value={otherSpeciality}
-                    onChangeText={setOtherSpeciality}
-                    type="text"
-                    width="100%"
-                    required={true}
-                    marginVertical={'0%'}
-                    customstyles={{
-                      // backgroundColor: 'green',
-                      marginTop: '3%',
-                    }}
-                  />
-                )}
-                <View style={{marginVertical: '1%'}}>
-                  <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                    <CustomTextInput
+                      heading={t('specialization')}
+                      placeholder={t('EnterSpecialization')}
+                      value={otherSpeciality}
+                      onChangeText={setOtherSpeciality}
+                      type="text"
+                      width="100%"
+                      required={true}
+                      marginVertical={'0%'}
+                      customstyles={{
+                        // backgroundColor: 'green',
+                        marginTop: '3%',
+                      }}
+                    />
+                  )}
+                <View style={{ marginVertical: '1%' }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Text style={SignupStyles.label}>{t('SelectSector1')}</Text>
                     <Text style={SignupStyles.label3}>*</Text>
                   </View>
@@ -763,7 +764,7 @@ const SignupScreen = props => {
                         style={[
                           SignupStyles.selectGender,
                           selectedSector === option.label &&
-                            SignupStyles.selectedGender,
+                          SignupStyles.selectedGender,
                         ]}
                         onPress={() => setSelectedSector(option.label)}>
                         <Image source={option.icon} style={SignupStyles.icon} />
@@ -892,21 +893,38 @@ const SignupScreen = props => {
                   backgroundColor: '#f0f0f0',
                   borderRadius: 8,
                 }}>
-                <Text style={{fontWeight: 'bold'}}>Response Data:</Text>
+                <Text style={{ fontWeight: 'bold' }}>Response Data:</Text>
                 <Text>{JSON.stringify(responseData, null, 2)}</Text>
               </View>
             )}
           </View>
-          <Loader visible={props.loading || loading} />
+          {/* <Loader visible={props.loading || loading} /> */}
+
         </ScrollView>
       </KeyboardAvoidingView>
-    </ImageBackground>
+      {loading && (
+        <View style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: Colors.shadow,
+          justifyContent: 'center',
+          alignItems: 'center',
+          zIndex: 999,
+        }}>
+          <ActivityIndicator size="large" color={Colors.white} />
+        </View>
+      )}
+    </ImageBackground >
   );
 };
 
 const mapStateToProps = state => {
   return {
     loading: state.authReducer.loading,
+    // loading: false,
     errMsg: state.authReducer.errMsg,
     responseCode: state.authReducer.responseCode,
     data: state.authReducer.data,
