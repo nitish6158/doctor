@@ -32,6 +32,7 @@ export const CustomDateInput = ({
   maximumDate,
 }) => {
   const [show, setShow] = useState(false);
+  const [iosTempDate, setIosTempDate] = useState(null);
   const parsedDate =
     value && moment(value, 'DD-MM-YYYY').isValid()
       ? moment(value, 'DD-MM-YYYY').toDate()
@@ -51,7 +52,11 @@ export const CustomDateInput = ({
   const clearDate = () => {
     onDateChange && onDateChange('');
   };
-
+  const openIOSPicker = () => {
+    setIosTempDate(parsedDate);
+    setShow(true);
+  };
+  
   return (
     <View
       style={[
@@ -60,7 +65,10 @@ export const CustomDateInput = ({
       ]}>
       <TouchableOpacity
         style={styles.iconWrapper}
-        onPress={() => editable && setShow(true)}>
+        onPress={() =>
+          editable &&
+          (Platform.OS === 'ios' ? openIOSPicker() : setShow(true))
+        }>
         <Image
           source={icon === 'calender' ? Images.icon_celender : Images.time2}
           style={styles.icon}
@@ -69,7 +77,10 @@ export const CustomDateInput = ({
 
       <TouchableOpacity
         style={{ flex: 1 }}
-        onPress={() => editable && setShow(true)}>
+        onPress={() =>
+          editable &&
+          (Platform.OS === 'ios' ? openIOSPicker() : setShow(true))
+        }>
         <Text style={styles.input}>{value || placeholder}</Text>
       </TouchableOpacity>
 
@@ -118,22 +129,29 @@ export const CustomDateInput = ({
                 }}
               >
                 <DateTimePicker
-                  value={parsedDate}
+                  value={iosTempDate || parsedDate}
                   mode="date"
                   display="spinner"
                   minimumDate={minimumDate}
                   maximumDate={maximumDate}
                   onChange={(event, date) => {
                     if (date) {
+                      setIosTempDate(date);
                       const formatted = moment(date).format('DD-MM-YYYY');
                       onDateChange && onDateChange(formatted);
                     }
                   }}
-                  style={{alignSelf:'center'}}
+                  style={{ alignSelf: 'center' }}
                 />
 
                 <TouchableOpacity
-                  onPress={() => setShow(false)}
+                  onPress={() => {
+                    const finalDate = iosTempDate || parsedDate;
+                    const formatted =
+                      moment(finalDate).format('DD-MM-YYYY');
+                    onDateChange && onDateChange(formatted);
+                    setShow(false);
+                  }}
                   style={{
                     marginTop: 16,
                     padding: 14,
@@ -151,7 +169,6 @@ export const CustomDateInput = ({
           </TouchableOpacity>
         </Modal>
       )}
-
     </View>
   );
 };

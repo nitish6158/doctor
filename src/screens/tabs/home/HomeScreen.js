@@ -64,8 +64,12 @@ const HomeScreen = props => {
   const statusBarHeight = Platform.OS === 'android' ? insets.top : 0;
   const [refreshing, setRefreshing] = useState(false);
   const [imageInProgress, setImageInProgress] = useState(true);
-
+  const [imageError, setImageError] = useState(false);
   const userProfilePicture = FILE_BASE_URL + props?.profileImageUrl;
+  const imageSource =
+    !imageError && props?.userData?.image
+      ? { uri: userProfilePicture }
+      : Images.Thumbnail;
   const [menuVisible, setMenuVisible] = useState(false);
   const selectedClinicId = props.GlobalSelectedClinicId;
   const selectedClinicName = props.GlobalSelectedClinicName || t('Self');
@@ -471,20 +475,26 @@ const HomeScreen = props => {
                 <View style={HomeStyles.curverHolder}>
                   {/* <View style={HomeStyles.imageCurve}> */}
                   <Image
-                    source={
-                      props?.userData?.image && props?.userData?.image != ''
-                        ? { uri: userProfilePicture }
-                        : Images.Thumbnail
-                    }
+                    // source={
+                    //   props?.userData?.image && props?.userData?.image != ''
+                    //     ? { uri: userProfilePicture }
+                    //     : Images.Thumbnail
+                    // }
+                    source={imageSource}
+
                     style={HomeStyles.doctorImageNew}
 
 
                     onLoadEnd={() => {
                       setImageInProgress(false);
                     }}
+                    onError={() => {
+                      setImageError(true);
+                    }}
 
                     resizeMode="cover"
                   />
+
                   {imageInProgress && (
                     <ActivityIndicator
                       size="large"

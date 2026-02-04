@@ -1,5 +1,5 @@
-import React, {useState, useRef, useEffect, useCallback} from 'react';
-import {useFocusEffect} from '@react-navigation/native';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 
 import {
   Image,
@@ -18,17 +18,17 @@ import {
   MyAppointmentInterface,
   renderItemInterface,
 } from './MyAppointmentInterface';
-import {Images} from '../../../assets';
+import { Images } from '../../../assets';
 import styles from './MyAppointmentStyle';
 
-import {Colors, Fonts} from '../../../assets';
+import { Colors, Fonts } from '../../../assets';
 import {
   fontScale,
   horizontalScale,
   radiusScale,
   verticalScale,
 } from '../../../utility/DimensionConstant';
-import {format} from 'date-fns';
+import { format } from 'date-fns';
 import CustomTextInput from '../../../components/CustomTextinput';
 import AppButton from '../../../components/CustomButton';
 import { useLanguage } from '../../../context/LanguageContext';
@@ -36,10 +36,10 @@ import {
   useMediaSelectorAndUploader,
   useTranslation,
 } from '../../../components/customhooks';
-import {Cameragallery, Loader} from '../../../components/modal';
+import { Cameragallery, Loader } from '../../../components/modal';
 import moment from 'moment';
-import {connect, useSelector, useDispatch} from 'react-redux';
-import {AppointmentData} from '../../../Redux/actions';
+import { connect, useSelector, useDispatch } from 'react-redux';
+import { AppointmentData } from '../../../Redux/actions';
 import {
   AppointmentStatusChange,
   CancelAppointmentFromDoctor,
@@ -47,11 +47,11 @@ import {
   JoinSubmit,
   PatientStatusChangeAction,
 } from '../../../Redux/actions/AppointmentAction';
-import {AddPrescription} from '../../../Redux/actions/AppointmentAction';
-import {APPOINTMENT, FILE_BASE_URL} from '../../../Redux/config';
+import { AddPrescription } from '../../../Redux/actions/AppointmentAction';
+import { APPOINTMENT, FILE_BASE_URL } from '../../../Redux/config';
 import HorizontalCalendar from '../../../components/input/HorizontalCalendar';
-import {WindowWidth as wp} from '../../../assets';
-import {RenderListAppointment} from './RenderListAppointment';
+import { WindowWidth as wp } from '../../../assets';
+import { RenderListAppointment } from './RenderListAppointment';
 
 const SESSION_ID =
   '1_MX5hYjMyN2YyZS1hODZlLTRhMDQtYmZjZC0wYWM0MWM0MzFhZDJ-fjE3MjI5NDQ2Mjk4MDB-VDllWVdGOGRtUnZ2emlRcnhZMHhqcENWfn5-';
@@ -59,13 +59,14 @@ const TOKEN =
   'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBsaWNhdGlvbl9pZCI6ImFiMzI3ZjJlLWE4NmUtNGEwNC1iZmNkLTBhYzQxYzQzMWFkMiIsImV4cCI6MTcyMzAzMTAzMiwicm9sZSI6InB1Ymxpc2hlciIsInNlc3Npb25faWQiOiIxX01YNWhZak15TjJZeVpTMWhPRFpsTFRSaE1EUXRZbVpqWkMwd1lXTTBNV00wTXpGaFpESi1makUzTWpJNU5EUTJNams0TURCLVZEbGxXVmRHT0dSdFVuWjJlbWxSY25oWk1IaHFjRU5XZm41LSIsInNjb3BlIjoic2Vzc2lvbi5jb25uZWN0IiwiaWF0IjoxNzIyOTQ0NjMyLCJqdGkiOiJmZDFmM2Y3ZC00NDZhLTQ4ZDItOGI0YS1hODI5NmU5ZjMwNjcifQ.sOmLd6htQW5s2EvBB59XQ55OB4gI2lAB4_StBu4t7SxIK2_YQ5v4dv6WQYrC0nTkxeQeS51QnCsKcoVjBF6n1gXgS9uFg3Im2vQf-MoNyAGHouf-XWC5cgwsw-M1z_S1Nnxt-PsbaYkbV2rj1DnqkSlZvWheUYJYldkvu0zJkP8j_9p7P3WQ1JwfLfmRrjyGJiTHaO3wCVWOxOIpj6WFEdIvdyN16aH6UMqozHfzjvUCsfeW-TwbmbCmsddVO6kVkaZ82R6Fb7jx7U6e-P3JBPULsnoZj17qRq-9piUnYHBpRB5gd68eKqJPk1TB-OV5psi3YWW1ra3pW8pa7vtb9g';
 
 const MyAppointment = props => {
-  const dispatch = useDispatch();
-    const { appLanguage } = useLanguage();
 
-  const selectedClinicId = useSelector(state => state.authReducer.glocalClinic);
+  const dispatch = useDispatch();
+  const { appLanguage } = useLanguage();
+
+  const selectedClinicId = useSelector(state => state.authReducer.selectedClinicId);
   var appId = '391d4ba5-97f1-4426-b14f-472a943182c7';
   const t = useTranslation();
-  const {handleImageUpload, isUploading} = useMediaSelectorAndUploader(
+  const { handleImageUpload, isUploading } = useMediaSelectorAndUploader(
     uploadedUrl => {
       setUploadPicMRN(uploadedUrl);
     },
@@ -189,7 +190,7 @@ const MyAppointment = props => {
         tokBoxTokenPublisher: TOKEN,
         sessionRemainingTime: null,
       };
-      props.navigation.navigate('VideoCall', {session, completeAppointment});
+      props.navigation.navigate('VideoCall', { session, completeAppointment });
     } else {
       // Too early → show alert
       Alert.alert(
@@ -231,7 +232,7 @@ const MyAppointment = props => {
       status: selectedStatus,
       doctorId: props.userId,
       patientId: 0,
-      clinicId: clinicId,
+      clinicId: typeof selectedClinicId === 'number' ? selectedClinicId : 0,
       type: '',
       languageType: appLanguage?.toLowerCase(),
     };
@@ -294,11 +295,11 @@ const MyAppointment = props => {
       status: status,
       doctorId: props.userId,
       patientId: 0,
-      clinicId: clinicId,
+      clinicId: typeof selectedClinicId === 'number' ? selectedClinicId : 0,
       type: '',
       languageType: appLanguage?.toLowerCase(),
     };
-
+    console.log("SUBHASI", selectedClinicId)
     props.AppointmentData(data);
     setRefreshing(false);
   };
@@ -472,11 +473,11 @@ const MyAppointment = props => {
             },
           ]}>
           <TouchableOpacity
-            style={{padding: 10}}
+            style={{ padding: 10 }}
             onPress={() => props.navigation.goBack()}>
             <Image
               source={Images.back_Icon}
-              style={{width: 17, height: 17, resizeMode: 'contain'}}
+              style={{ width: 17, height: 17, resizeMode: 'contain' }}
             />
           </TouchableOpacity>
 
@@ -488,7 +489,7 @@ const MyAppointment = props => {
 
           style={styles.subContainer}>
           <View style={styles.tabsContainer}>
-            <View style={{marginTop: '1%'}}>
+            <View style={{ marginTop: '1%' }}>
               <HorizontalCalendar
                 onDateSelect={date => {
                   const formattedDate = moment(date).format('YYYY-MM-DD');
@@ -499,7 +500,7 @@ const MyAppointment = props => {
                 }}
               />
             </View>
-            <View style={[styles.midLine1, {width: '100%'}]} />
+            <View style={[styles.midLine1, { width: '100%' }]} />
             {tabs.map((tab, index) => (
               <TouchableOpacity
                 key={tab.label}
@@ -524,7 +525,7 @@ const MyAppointment = props => {
           </View>
 
           <FlatList
-            
+
             data={(props.appointmentListData || []).filter(item => {
               const apptDate = moment(item.appointmentDate).format(
                 'YYYY-MM-DD',
@@ -535,7 +536,7 @@ const MyAppointment = props => {
               return apptDate >= today && apptDate === selectedDate;
             })}
             keyExtractor={item => item.id.toString()}
-            renderItem={({item}) => (
+            renderItem={({ item }) => (
               <RenderListAppointment
                 item={item}
                 expertiseList={props.getExpertiseData}
@@ -544,11 +545,11 @@ const MyAppointment = props => {
                 }
                 onStartConsultation={() => {
                   if (item.appointmentType === 'Offline') {
-                    
-                    props.navigation.navigate('AppointmentDetail', {item});
+
+                    props.navigation.navigate('AppointmentDetail', { item });
                   } else {
                     // JoinPatient(item);
-                    props.navigation.navigate('AppointmentDetail', {item});
+                    props.navigation.navigate('AppointmentDetail', { item });
                   }
                 }}
                 onCancelAppointment={() => {
@@ -562,7 +563,7 @@ const MyAppointment = props => {
             )}
             nestedScrollEnabled={true}
             showsVerticalScrollIndicator={false}
-            style={{marginBottom: verticalScale(50)}}
+            style={{ marginBottom: verticalScale(50) }}
             refreshControl={
               <RefreshControl
                 refreshing={refreshing}
@@ -583,10 +584,10 @@ const MyAppointment = props => {
                       {selectedStatus == 1
                         ? t('noUpcomingAppointments')
                         : selectedStatus == 2
-                        ? t('noCompletedAppointments')
-                        : selectedStatus == 3
-                        ? t('noExpiredAppointments')
-                        : t('noCancelledAppointments')}
+                          ? t('noCompletedAppointments')
+                          : selectedStatus == 3
+                            ? t('noExpiredAppointments')
+                            : t('noCancelledAppointments')}
                     </Text>
                   </View>
                 )}
@@ -658,7 +659,7 @@ const MyAppointment = props => {
               required={true}
             />
             <AppButton
-              style={{marginTop: verticalScale(25)}}
+              style={{ marginTop: verticalScale(25) }}
               title={t('CancelAppointments')}
               onPress={() => AppointmentStatus(itemid, 5, 'cancel')}
             />
@@ -720,7 +721,7 @@ const MyAppointment = props => {
               eyeicon={false}
             /> */}
             <AppButton
-              style={{marginTop: verticalScale(70)}}
+              style={{ marginTop: verticalScale(70) }}
               title={t('CancelAppointments')}
               onPress={() => ''}
             />

@@ -342,18 +342,35 @@ export const BlockByRangeAction = data => {
   return async (dispatch, getState) => {
     dispatch({ type: AVAILABILITY.BLOCK_BY_RANGE_REQUEST });
     console.log(data);
-    const reqParam = {
-      ...data,
-      fromTime: data?.fromTime ? localToUTC(data.date, data.fromTime) : "",
-      toTime: data?.toTime ? localToUTC(data.date, data.toTime) : "",
-    };
-    const method = API_METHODS.POST;
-    console.log("Test After BlockByRange :", reqParam);
     let endPoint =
       BASE_URL +
-      (reqParam?.clinicId === 0
-        ? END_POINT.blockByRange
-        : END_POINT.blockByRangeForClinic);
+      (Number(data?.type) === 1
+        ? END_POINT.blockByRangeTime
+        : Number(data?.type) === 2
+          ? END_POINT.blockByRangeTimeDate
+          : END_POINT.blockByRangeTimeDateRecurring
+      );
+
+    let reqParam = {
+      ...data,
+      fromTime: data?.fromTime ? (data?.date ? localToUTC(data.date, data.fromTime) : localToUTC(data.fromDate, data.fromTime)) : "",
+      toTime: data?.toTime ? (data?.date ? localToUTC(data.date, data.toTime) : localToUTC(data.fromDate, data.toTime)) : "",
+    };
+
+    if (Number(reqParam?.type) === 1) {
+      const { weekDay, type, fromDate, toDate, ...rest } = reqParam;
+      reqParam = rest;
+    } else if (Number(reqParam?.type) === 2) {
+      const { fromTime, toTime, type, timeSlotId, date, ...rest } = reqParam;
+      reqParam = rest;
+    } else if (Number(reqParam?.type) === 3) {
+      const { date, type, timeSlotId, ...rest } = reqParam;
+      reqParam = rest;
+    }
+
+    const method = API_METHODS.POST;
+    console.log("Test After BlockByRange :", reqParam);
+
     try {
       const response = await ApiHandler({ endPoint, method, reqParam });
       console.log('check ', response);

@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,26 +9,26 @@ import {
   Alert,
   Platform,
 } from 'react-native';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {DrawerContentStyles} from './DrawerContentStyles';
-import {Images} from '../../../assets';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { DrawerContentStyles } from './DrawerContentStyles';
+import { Images } from '../../../assets';
 import {
   CustomAlertModal,
   Loader,
   LogoutModal,
   SuccessFailModal,
 } from '../../../components/modal';
-import {useTranslation} from '../../../components/customhooks';
-import {connect} from 'react-redux';
+import { useTranslation } from '../../../components/customhooks';
+import { connect } from 'react-redux';
 import {
   ClearMatchingReducer,
   ImageAction,
   LogoutAction,
 } from '../../../Redux/actions';
-import {ToastMsg} from '../../../components/Toast';
-import {FILE_BASE_URL} from '../../../Redux/config';
-import {useMediaSelectorAndUploader} from '../../../components/customhooks';
-import {Cameragallery} from '../../../components/modal';
+import { ToastMsg } from '../../../components/Toast';
+import { FILE_BASE_URL } from '../../../Redux/config';
+import { useMediaSelectorAndUploader } from '../../../components/customhooks';
+import { Cameragallery } from '../../../components/modal';
 
 const DrawerContent = props => {
   const insets = useSafeAreaInsets();
@@ -148,7 +148,12 @@ const DrawerContent = props => {
   const [modalMessage, setModalMessage] = useState('');
   const [alertModalVisible, setAlertModalVisible] = useState(false);
   const [subHeading, setSubHeading] = useState(t('ProfileUnderReview'));
-
+  const [imageError, setImageError] = useState(false);
+  const userProfilePicture = FILE_BASE_URL + props?.profileImageUrl;
+  const imageSource =
+    !imageError && props?.userData?.image
+      ? { uri: userProfilePicture }
+      : Images.Thumbnail;
   const handleLogoutPress = () => {
     setLogoutModalVisible(!isLogoutModalVisible);
   };
@@ -167,7 +172,7 @@ const DrawerContent = props => {
   };
   const [profileImage, setProfileImage] = useState(props?.profileImageUrl);
 
-  const {handleImageUpload, isUploading} = useMediaSelectorAndUploader(
+  const { handleImageUpload, isUploading } = useMediaSelectorAndUploader(
     uploadedUrl => {
       setProfileImage(uploadedUrl);
       // setProfileImageInReducer(uploadedUrl);
@@ -220,7 +225,7 @@ const DrawerContent = props => {
     setModalMessage(msg);
     setModalVisible(true);
   };
-  const renderItem = ({item}) =>
+  const renderItem = ({ item }) =>
     item?.isLogout ? (
       <View style={DrawerContentStyles.buttonContainer}>
         <TouchableOpacity
@@ -235,8 +240,8 @@ const DrawerContent = props => {
       </View>
     ) : !props?.userData?.contractDoctor &&
       item?.screenName ==
-        'ContractScreen' ? null : props?.GlobalSelectedClinicId !== 0 &&
-      item?.screenName == 'LocationScreen' ? null : (
+      'ContractScreen' ? null : props?.GlobalSelectedClinicId !== 0 &&
+        item?.screenName == 'LocationScreen' ? null : (
       <View style={DrawerContentStyles.menuItemcontainer}>
         <TouchableOpacity
           onPress={() => {
@@ -283,24 +288,30 @@ const DrawerContent = props => {
       source={Images.login_background}
       style={DrawerContentStyles.background}
       resizeMode="cover">
-      <View style={{marginTop: statusBarHeight}} />
+      <View style={{ marginTop: statusBarHeight }} />
       <View style={DrawerContentStyles.container}>
         <View style={DrawerContentStyles.topView}>
           <ImageBackground
             source={Images.icon_profileBackground}
             style={DrawerContentStyles.profileCover}
             resizeMode="contain">
-            <View style={{position: 'relative'}}>
+            <View style={{ position: 'relative' }}>
               <Image
-                source={
-                  props?.userData?.image && props?.userData?.image != ''
-                    ? {
-                        uri: FILE_BASE_URL + profileImage,
-                      }
-                    : Images.Thumbnail
-                }
+                // source={
+                //   props?.userData?.image && props?.userData?.image != ''
+                //     ? {
+                //       uri: FILE_BASE_URL + profileImage,
+                //     }
+                //     : Images.Thumbnail
+                // }
                 style={DrawerContentStyles.profilePic}
+
+                source={imageSource}
+                onError={() => {
+                  setImageError(true);
+                }}
               />
+
             </View>
           </ImageBackground>
           <View style={DrawerContentStyles.textContainer}>

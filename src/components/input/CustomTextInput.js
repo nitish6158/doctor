@@ -1,4 +1,4 @@
-import React, {useState, useRef} from 'react';
+import React, { useState, useRef } from 'react';
 import {
   View,
   TextInput,
@@ -17,8 +17,8 @@ import {
   WindowHeight as hp,
   WindowWidth as wp,
 } from '../../assets';
-import {Images} from '../../assets/Images';
-import {I18nManager} from 'react-native';
+import { Images } from '../../assets/Images';
+import { I18nManager } from 'react-native';
 export const CustomTextInput = ({
   placeholder,
   value,
@@ -33,9 +33,9 @@ export const CustomTextInput = ({
   required = false,
   isForgotPasswordVisible = false,
   isPaypal = false,
-  onPressForgotpassword = () => {},
-  onPressSelectExpertise = () => {},
-  onPressCreateAccount = () => {},
+  onPressForgotpassword = () => { },
+  onPressSelectExpertise = () => { },
+  onPressCreateAccount = () => { },
   ForgotText = 'Forgot Password',
   paypaltext = 'Create Paypal',
   isInvalidCredentails = false,
@@ -50,7 +50,8 @@ export const CustomTextInput = ({
   expertiseColor,
   scrollRef,
   deleteIconEnable = false,
-  onPressDelete = () => {},
+  onPressDelete = () => { },
+  calledFrom = '',
   ...rest
 }) => {
   const inputWrapperRef = useRef(null);
@@ -89,23 +90,23 @@ export const CustomTextInput = ({
   };
   const handleFocus = () => {
     setIsFocused(true);
-
-    if (inputWrapperRef.current && scrollRef?.current?.scrollToPosition) {
-      const handle = findNodeHandle(inputWrapperRef.current);
-      if (handle) {
-        UIManager.measureInWindow(handle, (x, y, width, height) => {
-          scrollRef.current.scrollToPosition(0, y - 100, true);
-        });
+    if (calledFrom !== 'account')
+      if (inputWrapperRef.current && scrollRef?.current?.scrollToPosition) {
+        const handle = findNodeHandle(inputWrapperRef.current);
+        if (handle) {
+          UIManager.measureInWindow(handle, (x, y, width, height) => {
+            scrollRef.current.scrollToPosition(0, y - 100, true);
+          });
+        }
       }
-    }
   };
 
   return (
-    <View ref={inputWrapperRef} style={[{marginVertical}, customstyles]}>
-      <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+    <View ref={inputWrapperRef} style={[{ marginVertical }, customstyles]}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           {heading && (
-            <Text style={[styles.heading, {textStyles}]}>{heading}</Text>
+            <Text style={[styles.heading, { textStyles }]}>{heading}</Text>
           )}
           {required && <Text style={styles.heading2}>*</Text>}
         </View>
@@ -124,10 +125,10 @@ export const CustomTextInput = ({
             borderColor: isInvalidCredentails
               ? Colors.red2
               : isFocused
-              ? Colors.blue
-              : calledFromExpertise
-              ? expertiseColor // ✅ give priority when from Expertise
-              : borderColor,
+                ? Colors.blue
+                : calledFromExpertise
+                  ? expertiseColor // ✅ give priority when from Expertise
+                  : borderColor,
             borderTopWidth: isFocused ? 1 : 1,
             width,
             height,
@@ -163,10 +164,10 @@ export const CustomTextInput = ({
             type === 'phone' || type === 'experience'
               ? 'phone-pad'
               : type === 'fees'
-              ? 'numeric'
-              : type === 'email'
-              ? 'email-address'
-              : 'default'
+                ? 'numeric'
+                : type === 'email'
+                  ? 'email-address'
+                  : 'default'
           }
           onFocus={handleFocus}
           onBlur={() => setIsFocused(false)}

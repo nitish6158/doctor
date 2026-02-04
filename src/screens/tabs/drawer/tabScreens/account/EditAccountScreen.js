@@ -71,7 +71,7 @@ const EditAccountScreen = props => {
   const { appLanguage } = useLanguage();
 
   const scrollRef = useRef(null);
-  const [imageInProgress, setImageInProgress] = useState(false);
+  const [imageInProgress, setImageInProgress] = useState(true);
 
   const [successModalVisible, setSuccessModalVisible] = useState(false);
   const [alertModalVisible, setAlertModalVisible] = useState(false);
@@ -131,6 +131,12 @@ const EditAccountScreen = props => {
   const [description, setDescription] = useState(props?.userData?.description);
   const [selectedGender, setSelectedGender] = useState(props?.userData?.gender);
   const [profileImage, setProfileImage] = useState(props?.profileImageUrl);
+  const [imageError, setImageError] = useState(false);
+  const userProfilePicture = FILE_BASE_URL + props?.profileImageUrl;
+  const imageSource =
+    !imageError && props?.userData?.image
+      ? { uri: userProfilePicture }
+      : Images.Thumbnail;
   const [selectedSector, setSelectedSector] = useState(props?.userData?.sector);
   const [address, setAddress] = useState(props?.userData?.address);
   const [mediamodal, setmediamodal] = useState(false);
@@ -564,6 +570,7 @@ const EditAccountScreen = props => {
                           ? props?.permissions?.['myaccount']?.update === true
                           : true
                       }
+                       calledFrom='account'
                     />
                     <CustomTextInput
                       heading={t('lastName')}
@@ -579,6 +586,7 @@ const EditAccountScreen = props => {
                           ? props?.permissions?.['myaccount']?.update === true
                           : true
                       }
+                       calledFrom='account'
                     />
                     <CustomTextInput
                       heading={t('Email')}
@@ -590,6 +598,7 @@ const EditAccountScreen = props => {
                       width="95%"
                       editable={false}
                       required={true}
+                       calledFrom='account'
                     />
                     <CustomDropdown
                       heading={t('SelectCountry')}
@@ -730,6 +739,7 @@ const EditAccountScreen = props => {
                           ? props?.permissions?.['myaccount']?.update === true
                           : true
                       }
+                       calledFrom='account'
                     />
                   </>
                 )}
@@ -772,6 +782,7 @@ const EditAccountScreen = props => {
                               ? props?.permissions?.['myaccount']?.update === true
                               : true
                           }
+                           calledFrom='account'
                         />
                       )}
                     <CustomDropdown
@@ -821,6 +832,7 @@ const EditAccountScreen = props => {
                               ? props?.permissions?.['myaccount']?.update === true
                               : true
                           }
+                           calledFrom='account'
                         />
                       )}
                     {!(
@@ -842,6 +854,7 @@ const EditAccountScreen = props => {
                               ? props?.permissions?.['myaccount']?.update === true
                               : true
                           }
+                           calledFrom='account'
                         />
                       )}
                     <CustomTextInput
@@ -860,6 +873,7 @@ const EditAccountScreen = props => {
                           ? props?.permissions?.['myaccount']?.update === true
                           : true
                       }
+                       calledFrom='account'
                     />
                     <MultiSelectDropdown
                       heading="Languages"
@@ -891,6 +905,7 @@ const EditAccountScreen = props => {
                           ? props?.permissions?.['myaccount']?.update === true
                           : true
                       }
+                       calledFrom='account'
                     />
                     <View style={AccountStyle.genderContainer}>
                       {sectorOptions.map((option, index) => (
@@ -959,28 +974,26 @@ const EditAccountScreen = props => {
             <View style={AccountStyle.header1}>
               <View style={{ position: 'relative' }}>
                 <Image
-                  source={
-                    profileImage && profileImage != ''
-                      ? {
-                        uri: FILE_BASE_URL + profileImage,
-                      }
-                      : Images.Thumbnail
-                  }
+                  // source={
+                  //   profileImage && profileImage != ''
+                  //     ? {
+                  //       uri: FILE_BASE_URL + profileImage,
+                  //     }
+                  //     : Images.Thumbnail
+                  // }
+                  source={imageSource}
 
                   style={AccountStyle.profilePic}
 
-                  onLoadStart={() => {
-                    setImageInProgress(true);
-                  }}
-                  onLoad={() => {
-                    setImageInProgress(false);
-                  }}
+
+
                   onLoadEnd={() => {
                     setImageInProgress(false);
                   }}
                   onError={() => {
-                    setImageInProgress(false);
+                    setImageError(true);
                   }}
+
                 />
                 {imageInProgress && (
                   <ActivityIndicator

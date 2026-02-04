@@ -1097,6 +1097,8 @@ const AccountScreen = props => {
                       width="95%"
                       required={true}
                       scrollRef={scrollRef}
+
+                      calledFrom='account'
                     />
                     <CustomTextInput
                       heading={t('lastName')}
@@ -1108,6 +1110,7 @@ const AccountScreen = props => {
                       required={true}
                       scrollRef={scrollRef}
                       marginVertical="0%"
+                      calledFrom='account'
                     />
                     <CustomTextInput
                       heading={t('Email')}
@@ -1119,6 +1122,7 @@ const AccountScreen = props => {
                       editable={false}
                       required={true}
                       scrollRef={scrollRef}
+                      calledFrom='account'
                     />
                     <MobileNumberInput
                       heading={t('mobileNo')}
@@ -1160,6 +1164,7 @@ const AccountScreen = props => {
                         marginVertical: '2%',
                       }}
                       icon={false}
+                      calledFrom='account'
                     />
                     {!(props.userData?.locationResponseList?.length > 0) &&
                       props.GlobalSelectedClinicId == 0 && (
@@ -1174,6 +1179,7 @@ const AccountScreen = props => {
                           scrollRef={scrollRef}
                           icon={false}
                           marginVertical="0%"
+                          calledFrom='account'
                         />
                       )}
                     <View style={{ marginVertical: '1%' }}>
@@ -1244,6 +1250,7 @@ const AccountScreen = props => {
                           width="95%"
                           required={true}
                           scrollRef={scrollRef}
+                          calledFrom='account'
                         />
                       )}
                     <CustomDropdown
@@ -1283,6 +1290,7 @@ const AccountScreen = props => {
                             // backgroundColor: 'green',
                             marginTop: '3%',
                           }}
+                          calledFrom='account'
                         />
                       )}
                     {!(props.userData?.locationResponseList?.length > 0) &&
@@ -1300,6 +1308,7 @@ const AccountScreen = props => {
                           isEditable={false}
                           required={true}
                           scrollRef={scrollRef}
+                          calledFrom='account'
                         />
                       )}
                     <CustomTextInput
@@ -1313,6 +1322,7 @@ const AccountScreen = props => {
                       maxLength={5}
                       required={true}
                       scrollRef={scrollRef}
+                      calledFrom='account'
                     />
                     <MultiSelectDropdown
                       heading="Languages"
@@ -1335,6 +1345,7 @@ const AccountScreen = props => {
                       required={true}
                       scrollRef={scrollRef}
                       icon={false}
+                      calledFrom='account'
                     />
                     <View style={AccountStyle.genderContainer}>
                       {sectorOptions.map((option, index) => (
@@ -1373,6 +1384,7 @@ const AccountScreen = props => {
                       required={true}
                       scrollRef={scrollRef}
                       icon={false}
+                      calledFrom='account'
                     />
                     <CustomTextInput
                       heading={t('Expertise2')}
@@ -1384,6 +1396,7 @@ const AccountScreen = props => {
                       required={true}
                       scrollRef={scrollRef}
                       icon={false}
+                      calledFrom='account'
                     />
 
                     {!props.userData?.doctorClinicProfileCompleted && (
@@ -1472,6 +1485,7 @@ const AccountScreen = props => {
                           Linking.openURL(STRIPE_URL)
                         }
                       }}
+                      calledFrom='account'
                     />
 
                     <View style={AccountStyle.saprator} />
@@ -1503,6 +1517,7 @@ const AccountScreen = props => {
                       borderColor={Colors.borderColor2}
                       required={true}
                       scrollRef={scrollRef}
+                      calledFrom='account'
                     />
 
                     <CustomTextInput
@@ -1514,6 +1529,7 @@ const AccountScreen = props => {
                       width="95%"
                       required={true}
                       scrollRef={scrollRef}
+                      calledFrom='account'
                     />
 
                     <CustomTextInput
@@ -1525,6 +1541,7 @@ const AccountScreen = props => {
                       width="95%"
                       required={true}
                       scrollRef={scrollRef}
+                      calledFrom='account'
                     />
                     <CustomDropdown
                       heading={t('AccountType')}
@@ -1552,6 +1569,7 @@ const AccountScreen = props => {
                           width="95%"
                           required={true}
                           scrollRef={scrollRef}
+                          calledFrom='account'
                         />
                       )}
 
@@ -1564,6 +1582,7 @@ const AccountScreen = props => {
                       required={true}
                       scrollRef={scrollRef}
                       icon={false}
+                      calledFrom='account'
                     />
                     <CustomTextInput
                       heading={t('BranchName')}
@@ -1574,6 +1593,7 @@ const AccountScreen = props => {
                       width="95%"
                       required={true}
                       scrollRef={scrollRef}
+                      calledFrom='account'
                     />
                     <>
                       {showBankCode && (
@@ -1586,6 +1606,7 @@ const AccountScreen = props => {
                           width="95%"
                           required={true}
                           scrollRef={scrollRef}
+                          calledFrom='account'
                         />
                       )}
                       {showNationalId && (
@@ -1598,6 +1619,7 @@ const AccountScreen = props => {
                           width="95%"
                           required={true}
                           scrollRef={scrollRef}
+                          calledFrom='account'
                         />
                       )}
                       {showIban && (
@@ -1614,6 +1636,7 @@ const AccountScreen = props => {
                           autoCorrect={false}
                           required={true}
                           scrollRef={scrollRef}
+                          calledFrom='account'
                         />
                       )}
                       {showSirenNo && (
@@ -1630,6 +1653,7 @@ const AccountScreen = props => {
                           autoCapitalize="none"
                           required={true}
                           scrollRef={scrollRef}
+                          calledFrom='account'
                         />
                       )}
                     </>

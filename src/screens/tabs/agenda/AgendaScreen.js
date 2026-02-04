@@ -278,6 +278,7 @@ const MyAgenda = props => {
       setSelectedExpertiseForList(selectedExpertise[0]?.expertiseName)
     }
     setSelectedExpertise([]);
+    scrollToTop()
   };
 
   const handleCloseBlockSection = () => {
@@ -294,6 +295,7 @@ const MyAgenda = props => {
     setBlockEndTime('');
     setBlockAvailabilityInProgress(false);
     setSelectedSlot(null);
+    scrollToTop();
   };
 
   const showToastModal = msg => {
@@ -455,13 +457,16 @@ const MyAgenda = props => {
           onBack={() => {
             if (blockAvailabilityInProgress || addAvailabilityInProgress) {
               scrollToTop();
-              setBlockAvailabilityInProgress(false);
               setAddAvailabilityInProgress(false);
+              handleCloseBlockSection()
             } else {
               props.navigation.goBack();
             }
           }}
-          onDiscard={handleDiscard}
+          onDiscard={() => {
+            scrollToTop();
+            handleDiscard();
+          }}
           showBack={!addAvailabilityInProgress}
         />
 
@@ -833,6 +838,7 @@ const MyAgenda = props => {
                         width="48%"
                         textStyle={AgendaStyles.buttonText}
                         onPress={() => {
+                          scrollToTop();
                           if (props?.userData?.doctorStaff) {
                             if (
                               props.permissions?.['agenda']?.addAction === true

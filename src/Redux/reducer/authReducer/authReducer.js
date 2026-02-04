@@ -180,32 +180,12 @@ const authReducer = (state = initialState, action) => {
         responseCode: null,
         errMsg: null,
         loading: true,
-        authToken: null,
       });
     case AUTH.SIGNUP_SUCCESS:
       return Object.assign({}, state, {
         responseCode: action?.payload?.status,
         errMsg: action?.payload?.message,
         loading: false,
-        isJobAdded: action?.payload?.data?.isJobAdded,
-        loginStatus: true,
-        isVerified: action?.payload?.data?.isVerified,
-        status: action?.payload?.data?.status,
-        userData: action?.payload?.data,
-        individual: action?.payload?.data?.individual,
-        authToken: action?.payload?.data?.token,
-        userId: action?.payload?.data?.id,
-        userName: action?.payload?.data?.userName,
-        email: action?.payload?.data?.email,
-        mobileNumber: action?.payload?.data?.mobileNo,
-        country: action?.payload?.data?.country,
-        address: action?.payload?.data?.address,
-        firstName: action?.payload?.data?.firstName,
-        lastName: action?.payload?.data?.lastName,
-        specialization: action?.payload?.data?.specialization,
-        cv: action?.payload?.data?.cv,
-        userType: action?.payload?.data?.userType,
-        profileImageUrl: action?.payload?.data?.image,
       });
     case AUTH.SIGNUP_FAIL:
       return Object.assign({}, state, {
