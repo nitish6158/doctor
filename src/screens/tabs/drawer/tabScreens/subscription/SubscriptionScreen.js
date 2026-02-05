@@ -41,7 +41,7 @@ import { BASE_URL } from '../../../../../Redux/config';
 import { useLanguage } from '../../../../../context/LanguageContext';
 const SubscriptionScreen = (props) => {
     const t = useTranslation();
-      const { appLanguage } = useLanguage();
+    const { appLanguage } = useLanguage();
 
     const isFocused = useIsFocused();
     const hideCurrentSubscription = props?.route?.params?.hideCurrentSubscription;
@@ -118,7 +118,7 @@ const SubscriptionScreen = (props) => {
             onPressPaypal();
         } else {
             // setIsStripeModalVisible(true);
-                    setStripeLoading(true)
+            setStripeLoading(true)
             onCheckout();
         }
     };
@@ -127,7 +127,7 @@ const SubscriptionScreen = (props) => {
         try {
             console.log('step 1 started');
 
-    
+
 
 
             const res = await fetch(`${BASE_URL}/doctor/create-intent`, {
@@ -442,10 +442,7 @@ const SubscriptionScreen = (props) => {
                                     }
                                 </>
                             )}
-                            {
-                                (props?.loading || stripeLoading) &&
-                                <Loader visible={props.loading || stripeLoading} />
-                            }
+
                         </View>
                     </View>
                 }
@@ -493,6 +490,24 @@ const SubscriptionScreen = (props) => {
                     onClose={() => setIsPerchaseModalVisible(false)}
                     type={"payment"}
                 />
+
+
+
+                {(props.loading || stripeLoading) && (
+                    <View style={{
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        backgroundColor: Colors.shadow,
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        zIndex: 999,
+                    }}>
+                        <ActivityIndicator size="large" color={Colors.white} />
+                    </View>
+                )}
 
             </ImageBackground>
         </AppWrapper>);

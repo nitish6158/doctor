@@ -595,7 +595,6 @@ const PaymentScreen = props => {
             visible={failureModalVisible}
             onClose={() => setFailureModalVisible(false)}
           />
-          <Loader visible={props.updateLoading || props.loading} />
           <TransactionFilterModal
             today={today}
             visible={isFilterModalVisible}
@@ -620,6 +619,21 @@ const PaymentScreen = props => {
             heading={t('AccessDenied')}
             subheading={t('NoPermissionForThisAction')}
           />
+          {(props.updateLoading || props.loading) && (
+            <View style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundColor: Colors.shadow,
+              justifyContent: 'center',
+              alignItems: 'center',
+              zIndex: 999,
+            }}>
+              <ActivityIndicator size="large" color={Colors.white} />
+            </View>
+          )}
         </ImageBackground>
       </SafeAreaView>
     </AppWrapper>

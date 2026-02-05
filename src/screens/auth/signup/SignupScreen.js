@@ -902,7 +902,7 @@ const SignupScreen = props => {
 
         </ScrollView>
       </KeyboardAvoidingView>
-      {loading && (
+      {(props?.loading || loading)&& (
         <View style={{
           position: 'absolute',
           top: 0,

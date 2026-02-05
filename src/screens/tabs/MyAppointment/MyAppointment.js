@@ -13,6 +13,7 @@ import {
   Modal,
   Alert,
   RefreshControl,
+  ActivityIndicator,
 } from 'react-native';
 import {
   MyAppointmentInterface,
@@ -740,8 +741,22 @@ const MyAppointment = props => {
           setmediamodal(false);
         }}
       />
-      <Loader visible={props.loading || isUploading} />
-      <Loader visible={isUploading} />
+
+      {(props.loading || isUploading) && (
+        <View style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: Colors.shadow,
+          justifyContent: 'center',
+          alignItems: 'center',
+          zIndex: 999,
+        }}>
+          <ActivityIndicator size="large" color={Colors.white} />
+        </View>
+      )}
     </ImageBackground>
   );
 };

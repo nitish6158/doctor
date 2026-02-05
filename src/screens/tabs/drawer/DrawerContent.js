@@ -77,7 +77,7 @@ const DrawerContent = props => {
     },
     {
       icon: Images.icon_payment,
-      label: t('Payments'),
+      label: t('MyPayment'),
       screenName: 'PaymentScreen',
       isProtected: true,
     },

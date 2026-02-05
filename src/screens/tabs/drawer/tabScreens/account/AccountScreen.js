@@ -996,8 +996,8 @@ const AccountScreen = props => {
       fees: fees,
       appLanguage: appLanguage?.toLowerCase(),
       expertiseName: [
-        { expertiseName: expertise1, color: '#000000' },
-        { expertiseName: expertise2, color: '#000000' },
+        { expertiseName: expertise1?.trim(), color: '#000000' },
+        { expertiseName: expertise2?.trim(), color: '#000000' },
       ],
     };
     await props.AddLocationAction(reqParam);
@@ -1019,8 +1019,8 @@ const AccountScreen = props => {
       doctorId: props?.userData?.id,
       languageType: appLanguage || 'en',
       expertiseName: [
-        { expertiseName: expertise1, color: '#000000' }, // default blue
-        { expertiseName: expertise2, color: '#000000' },
+        { expertiseName: expertise1?.trim(), color: Colors.blue }, // default blue
+        { expertiseName: expertise2?.trim(), color: Colors.red2 },
       ],
     };
     props.AddExpertiseAction(payload);

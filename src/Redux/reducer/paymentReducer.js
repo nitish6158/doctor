@@ -125,7 +125,6 @@ const paymentReducer = (state = initialState, action) => {
     case PAYMENT.CLEAR_PAYMENT_STATUS:
       return Object.assign({}, state, {
         errMsg: null,
-        loading: false,
         perchasePlanResponseCode: null,
         createOrderResponseCode: null,
         captureOrderResponseCode: null,
