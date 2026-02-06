@@ -1435,6 +1435,11 @@ export const Languages = {
     AR: 'يرجى إجراء الدفع للوصول إلى تطابقاتك!',
     FN: 'Veuillez effectuer le paiement pour accéder à vos correspondances !',
   },
+  BlockAvailabilityTimeRange: {
+    EN: 'Block availability for a specific time range?',
+    AR: 'حظر التوفر لفترة زمنية محددة؟',
+    FN: 'Bloquer la disponibilité pour une période précise ?',
+  },
   UpdateInfo: {
     EN: 'Update Info',
     AR: 'تحديث المعلومات',

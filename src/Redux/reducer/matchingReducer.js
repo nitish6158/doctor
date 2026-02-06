@@ -65,6 +65,8 @@ const matchingReducer = (state = initialState, action) => {
         errMsg: null,
         totalMatchingloading: true,
         myMatchingData: null,
+        loading: true,
+
       });
     case MATCHING.MY_MATCHING_SUCCESS:
       return Object.assign({}, state, {
@@ -72,6 +74,8 @@ const matchingReducer = (state = initialState, action) => {
         errMsg: action?.payload?.message,
         totalMatchingloading: false,
         myMatchingData: action?.payload?.data,
+        loading: false,
+
       });
     case MATCHING.MY_MATCHING_FAIL:
       return Object.assign({}, state, {
@@ -79,6 +83,8 @@ const matchingReducer = (state = initialState, action) => {
         errMsg: action?.payload?.message,
         totalMatchingloading: false,
         myMatchingData: null,
+        loading: false,
+
       });
     case MATCHING.GET_PLAN_REQUEST:
       return Object.assign({}, state, {

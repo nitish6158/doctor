@@ -1,0 +1,234 @@
+{
+  "pageIndex": 0,
+  "pageSize": 0,
+  "searchText": "",
+  "direction": "desc",
+  "filterByFieldName": "id",
+  "clinicId": 0,
+  "status": 1,
+  "country": "France",
+  "address": "",
+  "specialization": "Psychiatry",
+  "experience": "1",
+  "type": "",
+  "profie": "CARDIOLOGIST",
+  "doctorId": 199,
+  "city": [],
+  "contractType": "",
+  "lookingFor": "",
+  "availabilityPeriod": [],
+  "slotType": "",
+  "availabilityType": ""
+} 
+http://72.167.33.207:4000/api/v1/clinic/getAllClinicJobPost
+
+{
+  "status": 404,
+  "message": "Not found.",
+  "data": null
+}
+
+
+
+
+
+
+
+http://72.167.33.207:4000/api/v1/clinic/getMatchingByDoctorId?doctorId=199&languageType=en
+{
+  "status": 404,
+  "message": "Invalid id.",
+  "data": 199
+}
+
+
+
+
+
+http://72.167.33.207:4000/api/v1/clinic/addMatching
+{
+  "id": 0,
+  "country": "France",
+  "address": "Main market klhargone",
+  "specialization": "Psychiatry",
+  "experience": "5",
+  "doctorId": 199,
+  "profile": "CARDIOLOGIST",
+  "languageType": "en",
+  "contractType": "Part Time",
+  "lookingFor": "Short Term Job",
+  "city": [
+    "Marseille",
+    "Lyon",
+    "Paris",
+    "Toulouse"
+  ],
+  "type": "online",
+  "availabilityPeriod": [
+    "2026-02-05",
+    "2026-02-20"
+  ],
+  "slotType": "Half Day",
+  "availabilityType": "RANGE"
+}
+
+
+
+
+
+
+
+
+
+http://72.167.33.207:4000/api/v1/clinic/getMatchingByDoctorId?doctorId=199&languageType=en
+{
+  "status": 200,
+  "message": "Data found successfully.",
+  "data": {
+    "id": 38,
+    "country": "France",
+    "address": "Main market klhargone",
+    "specialization": "Psychiatry",
+    "experience": "5",
+    "type": "online",
+    "status": 1,
+    "doctorId": 199,
+    "profile": "CARDIOLOGIST",
+    "createdDate": "2026-02-05 06:14:41",
+    "updatedDate": "2026-02-05 06:14:41",
+    "languageType": "en",
+    "contractType": "Part Time",
+    "lookingFor": "Short Term Job",
+    "city": [
+      "Marseille",
+      "Lyon",
+      "Paris",
+      "Toulouse"
+    ],
+    "firstName": null,
+    "lastName": null,
+    "email": null,
+    "code": null,
+    "mobileNo": null,
+    "isVerified": 0,
+    "paymentDetails": 0,
+    "isJobAdded": 0,
+    "remark": null,
+    "description": null,
+    "fees": null,
+    "clinicFees": null,
+    "gender": null,
+    "rating": null,
+    "cv": null,
+    "image": null,
+    "userType": null,
+    "review": null,
+    "language": null,
+    "isContractSend": 0,
+    "contractAdmin": null,
+    "contractDoctor": null,
+    "token": null,
+    "bankDetailsResponse": null,
+    "clinicResponseList": null,
+    "isQuestionAdded": 0,
+    "dateOfBirth": null,
+    "knowLanguages": null,
+    "mrnDoc": null,
+    "mrnImage": null,
+    "sector": null,
+    "totalPatient": 0,
+    "totalReview": 0,
+    "walletBalance": 0,
+    "doctorStaff": false,
+    "individualDoctorPercentage": null,
+    "clinicDoctorPercentage": null,
+    "adminPercentage": null,
+    "clinicPercentage": null,
+    "availabilityPeriod": [
+      "2026-02-05",
+      "2026-02-20"
+    ],
+    "slotType": "Half Day",
+    "availabilityType": "RANGE",
+    "bankDetails": false,
+    "clinic": false,
+    "individual": false
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+http://72.167.33.207:4000/api/v1/doctor/doctorDetailsById?doctorId=199&doctorStaffId=0&languageType=en
+
+
+
+
+
+http://72.167.33.207:4000/api/v1/clinic/getAllClinicJobPost
+
+{
+  "pageIndex": 0,
+  "pageSize": 0,
+  "searchText": "",
+  "direction": "desc",
+  "filterByFieldName": "id",
+  "clinicId": 0,
+  "status": 1,
+  "country": "France",
+  "address": "",
+  "specialization": "Psychiatry",
+  "experience": "5",
+  "type": "online",
+  "profie": "CARDIOLOGIST",
+  "doctorId": 199,
+  "city": [
+    "Marseille",
+    "Lyon",
+    "Paris",
+    "Toulouse"
+  ],
+  "contractType": "Part Time",
+  "lookingFor": "Short Term Job",
+  "availabilityPeriod": [
+    "2026-02-05",
+    "2026-02-20"
+  ],
+  "slotType": "Half Day",
+  "availabilityType": "RANGE"
+}
+
+
+response :
+
+{
+  "status": 404,
+  "message": "Not found.",
+  "data": null
+}
+
+
+
+
+
+
+
+
+
+http://72.167.33.207:4000/api/v1/clinic/getMatchingByDoctorId?doctorId=199&languageType=en
+
+
+
+http://72.167.33.207:4000/api/v1/admin/getAllSubscription

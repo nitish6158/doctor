@@ -257,7 +257,7 @@ const PaymentScreen = props => {
       clinicId: cId,
       doctorId: props.userId,
       patientId: 0,
-      userType: ['DOCTOR'],
+      userType: ['DOCTOR', 'DOCTORSUBSCRIPTION', 'DOCTORAPPSUBSCRIPTION'],
       fromDate: sDate,
       toDate: eDate,
       appLanguage: appLanguage?.toLowerCase(),

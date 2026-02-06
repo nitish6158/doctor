@@ -147,9 +147,9 @@ const HomeScreen = props => {
   };
 
   useEffect(() => {
-    if (props?.userData?.clinicResponseList?.length > 0) {
+    // if (props?.userData?.clinicResponseList?.length > 0) {
       getConsultationCounts(props.GlobalSelectedClinicId);
-    }
+    // }
     props.GetExpertiseAction({
       id: props.userData?.id,
       appLanguage: appLanguage || 'en',

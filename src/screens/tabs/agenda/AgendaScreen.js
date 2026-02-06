@@ -123,6 +123,7 @@ const MyAgenda = props => {
 
   const [selectedWeekDays, setSelectedWeekDays] = useState([]);
   const [blockDate, setBlockDate] = useState(today);
+  const [blockRecurringWithTime, setBlockRecurringWithTime] = useState(false);
   const [blockStartDate, setBlockStartDate] = useState('');
   const [blockEndDate, setBlockEndDate] = useState('');
   const [blockStartTime, setBlockStartTime] = useState('');
@@ -295,6 +296,7 @@ const MyAgenda = props => {
     setBlockEndTime('');
     setBlockAvailabilityInProgress(false);
     setSelectedSlot(null);
+    setBlockRecurringWithTime(false)
     scrollToTop();
   };
 
@@ -793,6 +795,8 @@ const MyAgenda = props => {
                   blockEndTime={blockEndTime}
                   setBlockEndTime={setBlockEndTime}
                   BlockDateToServer={BlockDateToServer}
+                  blockRecurringWithTime={blockRecurringWithTime}
+                  setBlockRecurringWithTime={setBlockRecurringWithTime}
                 />
               )}
             </ScrollView>

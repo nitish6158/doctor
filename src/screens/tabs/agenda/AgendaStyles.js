@@ -783,5 +783,27 @@ export const AgendaStyles = StyleSheet.create({
         fontSize: ResponsiveFont(22),
         color: Colors.white,
     },
-
+    iconContainer: {
+        flexDirection: "row",
+        // alignItems:'center',
+        paddingVertical: wp * 3 / 100,
+        paddingHorizontal: wp * 3 / 100,
+        justifyContent: 'flex-start',
+        marginVertical:'1.5%',
+        width:'100%',
+        alignSelf:'center'
+    },
+    iconStyle: {
+        resizeMode: 'contain',
+        width: (wp * 5.5) / 100,
+        height: (wp * 5.5) / 100
+    },
+    termText: {
+        fontFamily: Fonts.Bold,
+        fontSize: ResponsiveFont(14),
+        lineHeight: ResponsiveFont(20),
+        color: Colors.black,
+        width: '85%',
+        marginLeft: '2%',
+    },
 });

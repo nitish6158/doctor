@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { LocaleConfig } from 'react-native-calendars';
 import { Calendar } from 'react-native-calendars';
 import { AgendaStyles } from '../AgendaStyles';
@@ -17,6 +17,7 @@ import { toArabicNumerals } from './calendarHelpers';
 import moment from 'moment';
 import { ToastMsg } from '../../../../components/Toast';
 import { MultiStepToggle } from '../../../../components/button';
+import { Images } from '../../../../assets';
 const BlockAvailabilitySection = ({
   appLanguage,
   calendarKey,
@@ -27,7 +28,8 @@ const BlockAvailabilitySection = ({
   calenderTheme,
   markedDates,
   doctorId,
-
+  blockRecurringWithTime,
+  setBlockRecurringWithTime,
   reason,
   setReason,
   reasonForDate,
@@ -292,19 +294,6 @@ const BlockAvailabilitySection = ({
             />
           </View>
 
-          <View style={AgendaStyles.startEndDateContainer}>
-            <TimePicker
-              value={blockStartTime}
-              onChange={setBlockStartTime}
-              label={t('StartTime')}
-            />
-            <TimePicker
-              value={blockEndTime}
-              onChange={setBlockEndTime}
-              label={t('EndTime')}
-              minTime={blockStartTime}
-            />
-          </View>
           <View style={AgendaStyles.resonCont}>
             <CustomTextInput
               heading={t('Reason')}
@@ -332,6 +321,48 @@ const BlockAvailabilitySection = ({
               marginVertical: '2%',
             }}
           />
+          <View
+            style={AgendaStyles.iconContainer}>
+            <TouchableOpacity
+              onPress={() => {
+                if (blockRecurringWithTime) {
+                  setBlockRecurringWithTime(false)
+                  setBlockStartTime('');
+                  setBlockEndTime('');
+                } else {
+                  setBlockRecurringWithTime(true)
+                }
+              }}>
+              <Image
+                style={AgendaStyles.iconStyle}
+                source={
+                  blockRecurringWithTime
+                    ? Images.icon_checkbox_enable
+                    : Images.icon_checkbox
+                }
+              />
+            </TouchableOpacity>
+            <Text style={AgendaStyles.termText}>
+              {t('BlockAvailabilityTimeRange')}&nbsp;
+            </Text>
+          </View>
+          {
+            blockRecurringWithTime &&
+            <View style={[AgendaStyles.startEndDateContainer, { marginTop: '0%', marginBottom: "3%" }]}>
+              <TimePicker
+                value={blockStartTime}
+                onChange={setBlockStartTime}
+                label={t('StartTime')}
+              />
+              <TimePicker
+                value={blockEndTime}
+                onChange={setBlockEndTime}
+                label={t('EndTime')}
+                minTime={blockStartTime}
+              />
+            </View>
+          }
+
         </>
       )}
 
@@ -425,32 +456,35 @@ const BlockAvailabilitySection = ({
               return;
             }
 
-            const from = moment(blockStartDate, 'DD-MM-YYYY');
-            const to = moment(blockEndDate, 'DD-MM-YYYY');
-
-            if (to.isBefore(from)) {
-              ToastMsg(t('EndDateShouldBeAfterStartDate'), 'bottom');
-              return;
-            }
-
-            if (!blockStartTime || !blockEndTime) {
-              ToastMsg(t('StartEndTimeRequired'), 'bottom');
-              return;
-            }
-            const fromTimeTemp = moment(blockStartTime, 'HH:mm');
-            const toTimeTemp = moment(blockEndTime, 'HH:mm');
-
-            console.log(fromTimeTemp, toTimeTemp, blockStartTime, blockEndTime);
-
-            if (toTimeTemp.isBefore(fromTimeTemp)) {
-              ToastMsg(t('EndTimeAfterStartTime'), 'bottom');
-              return;
-            }
-
             if (!reasonForDate) {
               ToastMsg(t('EnterBlockReason'), 'bottom');
               return;
             }
+
+            if (blockRecurringWithTime) {
+              const from = moment(blockStartDate, 'DD-MM-YYYY');
+              const to = moment(blockEndDate, 'DD-MM-YYYY');
+
+              if (to.isBefore(from)) {
+                ToastMsg(t('EndDateShouldBeAfterStartDate'), 'bottom');
+                return;
+              }
+
+              if (!blockStartTime || !blockEndTime) {
+                ToastMsg(t('StartEndTimeRequired'), 'bottom');
+                return;
+              }
+              const fromTimeTemp = moment(blockStartTime, 'HH:mm');
+              const toTimeTemp = moment(blockEndTime, 'HH:mm');
+
+              console.log(fromTimeTemp, toTimeTemp, blockStartTime, blockEndTime);
+
+              if (toTimeTemp.isBefore(fromTimeTemp)) {
+                ToastMsg(t('EndTimeAfterStartTime'), 'bottom');
+                return;
+              }
+            }
+
             reqParam = {
               date: '',
               clinicId: GlobalSelectedClinicId,

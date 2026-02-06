@@ -6,7 +6,11 @@ import { PaymentStyles } from './PaymentStyles';
 export const TransactionItem = ({ item, showFullDetail, shouldShowDetail }) => {
   return (
     <Pressable style={{ width: '100%' }}
-      onPress={() => showFullDetail(item)}
+      onPress={() => {
+        if (item?.transactionId) {
+          showFullDetail(item)
+        }
+      }}
     >
       <View style={PaymentStyles.transactionItem}>
         <View style={PaymentStyles.transactionLeft}>

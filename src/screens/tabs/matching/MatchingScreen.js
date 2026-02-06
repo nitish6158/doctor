@@ -624,7 +624,7 @@ const MatchingScreen = props => {
   const fetchMatchingList = async () => {
     const reqParam = {
       pageIndex: 0,
-      pageSize: 0,
+      pageSize: 500,
       searchText: '',
       direction: '',
       filterByFieldName: '',
