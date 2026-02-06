@@ -932,6 +932,11 @@ export const Languages = {
     AR: 'يرجى إضافة',
     FN: 'Veuillez ajouter',
   },
+  OpenPaymentGateway: {
+    EN: 'Proceed to Payment',
+    AR: 'المتابعة إلى الدفع',
+    FN: 'Procéder au paiement',
+  },
 
   WalletBalanceMessage_Part3: {
     EN: 'to your wallet.',

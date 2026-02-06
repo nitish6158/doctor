@@ -44,12 +44,15 @@ export const AddBalanceModal = ({
                         {
                             heading &&
                             <Text style={styles.paymentText}>
-                                {t('WalletBalanceMessage_Part1')}{' '}
-                                <Text style={styles.paymentHighlight}>${walletBalance}</Text>,{' '}
-                                {t('WalletBalanceMessage_Part2')}{' '}
-                                <Text style={styles.paymentHighlight}>${amount}</Text>{' '}
-                                {t('WalletBalanceMessage_Part3')}
+                                {t('OpenPaymentGateway')}
                             </Text>
+                            // <Text style={styles.paymentText}>
+                            //     {t('WalletBalanceMessage_Part1')}{' '}
+                            //     <Text style={styles.paymentHighlight}>${walletBalance}</Text>,{' '}
+                            //     {t('WalletBalanceMessage_Part2')}{' '}
+                            //     <Text style={styles.paymentHighlight}>${amount}</Text>{' '}
+                            //     {t('WalletBalanceMessage_Part3')}
+                            // </Text>
                         }
                         <View style={styles.addressContainer4}>
                             <CustomAmountInput
