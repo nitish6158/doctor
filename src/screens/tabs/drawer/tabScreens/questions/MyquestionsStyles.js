@@ -92,6 +92,7 @@ export const MyquestionsStyles = StyleSheet.create({
         fontSize: ResponsiveFont(14),
         fontFamily: Fonts.SemiBold,
         color: Colors.black,
+        textAlign:"left"
     },
     sectionTitle: {
         width: '95%',
@@ -99,6 +100,7 @@ export const MyquestionsStyles = StyleSheet.create({
         fontFamily: Fonts.Bold,
         color: Colors.black,
         marginBottom: 10,
+        textAlign:'left'
     },
 
 

@@ -79,6 +79,7 @@ export const ExpertiseStyles = StyleSheet.create({
     color: Colors.black,
     lineHeight: ResponsiveFont(45),
     width: '90%',
+    textAlign:'left',
   },
   SavedColor: {
     fontFamily: Fonts.Bold,

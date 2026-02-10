@@ -2,8 +2,10 @@ import React from 'react';
 import { View, Text, Image, Pressable } from 'react-native';
 import { Images } from '../../../../../assets';
 import { PaymentStyles } from './PaymentStyles';
+import { useTranslation } from '../../../../../components/customhooks';
 
 export const TransactionItem = ({ item, showFullDetail, shouldShowDetail }) => {
+  const t = useTranslation();
   return (
     <Pressable style={{ width: '100%' }}
       onPress={() => {
@@ -52,7 +54,7 @@ export const TransactionItem = ({ item, showFullDetail, shouldShowDetail }) => {
       {shouldShowDetail &&
         <View style={PaymentStyles.transactionItem3}>
           <View style={PaymentStyles.transactionTextContainer}>
-            <Text style={PaymentStyles.transactionDate}>Order ID</Text>
+            <Text style={PaymentStyles.transactionDate}>{t('OrderID')}</Text>
             <Text style={PaymentStyles.transactionDate}>{item?.orderId}</Text>
           </View>
         </View>

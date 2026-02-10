@@ -1,5 +1,5 @@
-import React, {useState, useEffect, useCallback} from 'react';
-import {GiftedChat} from 'react-native-gifted-chat';
+import React, { useState, useEffect, useCallback } from 'react';
+import { GiftedChat } from 'react-native-gifted-chat';
 import firestore from '@react-native-firebase/firestore';
 import {
   StyleSheet,
@@ -9,14 +9,16 @@ import {
   Image,
   I18nManager,
 } from 'react-native';
-import {Loader} from '../../../../../components/modal';
+import { Loader } from '../../../../../components/modal';
 import AppWrapper from '../../../../../components/AppWrapper';
-import {Colors, Images} from '../../../../../assets';
-import {capitalize} from '../../../../../utility/Helperfunction';
-import {WindowWidth as wp, WindowHeight as hp} from '../../../../../assets';
+import { Colors, Images } from '../../../../../assets';
+import { capitalize } from '../../../../../utility/Helperfunction';
+import { WindowWidth as wp, WindowHeight as hp } from '../../../../../assets';
+import { useTranslation } from '../../../../../components/customhooks';
 
-const PatientChatHistoryScreen = ({route, navigation}) => {
-  const {appointmentId, currentUserId, currentUserName, otherUserName, image} =
+const PatientChatHistoryScreen = ({ route, navigation }) => {
+  const t = useTranslation();
+  const { appointmentId, currentUserId, currentUserName, otherUserName, image } =
     route.params;
 
   const chatId = String(appointmentId);
@@ -77,7 +79,7 @@ const PatientChatHistoryScreen = ({route, navigation}) => {
           lastMessage: msg.text,
           lastMessageTime: new Date(),
         },
-        {merge: true},
+        { merge: true },
       );
   }, [chatId, currentUserId, currentUserName]);
 
@@ -93,7 +95,7 @@ const PatientChatHistoryScreen = ({route, navigation}) => {
               source={Images.back_Icon}
               style={[
                 styles.backIcon,
-                {transform: [{scaleX: I18nManager.isRTL ? -1 : 1}]},
+                { transform: [{ scaleX: I18nManager.isRTL ? -1 : 1 }] },
               ]}
             />
           </TouchableOpacity>
@@ -116,6 +118,12 @@ const PatientChatHistoryScreen = ({route, navigation}) => {
           user={{
             _id: String(currentUserId),
             name: currentUserName,
+          }}
+          placeholder={t('TypeMessagePlaceholder')}
+          isRTL={I18nManager.isRTL}
+          textInputProps={{
+            textAlign: I18nManager.isRTL ? 'right' : 'left',
+            writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr',
           }}
         />
 

@@ -312,6 +312,7 @@ export const AccountStyle = StyleSheet.create({
     fontFamily: Fonts.SemiBold,
     fontSize: ResponsiveFont(18),
     color: Colors.blue,
+    textAlign:'left'
   },
 });
 

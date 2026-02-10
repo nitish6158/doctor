@@ -80,7 +80,7 @@ export const TimePicker = ({
 
   return (
     <View style={{ width }}>
-      <Text style={{ marginBottom: 6, color: Colors.black }}>{label}</Text>
+      <Text style={{ marginBottom: 6, color: Colors.black ,textAlign:'left'}}>{label}</Text>
 
       <TouchableOpacity
         onPress={() => editable && setShow(true)}

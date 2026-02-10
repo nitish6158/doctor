@@ -42,24 +42,28 @@ export const LoginStyles = StyleSheet.create({
         fontSize: ResponsiveFont(27),
         lineHeight: ResponsiveFont(36),
         color: Colors.font_blue,
+         textAlign:'left'
     },
     heading: {
         fontFamily: Fonts.Bold,
         fontSize: ResponsiveFont(25),
         lineHeight: ResponsiveFont(36),
-        color: Colors.black
+        color: Colors.black,
+         textAlign:'left'
     },
     subHeading:{
         fontFamily: Fonts.Bold,
         fontSize: ResponsiveFont(13),
         lineHeight: ResponsiveFont(20),
-        color: Colors.black
+        color: Colors.black,
+         textAlign:'left'
     },
     subBoldText:{
         fontFamily: Fonts.Bold,
         fontSize: ResponsiveFont(13),
         lineHeight: ResponsiveFont(20),
-        color: Colors.font_blue
+        color: Colors.font_blue,
+        textAlign:'left'
     },
     forgotText:{
      alignItems:'flex-end',

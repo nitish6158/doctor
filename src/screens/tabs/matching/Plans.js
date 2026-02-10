@@ -3,7 +3,9 @@ import React, { Component } from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import { MatchingStyles } from './MatchingStyles';
 import { htmlparse } from '../../../utility/Validator';
+import { useTranslation } from '../../../components/customhooks';
 export const Plans = ({ item, handlePurchase }) => {
+    const t = useTranslation();
     return (
         <View style={MatchingStyles.planCard}>
             <View style={MatchingStyles.cardTopView}>
@@ -26,7 +28,7 @@ export const Plans = ({ item, handlePurchase }) => {
             <TouchableOpacity
                 onPress={() => handlePurchase(item)}
                 style={MatchingStyles.modeButton3}>
-                <Text style={MatchingStyles.modeText1}>Buy Now</Text>
+                <Text style={MatchingStyles.modeText1}>{t('BuyNow')}</Text>
             </TouchableOpacity>
         </View>
     );

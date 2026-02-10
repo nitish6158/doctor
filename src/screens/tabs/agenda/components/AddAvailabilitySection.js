@@ -377,9 +377,8 @@ const AddAvailabilitySection = ({
                     top: '50%',
                     transform: [{ translateY: -10 }],
                   }}
-                  pointerEvents="none" // Ensures tap passes through to Pressable
+                  pointerEvents="none"
                 >
-                  {t('Duration')}
                 </Text>
               )}
 

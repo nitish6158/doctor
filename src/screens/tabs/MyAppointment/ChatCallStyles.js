@@ -91,11 +91,13 @@ export const ChatCallStyles = StyleSheet.create({
         fontSize: ResponsiveFont(16),
         fontFamily: Fonts.Bold,
         color: Colors.black,
+        textAlign:'left'
     },
     subText: {
         fontSize: ResponsiveFont(12),
         color: Colors.gray,
         marginTop: 2,
+        textAlign:'left'
     },
     iconWrapper: {
         padding: wp * 3 / 100,

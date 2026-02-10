@@ -89,7 +89,7 @@ const DateOfBirthPicker = (
   const isValidDate = selectedDate instanceof Date && !isNaN(selectedDate);
   const parts = isValidDate
     ? formatDateParts(selectedDate)
-    : { d: 'Day', m: 'Month', y: 'Year' };
+    : { d: t('Day'), m: t('Month'), y: t('Year') };
 
   return (
     <View style={[styles.wrapper, { width }, customStyles,]}>

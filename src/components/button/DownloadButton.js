@@ -108,5 +108,6 @@ const styles = StyleSheet.create({
     lineHeight: ResponsiveFont(18),
     color: Colors.black,
     marginVertical: wp * 3 / 100,
+    textAlign:'left'
   }
 });

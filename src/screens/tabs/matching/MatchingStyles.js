@@ -42,12 +42,14 @@ export const MatchingStyles = StyleSheet.create({
     lineHeight: ResponsiveFont(17.5),
     color: Colors.black,
     marginVertical: '1%',
+     textAlign:'left'
   },
   headingPeriod2: {
     fontFamily: Fonts.Bold,
     fontSize: ResponsiveFont(20),
     lineHeight: ResponsiveFont(17.5),
     color: Colors.red2,
+    textAlign:'left'
   },
   planCard: {
     width: (wp * 95) / 100,
@@ -125,12 +127,14 @@ export const MatchingStyles = StyleSheet.create({
     fontSize: ResponsiveFont(16),
     lineHeight: ResponsiveFont(18),
     color: Colors.black,
+    textAlign:'left'
   },
   subTitle: {
     fontFamily: Fonts.Medium,
     fontSize: ResponsiveFont(14),
     lineHeight: ResponsiveFont(16),
     color: Colors.gray2,
+    textAlign:'left'
   },
   descriptionContainer: {
     borderBottomWidth: 0.9,
@@ -145,6 +149,7 @@ export const MatchingStyles = StyleSheet.create({
     fontSize: ResponsiveFont(14),
     // lineHeight: ResponsiveFont(16),
     color: Colors.gray2,
+    textAlign:'left'
   },
   addressContainer: {
     flexDirection: 'row',
@@ -158,6 +163,7 @@ export const MatchingStyles = StyleSheet.create({
     color: Colors.black,
     width: '90%',
     marginLeft: '2%',
+    textAlign:'left'
   },
   mapStyle: {
     width: (wp * 5) / 100,
@@ -232,6 +238,7 @@ export const MatchingStyles = StyleSheet.create({
     // lineHeight: ResponsiveFont(17),
     color: Colors.black,
     marginVertical: '2%',
+    textAlign:'left'
   },
   heading2: {
     fontFamily: Fonts.Bold,
@@ -333,12 +340,14 @@ export const MatchingStyles = StyleSheet.create({
     fontSize: ResponsiveFont(12),
     lineHeight: ResponsiveFont(17),
     color: Colors.light_gray2,
+    textAlign:'left'
   },
   headingTextValue: {
     fontFamily: Fonts.Bold,
     fontSize: ResponsiveFont(14),
     lineHeight: ResponsiveFont(17),
     color: Colors.light_black2,
+    textAlign:'left'
   },
   headingTextValue2: {
     fontFamily: Fonts.Bold,
@@ -346,6 +355,7 @@ export const MatchingStyles = StyleSheet.create({
     lineHeight: ResponsiveFont(17),
     color: Colors.light_black2,
     width: '95%',
+    textAlign:'left'
   },
   editIconContainer: {
     backgroundColor: Colors.lightblue6,
@@ -395,6 +405,7 @@ export const MatchingStyles = StyleSheet.create({
     fontSize: ResponsiveFont(14),
     lineHeight: ResponsiveFont(17),
     color: Colors.black,
+    textAlign:'left'
   },
   NoDataFoundContainer: {
     paddingVertical: '45%',

@@ -1,5 +1,5 @@
-import React, {useState, useEffect, useCallback} from 'react';
-import {GiftedChat, Actions, Message} from 'react-native-gifted-chat';
+import React, { useState, useEffect, useCallback } from 'react';
+import { GiftedChat, Actions, Message } from 'react-native-gifted-chat';
 import firestore from '@react-native-firebase/firestore';
 import {
   I18nManager,
@@ -14,20 +14,21 @@ import {
   Linking,
   Modal,
 } from 'react-native';
-import {Loader} from '../../../components/modal';
+import { Loader } from '../../../components/modal';
 import AppWrapper from '../../../components/AppWrapper';
-import {Colors, Images} from '../../../assets'; // <-- import your image icons
-import {capitalize} from '../../../utility/Helperfunction';
-import {WindowWidth as wp, WindowHeight as hp} from '../../../assets';
+import { Colors, Images } from '../../../assets'; // <-- import your image icons
+import { capitalize } from '../../../utility/Helperfunction';
+import { WindowWidth as wp, WindowHeight as hp } from '../../../assets';
 import ImageViewing from 'react-native-image-viewing';
 
 import DocumentPicker from '@react-native-documents/picker';
-import {launchImageLibrary} from 'react-native-image-picker';
+import { launchImageLibrary } from 'react-native-image-picker';
 import RNFS from 'react-native-fs';
-import {Image as ImageCompressor} from 'react-native-compressor';
+import { Image as ImageCompressor } from 'react-native-compressor';
 import FileViewer from 'react-native-file-viewer';
+import { useTranslation } from '../../../components/customhooks';
 
-const ChatHistory = ({route, navigation}) => {
+const ChatHistory = ({ route, navigation }) => {
   const {
     appointmentId,
     currentUserId,
@@ -40,7 +41,7 @@ const ChatHistory = ({route, navigation}) => {
 
   const chatId = String(appointmentId);
   const [messages, setMessages] = useState([]);
-
+  const t = useTranslation()
   useEffect(() => {
     const unsubscribe = firestore()
       .collection('chats')
@@ -73,7 +74,7 @@ const ChatHistory = ({route, navigation}) => {
       options={{
         'Send Image': handlePickImage,
         // 'Send File': handlePickFile,
-        Cancel: () => {},
+        Cancel: () => { },
       }}
     />
   );
@@ -105,15 +106,15 @@ const ChatHistory = ({route, navigation}) => {
               (messageData.image
                 ? '📷 Image'
                 : messageData.file
-                ? '📄 File'
-                : ''),
+                  ? '📄 File'
+                  : ''),
             lastMessageTime: messageData.createdAt,
             doctorId: String(otherUserId),
             doctorName: otherUserName,
             patientId: String(currentUserId),
             patientName: currentUserName,
           },
-          {merge: true},
+          { merge: true },
         );
 
       // Save message to Firestore
@@ -132,7 +133,7 @@ const ChatHistory = ({route, navigation}) => {
   const handlePickImage = async () => {
     try {
       console.log('Selecting image...');
-      const result = await launchImageLibrary({mediaType: 'photo'});
+      const result = await launchImageLibrary({ mediaType: 'photo' });
       const asset = result.assets?.[0];
       console.log('Selected asset:', asset);
       if (!asset) return;
@@ -149,9 +150,8 @@ const ChatHistory = ({route, navigation}) => {
         'base64',
       );
       console.log('Base64 data length:', base64Data.length);
-      const base64String = `data:${
-        asset.type || 'image/jpeg'
-      };base64,${base64Data}`;
+      const base64String = `data:${asset.type || 'image/jpeg'
+        };base64,${base64Data}`;
 
       // Check size limit
       const fileSizeMB = base64String.length / (1024 * 1024);
@@ -167,7 +167,7 @@ const ChatHistory = ({route, navigation}) => {
       const imageMsg = {
         _id: `${Date.now()}`,
         createdAt: new Date(),
-        user: {_id: currentUserId, name: currentUserName},
+        user: { _id: currentUserId, name: currentUserName },
         image: base64String,
       };
       onSend([imageMsg]);
@@ -200,7 +200,7 @@ const ChatHistory = ({route, navigation}) => {
       const fileMsg = {
         _id: `${Date.now()}`,
         createdAt: new Date(),
-        user: {_id: currentUserId, name: currentUserName},
+        user: { _id: currentUserId, name: currentUserName },
         file: {
           name: result.name,
           uri: base64String,
@@ -231,7 +231,7 @@ const ChatHistory = ({route, navigation}) => {
               style={[
                 styles.backIcon,
                 {
-                  transform: [{scaleX: I18nManager.isRTL ? -1 : 1}],
+                  transform: [{ scaleX: I18nManager.isRTL ? -1 : 1 }],
                 },
               ]}
             />
@@ -254,6 +254,12 @@ const ChatHistory = ({route, navigation}) => {
             _id: String(currentUserId),
             name: currentUserName,
           }}
+          placeholder={t('TypeMessagePlaceholder')}
+          isRTL={I18nManager.isRTL}
+          textInputProps={{
+            textAlign: I18nManager.isRTL ? 'right' : 'left',
+            writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr',
+          }}
           onSend={messages => onSend(messages)}
           renderActions={renderActions}
           renderMessageImage={props => {
@@ -269,18 +275,18 @@ const ChatHistory = ({route, navigation}) => {
                   }
                 }}>
                 <Image
-                  source={{uri}}
-                  style={{width: 200, height: 200, borderRadius: 10}}
+                  source={{ uri }}
+                  style={{ width: 200, height: 200, borderRadius: 10 }}
                   resizeMode="cover"
                 />
               </TouchableOpacity>
             );
           }}
           renderMessage={props => {
-            const {currentMessage} = props;
+            const { currentMessage } = props;
 
             if (currentMessage.file) {
-              const {name, uri, type} = currentMessage.file;
+              const { name, uri, type } = currentMessage.file;
               const isPdf = type && type.includes('pdf');
 
               return (
@@ -290,9 +296,8 @@ const ChatHistory = ({route, navigation}) => {
                       if (uri && uri.startsWith('data:')) {
                         const base64Data = uri.split(',')[1];
                         const ext = name.split('.').pop() || 'pdf';
-                        const localPath = `${
-                          RNFS.CachesDirectoryPath
-                        }/${Date.now()}.${ext}`;
+                        const localPath = `${RNFS.CachesDirectoryPath
+                          }/${Date.now()}.${ext}`;
 
                         await RNFS.writeFile(localPath, base64Data, 'base64');
                         const finalPath =
@@ -327,11 +332,11 @@ const ChatHistory = ({route, navigation}) => {
                   }}>
                   <Image
                     source={isPdf ? Images.pdfIcon : Images.fileIcon}
-                    style={{width: 24, height: 24}}
+                    style={{ width: 24, height: 24 }}
                   />
                   <View>
-                    <Text style={{fontWeight: '600'}}>{name}</Text>
-                    <Text style={{fontSize: 12, color: '#666'}}>
+                    <Text style={{ fontWeight: '600' }}>{name}</Text>
+                    <Text style={{ fontSize: 12, color: '#666' }}>
                       Tap to open
                     </Text>
                   </View>
@@ -346,7 +351,7 @@ const ChatHistory = ({route, navigation}) => {
 
         {selectedImage && (
           <ImageViewing
-            images={[{uri: selectedImage}]}
+            images={[{ uri: selectedImage }]}
             imageIndex={0}
             visible={true}
             onRequestClose={() => setSelectedImage(null)}

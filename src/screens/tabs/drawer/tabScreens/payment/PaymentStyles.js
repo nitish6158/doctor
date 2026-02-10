@@ -189,7 +189,7 @@ export const PaymentStyles = StyleSheet.create({
     color: Colors.grey,
     fontFamily: Fonts.Regular,
     marginTop: 2,
-
+    textAlign: 'left',
   },
   ListingCard: {
     width: '100%',
@@ -294,17 +294,17 @@ export const PaymentStyles = StyleSheet.create({
     borderWidth: 0.5,
     borderColor: Colors.blue,
     backgroundColor: Colors.white,
-    flexDirection:'row',
-    justifyContent:'space-between',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
   feesArea: {
     width: '30%',
-    alignItems:'flex-end',
+    alignItems: 'flex-end',
   },
   feesHolder: {
     paddingVertical: '7%',
     borderBottomLeftRadius: wp * 5 / 100,
-    borderTopRightRadius: wp*3/100,
+    borderTopRightRadius: wp * 3 / 100,
     backgroundColor: Colors.lightblue3,
     width: '60%',
     alignItems: 'center',

@@ -266,6 +266,7 @@ const styles = StyleSheet.create({
     marginLeft: '7%',
     // backgroundColor:'red',
     width: (wp * 70) / 100,
+    textAlign:'left',
   },
   modalContainer: {
     flex: 1,
@@ -313,7 +314,7 @@ const styles = StyleSheet.create({
     fontSize: ResponsiveFont(16),
     lineHeight: ResponsiveFont(20),
     color: Colors.black,
-    // textAlign: 'center'
+    textAlign: 'left'
   },
   saprator: {
     borderBottomWidth: StyleSheet.hairlineWidth,

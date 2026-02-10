@@ -17,6 +17,7 @@ import {
   WindowWidth as wp,
   ResponsiveFont,
 } from '../../assets';
+import { useTranslation } from '../customhooks';
 
 export const CustomDateInput = ({
   placeholder = 'DD-MM-YYYY',
@@ -31,6 +32,7 @@ export const CustomDateInput = ({
   minimumDate,
   maximumDate,
 }) => {
+  const t = useTranslation();
   const [show, setShow] = useState(false);
   const [iosTempDate, setIosTempDate] = useState(null);
   const parsedDate =
@@ -160,9 +162,7 @@ export const CustomDateInput = ({
                     alignItems: 'center',
                   }}
                 >
-                  <Text style={{ color: Colors.white, fontWeight: '600' }}>
-                    Done
-                  </Text>
+                  <Text style={{ color: Colors.white, fontWeight: '600' }}>{t('Done')}</Text>
                 </TouchableOpacity>
               </View>
             </TouchableOpacity>
@@ -188,6 +188,7 @@ const styles = StyleSheet.create({
     color: Colors.black,
     fontFamily: Fonts.Regular,
     paddingVertical: 10,
+    textAlign:'left'
   },
   iconWrapper: {
     padding: 2,

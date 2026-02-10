@@ -7,6 +7,7 @@ import {
     TouchableOpacity,
     Image,
     Pressable,
+    I18nManager
 } from 'react-native';
 import {
     Images,
@@ -207,7 +208,15 @@ const ChatCallHistoryScreen = (props) => {
                     style={ChatCallStyles.tabNameContainer1}
                     onPress={() => props.navigation.goBack()}
                 >
-                    <Image source={Images.back_Icon} style={ChatCallStyles.backIcon} />
+                    <Image source={Images.back_Icon} style={[ChatCallStyles.backIcon,
+                    {
+                        transform: [
+                            {
+                                scaleX: I18nManager.isRTL ? -1 : 1,
+                            },
+                        ],
+                    },
+                    ]} />
                 </TouchableOpacity>
                 <View style={ChatCallStyles.tabNameContainer}>
                     <Text style={ChatCallStyles.tabName}>{t('MyHistory')}</Text>

@@ -5,14 +5,14 @@ export const validateUserName = userName => {
   return re.test(userName);
 };
 
-export const validateFirstName = firstName => {
-  const re = /^[A-Za-z'-]{2,50}$/;
+export const validateFirstName = (firstName) => {
+  const re = /^[\p{L}'-]{2,50}$/u;
   return re.test(String(firstName).trim());
 };
 
-export const validateLastName = lastName => {
-  const re = /^[A-Za-z'-]{2,50}$/;
-  return re.test(String(lastName).trim());
+export const validateLastName = (name) => {
+  const re = /^[\p{L}]+(?:[ '-][\p{L}]+)*$/u;
+  return re.test(String(name).trim()) && name.length >= 2 && name.length <= 50;
 };
 
 
@@ -79,17 +79,17 @@ export const validateSiren = siren => {
 };
 
 export const validateNationalIDOrIqama = id => {
-    if (!id) return false;
+  if (!id) return false;
 
-    const cleaned = String(id).trim().replace(/[^a-zA-Z0-9]/g, '');
+  const cleaned = String(id).trim().replace(/[^a-zA-Z0-9]/g, '');
 
-    // Saudi Iqama check: 10 digits, starts with 1 or 2
-    if (/^[12]\d{9}$/.test(cleaned)) return true;
+  // Saudi Iqama check: 10 digits, starts with 1 or 2
+  if (/^[12]\d{9}$/.test(cleaned)) return true;
 
-    // General National ID: 6–20 alphanumeric characters
-    if (/^[A-Z0-9]{6,20}$/i.test(cleaned)) return true;
+  // General National ID: 6–20 alphanumeric characters
+  if (/^[A-Z0-9]{6,20}$/i.test(cleaned)) return true;
 
-    return false;
+  return false;
 };
 
 

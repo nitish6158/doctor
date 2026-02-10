@@ -21,11 +21,13 @@ export const PolicyStyles = StyleSheet.create({
     fontFamily: Fonts.SemiBold,
     fontSize: ResponsiveFont(18),
     color: Colors.black,
+    textAlign:"left"
   },
   content: {
     fontFamily: Fonts.Regular,
     fontSize: ResponsiveFont(14),
     color: Colors.light_black,
+    textAlign:"left"
   },
   card: {
     width: wp * 90 / 100,

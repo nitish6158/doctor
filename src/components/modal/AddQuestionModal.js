@@ -184,6 +184,7 @@ const styles = StyleSheet.create({
     fontSize: ResponsiveFont(14),
     color: Colors.black,
     marginBottom: wp * 2 / 100,
+    textAlign:'left'
   },
   optionHeader: {
     flexDirection: 'row',

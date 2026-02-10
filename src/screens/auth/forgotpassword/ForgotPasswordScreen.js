@@ -1,6 +1,6 @@
 //import liraries
 import React, { useEffect, useState } from 'react';
-import { View, Text, ImageBackground, Image, KeyboardAvoidingView, ScrollView, Platform, TouchableOpacity } from 'react-native';
+import { View, Text, ImageBackground, Image,I18nManager, KeyboardAvoidingView, ScrollView, Platform, TouchableOpacity } from 'react-native';
 import { Images, Colors, ResponsiveFont } from '../../../assets';
 import { CustomButton } from '../../../components/button';
 import { CustomTextInput } from '../../../components/input';
@@ -86,7 +86,11 @@ const ForgotPasswordScreen = (props) => {
                         <TouchableOpacity onPress={() => { handleGoBack() }} style={LoginStyles.arrowContainer} >
                             <Image
                                 source={Images.icon_arrow_back}
-                                style={LoginStyles.backArrow}
+                                style={[LoginStyles.backArrow,
+                                     {
+                                                      transform: [{ scaleX: I18nManager.isRTL ? -1 : 1 }],
+                                                    },
+                                ]}
                             />
                         </TouchableOpacity>
                         <View style={LoginStyles.textContainer}>

@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   Image,
   Pressable,
+  I18nManager
 } from 'react-native';
 
 import {Images} from '../../../../../assets';
@@ -156,7 +157,15 @@ const PatientChatScreen = props => {
         <TouchableOpacity
           style={PatientChatStyles.tabNameContainer1}
           onPress={() => props.navigation.goBack()}>
-          <Image source={Images.back_Icon} style={PatientChatStyles.backIcon} />
+          <Image source={Images.back_Icon} style={[PatientChatStyles.backIcon,
+             {
+                                transform: [
+                                  {
+                                    scaleX: I18nManager.isRTL ? -1 : 1,
+                                  },
+                                ],
+                              },
+          ]} />
         </TouchableOpacity>
         <View style={PatientChatStyles.tabNameContainer}>
           <Text style={PatientChatStyles.tabName}>{t('MyPatient')}</Text>

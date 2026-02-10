@@ -18,6 +18,7 @@ import {
   WindowHeight as hp,
   Images,
 } from '../../assets';
+import { useTranslation } from '../customhooks';
 
 export const MultiSelectDropdown = ({
   heading = 'Select Options',
@@ -41,6 +42,7 @@ export const MultiSelectDropdown = ({
   extraStyle,
   type = 'language',
 }) => {
+  const t = useTranslation()
   const [modalVisible, setModalVisible] = useState(false);
   const [localSelection, setLocalSelection] = useState(selectedItems || []);
 
@@ -191,7 +193,7 @@ export const MultiSelectDropdown = ({
                 onSelectionChange(localSelection);
                 setModalVisible(false);
               }}>
-              <Text style={styles.confirmText}>Confirm</Text>
+              <Text style={styles.confirmText}>{t('Confirm')}</Text>
             </TouchableOpacity>
           </View>
         </Pressable>
@@ -219,6 +221,7 @@ const styles = StyleSheet.create({
     lineHeight: ResponsiveFont(18),
     marginLeft: '7%',
     width: (wp * 70) / 100,
+    textAlign:'left',
   },
   modalContainer: {
     flex: 1,

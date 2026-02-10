@@ -818,6 +818,7 @@ const SignupScreen = props => {
                       style={{
                         color: Colors.blue,
                         textDecorationLine: 'underline',
+                        textAlign: 'left'
                       }}
                       onPress={() =>
                         Linking.openURL(`${SERVER_URL}${TERM_CONDITIONS}`)
@@ -829,6 +830,7 @@ const SignupScreen = props => {
                       style={{
                         color: Colors.blue,
                         textDecorationLine: 'underline',
+                        textAlign: 'left'
                       }}
                       onPress={() =>
                         Linking.openURL(`${SERVER_URL}${PRIVACY_POLICY}`)
@@ -902,7 +904,7 @@ const SignupScreen = props => {
 
         </ScrollView>
       </KeyboardAvoidingView>
-      {(props?.loading || loading)&& (
+      {(props?.loading || loading) && (
         <View style={{
           position: 'absolute',
           top: 0,

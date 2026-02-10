@@ -89,7 +89,7 @@ const EditAccountScreen = props => {
   const [apiStatus, setApiStatus] = useState({
     user: null,
   });
-  const [selectedStep, setSelectedStep] = useState('Personnal');
+  const [selectedStep, setSelectedStep] = useState(t('AccountTypePersonal'));
 
   const lang = appLanguage?.toLowerCase();
   const [specializationArr, setSpecializationArr] = useState(null);
@@ -401,7 +401,7 @@ const EditAccountScreen = props => {
     await props.UpdateUserInfo(req);
   };
   const handleNextPage = () => {
-    if (selectedStep == 'Personnal') {
+    if (selectedStep == t('AccountTypePersonal')) {
       if (!firstName) {
         ToastMsg(t('PleaseFirstName'), 'bottom');
         return false;
@@ -446,7 +446,7 @@ const EditAccountScreen = props => {
         ToastMsg(t('EnterAddress'), 'bottom');
         return false;
       }
-      setSelectedStep('Professional');
+      setSelectedStep(t('AccountTypeProfessional'));
     }
   };
 
@@ -550,11 +550,11 @@ const EditAccountScreen = props => {
               <MultiStepToggle
                 currentStep={selectedStep}
                 onToggle={index => setSelectedStep(index)}
-                steps={['Personnal', 'Professional']}
+                steps={[t('AccountTypePersonal'), t('AccountTypeProfessional')]}
                 width="91%"
               />
               <KeyboardAwareWrapper scrollRef={scrollRef}>
-                {selectedStep == 'Personnal' && (
+                {selectedStep == t('AccountTypePersonal') && (
                   <>
                     <CustomTextInput
                       heading={t('firstName')}
@@ -743,7 +743,7 @@ const EditAccountScreen = props => {
                     />
                   </>
                 )}
-                {selectedStep == 'Professional' && (
+                {selectedStep == t('AccountTypeProfessional') && (
                   <>
                     <CustomDropdown
                       heading={t('SelectProfile')}
@@ -876,8 +876,8 @@ const EditAccountScreen = props => {
                        calledFrom='account'
                     />
                     <MultiSelectDropdown
-                      heading="Languages"
-                      placeholder="Choose languages"
+                      heading={t('Languages')}
+                      placeholder={t('ChooseLanguages')}
                       options={languageArr}
                       selectedItems={language}
                       onSelectionChange={selectedArray => {
@@ -948,7 +948,7 @@ const EditAccountScreen = props => {
                 )}
               </KeyboardAwareWrapper>
               <View style={AccountStyle.buttonContainer}>
-                {selectedStep == 'Personnal' ? (
+                {selectedStep == t('AccountTypePersonal') ? (
                   <CustomButton
                     title={t('Next')}
                     onPress={() => handleNextPage()}

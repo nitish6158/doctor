@@ -12,6 +12,7 @@ import {
   Animated,
   Modal,
   Alert,
+  I18nManager,
   RefreshControl,
   ActivityIndicator,
 } from 'react-native';
@@ -478,7 +479,13 @@ const MyAppointment = props => {
             onPress={() => props.navigation.goBack()}>
             <Image
               source={Images.back_Icon}
-              style={{ width: 17, height: 17, resizeMode: 'contain' }}
+              style={[{ width: 17, height: 17, resizeMode: 'contain' }, {
+                transform: [
+                  {
+                    scaleX: I18nManager.isRTL ? -1 : 1,
+                  },
+                ],
+              },]}
             />
           </TouchableOpacity>
 

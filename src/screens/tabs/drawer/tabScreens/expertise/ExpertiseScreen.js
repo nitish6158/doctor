@@ -552,7 +552,7 @@ const ExpertiseScreen = props => {
                 />
               </View>
               <View style={{ width: '100%', alignItems: 'flex-start' }}>
-                <Text style={ExpertiseStyles.SavedColor}>Saved Colors:</Text>
+                <Text style={ExpertiseStyles.SavedColor}>{t('SavedColors')}:</Text>
               </View>
 
               <View
@@ -562,33 +562,33 @@ const ExpertiseScreen = props => {
                   flexWrap: 'wrap',
                 }}>
                 {props?.getExpertiseData?.filter(
-                    (item, index, self) =>
-                      index === self.findIndex(i => i.color === item.color)
-                  ).map((item, index) => (
-                    <TouchableOpacity
-                      key={index}
-                      onPress={() => {
-                        // when user taps, apply this color
-                        setTempColor(item.color || Colors.blue);
-                        setSelectedColor(item.color || Colors.blue); // updates the wheel
-                      }}>
-                      <View
-                        style={{
-                          margin: 6, // spacing between circles
-                          width: (wp * 6) / 100,
-                          height: (wp * 6) / 100,
-                          backgroundColor: item.color || Colors.blue,
-                          borderRadius: (wp * 3) / 100,
-                          borderWidth: tempColor === item.color ? 1.5 : 0, // highlight selected
-                          borderColor: 'black',
-                        }}
-                      />
-                    </TouchableOpacity>
-                  ))}
+                  (item, index, self) =>
+                    index === self.findIndex(i => i.color === item.color)
+                ).map((item, index) => (
+                  <TouchableOpacity
+                    key={index}
+                    onPress={() => {
+                      // when user taps, apply this color
+                      setTempColor(item.color || Colors.blue);
+                      setSelectedColor(item.color || Colors.blue); // updates the wheel
+                    }}>
+                    <View
+                      style={{
+                        margin: 6, // spacing between circles
+                        width: (wp * 6) / 100,
+                        height: (wp * 6) / 100,
+                        backgroundColor: item.color || Colors.blue,
+                        borderRadius: (wp * 3) / 100,
+                        borderWidth: tempColor === item.color ? 1.5 : 0, // highlight selected
+                        borderColor: 'black',
+                      }}
+                    />
+                  </TouchableOpacity>
+                ))}
               </View>
 
               <CustomTextInput
-                heading={'Expertise Name'}
+                heading={t('ExpertiseName')}
                 placeholder={t('Enter')}
                 value={newExpertise}
                 onChangeText={setNewExpertise}

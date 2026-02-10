@@ -19,6 +19,7 @@ export const SignupStyles = StyleSheet.create({
         fontFamily: Fonts.Bold,
         fontSize: ResponsiveFont(16),
         lineHeight: ResponsiveFont(20),
+        textAlign:'left'
     },
     headingName: {
         width: '50%',
@@ -54,6 +55,7 @@ export const SignupStyles = StyleSheet.create({
         color: Colors.black,
         width: '85%',
         marginLeft: '2%',
+        textAlign:'left'
     },
     bottomView: {
         flex: 9.95,

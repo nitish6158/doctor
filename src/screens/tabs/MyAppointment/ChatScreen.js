@@ -1,5 +1,5 @@
-import React, {useState, useEffect, useCallback} from 'react';
-import {GiftedChat, Actions, Message} from 'react-native-gifted-chat';
+import React, { useState, useEffect, useCallback } from 'react';
+import { GiftedChat, Actions, Message } from 'react-native-gifted-chat';
 import firestore from '@react-native-firebase/firestore';
 import storage from '@react-native-firebase/storage';
 import {
@@ -12,13 +12,14 @@ import {
   View,
   I18nManager,
 } from 'react-native';
-import {DocumentPicker} from '@react-native-documents/picker';
-import {launchImageLibrary} from 'react-native-image-picker';
+import { DocumentPicker } from '@react-native-documents/picker';
+import { launchImageLibrary } from 'react-native-image-picker';
 import RNFS from 'react-native-fs';
 import FileViewer from 'react-native-file-viewer';
-import {Colors, WindowWidth as wp, Images} from '../../../assets';
-import {capitalize} from '../../../utility/Helperfunction';
+import { Colors, WindowWidth as wp, Images } from '../../../assets';
+import { capitalize } from '../../../utility/Helperfunction';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from '../../../components/customhooks';
 
 const ChatScreen = props => {
   const {
@@ -32,7 +33,7 @@ const ChatScreen = props => {
   const chatId = String(appointmentId);
   const [messages, setMessages] = useState([]);
   const navigation = useNavigation();
-
+  const t = useTranslation();
   // useEffect(() => {
   //   const unsubscribe = firestore()
   //     .collection('chats')
@@ -104,7 +105,7 @@ const ChatScreen = props => {
             patientId: String(otherUserId),
             patientName: otherUserName,
           },
-          {merge: true},
+          { merge: true },
         );
 
       firestore()
@@ -118,7 +119,7 @@ const ChatScreen = props => {
 
   const handlePickImage = async () => {
     try {
-      const result = await launchImageLibrary({mediaType: 'photo'});
+      const result = await launchImageLibrary({ mediaType: 'photo' });
       const asset = result.assets?.[0];
       if (!asset) return;
 
@@ -135,7 +136,7 @@ const ChatScreen = props => {
       const imageMsg = {
         _id: `${Date.now()}`,
         createdAt: new Date(),
-        user: {_id: currentUserId, name: currentUserName},
+        user: { _id: currentUserId, name: currentUserName },
         image: downloadURL,
       };
       onSend([imageMsg]);
@@ -160,7 +161,7 @@ const ChatScreen = props => {
       const fileMsg = {
         _id: `${Date.now()}`,
         createdAt: new Date(),
-        user: {_id: currentUserId, name: currentUserName},
+        user: { _id: currentUserId, name: currentUserName },
         file: {
           name: res.name,
           url,
@@ -182,19 +183,19 @@ const ChatScreen = props => {
       options={{
         'Send Image': handlePickImage,
         'Send File': handlePickFile,
-        Cancel: () => {},
+        Cancel: () => { },
       }}
     />
   );
   const renderMessage = props => {
-    const {currentMessage} = props;
+    const { currentMessage } = props;
 
     if (currentMessage.image) {
       return (
-        <TouchableOpacity onPress={() => {}}>
+        <TouchableOpacity onPress={() => { }}>
           <Image
-            source={{uri: currentMessage.image}}
-            style={{width: 200, height: 200, borderRadius: 10}}
+            source={{ uri: currentMessage.image }}
+            style={{ width: 200, height: 200, borderRadius: 10 }}
             resizeMode="cover"
           />
         </TouchableOpacity>
@@ -227,8 +228,8 @@ const ChatScreen = props => {
             backgroundColor: '#F3F3F3',
             maxWidth: '80%',
           }}>
-          <Text style={{fontWeight: '600'}}>{currentMessage.file.name}</Text>
-          <Text style={{fontSize: 12, color: '#666'}}>Tap to open</Text>
+          <Text style={{ fontWeight: '600' }}>{currentMessage.file.name}</Text>
+          <Text style={{ fontSize: 12, color: '#666' }}>Tap to open</Text>
         </TouchableOpacity>
       );
     }
@@ -249,15 +250,15 @@ const ChatScreen = props => {
         <TouchableOpacity
           style={styles.backIconContainer}
           // onPress={() => props?.navigation.goBack()}
-            onPress={() => navigation.goBack()}
+          onPress={() => navigation.goBack()}
 
-          >
+        >
           <Image
             source={Images.back_Icon}
             style={[
               styles.backIcon,
               {
-                transform: [{scaleX: I18nManager.isRTL ? -1 : 1}],
+                transform: [{ scaleX: I18nManager.isRTL ? -1 : 1 }],
               },
             ]}
           />
@@ -281,6 +282,12 @@ const ChatScreen = props => {
         onSend={messages => onSend(messages)}
         renderActions={renderActions}
         renderMessage={renderMessage}
+        placeholder={t('TypeMessagePlaceholder')}
+        isRTL={I18nManager.isRTL}
+        textInputProps={{
+          textAlign: I18nManager.isRTL ? 'right' : 'left',
+          writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr',
+        }}
       />
     </View>
   );

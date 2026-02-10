@@ -970,10 +970,11 @@ const MatchingScreen = props => {
     } else if (
       props?.perchasePlanResponseCode &&
       props.perchasePlanResponseCode !== 200 &&
-      props?.errMsg &&
-      props?.errMsg !== null
+      props?.errMsg2 &&
+      props?.errMsg2 !== null
     ) {
-      ToastMsg(props?.errMsg, 'bottom');
+      ToastMsg(props?.errMsg2, 'bottom');
+      setIsPerchaseModalVisible(false);
     }
     ClearStatus();
   }, [props.perchasePlanResponseCode]);
@@ -1111,8 +1112,8 @@ const MatchingScreen = props => {
                                   <ToggleButton
                                     isActive={addByRange}
                                     onToggle={setAddByRange}
-                                    leftText={'Range'}
-                                    rightText={'Date'}
+                                    leftText={t('Range')}
+                                    rightText={t('Date')}
                                     width="100%"
                                   />
                                   {addByRange ? (
@@ -1967,8 +1968,8 @@ const MatchingScreen = props => {
                           <ToggleButton
                             isActive={addByRange}
                             onToggle={setAddByRange}
-                            leftText={'Range'}
-                            rightText={'Date'}
+                            leftText={t('Range')}
+                            rightText={t('Date')}
                             width="100%"
                           />
 
@@ -2421,8 +2422,8 @@ const MatchingScreen = props => {
                     <ToggleButton
                       isActive={addByRange}
                       onToggle={setAddByRange}
-                      leftText={'Range'}
-                      rightText={'Date'}
+                      leftText={t('Range')}
+                      rightText={t('Date')}
                       width="100%"
                     />
 
@@ -2844,6 +2845,7 @@ const mapStateToProps = state => {
     responseCode: state.matchingReducer.responseCode,
     planData: state.matchingReducer.planData?.subscriptionEntityResponseList,
     errMsg: state.matchingReducer.errMsg,
+     errMsg2: state.paymentReducer.errMsg,
     addPaymentResponseCode: state.paymentReducer.addPaymentResponseCode,
     perchasePlanResponseCode: state.paymentReducer.perchasePlanResponseCode,
     PaymentLoading: state.paymentReducer.loading,

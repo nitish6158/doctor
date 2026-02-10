@@ -498,6 +498,7 @@ export const AgendaStyles = StyleSheet.create({
         fontFamily: Fonts.Bold,
         fontSize: ResponsiveFont(18),
         color: Colors.black,
+        textAlign:'left',
     },
     durationBox: {
         width: '24%'
@@ -639,6 +640,7 @@ export const AgendaStyles = StyleSheet.create({
         fontSize: ResponsiveFont(12),
         lineHeight: ResponsiveFont(15),
         color: Colors.blue,
+        textAlign:'center',
     },
 
     heading3: {

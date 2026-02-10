@@ -273,6 +273,7 @@ export const AccessStyles = StyleSheet.create({
    fontFamily: Fonts.Bold,
     fontSize: ResponsiveFont(13),
     lineHeight: ResponsiveFont(17.5),
-    color: Colors.black
+    color: Colors.black,
+    textAlign:'left',
   },
 });

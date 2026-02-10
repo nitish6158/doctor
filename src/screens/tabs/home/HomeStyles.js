@@ -126,6 +126,7 @@ export const HomeStyles = StyleSheet.create({
     fontSize: ResponsiveFont(14),
     lineHeight: ResponsiveFont(16),
     color: Colors.white,
+    textAlign:'center'
   },
   speciality5: {
     fontFamily: Fonts.Bold,

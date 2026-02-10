@@ -108,6 +108,7 @@ const styles = StyleSheet.create({
     marginLeft: 10,
     fontSize: 16,
     color: '#333',
+    textAlign:'left'
   },
 });
 

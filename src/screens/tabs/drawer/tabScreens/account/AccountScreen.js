@@ -105,9 +105,9 @@ const AccountScreen = props => {
   ];
 
   const sectorOptions = [
-    { label: 'Private', icon: Images.Online_Icon },
-    { label: 'Public', icon: Images.Online_Icon },
-    { label: 'Both', icon: Images.Online_Icon },
+    { label: t('Private'), icon: Images.Online_Icon },
+    { label: t('Public'), icon: Images.Online_Icon },
+    { label: t('Both'), icon: Images.Online_Icon },
   ];
 
   const {
@@ -123,7 +123,7 @@ const AccountScreen = props => {
   });
   const { appLanguage } = useLanguage();
 
-  const [selectedStep, setSelectedStep] = useState('Personnal');
+  const [selectedStep, setSelectedStep] = useState(t('Personnal'));
   const lang = appLanguage?.toLowerCase();
   const [specializationArr, setSpecializationArr] = useState(null);
   const [profileArr, setProfileArr] = useState(null);
@@ -852,7 +852,7 @@ const AccountScreen = props => {
   // }, [props.updateUseResponseCode])
 
   const handleNextPage = () => {
-    if (selectedStep == 'Personnal') {
+    if (selectedStep == t('Personnal')) {
       if (!firstName) {
         ToastMsg(t('PleaseFirstName'), 'bottom');
         return false;
@@ -861,14 +861,17 @@ const AccountScreen = props => {
         ToastMsg(t('ValidFirstName'), 'bottom');
         return false;
       }
+
       if (!lastName) {
         ToastMsg(t('PleaseLastName'), 'bottom');
         return false;
       }
+
       if (!validateLastName(lastName)) {
         ToastMsg(t('ValidLastName'), 'bottom');
         return false;
       }
+
       if (!email) {
         ToastMsg(t('PleaseEmailId'), 'bottom');
         return false;
@@ -901,8 +904,8 @@ const AccountScreen = props => {
         ToastMsg(t('PleaseSelectGender'), 'bottom');
         return false;
       }
-      setSelectedStep('Professional');
-    } else if (selectedStep == 'Professional') {
+      setSelectedStep(t('Professional'));
+    } else if (selectedStep == t('Professional')) {
       if (profileImage == '' || !profileImage) {
         ToastMsg(t('UploadYourPicture'), 'bottom');
         return false;
@@ -956,11 +959,11 @@ const AccountScreen = props => {
         props.userData?.doctorClinicProfileCompleted &&
         props.userData?.isContractSend == 1
       ) {
-        setSelectedStep('Contract');
+        setSelectedStep(t('Contract'));
       } else {
-        setSelectedStep('Bank');
+        setSelectedStep(t('Bank'));
       }
-    } else if (selectedStep == 'Contract') {
+    } else if (selectedStep == t('Contract')) {
       if (
         !uploadedFile &&
         props.userData?.doctorClinicProfileCompleted &&
@@ -969,7 +972,7 @@ const AccountScreen = props => {
         ToastMsg(t('UploadSignedContract'), 'bottom');
         return false;
       }
-      setSelectedStep('Bank');
+      setSelectedStep(t('Bank'));
     }
   };
 
@@ -1080,13 +1083,13 @@ const AccountScreen = props => {
                 steps={
                   props.userData?.doctorClinicProfileCompleted &&
                     props.userData?.isContractSend == 1
-                    ? ['Personnal', 'Professional', 'Contract', 'Bank']
-                    : ['Personnal', 'Professional', 'Bank']
+                    ? [t('Personnal'), t('Professional'), t('Contract'), t('Bank')]
+                    : [t('Personnal'), t('Professional'), t('Bank')]
                 }
                 width="91%"
               />
               <KeyboardAwareWrapper scrollRef={scrollRef}>
-                {selectedStep == 'Personnal' && (
+                {selectedStep == t('Personnal') && (
                   <>
                     <CustomTextInput
                       heading={t('firstName')}
@@ -1222,7 +1225,7 @@ const AccountScreen = props => {
                     </View>
                   </>
                 )}
-                {selectedStep == 'Professional' && (
+                {selectedStep == t('Professional') && (
                   <>
                     <CustomDropdown
                       heading={t('SelectProfile')}
@@ -1325,8 +1328,8 @@ const AccountScreen = props => {
                       calledFrom='account'
                     />
                     <MultiSelectDropdown
-                      heading="Languages"
-                      placeholder="Choose languages"
+                      heading={t('Languages')}
+                      placeholder={t('ChooseLanguages')}
                       options={languageArr}
                       selectedItems={language}
                       onSelectionChange={selectedArray => {
@@ -1413,8 +1416,8 @@ const AccountScreen = props => {
                           }}
                         />
                         <UploadFileButton
-                          heading={t('MRNDocument')}
-                          title={t('UploadMRNDocument')}
+                          heading={t('MedicalLicenceDocument')}
+                          title={t('UploadMedicalLicenceDocument')}
                           onPress={handleMRNUpload}
                           width="95%"
                           fileurl={mrnDoc}
@@ -1439,7 +1442,7 @@ const AccountScreen = props => {
                   </>
                 )}
 
-                {selectedStep == 'Contract' && (
+                {selectedStep == t('Contract') && (
                   <>
                     <DownloadButton
                       heading={t('SignDownloadContract')}
@@ -1466,7 +1469,7 @@ const AccountScreen = props => {
                   </>
                 )}
 
-                {selectedStep == 'Bank' && (
+                {selectedStep == t('Bank') && (
                   <>
                     <CustomTextInput
                       heading={Number(props.paymentMethod) === 1 ? t('PayPalEmailAddress') : t('StripeEmailAddress')}
@@ -1662,9 +1665,9 @@ const AccountScreen = props => {
               </KeyboardAwareWrapper>
 
               <View style={AccountStyle.buttonContainer}>
-                {selectedStep == 'Personnal' ||
-                  selectedStep == 'Professional' ||
-                  selectedStep == 'Contract' ? (
+                {selectedStep == t('Personnal') ||
+                  selectedStep == t('Professional') ||
+                  selectedStep == t('Contract') ? (
                   <CustomButton
                     title={t('Next')}
                     onPress={() => handleNextPage()}
@@ -1675,7 +1678,7 @@ const AccountScreen = props => {
                     paddingVertical="0%"
                   />
                 ) : (
-                  selectedStep === 'Bank' && (
+                  selectedStep === t('Bank') && (
                     <CustomButton
                       title={t('FinishSetup')}
                       onPress={handleFinishSetup}

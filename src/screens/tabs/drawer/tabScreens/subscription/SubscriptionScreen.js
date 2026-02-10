@@ -305,7 +305,8 @@ const SubscriptionScreen = (props) => {
             &&
             props?.errMsg && props?.errMsg !== null
         ) {
-            ToastMsg(props?.errMsg, 'bottom')
+            ToastMsg(props?.errMsg, 'bottom');
+            setIsPerchaseModalVisible(false);
         }
         ClearStatus()
     }, [props.perchasePlanResponseCode])
@@ -523,6 +524,7 @@ const mapStateToProps = state => ({
 
     addPaymentResponseCode: state.paymentReducer.addPaymentResponseCode,
     perchasePlanResponseCode: state.paymentReducer.perchasePlanResponseCode,
+    errMsg: state.paymentReducer.errMsg,
     PaymentLoading: state.paymentReducer.loading,
     addPaymentData: state.paymentReducer.addPaymentData,
     perchasePlanData: state.paymentReducer.perchasePlanData,

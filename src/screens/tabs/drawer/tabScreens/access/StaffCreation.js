@@ -68,6 +68,7 @@ const StaffCreation = ({
         dropdown={true}
         width="95%"
         editable={selectedStaffForViewEditType == 'edit'}
+        inboxPlaceHolder={t('enterNumber')}
       />
       {!selectedStaffForViewEdit && (
         <CustomTextInput

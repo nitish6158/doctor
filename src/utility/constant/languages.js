@@ -170,6 +170,29 @@ export const Languages = {
     AR: 'أدخل البريد الإلكتروني',
     FN: "Entrez l'email",
   },
+  Personnal: {
+    EN: 'Personal',
+    AR: 'شخصي',
+    FN: 'Personnel',
+  },
+
+  Professional: {
+    EN: 'Professional',
+    AR: 'مهني',
+    FN: 'Professionnel',
+  },
+
+  Contract: {
+    EN: 'Contract',
+    AR: 'عقد',
+    FN: 'Contrat',
+  },
+
+  Bank: {
+    EN: 'Bank',
+    AR: 'بنك',
+    FN: 'Banque',
+  },
 
   mobileNo: {
     EN: 'Mobile No.',
@@ -438,6 +461,17 @@ export const Languages = {
     AR: 'تمت إضافة الخبرة',
     FN: 'Expertise ajoutée',
   },
+  ExpertiseName: {
+    EN: 'Expertise Name',
+    AR: 'اسم الخبرة',
+    FN: 'Nom de l’expertise',
+  },
+  SavedColors: {
+    EN: 'Saved Colors',
+    AR: 'الألوان المحفوظة',
+    FN: 'Couleurs enregistrées',
+  },
+
   ExpertiseDeleted: {
     EN: 'Expertise Deleted',
     AR: 'تم حذف الخبرة',
@@ -537,6 +571,16 @@ export const Languages = {
     EN: 'Option 1',
     AR: 'الخيار 1',
     FN: 'Option 1',
+  },
+  Option: {
+    EN: 'Option',
+    AR: 'خيار',
+    FN: 'Option',
+  },
+  OrderID: {
+    EN: 'Order ID',
+    AR: 'رقم الطلب',
+    FN: 'ID de commande',
   },
 
   Self: {
@@ -898,6 +942,17 @@ export const Languages = {
     AR: 'خاص',
     FN: 'Privé',
   },
+  Yes: {
+    EN: 'Yes',
+    AR: 'نعم',
+    FN: 'Oui',
+  },
+
+  No: {
+    EN: 'No',
+    AR: 'لا',
+    FN: 'Non',
+  },
 
   public: {
     EN: 'Public',
@@ -916,6 +971,17 @@ export const Languages = {
     AR: 'تأكيد كلمة المرور ',
     FN: 'Confirmez le mot de passe ',
   },
+  Confirm: {
+    EN: 'Confirm',
+    AR: 'تأكيد',
+    FN: 'Confirmer',
+  },
+  TypeMessagePlaceholder: {
+    EN: 'Type a message...',
+    AR: 'اكتب رسالة...',
+    FN: 'Tapez un message...',
+  },
+
   enterConfirmPassword: {
     EN: 'Enter Confirm Password',
     AR: 'أدخل تأكيد كلمة المرور',
@@ -936,6 +1002,17 @@ export const Languages = {
     EN: 'Proceed to Payment',
     AR: 'المتابعة إلى الدفع',
     FN: 'Procéder au paiement',
+  },
+  AccountTypePersonal: {
+    EN: 'Personal',
+    AR: 'شخصي',
+    FN: 'Personnel',
+  },
+
+  AccountTypeProfessional: {
+    EN: 'Professional',
+    AR: 'مهني',
+    FN: 'Professionnel',
   },
 
   WalletBalanceMessage_Part3: {
@@ -1737,6 +1814,22 @@ export const Languages = {
     AR: 'لا يوجد تكرار',
     FN: 'Pas de répétition',
   },
+  min: {
+    EN: 'min',
+    AR: 'د',
+    FN: 'min',
+  },
+  BuyNow: {
+    EN: 'Buy Now',
+    AR: 'اشترِ الآن',
+    FN: 'Acheter maintenant',
+  },
+  Range: {
+    EN: 'Range',
+    AR: 'نطاق',
+    FN: 'Plage',
+  },
+
   Date: {
     EN: 'Date',
     AR: 'تاريخ',
@@ -2400,6 +2493,33 @@ export const Languages = {
     AR: 'أدخل الرسوم',
     FN: 'Entrez les frais',
   },
+  Day: {
+    EN: 'Day',
+    AR: 'يوم',
+    FN: 'Jour',
+  },
+
+  Month: {
+    EN: 'Month',
+    AR: 'شهر',
+    FN: 'Mois',
+  },
+
+  Year: {
+    EN: 'Year',
+    AR: 'سنة',
+    FN: 'Année',
+  },
+  ChooseLanguages: {
+    EN: 'Choose Languages',
+    AR: 'اختر اللغات',
+    FN: 'Choisir les langues',
+  },
+  Languages: {
+    EN: 'Languages',
+    AR: 'اللغات',
+    FN: 'Langues',
+  },
 
   EnterExperience: {
     EN: 'Please enter experience',
@@ -2505,6 +2625,23 @@ export const Languages = {
     EN: 'Language Known',
     AR: 'اللغات المعروفة',
     FN: 'Langue connue',
+  },
+  Private: {
+    EN: 'Private',
+    AR: 'خاص',
+    FN: 'Privé',
+  },
+
+  Public: {
+    EN: 'Public',
+    AR: 'عام',
+    FN: 'Public',
+  },
+
+  Both: {
+    EN: 'Both',
+    AR: 'كلاهما',
+    FN: 'Les deux',
   },
 
   EnterLanguages: {
