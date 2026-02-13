@@ -67,8 +67,8 @@ const LoginScreen = (props) => {
         try {
             const credentials = await Keychain.getGenericPassword();
             if (credentials) {
-                setEmail(credentials.username);
-                setPassword(credentials.password);
+                setEmail(credentials.username?.trim());
+                setPassword(credentials.password?.trim());
                 setRememberMe(true);
                 console.log('Credentials loaded');
             }
@@ -79,21 +79,21 @@ const LoginScreen = (props) => {
 
     const handleLogin = async () => {
         Keyboard.dismiss()
-        if (!email) {
+        if (!email?.trim()) {
             ToastMsg(t('PleaseEmailId'), 'bottom');
             return false;
         }
-        if (!validateEmail(email)) {
+        if (!validateEmail(email?.trim())) {
             ToastMsg(t('ValidEmailId'), 'bottom');
             return false;
         }
-        if (!password) {
+        if (!password?.trim()) {
             ToastMsg(t('PleasePassword'), 'bottom');
             return false;
         }
 
         if (rememberMe) {
-            await Keychain.setGenericPassword(email, password);
+            await Keychain.setGenericPassword(email?.trim(), password?.trim());
             console.log('Credentials saved');
         } else {
             await Keychain.resetGenericPassword();
@@ -101,8 +101,8 @@ const LoginScreen = (props) => {
         }
 
         const reqParams = {
-            email,
-            password,
+            email:email?.trim(),
+            password:password?.trim(),
             deviceToken,
             deviceType: Platform.OS,
             appLanguage: appLanguage?.toLowerCase(),

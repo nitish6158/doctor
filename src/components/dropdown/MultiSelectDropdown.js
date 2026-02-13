@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -70,7 +70,16 @@ export const MultiSelectDropdown = ({
           },
         ]);
       }
-    } else {
+    } else if (type === 'languages') {
+      if (localSelection.includes(itemName)) {
+        setLocalSelection(localSelection.filter(name => name !== itemName));
+      } else {
+        const updated = [...localSelection, itemName];
+        setLocalSelection(updated);
+        onSelectionChange(updated);
+      }
+    }
+    else {
       // existing behavior for other dropdowns
       if (localSelection.includes(itemName)) {
         setLocalSelection(localSelection.filter(name => name !== itemName));
@@ -80,7 +89,7 @@ export const MultiSelectDropdown = ({
     }
   };
 
-  const renderOptions = ({item, index}) => {
+  const renderOptions = ({ item, index }) => {
     const itemName =
       item?.fullName || item?.cityName || item?.expertiseName || item;
 
@@ -103,7 +112,7 @@ export const MultiSelectDropdown = ({
             style={styles.icon}
           />
           <Text
-            style={[styles.optionStyle, {color: item?.color || Colors.black}]}>
+            style={[styles.optionStyle, { color: item?.color || Colors.black }]}>
             {itemName}
           </Text>
         </View>
@@ -115,7 +124,7 @@ export const MultiSelectDropdown = ({
   return (
     <View style={containerStyle}>
       {headingLine && (
-        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <Text style={styles.heading}>{heading}</Text>
           {required && <Text style={styles.heading3}>*</Text>}
         </View>
@@ -154,7 +163,7 @@ export const MultiSelectDropdown = ({
           <Text
             numberOfLines={1}
             ellipsizeMode="tail"
-            style={[styles.dropdownText, {color: textColor}, textStyle]}>
+            style={[styles.dropdownText, { color: textColor }, textStyle]}>
             {localSelection?.length > 0
               ? type === 'expertise'
                 ? localSelection.map(sel => sel.expertiseName).join(', ')
@@ -221,7 +230,7 @@ const styles = StyleSheet.create({
     lineHeight: ResponsiveFont(18),
     marginLeft: '7%',
     width: (wp * 70) / 100,
-    textAlign:'left',
+    textAlign: 'left',
   },
   modalContainer: {
     flex: 1,

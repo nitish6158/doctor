@@ -8,7 +8,7 @@ configureCalendarLocales(); // ensure all locales are available early
 const initialState = {
   appLanguage: 'EN',
   isAppBooting: false,
-  appName: 'Medicine',
+  appName: 'Medier',
   profileImageUrl: null,
   loginStatus: false,
   permissions: null,

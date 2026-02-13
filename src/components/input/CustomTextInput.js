@@ -19,6 +19,7 @@ import {
 } from '../../assets';
 import { Images } from '../../assets/Images';
 import { I18nManager } from 'react-native';
+import { useTranslation } from '../customhooks';
 export const CustomTextInput = ({
   placeholder,
   value,
@@ -54,6 +55,7 @@ export const CustomTextInput = ({
   calledFrom = '',
   ...rest
 }) => {
+  const t = useTranslation();
   const inputWrapperRef = useRef(null);
   const [isFocused, setIsFocused] = useState(false);
   const [secureText, setSecureText] = useState(
@@ -144,7 +146,7 @@ export const CustomTextInput = ({
               writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr',
             },
           ]}
-          placeholder={placeholder}
+          placeholder={placeholder ?placeholder : t('Enter') }
           value={value}
           secureTextEntry={secureText}
           onChangeText={onChangeText}

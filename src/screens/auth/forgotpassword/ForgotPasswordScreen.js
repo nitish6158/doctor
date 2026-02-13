@@ -31,15 +31,15 @@ const ForgotPasswordScreen = (props) => {
         props.navigation.goBack();
     }
     const handleGetLink = async () => {
-        if (!email) {
+        if (!email?.trim()) {
             ToastMsg(t('PleaseEmailId'), 'bottom');
             return false;
         }
-        if (!validateEmail(email)) {
+        if (!validateEmail(email?.trim())) {
             ToastMsg(t('ValidEmailId'), 'bottom');
             return false;
         }
-        await props.ForgotPasswordAction(email);
+        await props.ForgotPasswordAction(email?.trim());
     }
 
     const ClearReducer = async () => {
@@ -54,7 +54,7 @@ const ForgotPasswordScreen = (props) => {
                 setIsSuccessModalVisible(false);
                 props.navigation.navigate("LoginScreen")
                 setEmail("")
-            }, 1500)
+            }, 3500)
         }
         else {
             if (props.errMsg !== null) {

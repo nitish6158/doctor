@@ -13,6 +13,7 @@ import HomeScreen from '../../screens/tabs/home/HomeScreen';
 import MyAppointment from '../../screens/tabs/MyAppointment/MyAppointment';
 import AgendaScreen from '../../screens/tabs/agenda/AgendaScreen';
 import MatchingScreen from '../../screens/tabs/matching/MatchingScreen';
+import Match from '../../screens/tabs/match';
 import { useSelector } from 'react-redux';
 import {
   Colors,
@@ -38,6 +39,10 @@ const tabIcons = {
     inactive: Images.icon_agenda_disable,
   },
   MatchingScreen: {
+    active: Images.icon_matching_enable,
+    inactive: Images.icon_matching_disable,
+  },
+  Match: {
     active: Images.icon_matching_enable,
     inactive: Images.icon_matching_disable,
   },
@@ -99,8 +104,8 @@ const BottomTabNavigator = ({ navigation }) => {
   return (
     <>
       <Tab.Navigator
-            key={I18nManager.isRTL ? 'rtl-nav' : 'ltr-nav'}
-      
+        key={I18nManager.isRTL ? 'rtl-nav' : 'ltr-nav'}
+
         screenOptions={({ route }) => ({
           headerShown: false,
           tabBarShowLabel: false,
@@ -169,6 +174,7 @@ const BottomTabNavigator = ({ navigation }) => {
           options={{ unmountOnBlur: true }}
         />
         <Tab.Screen name="MatchingScreen" component={MatchingScreen} />
+        {/* <Tab.Screen name="Match" component={Match} /> */}
         <Tab.Screen
           name="DrawerScreen"
           options={{

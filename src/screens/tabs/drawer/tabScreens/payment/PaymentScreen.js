@@ -11,6 +11,7 @@ import {
   Modal,
   ActivityIndicator,
   Pressable,
+  StatusBar, Platform
 } from 'react-native';
 import { I18nManager } from 'react-native';
 import { PaymentStyles } from './PaymentStyles';
@@ -139,8 +140,14 @@ const PaymentScreen = props => {
 
     try {
       const req = {
-        amount: amount,
-        currency: 'USD',
+        "id": props?.userId,
+        "amount": amount,
+        "userType": "DOCTOR",
+        "deductAmount": 0,
+        "orderId": "",
+        "payerEmail": props?.userData?.email,
+        "paymentMethod": props?.paymentMethod,
+        "currency": "usd"
       };
       await props.CreateOrderAction(req);
     } catch (error) {
@@ -198,6 +205,7 @@ const PaymentScreen = props => {
       deductAmount: 0,
       orderId: orderId,
       payerEmail: props?.userData?.email,
+      paymentMethod: props.paymentMethod,
     };
 
     try {
@@ -278,7 +286,7 @@ const PaymentScreen = props => {
   }, [clinicForTeam, activeTab]);
 
   useEffect(() => {
-    if (props.createOrderData?.approvalUrl) {
+    if (props.createOrderData?.approvalUrl && props.createOrderData) {
       setPaypalUrl(props.createOrderData.approvalUrl);
     }
   }, [props.createOrderData]);
@@ -388,15 +396,28 @@ const PaymentScreen = props => {
             </View>
           </View>
 
-          <Modal visible={!!paypalUrl} onRequestClose={onClosePaypalModal}>
-            <TouchableOpacity onPress={onClosePaypalModal} style={{ margin: 24 }}>
-              <Text>{t('Close')}</Text>
-            </TouchableOpacity>
+          <Modal
+            visible={!!paypalUrl}
+            onRequestClose={onClosePaypalModal}
+            animationType="slide"
+            presentationStyle="fullScreen"
+          >
+            <SafeAreaView style={{ flex: 1, backgroundColor: '#fff' }}>
+              <StatusBar
+                barStyle="dark-content"
+                backgroundColor="#fff"
+              />
+              <TouchableOpacity onPress={onClosePaypalModal} style={{ margin: 24 }}>
+                <Text>{t('Close')}</Text>
+              </TouchableOpacity>
 
-            <WebView
-              source={{ uri: paypalUrl }}
-              onNavigationStateChange={onUrlChange}
-            />
+              <WebView
+                source={{ uri: paypalUrl }}
+                onNavigationStateChange={onUrlChange}
+                style={{ flex: 1 }}
+              />
+            </SafeAreaView>
+
           </Modal>
 
           <View style={PaymentStyles.bottomView}>
@@ -663,6 +684,7 @@ const mapStateToProps = state => {
     captureOrderData: state.paymentReducer.captureOrderData,
 
     permissions: state.authReducer.permissions,
+    paymentMethod: state.authReducer.userData?.paymentMethod,
 
   };
 };

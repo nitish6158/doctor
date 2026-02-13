@@ -58,9 +58,9 @@ export const Languages = {
   },
 
   NewtoMedicineApp: {
-    EN: 'New to Medicine App?',
-    AR: 'جديد في تطبيق الطب؟',
-    FN: 'Nouveau sur l’application Médecine ?',
+    EN: 'New to Medier?',
+    AR: 'جديد في Medier؟',
+    FN: 'Nouveau sur Medier ?',
   },
   userName: {
     EN: 'User Name',
@@ -344,9 +344,9 @@ export const Languages = {
   },
 
   Contract: {
-    EN: '1. Contract',
-    AR: '١. العقد',
-    FN: '1. Contrat',
+    EN: 'Contract',
+    AR: 'العقد',
+    FN: 'Contrat',
   },
   contract: {
     EN: 'Contract',
@@ -1200,6 +1200,12 @@ export const Languages = {
     AR: 'يرجى التحقق من بريدك الإلكتروني لإنشاء حساب Stripe الخاص بك.',
     FN: 'Veuillez vérifier votre e-mail pour créer votre compte Stripe.',
   },
+  PayPalEmailVerification: {
+    EN: 'Please check your email to create your PayPal account.',
+    AR: 'يرجى التحقق من بريدك الإلكتروني لإنشاء حساب PayPal الخاص بك.',
+    FN: 'Veuillez vérifier votre e-mail pour créer votre compte PayPal.',
+  },
+
   WeHaveSentOtp: {
     EN: 'We have sent an OTP to your email.',
     AR: 'لقد أرسلنا رمز التحقق إلى بريدك الإلكتروني.',

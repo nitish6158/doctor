@@ -96,12 +96,13 @@ export const MobileNumberInput = ({
                             padding: wp * 3 / 100,
 
                         }}>
-                            {selectedCode ?
+                            {selectedCode?.sortName ?
                                 <View style={styles.flagContainer}>
-                                    <Image
-                                        source={{ uri: FILE_BASE_URL + selectedCode.logo }}
-                                        style={styles.flag}
-                                    />
+                                    <Text
+                                        style={styles.dropdownText}
+                                        numberOfLines={1}
+                                        ellipsizeMode="tail"
+                                    >{selectedCode?.sortName || '0'}</Text>
                                 </View>
                                 :
                                 <Image

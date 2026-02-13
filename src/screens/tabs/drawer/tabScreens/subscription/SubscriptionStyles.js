@@ -75,7 +75,7 @@ export const SubscriptionStyles = StyleSheet.create({
         paddingVertical: 25
     },
     NoDataFoundContainer: {
-        paddingVertical: '45%',
+        // paddingVertical: '45%',
         alignItems: 'center',
         justifyContent: 'center',
     },

@@ -127,11 +127,17 @@ export const CreateOrderAction = data => {
     return async (dispatch, getState) => {
         dispatch({ type: PAYMENT.CREATE_ORDER_REQUEST });
         const reqParam = {
+            "id": data?.id,
             "amount": data.amount,
-            "currency": data.currency,
+            "userType": data.userType,
+            "deductAmount": data.deductAmount,
+            "orderId": data.orderId,
+            "payerEmail": data.payerEmail,
+            "paymentMethod": data?.paymentMethod,
+            "currency": data.currency
         };
-        const method = API_METHODS.GET;
-        const endPoint = BASE_URL + END_POINT.createOrder(reqParam);
+        const method = API_METHODS.POST;
+        const endPoint = BASE_URL + END_POINT.createOrder;
         try {
             const response = await ApiHandler({ endPoint, method, reqParam });
             if (response?.data?.status === 200) {
@@ -164,10 +170,12 @@ export const CaptureOrderAction = data => {
         const reqParam = {
             "id": data.id,
             "amount": data.amount,
-            "userType": "DOCTORSUBSCRIPTION",
+            "userType": data.userType,
             "deductAmount": data.deductAmount,
             "orderId": data.orderId,
-            "payerEmail": data.payerEmail
+            "payerEmail": data.payerEmail,
+            "paymentMethod": data.paymentMethod,
+            "currency": "usd"
         }
         const method = API_METHODS.POST;
         const endPoint = BASE_URL + END_POINT.captureOrder;

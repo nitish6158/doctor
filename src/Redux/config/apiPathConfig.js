@@ -1,7 +1,13 @@
 // export const BASE_URL = 'http://151.106.34.159:4000/api/v1';
-export const BASE_URL = 'http://72.167.33.207:4000/api/v1';
-export const FILE_BASE_URL = 'http://72.167.33.207:3030';
-export const SERVER_URL = 'http://72.167.33.207';
+
+// export const BASE_URL = 'http://72.167.33.207:4000/api/v1';
+// export const FILE_BASE_URL = 'http://72.167.33.207:3030';
+// export const SERVER_URL = 'http://72.167.33.207';
+export const SERVER_URL = 'https://innovierhealth.com';
+export const FILE_BASE_URL = 'https://innovierhealth.com';
+export const BASE_URL = 'https://innovierhealth.com:4000/api/v1';
+
+
 export const TERM_CONDITIONS = '/medier-website/termsandcondition';
 export const PRIVACY_POLICY = '/medier-website/privacyandpolicy';
 export const PAYPAL_URL = 'https://www.paypal.com/signup';
@@ -94,8 +100,7 @@ export const END_POINT = {
   perchasePlan: '/doctor/processPayment',
   transactionHistory: '/doctor/getAllTransactionList',
   activeSubscriptionTransactionHistory: '',
-  createOrder: data =>
-    `/doctor/create-order?currency=${data.currency}&amount=${data.amount}`,
+  createOrder: '/doctor/create-order',
   captureOrder: '/doctor/addWalletNew',
   NotificatioHistory: '/doctor/getHistoryNotification',
   deleteNotification: id => `/doctor/clearNotification?id=${id}`,

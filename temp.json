@@ -1,234 +1,707 @@
 {
-  "pageIndex": 0,
-  "pageSize": 0,
-  "searchText": "",
-  "direction": "desc",
-  "filterByFieldName": "id",
-  "clinicId": 0,
-  "status": 1,
+  "firstName": "max",
+  "lastName": "lee",
+  "password": "Test@123",
+  "email": "max@mailinator.com",
+  "mobileNo": "9993421852",
+  "profile": "AUDIOLOGIST",
+  "cv": "/doctorandpatient/146f5626-5aad-4a47-909a-3d549ec64aaf.pdf",
+  "specialization": "Neurology",
   "country": "France",
-  "address": "",
-  "specialization": "Psychiatry",
-  "experience": "1",
-  "type": "",
-  "profie": "CARDIOLOGIST",
-  "doctorId": 199,
-  "city": [],
-  "contractType": "",
-  "lookingFor": "",
-  "availabilityPeriod": [],
-  "slotType": "",
-  "availabilityType": ""
-} 
-http://72.167.33.207:4000/api/v1/clinic/getAllClinicJobPost
-
-{
-  "status": 404,
-  "message": "Not found.",
-  "data": null
+  "address": "New city mere area new landmark 123245",
+  "language": "en",
+  "gender": "Male",
+  "code": "+33",
+  "mrnDoc": "/doctorandpatient/5fe2fcd3-77c9-491d-926e-f00190fb233b.pdf",
+  "mrnImage": "",
+  "sector": "Private",
+  "clinicId": 0,
+  "id": 0,
+  "experience": "",
+  "review": "",
+  "description": "",
+  "image": "",
+  "fees": "",
+  "clinicFees": "",
+  "dateOfBirth": "",
+  "knowLanguages": [],
+  "languageType": "en",
+  "doctorClinicProfileCompleted": true,
+  "deviceToken": "",
+  "deviceType": "ios",
+  "city": "Paris"
 }
 
 
 
 
+https://innovierhealth.com:4000/api/v1/doctor/doctorProfileRegister
 
 
-
-http://72.167.33.207:4000/api/v1/clinic/getMatchingByDoctorId?doctorId=199&languageType=en
 {
-  "status": 404,
-  "message": "Invalid id.",
-  "data": 199
+  "id": 7,
+  "firstName": "max",
+  "lastName": "lee",
+  "dateOfBirth": "12-02-2005",
+  "profile": "AUDIOLOGIST",
+  "cv": "/doctorandpatient/146f5626-5aad-4a47-909a-3d549ec64aaf.pdf",
+  "specialization": "Neurology",
+  "country": "France",
+  "address": "New city mere area new landmark 123245",
+  "gender": "Male",
+  "experience": "12",
+  "description": "Doctor",
+  "image": "/doctorandpatient/4b3d6992-881d-46ba-9858-fa42ac4f1811.jpg",
+  "fees": "120",
+  "code": "+33",
+  "clinicId": 0,
+  "password": "Doctor@gmail.net45",
+  "email": "max@mailinator.com",
+  "mobileNo": "9993421852",
+  "knowLanguages": [
+    "Arabic",
+    "French",
+    "English"
+  ],
+  "sector": "Private",
+  "clinicFees": "",
+  "mrnDoc": "/doctorandpatient/5fe2fcd3-77c9-491d-926e-f00190fb233b.pdf",
+  "mrnImage": "",
+  "language": "en",
+  "languageType": "en",
+  "doctorClinicProfileCompleted": true,
+  "city": "Paris"
 }
 
 
 
+https://innovierhealth.com:4000/api/v1/doctor/addBankDetails
 
 
-http://72.167.33.207:4000/api/v1/clinic/addMatching
 {
   "id": 0,
-  "country": "France",
-  "address": "Main market klhargone",
-  "specialization": "Psychiatry",
-  "experience": "5",
-  "doctorId": 199,
-  "profile": "CARDIOLOGIST",
+  "bankName": "Indore of blankly",
+  "accountNumber": "95854512541254",
+  "accountType": "Savings Account",
+  "bankAddress": "Bhopal",
+  "nationalId": null,
+  "branchName": "Bhopal",
+  "bankCode": "Barb0bhikha",
+  "doctorId": 7,
+  "doctorName": "Max lee",
+  "email": "max@mailinator.com",
+  "mobileNumber": "9993421852",
+  "countryName": "France",
+  "iban": "IBANJHJISSDSD",
+  "swiftBicCode": null,
+  "sirenNo": "5585585",
+  "languageType": "en"
+}
+
+
+https://innovierhealth.com:4000/api/v1/doctor/send_contract?doctorId=7&contract=/doctorandpatient/b021ae2b-0951-4693-b065-154ff62f1235.pdf&type=DOCTOR
+
+doctorId
+7
+contract
+/doctorandpatient/b021ae2b-0951-4693-b065-154ff62f1235.pdf
+type
+DOCTOR
+
+
+
+
+https://innovierhealth.com:4000/api/v1/doctor/location/add
+
+{
+  "id": 0,
+  "doctorId": 7,
+  "locationName": "Primary location",
+  "buildingName": "",
+  "address": "New city mere area new landmark 123245",
+  "fees": "120",
   "languageType": "en",
-  "contractType": "Part Time",
-  "lookingFor": "Short Term Job",
-  "city": [
-    "Marseille",
-    "Lyon",
-    "Paris",
-    "Toulouse"
-  ],
-  "type": "online",
-  "availabilityPeriod": [
-    "2026-02-05",
-    "2026-02-20"
-  ],
-  "slotType": "Half Day",
-  "availabilityType": "RANGE"
+  "expertiseName": [
+    {
+      "expertiseName": "Neuro",
+      "color": "#000000"
+    },
+    {
+      "expertiseName": "Ortho",
+      "color": "#000000"
+    }
+  ]
 }
 
 
 
 
-
-
-
-
-
-http://72.167.33.207:4000/api/v1/clinic/getMatchingByDoctorId?doctorId=199&languageType=en
-{
-  "status": 200,
-  "message": "Data found successfully.",
-  "data": {
-    "id": 38,
-    "country": "France",
-    "address": "Main market klhargone",
-    "specialization": "Psychiatry",
-    "experience": "5",
-    "type": "online",
-    "status": 1,
-    "doctorId": 199,
-    "profile": "CARDIOLOGIST",
-    "createdDate": "2026-02-05 06:14:41",
-    "updatedDate": "2026-02-05 06:14:41",
-    "languageType": "en",
-    "contractType": "Part Time",
-    "lookingFor": "Short Term Job",
-    "city": [
-      "Marseille",
-      "Lyon",
-      "Paris",
-      "Toulouse"
-    ],
-    "firstName": null,
-    "lastName": null,
-    "email": null,
-    "code": null,
-    "mobileNo": null,
-    "isVerified": 0,
-    "paymentDetails": 0,
-    "isJobAdded": 0,
-    "remark": null,
-    "description": null,
-    "fees": null,
-    "clinicFees": null,
-    "gender": null,
-    "rating": null,
-    "cv": null,
-    "image": null,
-    "userType": null,
-    "review": null,
-    "language": null,
-    "isContractSend": 0,
-    "contractAdmin": null,
-    "contractDoctor": null,
-    "token": null,
-    "bankDetailsResponse": null,
-    "clinicResponseList": null,
-    "isQuestionAdded": 0,
-    "dateOfBirth": null,
-    "knowLanguages": null,
-    "mrnDoc": null,
-    "mrnImage": null,
-    "sector": null,
-    "totalPatient": 0,
-    "totalReview": 0,
-    "walletBalance": 0,
-    "doctorStaff": false,
-    "individualDoctorPercentage": null,
-    "clinicDoctorPercentage": null,
-    "adminPercentage": null,
-    "clinicPercentage": null,
-    "availabilityPeriod": [
-      "2026-02-05",
-      "2026-02-20"
-    ],
-    "slotType": "Half Day",
-    "availabilityType": "RANGE",
-    "bankDetails": false,
-    "clinic": false,
-    "individual": false
-  }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-http://72.167.33.207:4000/api/v1/doctor/doctorDetailsById?doctorId=199&doctorStaffId=0&languageType=en
-
-
-
-
-
-http://72.167.33.207:4000/api/v1/clinic/getAllClinicJobPost
+https://innovierhealth.com:4000/api/v1/doctor/addDoctorExpertise
 
 {
-  "pageIndex": 0,
-  "pageSize": 0,
-  "searchText": "",
-  "direction": "desc",
-  "filterByFieldName": "id",
-  "clinicId": 0,
-  "status": 1,
-  "country": "France",
-  "address": "",
-  "specialization": "Psychiatry",
-  "experience": "5",
-  "type": "online",
-  "profie": "CARDIOLOGIST",
-  "doctorId": 199,
-  "city": [
-    "Marseille",
-    "Lyon",
-    "Paris",
-    "Toulouse"
-  ],
-  "contractType": "Part Time",
-  "lookingFor": "Short Term Job",
-  "availabilityPeriod": [
-    "2026-02-05",
-    "2026-02-20"
-  ],
-  "slotType": "Half Day",
-  "availabilityType": "RANGE"
+  "id": 7,
+  "doctorId": 7,
+  "languageType": "EN",
+  "expertiseName": [
+    {
+      "expertiseName": "Neuro",
+      "color": "#0099FF"
+    },
+    {
+      "expertiseName": "Ortho",
+      "color": "#A30014"
+    }
+  ]
 }
 
 
-response :
+
+https://innovierhealth.com:4000/api/v1/doctor/getDoctorConsultationCount?doctorId=7&clinicId=0
+
+doctorId
+7
+clinicId
+0
+
+
+
 
 {
-  "status": 404,
-  "message": "Not found.",
-  "data": null
+    "status": 200,
+    "message": "Data found successfully.",
+    "data": {
+        "pageIndex": 0,
+        "pageSize": 10,
+        "totalElement": 5,
+        "totalPages": 1,
+        "isLastPage": true,
+        "isFirstPage": true,
+        "doctorResponseList": [
+            {
+                "id": 9,
+                "firstName": "herry",
+                "city": "Paris",
+                "lastName": "lee",
+                "email": "herry@mailinator.com",
+                "code": "+33",
+                "mobileNo": "9993421852",
+                "profile": "AUDIOLOGIST",
+                "isVerified": 5,
+                "paymentDetails": 0,
+                "isJobAdded": 0,
+                "status": 1,
+                "remark": null,
+                "description": "Doctor",
+                "fees": "1200",
+                "clinicFees": null,
+                "gender": "Male",
+                "rating": null,
+                "specialization": "Neurology",
+                "cv": "/doctorandpatient/146f5626-5aad-4a47-909a-3d549ec64aaf.pdf",
+                "image": "/doctorandpatient/c3d8032d-da48-4a12-beab-87a3e235ac17.jpg",
+                "country": "France",
+                "address": "New city mere area new landmark 123245",
+                "userType": "DOCTOR",
+                "experience": "12",
+                "review": null,
+                "language": "en",
+                "isContractSend": 1,
+                "contractAdmin": "/doctorandpatient/0ed20825-7a83-4df8-a417-d2d944735365.pdf",
+                "contractDoctor": "/doctorandpatient/a49cacd4-6d6d-4a90-8586-2d182bb027c2.pdf",
+                "token": null,
+                "bankDetailsResponse": {
+                    "id": 7,
+                    "bankName": "Bank of baroda",
+                    "accountNumber": "56465464654685878",
+                    "accountType": "Savings Account",
+                    "bankAddress": "Bhopal",
+                    "nationalId": null,
+                    "iban": "TEWTE2432",
+                    "swiftBicCode": null,
+                    "sirenNo": "testew234",
+                    "branchName": "Bhopal",
+                    "bankCode": "Bar48bhiukha",
+                    "languageType": "en",
+                    "countryName": "France",
+                    "doctorId": 9,
+                    "doctorName": "herry",
+                    "email": "herry@mailinator.com",
+                    "mobileNumber": "9993421852",
+                    "createdDate": null,
+                    "updatedDate": null,
+                    "status": 1,
+                    "clinicId": null,
+                    "clinicName": null,
+                    "isVerified": 0
+                },
+                "clinicResponseList": null,
+                "doctorPreAppointment": null,
+                "createdDate": "2026-02-12T13:47:49.192+00:00",
+                "updatedDate": "2026-02-12T13:52:20.280+00:00",
+                "isQuestionAdded": 0,
+                "dateOfBirth": "12-02-1995",
+                "knowLanguages": [
+                    "French",
+                    "Arabic",
+                    "English"
+                ],
+                "mrnDoc": "/doctorandpatient/5fe2fcd3-77c9-491d-926e-f00190fb233b.pdf",
+                "mrnImage": "",
+                "sector": "Private",
+                "locationResponseList": null,
+                "totalPatient": 0,
+                "totalReview": 0,
+                "adminResponsePayload": null,
+                "walletBalance": 0.0,
+                "doctorStaff": false,
+                "rejectedStatus": 0,
+                "individualDoctorPercentage": null,
+                "clinicDoctorPercentage": null,
+                "adminPercentage": null,
+                "clinicPercentage": null,
+                "languageType": "en",
+                "doctorClinicProfileCompleted": true,
+                "appSubscriptionDate": null,
+                "appSubscriptionToDate": null,
+                "paymentMethod": 2,
+                "stripeAccountId": "acct_1T00JcJhpLIevfNo",
+                "stripeOnboardingStatus": "ONBOARDING_PENDING",
+                "otp": 0,
+                "otpGeneratedTime": null,
+                "isEmailVerified": true,
+                "emailVerifyToken": null,
+                "subscriptionDuration": null,
+                "paymentSuccess": false,
+                "suscribed": false,
+                "subscriptionAppDuration": null,
+                "stripeOnboarded": false,
+                "subscriptionDate": null,
+                "subscriptionDateTo": null,
+                "clinic": true,
+                "bankDetails": true,
+                "individual": true,
+                "otpVarificationStatus": null
+            },
+            {
+                "id": 8,
+                "firstName": "maxwell-123",
+                "city": "Paris",
+                "lastName": "lee",
+                "email": "maxwell@mailinator.com",
+                "code": "+33",
+                "mobileNo": "9993421852",
+                "profile": "AUDIOLOGIST",
+                "isVerified": 5,
+                "paymentDetails": 0,
+                "isJobAdded": 0,
+                "status": 1,
+                "remark": null,
+                "description": "Doctor",
+                "fees": "120",
+                "clinicFees": null,
+                "gender": "Male",
+                "rating": null,
+                "specialization": "Neurology",
+                "cv": "/doctorandpatient/146f5626-5aad-4a47-909a-3d549ec64aaf.pdf",
+                "image": "/doctorandpatient/4b3d6992-881d-46ba-9858-fa42ac4f1811.jpg",
+                "country": "France",
+                "address": "New city mere area new landmark 123245",
+                "userType": "DOCTOR",
+                "experience": "12",
+                "review": null,
+                "language": "en",
+                "isContractSend": 0,
+                "contractAdmin": null,
+                "contractDoctor": "/doctorandpatient/b021ae2b-0951-4693-b065-154ff62f1235.pdf",
+                "token": null,
+                "bankDetailsResponse": {
+                    "id": 6,
+                    "bankName": "Indore of blankly",
+                    "accountNumber": "95854512541254",
+                    "accountType": "Savings Account",
+                    "bankAddress": "Bhopal",
+                    "nationalId": null,
+                    "iban": "IBANJHJISSDSD",
+                    "swiftBicCode": null,
+                    "sirenNo": "5585585",
+                    "branchName": "Bhopal",
+                    "bankCode": "Barb0bhikha",
+                    "languageType": "en",
+                    "countryName": "France",
+                    "doctorId": 8,
+                    "doctorName": "Max lee",
+                    "email": "maxwell@mailinator.com",
+                    "mobileNumber": "9993421852",
+                    "createdDate": null,
+                    "updatedDate": null,
+                    "status": 1,
+                    "clinicId": null,
+                    "clinicName": null,
+                    "isVerified": 0
+                },
+                "clinicResponseList": null,
+                "doctorPreAppointment": null,
+                "createdDate": "2026-02-12T13:31:31.300+00:00",
+                "updatedDate": "2026-02-12T13:33:34.174+00:00",
+                "isQuestionAdded": 0,
+                "dateOfBirth": "12-02-2005",
+                "knowLanguages": [
+                    "Arabic",
+                    "French",
+                    "English"
+                ],
+                "mrnDoc": "/doctorandpatient/5fe2fcd3-77c9-491d-926e-f00190fb233b.pdf",
+                "mrnImage": "",
+                "sector": "Private",
+                "locationResponseList": null,
+                "totalPatient": 0,
+                "totalReview": 0,
+                "adminResponsePayload": null,
+                "walletBalance": 0.0,
+                "doctorStaff": false,
+                "rejectedStatus": 0,
+                "individualDoctorPercentage": null,
+                "clinicDoctorPercentage": null,
+                "adminPercentage": null,
+                "clinicPercentage": null,
+                "languageType": "en",
+                "doctorClinicProfileCompleted": true,
+                "appSubscriptionDate": null,
+                "appSubscriptionToDate": null,
+                "paymentMethod": 2,
+                "stripeAccountId": "acct_1T002xJeXE1Q75Jn",
+                "stripeOnboardingStatus": "ONBOARDING_PENDING",
+                "otp": 0,
+                "otpGeneratedTime": null,
+                "isEmailVerified": true,
+                "emailVerifyToken": null,
+                "subscriptionDuration": null,
+                "paymentSuccess": false,
+                "suscribed": false,
+                "subscriptionAppDuration": null,
+                "stripeOnboarded": false,
+                "subscriptionDate": null,
+                "subscriptionDateTo": null,
+                "clinic": true,
+                "bankDetails": true,
+                "individual": true,
+                "otpVarificationStatus": null
+            },
+            {
+                "id": 7,
+                "firstName": "max",
+                "city": "Paris",
+                "lastName": "lee",
+                "email": "max@mailinator.com",
+                "code": "+33",
+                "mobileNo": "9993421852",
+                "profile": "AUDIOLOGIST",
+                "isVerified": 5,
+                "paymentDetails": 0,
+                "isJobAdded": 0,
+                "status": 1,
+                "remark": null,
+                "description": "Doctor",
+                "fees": "120",
+                "clinicFees": null,
+                "gender": "Male",
+                "rating": null,
+                "specialization": "Neurology",
+                "cv": "/doctorandpatient/146f5626-5aad-4a47-909a-3d549ec64aaf.pdf",
+                "image": "/doctorandpatient/4b3d6992-881d-46ba-9858-fa42ac4f1811.jpg",
+                "country": "France",
+                "address": "New city mere area new landmark 123245",
+                "userType": "DOCTOR",
+                "experience": "12",
+                "review": null,
+                "language": "en",
+                "isContractSend": 1,
+                "contractAdmin": "/doctorandpatient/ab8d243e-b86e-427b-b3dd-72134264cf4b.pdf",
+                "contractDoctor": "/doctorandpatient/b021ae2b-0951-4693-b065-154ff62f1235.pdf",
+                "token": null,
+                "bankDetailsResponse": {
+                    "id": 5,
+                    "bankName": "Indore of blankly",
+                    "accountNumber": "95854512541254",
+                    "accountType": "Savings Account",
+                    "bankAddress": "Bhopal",
+                    "nationalId": null,
+                    "iban": "IBANJHJISSDSD",
+                    "swiftBicCode": null,
+                    "sirenNo": "5585585",
+                    "branchName": "Bhopal",
+                    "bankCode": "Barb0bhikha",
+                    "languageType": "en",
+                    "countryName": "France",
+                    "doctorId": 7,
+                    "doctorName": "Max lee",
+                    "email": "max@mailinator.com",
+                    "mobileNumber": "9993421852",
+                    "createdDate": null,
+                    "updatedDate": null,
+                    "status": 1,
+                    "clinicId": null,
+                    "clinicName": null,
+                    "isVerified": 0
+                },
+                "clinicResponseList": null,
+                "doctorPreAppointment": null,
+                "createdDate": "2026-02-12T13:19:10.516+00:00",
+                "updatedDate": "2026-02-12T13:28:59.831+00:00",
+                "isQuestionAdded": 0,
+                "dateOfBirth": "12-02-2005",
+                "knowLanguages": [
+                    "Arabic",
+                    "French",
+                    "English"
+                ],
+                "mrnDoc": "/doctorandpatient/5fe2fcd3-77c9-491d-926e-f00190fb233b.pdf",
+                "mrnImage": "",
+                "sector": "Private",
+                "locationResponseList": null,
+                "totalPatient": 0,
+                "totalReview": 0,
+                "adminResponsePayload": null,
+                "walletBalance": 0.0,
+                "doctorStaff": false,
+                "rejectedStatus": 0,
+                "individualDoctorPercentage": null,
+                "clinicDoctorPercentage": null,
+                "adminPercentage": null,
+                "clinicPercentage": null,
+                "languageType": "en",
+                "doctorClinicProfileCompleted": true,
+                "appSubscriptionDate": null,
+                "appSubscriptionToDate": null,
+                "paymentMethod": 2,
+                "stripeAccountId": "acct_1Szzx2JmTfYZJlh9",
+                "stripeOnboardingStatus": "ONBOARDING_PENDING",
+                "otp": 0,
+                "otpGeneratedTime": null,
+                "isEmailVerified": true,
+                "emailVerifyToken": null,
+                "subscriptionDuration": null,
+                "paymentSuccess": false,
+                "suscribed": false,
+                "subscriptionAppDuration": null,
+                "stripeOnboarded": false,
+                "subscriptionDate": null,
+                "subscriptionDateTo": null,
+                "clinic": true,
+                "bankDetails": true,
+                "individual": true,
+                "otpVarificationStatus": null
+            },
+            {
+                "id": 6,
+                "firstName": "mark",
+                "city": "Paris",
+                "lastName": "tera",
+                "email": "mark@mailinator.com",
+                "code": "+33",
+                "mobileNo": "9996584512",
+                "profile": "AUDIOLOGIST",
+                "isVerified": 5,
+                "paymentDetails": 0,
+                "isJobAdded": 0,
+                "status": 1,
+                "remark": null,
+                "description": "Doctor",
+                "fees": "200",
+                "clinicFees": null,
+                "gender": "Male",
+                "rating": null,
+                "specialization": "Neurology",
+                "cv": "/doctorandpatient/af6652ae-f844-463d-a6af-13bd6d61841a.pdf",
+                "image": "/doctorandpatient/2ff7ed12-2c0a-4136-9438-bce2c65bd1cc.jpg",
+                "country": "France",
+                "address": "New area new city new landmark 12345 country",
+                "userType": "DOCTOR",
+                "experience": "2",
+                "review": null,
+                "language": "en",
+                "isContractSend": 1,
+                "contractAdmin": "/doctorandpatient/e20ffdd2-3250-4f10-a18d-5340ef2a022c.pdf",
+                "contractDoctor": "/doctorandpatient/ee68ea44-83ed-4309-8f59-243fce8a8b4d.pdf",
+                "token": null,
+                "bankDetailsResponse": {
+                    "id": 4,
+                    "bankName": "Bank of baroda",
+                    "accountNumber": "95845815263515",
+                    "accountType": "Savings Account",
+                    "bankAddress": "Indore",
+                    "nationalId": null,
+                    "iban": "685474885",
+                    "swiftBicCode": null,
+                    "sirenNo": "teste5568",
+                    "branchName": "Indore",
+                    "bankCode": "Barb0bhikha",
+                    "languageType": "en",
+                    "countryName": "France",
+                    "doctorId": 6,
+                    "doctorName": "mark tera",
+                    "email": "mark@mailinator.com",
+                    "mobileNumber": "9996584512",
+                    "createdDate": null,
+                    "updatedDate": null,
+                    "status": 1,
+                    "clinicId": null,
+                    "clinicName": null,
+                    "isVerified": 0
+                },
+                "clinicResponseList": null,
+                "doctorPreAppointment": null,
+                "createdDate": "2026-02-12T12:48:45.046+00:00",
+                "updatedDate": "2026-02-12T13:02:08.383+00:00",
+                "isQuestionAdded": 0,
+                "dateOfBirth": "12-02-1993",
+                "knowLanguages": [
+                    "English",
+                    "Arabic",
+                    "French"
+                ],
+                "mrnDoc": "/doctorandpatient/50846667-ea1e-47f8-b7c1-196bd3949a47.pdf",
+                "mrnImage": "",
+                "sector": "Private",
+                "locationResponseList": null,
+                "totalPatient": 0,
+                "totalReview": 0,
+                "adminResponsePayload": null,
+                "walletBalance": 0.0,
+                "doctorStaff": false,
+                "rejectedStatus": 0,
+                "individualDoctorPercentage": null,
+                "clinicDoctorPercentage": null,
+                "adminPercentage": null,
+                "clinicPercentage": null,
+                "languageType": "en",
+                "doctorClinicProfileCompleted": true,
+                "appSubscriptionDate": null,
+                "appSubscriptionToDate": null,
+                "paymentMethod": 2,
+                "stripeAccountId": "acct_1SzzX3JaAaeAnJfB",
+                "stripeOnboardingStatus": "PENDING",
+                "otp": 0,
+                "otpGeneratedTime": null,
+                "isEmailVerified": true,
+                "emailVerifyToken": null,
+                "subscriptionDuration": null,
+                "paymentSuccess": false,
+                "suscribed": false,
+                "subscriptionAppDuration": null,
+                "stripeOnboarded": false,
+                "subscriptionDate": null,
+                "subscriptionDateTo": null,
+                "clinic": true,
+                "bankDetails": true,
+                "individual": true,
+                "otpVarificationStatus": null
+            },
+            {
+                "id": 5,
+                "firstName": "sydney",
+                "city": "Stockholm",
+                "lastName": "sweeney",
+                "email": "sydney@mailinator.com",
+                "code": "+46",
+                "mobileNo": "9993859654",
+                "profile": "AUDIOLOGIST",
+                "isVerified": 5,
+                "paymentDetails": 0,
+                "isJobAdded": 0,
+                "status": 1,
+                "remark": null,
+                "description": "A Doctor.",
+                "fees": "200",
+                "clinicFees": null,
+                "gender": "Female",
+                "rating": null,
+                "specialization": "Neurology",
+                "cv": "/doctorandpatient/b09c3215-13d2-4a87-b400-d6eb1d766ef4.pdf",
+                "image": "/doctorandpatient/ee7fe1d8-e549-4667-afbf-05bf4692b0a7.jpg",
+                "country": "Sweden",
+                "address": "new city new area 123 landmark ,near area 123453",
+                "userType": "DOCTOR",
+                "experience": "6",
+                "review": null,
+                "language": "en",
+                "isContractSend": 1,
+                "contractAdmin": "/doctorandpatient/1026287f-fe25-4f42-a640-e11f070f20f2.pdf",
+                "contractDoctor": "/doctorandpatient/4c2884c1-c22f-47f4-99ae-f32b792ef787.pdf",
+                "token": null,
+                "bankDetailsResponse": {
+                    "id": 3,
+                    "bankName": "Bank of sweden",
+                    "accountNumber": "96532589651547",
+                    "accountType": "Savings Account",
+                    "bankAddress": "Sweden",
+                    "nationalId": null,
+                    "iban": null,
+                    "swiftBicCode": null,
+                    "sirenNo": null,
+                    "branchName": "Sweden",
+                    "bankCode": null,
+                    "languageType": "en",
+                    "countryName": "Sweden",
+                    "doctorId": 5,
+                    "doctorName": "Sydney Deeney",
+                    "email": "sydney@mailinator.com",
+                    "mobileNumber": "9993859654",
+                    "createdDate": null,
+                    "updatedDate": null,
+                    "status": 1,
+                    "clinicId": null,
+                    "clinicName": null,
+                    "isVerified": 0
+                },
+                "clinicResponseList": null,
+                "doctorPreAppointment": null,
+                "createdDate": "2026-02-12T11:40:24.483+00:00",
+                "updatedDate": "2026-02-12T12:00:22.529+00:00",
+                "isQuestionAdded": 0,
+                "dateOfBirth": "12-02-2003",
+                "knowLanguages": [
+                    "English",
+                    "French",
+                    "Arabic"
+                ],
+                "mrnDoc": "/doctorandpatient/c2092945-060b-4566-97ee-255be75f3e31.pdf",
+                "mrnImage": "",
+                "sector": "Both",
+                "locationResponseList": null,
+                "totalPatient": 0,
+                "totalReview": 0,
+                "adminResponsePayload": null,
+                "walletBalance": 0.0,
+                "doctorStaff": false,
+                "rejectedStatus": 0,
+                "individualDoctorPercentage": null,
+                "clinicDoctorPercentage": null,
+                "adminPercentage": null,
+                "clinicPercentage": null,
+                "languageType": "en",
+                "doctorClinicProfileCompleted": true,
+                "appSubscriptionDate": null,
+                "appSubscriptionToDate": null,
+                "paymentMethod": 2,
+                "stripeAccountId": "acct_1SzyZHJHLOzQ7bGN",
+                "stripeOnboardingStatus": "PENDING",
+                "otp": 0,
+                "otpGeneratedTime": null,
+                "isEmailVerified": true,
+                "emailVerifyToken": null,
+                "subscriptionDuration": null,
+                "paymentSuccess": false,
+                "suscribed": false,
+                "subscriptionAppDuration": null,
+                "stripeOnboarded": true,
+                "subscriptionDate": null,
+                "subscriptionDateTo": null,
+                "clinic": true,
+                "bankDetails": true,
+                "individual": true,
+                "otpVarificationStatus": null
+            }
+        ]
+    }
 }
-
-
-
-
-
-
-
-
-
-http://72.167.33.207:4000/api/v1/clinic/getMatchingByDoctorId?doctorId=199&languageType=en
-
-
-
-http://72.167.33.207:4000/api/v1/admin/getAllSubscription

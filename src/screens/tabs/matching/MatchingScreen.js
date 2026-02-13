@@ -11,6 +11,7 @@ import {
   ActivityIndicator,
   Modal,
   Alert,
+  SafeAreaView, StatusBar, Platform
 } from 'react-native';
 import { I18nManager } from 'react-native';
 import { MatchingStyles } from './MatchingStyles';
@@ -49,6 +50,7 @@ import {
   PerchaseAction,
   UpdateIsJobAddedAction,
   UpdateUserInfo,
+  CaptureOrderAction
 } from '../../../Redux/actions';
 import { connect } from 'react-redux';
 import { ToastMsg } from '../../../components/Toast';
@@ -296,11 +298,7 @@ const MatchingScreen = props => {
 
       if (token && PayerID) {
         setPaypalUrl(null);
-
-        // Just refresh
-        await updateUserData();
-
-        handleExecute(selectedPlan);
+        Capture(token)
       }
 
     }
@@ -761,7 +759,19 @@ const MatchingScreen = props => {
   //     setIsAddBalanceModalVisible(false)
   //     props.navigation.navigate('PaymentScreen')
   // };
-
+  const Capture = async orderId => {
+    if (!orderId) return;
+    const reqParam = {
+      id: props.userId,
+      amount: amount,
+      deductAmount: 0,
+      orderId: orderId,
+      payerEmail: props?.userData?.email,
+      userType: "DOCTORAPPSUBSCRIPTION",
+      paymentMethod: props.paymentMethod,
+    };
+    await props.CaptureOrderAction(reqParam);
+  };
   const onPressPayment = async () => {
     setIsAddBalanceModalVisible(false);
 
@@ -871,7 +881,16 @@ const MatchingScreen = props => {
     setIsCreatingOrder(true);
     await props.ClearPaymentStatus();
     try {
-      const req = { amount: amount, currency: 'USD' };
+      const req = {
+        "id": props?.userId,
+        "amount": amount,
+        "userType": "DOCTOR",
+        "deductAmount": 0,
+        "orderId": "",
+        "payerEmail": props?.userData?.email,
+        "paymentMethod": props?.paymentMethod,
+        "currency": "usd"
+      };
       await props.CreateOrderAction(req);
     } catch (error) {
       console.error('[MatchingScreen] CreateOrder failed:', error);
@@ -925,7 +944,7 @@ const MatchingScreen = props => {
   }, [props?.isJobAdded, paymentDetails]);
 
   const handleExecute = plan => {
-    if (!isFocused) return;
+    // if (!isFocused) return;
 
     setIsPerchaseModalVisible(true);
   };
@@ -967,6 +986,7 @@ const MatchingScreen = props => {
         setPaymentSuccessModalVisible(false);
       }, 1500);
       updateUserData();
+      ClearStatus();
     } else if (
       props?.perchasePlanResponseCode &&
       props.perchasePlanResponseCode !== 200 &&
@@ -975,9 +995,32 @@ const MatchingScreen = props => {
     ) {
       ToastMsg(props?.errMsg2, 'bottom');
       setIsPerchaseModalVisible(false);
+      ClearStatus();
     }
-    ClearStatus();
+
   }, [props.perchasePlanResponseCode]);
+
+  useEffect(() => {
+    const checkForSuceesFromBackend = async () => {
+
+      if (props?.captureOrderResponseCode && props.captureOrderResponseCode === 200) {
+        setIsPerchaseModalVisible(true);
+        await updateUserData();
+        await fetchTransactions();
+      } else if (
+        props?.captureOrderResponseCode
+        &&
+        props.captureOrderResponseCode !== 200
+        &&
+        props?.errMsg && props?.errMsg !== null
+      ) {
+        ToastMsg(props?.errMsg, 'bottom');
+        ClearStatus()
+      }
+    }
+    checkForSuceesFromBackend();
+
+  }, [props.captureOrderResponseCode])
 
   useEffect(() => {
     if (props.responseCode3 && props.responseCode3 === 200) {
@@ -2814,17 +2857,31 @@ const MatchingScreen = props => {
           subheading={t('NoPermissionForThisAction')}
         />
 
-        <Modal visible={!!paypalUrl} onRequestClose={() => setPaypalUrl(null)}>
-          <TouchableOpacity
-            onPress={() => setPaypalUrl(null)}
-            style={{ margin: 24 }}>
-            <Text>{t('Close')}</Text>
-          </TouchableOpacity>
-          <WebView
-            ref={webviewRef}
-            source={{ uri: paypalUrl }}
-            onNavigationStateChange={onUrlChange}
-          />
+        <Modal
+          visible={!!paypalUrl}
+          onRequestClose={() => setPaypalUrl(null)}
+          animationType="slide"
+          presentationStyle="fullScreen"
+        >
+          <SafeAreaView style={{ flex: 1, backgroundColor: '#fff' }}>
+
+            <StatusBar
+              barStyle="dark-content"
+              backgroundColor="#fff"
+            />
+            <TouchableOpacity
+              onPress={() => setPaypalUrl(null)}
+              style={{ margin: 24 }}>
+              <Text>{t('Close')}</Text>
+            </TouchableOpacity>
+            <WebView
+              ref={webviewRef}
+              source={{ uri: paypalUrl }}
+              onNavigationStateChange={onUrlChange}
+              style={{ flex: 1 }}
+
+            />
+          </SafeAreaView>
         </Modal>
       </ImageBackground>
     </AppWrapper>
@@ -2845,7 +2902,7 @@ const mapStateToProps = state => {
     responseCode: state.matchingReducer.responseCode,
     planData: state.matchingReducer.planData?.subscriptionEntityResponseList,
     errMsg: state.matchingReducer.errMsg,
-     errMsg2: state.paymentReducer.errMsg,
+    errMsg2: state.paymentReducer.errMsg,
     addPaymentResponseCode: state.paymentReducer.addPaymentResponseCode,
     perchasePlanResponseCode: state.paymentReducer.perchasePlanResponseCode,
     PaymentLoading: state.paymentReducer.loading,
@@ -2858,6 +2915,8 @@ const mapStateToProps = state => {
 
     paymentMethod: state.authReducer.userData?.paymentMethod,
     authToken: state.authReducer.authToken,
+    captureOrderResponseCode: state.paymentReducer.captureOrderResponseCode,
+
   };
 };
 
@@ -2873,5 +2932,6 @@ const mapDispatchToProps = {
   ClearPaymentStatus,
   CreateOrderAction,
   GetCitiesByCountry,
+  CaptureOrderAction
 };
 export default connect(mapStateToProps, mapDispatchToProps)(MatchingScreen);

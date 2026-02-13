@@ -139,6 +139,7 @@ const AccountScreen = props => {
     {
       code: props?.userData?.code,
       name: 'something',
+      sortName: null,
     } || {},
   );
   const { uploadFile, loading, fileUrl, error } = useFileUpload(
@@ -441,7 +442,7 @@ const AccountScreen = props => {
       ToastMsg(t('EnterExperience'), 'bottom');
       return false;
     }
-
+    console.log(language)
     if (language == '' || !language) {
       ToastMsg(t('SelectKnownLanguages'), 'bottom');
       return false;
@@ -731,8 +732,8 @@ const AccountScreen = props => {
       props?.userData?.locationResponseList.length < 1;
 
     if (clinicCompleted && noLocation) {
-      AutoAddNewLocation();
       AutoAddNewExpertise();
+      AutoAddNewLocation();
       ClearStatusLocation();
       props.ClearExpertieseReducerAction();
     }
@@ -922,7 +923,8 @@ const AccountScreen = props => {
         ToastMsg(t('EnterExperience'), 'bottom');
         return false;
       }
-      if (language == '' || !language) {
+      console.log("language array", language)
+      if (!language || language.length === 0) {
         ToastMsg(t('SelectKnownLanguages'), 'bottom');
         return false;
       }
@@ -1337,6 +1339,7 @@ const AccountScreen = props => {
                       }}
                       required={true}
                       width="95%"
+                      type = 'languages'
                     />
                     <CustomTextInput
                       heading={t('ProfileDescription')}
@@ -1480,7 +1483,7 @@ const AccountScreen = props => {
                       width="95%"
                       required={true}
                       paypaltext={Number(props.paymentMethod) === 1 ? t('NeedPayPalAccount') : t('NeedStripeAccount')}
-                      isPaypal={true}
+                      isPaypal={Number(props.paymentMethod) === 1 ? true : false}
                       onPressCreateAccount={() => {
                         if (Number(props.paymentMethod) === 1) {
                           Linking.openURL(PAYPAL_URL)
@@ -1491,7 +1494,7 @@ const AccountScreen = props => {
                       calledFrom='account'
                     />
 
-                    <View style={AccountStyle.saprator} />
+                    <View style={[AccountStyle.saprator, { marginTop: props.paymentMethod === 1 ? 8 : 2 }]} />
 
                     <View style={AccountStyle.cardContainer}>
                       <Text style={AccountStyle.slotText}>
@@ -1771,7 +1774,7 @@ const AccountScreen = props => {
         />
         <SuccessModal
           heading={t('Success')}
-          subHeading={t('StripeEmailVerification')}
+          subHeading={Number(props.paymentMethod) === 2 ? t('StripeEmailVerification') : t('ProfileUpdatedSuccessfully')}
           isModalOpen={successModalVisible}
           onClose={handleModalClose}
         />

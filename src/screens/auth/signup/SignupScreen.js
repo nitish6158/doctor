@@ -185,7 +185,7 @@ const SignupScreen = props => {
     }
     if (
       (profile === 'Other' || profile === 'أخرى' || profile === 'Autre') &&
-      otherProfile == ''
+      otherProfile?.trim() == ''
     ) {
       ToastMsg(t('EnterProfileName'), 'bottom');
       return false;
@@ -199,7 +199,7 @@ const SignupScreen = props => {
       (specialization === 'Other' ||
         specialization === 'أخرى' ||
         specialization === 'Autre') &&
-      otherSpeciality == ''
+      otherSpeciality?.trim() == ''
     ) {
       ToastMsg(t('EnterSpecialization'), 'bottom');
       return false;
@@ -210,7 +210,7 @@ const SignupScreen = props => {
       return false;
     }
 
-    if (address == '' || !address) {
+    if (address?.trim() == '' || !address?.trim()) {
       ToastMsg(t('EnterAddress'), 'bottom');
       return false;
     }
@@ -223,28 +223,28 @@ const SignupScreen = props => {
     const selectedProfile =
       (profile === 'Other' || profile === 'أخرى' || profile === 'Autre') &&
         otherProfile
-        ? otherProfile
+        ? otherProfile?.trim()
         : profile;
     const selectedSpeciality =
       (specialization === 'Other' ||
         specialization === 'أخرى' ||
         specialization === 'Autre') &&
-        otherSpeciality
-        ? otherSpeciality
+        otherSpeciality?.trim()
+        ? otherSpeciality?.trim()
         : specialization;
     const reqParams = {
-      userName: userName,
-      password: password,
-      firstName: firstName?.toLowerCase(),
-      lastName: lastName?.toLowerCase(),
-      email: email?.toLowerCase(),
-      mobileNo: cleanedPhone,
+      userName: userName?.trim(),
+      password: password?.trim(),
+      firstName: firstName?.toLowerCase()?.trim(),
+      lastName: lastName?.toLowerCase()?.trim(),
+      email: email?.toLowerCase()?.trim(),
+      mobileNo: cleanedPhone?.trim(),
       profile: selectedProfile,
       cv: uploadedFile,
       specialization: selectedSpeciality,
       country: country,
       city: selectedCity,
-      address: address,
+      address: address?.trim(),
       language: appLanguage?.toLowerCase(),
       gender: selectedGender,
       fees: '',
@@ -264,29 +264,29 @@ const SignupScreen = props => {
   const handleNext = () => {
     Keyboard.dismiss();
 
-    if (!firstName) {
+    if (!firstName?.trim()) {
       ToastMsg(t('PleaseFirstName'), 'bottom');
       return false;
     }
-    if (!validateFirstName(firstName)) {
+    if (!validateFirstName(firstName?.trim())) {
       ToastMsg(t('ValidFirstName'), 'bottom');
       return false;
     }
 
-    if (!lastName) {
+    if (!lastName?.trim()) {
       ToastMsg(t('PleaseLastName'), 'bottom');
       return false;
     }
-    if (!validateLastName(lastName)) {
+    if (!validateLastName(lastName?.trim())) {
       ToastMsg(t('ValidLastName'), 'bottom');
       return false;
     }
 
-    if (!email) {
+    if (!email?.trim()) {
       ToastMsg(t('PleaseEmailId'), 'bottom');
       return false;
     }
-    if (!validateEmail(email)) {
+    if (!validateEmail(email?.trim())) {
       ToastMsg(t('ValidEmailId'), 'bottom');
       return false;
     }
@@ -301,17 +301,17 @@ const SignupScreen = props => {
       return false;
     }
 
-    if (!phone) {
+    if (!phone?.trim()) {
       ToastMsg(t('PleaseMobileNumber'), 'bottom');
       return false;
     }
     const cleanedPhone = phone.replace(/^0+/, '');
 
-    if (!password) {
+    if (!password?.trim()) {
       ToastMsg(t('PleasePassword'), 'bottom');
       return false;
     }
-    if (!validatePassword(password)) {
+    if (!validatePassword(password?.trim())) {
       ToastMsg(t('PasswordCriteria'), 'bottom');
       return false;
     }
@@ -371,29 +371,29 @@ const SignupScreen = props => {
   const totalFields = 11;
   const filledFields = useMemo(() => {
     let count = 0;
-    if (firstName) count++;
-    if (lastName) count++;
-    if (email) count++;
-    if (phone) count++;
-    if (password) count++;
+    if (firstName?.trim()) count++;
+    if (lastName?.trim()) count++;
+    if (email?.trim()) count++;
+    if (phone?.trim()) count++;
+    if (password?.trim()) count++;
     if (uploadedFile) count++;
     if (profile) count++;
     if (specialization) count++;
     if (country) count++;
-    if (address) count++;
+    if (address?.trim()) count++;
     if (termsAccepted) count++;
     return count;
   }, [
-    firstName,
-    lastName,
-    email,
-    phone,
-    password,
+    firstName?.trim(),
+    lastName?.trim(),
+    email?.trim(),
+    phone?.trim(),
+    password?.trim(),
     uploadedFile,
     profile,
     specialization,
     country,
-    address,
+    address?.trim(),
     termsAccepted,
   ]);
   const progress = filledFields / totalFields;

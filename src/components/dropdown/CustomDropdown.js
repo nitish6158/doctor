@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -10,7 +10,7 @@ import {
   Pressable,
   Keyboard,
 } from 'react-native';
-import {Picker} from '@react-native-picker/picker';
+import { Picker } from '@react-native-picker/picker';
 import {
   Colors,
   Fonts,
@@ -20,7 +20,7 @@ import {
   opacityOfButton,
   Images,
 } from '../../assets';
-import {FILE_BASE_URL} from '../../Redux/config';
+import { FILE_BASE_URL } from '../../Redux/config';
 
 export const CustomDropdown = ({
   heading = 'Select',
@@ -45,7 +45,7 @@ export const CustomDropdown = ({
   extraStyle,
   iconInable = true,
   isRestric = false,
-  onPressForRestric = () => {},
+  onPressForRestric = () => { },
 }) => {
   const [modalVisible, setModalVisible] = useState(false);
   const getIcons = () => {
@@ -81,14 +81,14 @@ export const CustomDropdown = ({
           type === 'profile'
             ? item
             : type === 'specialization'
-            ? item?.specializationName
-            : type === 'country'
-            ? item?.name
-            : type === 'clinic'
-            ? item
-            : type === 'expertise'
-            ? item // ✅ send whole expertise object (with name + color)
-            : item,
+              ? item?.specializationName
+              : type === 'country'
+                ? item?.name
+                : type === 'clinic'
+                  ? item
+                  : type === 'expertise'
+                    ? item // ✅ send whole expertise object (with name + color)
+                    : item,
         );
         setModalVisible(false);
       }}>
@@ -96,22 +96,22 @@ export const CustomDropdown = ({
         {type === 'location'
           ? item?.locationName
           : type === 'profile'
-          ? item
-          : type === 'Staff'
-          ? item?.roleName
-          : type === 'specialization'
-          ? item?.specializationName
-          : type === 'country'
-          ? item?.name
-          : type === 'city'
-          ? item?.cityName
-          : type === 'phone'
-          ? `${item?.code} ${item?.name}`
-          : type === 'clinic'
-          ? item?.clinicName
-          : item?.expertiseName
-          ? item?.expertiseName
-          : item}
+            ? item
+            : type === 'Staff'
+              ? item?.roleName
+              : type === 'specialization'
+                ? item?.specializationName
+                : type === 'country'
+                  ? item?.name
+                  : type === 'city'
+                    ? item?.cityName
+                    : type === 'phone'
+                      ? `${item?.code} ${item?.name}`
+                      : type === 'clinic'
+                        ? item?.clinicName
+                        : item?.expertiseName
+                          ? item?.expertiseName
+                          : item}
       </Text>
 
       {(options?.length === 1 || options?.length - 1 !== index) && (
@@ -123,7 +123,7 @@ export const CustomDropdown = ({
   return (
     <View style={containerstyle}>
       {headingLine && (
-        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <Text style={styles.heading}>{heading}</Text>
           {required && <Text style={styles.heading3}>*</Text>}
         </View>
@@ -154,39 +154,43 @@ export const CustomDropdown = ({
         activeOpacity={1}>
         <View style={[styles.dropsownTextContainer, extraStyle]}>
           {type == 'phone' ? (
-            <Image
-              source={{
-                uri:
-                  FILE_BASE_URL +
-                  (selectedValue?.logo ||
-                    (options?.find(opt => opt.code === selectedValue?.code)
-                      ?.logo ??
-                      '')),
-              }}
-              style={styles.flag}
-            />
+            selectedValue?.sortName ?
+              <Text
+                style={styles.dropdownText}
+                numberOfLines={1}
+                ellipsizeMode="tail"
+              >{selectedCode?.sortName || '0'}</Text>
+              :
+              <Image
+                source={Images.icon_select_contry_deactive}
+                style={{
+                  width: (wp * 5) / 100,
+                  height: (wp * 5) / 100,
+                }}
+              />
+
           ) : (
             <Image source={getIcons()} style={styles.icon} />
           )}
           {type == 'phone' ? (
-            <Text style={[styles.dropdownText, {color: textColor}, textStyle]}>
+            <Text style={[styles.dropdownText, { color: textColor }, textStyle]}>
               {selectedValue?.code || placeholder}
             </Text>
           ) : (
             <Text
               numberOfLines={1}
               ellipsizeMode="tail"
-              style={[styles.dropdownText, {color: textColor}, textStyle]}>
+              style={[styles.dropdownText, { color: textColor }, textStyle]}>
               {type === 'clinic'
                 ? selectedValue?.clinicName || placeholder
                 : type === 'city'
-                ? selectedValue?.cityName || placeholder
-                : type === 'Staff'
-                ? selectedValue?.roleName || placeholder
-                : selectedValue?.expertiseName
-                ? selectedValue?.expertiseName
-                : selectedValue || placeholder
-                }
+                  ? selectedValue?.cityName || placeholder
+                  : type === 'Staff'
+                    ? selectedValue?.roleName || placeholder
+                    : selectedValue?.expertiseName
+                      ? selectedValue?.expertiseName
+                      : selectedValue || placeholder
+              }
             </Text>
           )}
         </View>
@@ -228,7 +232,7 @@ export const CustomDropdown = ({
           <View style={styles.pickerContainer}>
             <FlatList
               data={options}
-              renderItem={({item, index}) => renderOptions(item, index)}
+              renderItem={({ item, index }) => renderOptions(item, index)}
               scrollEnabled={true}
               nestedScrollEnabled={true}
               showsVerticalScrollIndicator={false}
@@ -266,7 +270,7 @@ const styles = StyleSheet.create({
     marginLeft: '7%',
     // backgroundColor:'red',
     width: (wp * 70) / 100,
-    textAlign:'left',
+    textAlign: 'left',
   },
   modalContainer: {
     flex: 1,
