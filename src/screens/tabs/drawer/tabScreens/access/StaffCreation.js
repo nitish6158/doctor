@@ -64,7 +64,7 @@ const StaffCreation = ({
         onChangeCode={setSelectedCode}
         countries={countryArr}
         codeDisable={true}
-        required={true}
+        required={false}
         dropdown={true}
         width="95%"
         editable={selectedStaffForViewEditType == 'edit'}
@@ -100,8 +100,8 @@ const StaffCreation = ({
         <CustomButton
           title={
             !selectedStaffForViewEditType == 'edit'
-              ? t('AddStaff')
-              : t('UpdateStaff')
+              ? t('Done')
+              : t('Done')
           }
           onPress={() => {
             handleAddUpdateStaff();

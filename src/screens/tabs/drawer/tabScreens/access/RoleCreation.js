@@ -104,7 +104,7 @@ const RoleCreation = ({
   const renderFooter = () => (
     <CustomButton
       title={
-        !selectedRoleForViewEditType == 'edit' ? t('AddRole') : t('UpdateRole')
+        !selectedRoleForViewEditType == 'edit' ? t('Done') : t('Done')
       }
       onPress={handleAddUpdateRolePress}
       backgroundColor={Colors.blue}

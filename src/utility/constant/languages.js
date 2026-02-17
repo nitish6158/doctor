@@ -1,9 +1,9 @@
 export const Languages = {
   //Onboarding Screen
   Medicine: {
-    EN: 'Medicine',
-    AR: 'دواء',
-    FN: 'Médicament',
+    EN: 'Medier',
+    AR: 'Medier',
+    FN: 'Medier',
   },
   Doctor: {
     EN: 'Doctor',
@@ -99,9 +99,9 @@ export const Languages = {
     FN: 'Connexion réussie',
   },
   welcomeToMedicineApp: {
-    EN: 'Welcome To Medicine App',
-    AR: 'مرحبًا بك في تطبيق الطب',
-    FN: 'Bienvenue sur l’application Médecine',
+    EN: 'Welcome To Medier App',
+    AR: 'مرحبًا بك في تطبيق Medier',
+    FN: 'Bienvenue sur l’application Medier',
   },
 
   login: {

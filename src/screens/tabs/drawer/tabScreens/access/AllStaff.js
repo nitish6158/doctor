@@ -64,13 +64,13 @@ const AllStaff = ({
             />
             <Text style={AccessStyles.contactValue}>{item.email}</Text>
           </View>
-          <View style={AccessStyles.cardContactCont}>
+         { item.mobileNo && <View style={AccessStyles.cardContactCont}>
             <Image
               source={Images.contactPhone}
               style={AccessStyles.contactIcon}
             />
             <Text style={AccessStyles.contactValue}>{item.mobileNo}</Text>
-          </View>
+          </View>}
         </View>
 
         <View style={AccessStyles.saprator} />
