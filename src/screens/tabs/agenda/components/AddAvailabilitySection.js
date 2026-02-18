@@ -232,7 +232,7 @@ const AddAvailabilitySection = ({
         </View>
       )}
       <View style={AgendaStyles.heading3}>
-        <Text style={[AgendaStyles.slotText2,{marginBottom:'2.5%'}]}>{t('SelectRepeat')}</Text>
+        <Text style={[AgendaStyles.slotText2, { marginBottom: '2.5%' }]}>{t('SelectRepeat')}</Text>
         <View style={AgendaStyles.modeContainer}>
           {['NoRepeat', 'Date', 'Week'].map((label, index) => {
             const repeatValue = index + 1;
@@ -320,15 +320,18 @@ const AddAvailabilitySection = ({
               options={getExpertiseData || []}
               selectedItems={selectedExpertise}
               onSelectionChange={selectedArray => {
-                const hasInvalid = hasUnusedExpertise(selectedArray);
+                // const hasInvalid = hasUnusedExpertise(selectedArray);
 
-                if (hasInvalid) {
-                  const validExpertise = filterValidExpertise(selectedArray);
-                  setSelectedExpertise(validExpertise);
-                  setIsExpertiseModalVisible(true);
-                } else {
-                  setSelectedExpertise(selectedArray);
-                }
+                // if (hasInvalid) {
+                //   const validExpertise = filterValidExpertise(selectedArray);
+                //   setSelectedExpertise(validExpertise);
+                //   setIsExpertiseModalVisible(true);
+                // } else {
+                //   setSelectedExpertise(selectedArray);
+                // }
+
+                setSelectedExpertise(selectedArray);
+
               }}
 
               required={true}

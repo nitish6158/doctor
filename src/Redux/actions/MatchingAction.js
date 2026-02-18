@@ -24,7 +24,7 @@ export const addMatchingAction = data => {
       contractType: data.contractType,
       lookingFor: data.lookingFor,
       city: data.city || [],
-      type: data.type, // online / offline
+      type: '', // online / offline
       availabilityPeriod: Array.isArray(data.availabilityPeriod)
         ? data.availabilityPeriod
         : [data.availabilityPeriod], // ensure array

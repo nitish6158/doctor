@@ -750,6 +750,8 @@ const MatchingScreen = props => {
     setAvailabilityType(props?.getJobData?.availabilityType || '');
     // setConsultationType(props?.getJobData?.type ? props?.getJobData?.type : 'online')
     // setIsAddMatchingprogress(true);
+    fetchMatchingList();
+
   };
   const showPlans = () => {
     setIsPlansShowing(true);
@@ -908,12 +910,11 @@ const MatchingScreen = props => {
         setIsMakePaymentModalVisible(false);
         setIsModalVisible(false);
         setIsPlansShowing(false);
+        await fetchJobData();
 
         // ✅ PRIORITY FIRST CALL
-        await fetchMatchingList();
 
         // Then supporting calls
-        await fetchJobData();
         await fetchDoctorSpecialization();
         await fetchDoctorCountry();
         await fetchDoctorProfile();

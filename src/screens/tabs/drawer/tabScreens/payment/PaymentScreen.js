@@ -247,10 +247,12 @@ const PaymentScreen = props => {
 
   const fetchTransactions = async (startDate, endDate) => {
     let cId = 0;
+    let userType = ['DOCTOR', 'DOCTORSUBSCRIPTION', 'DOCTORAPPSUBSCRIPTION'];
     let sDate = startDate;
     let eDate = endDate;
     if (activeTab != t('My') && clinicForTeam?.id) {
       cId = clinicForTeam?.id;
+      userType = ['DOCTOR', 'DOCTORSUBSCRIPTION', 'DOCTORAPPSUBSCRIPTION', 'CLINIC'];
     }
     if (sDate && eDate) {
       sDate = formatDateYYYYMMDD(moment(startDate, 'DD-MM-YYYY').toDate());
@@ -265,7 +267,7 @@ const PaymentScreen = props => {
       clinicId: cId,
       doctorId: props.userId,
       patientId: 0,
-      userType: ['DOCTOR', 'DOCTORSUBSCRIPTION', 'DOCTORAPPSUBSCRIPTION'],
+      userType: userType,
       fromDate: sDate,
       toDate: eDate,
       appLanguage: appLanguage?.toLowerCase(),

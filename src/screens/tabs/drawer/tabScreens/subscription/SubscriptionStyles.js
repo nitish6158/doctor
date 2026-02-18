@@ -90,7 +90,30 @@ export const SubscriptionStyles = StyleSheet.create({
         paddingVertical: '5%',
         justifyContent: 'space-between',
     },
-    firstPart: {
+    subsCard1: {
+        width: wp * 95 / 100,
+        // alignItems: 'center',
+        borderRadius: wp * 5 / 100,
+        backgroundColor: Colors.white,
+        marginVertical: wp * 1.5 / 100,
+        // flexDirection: 'row',
+        // paddingHorizontal: '2.5%',
+        // paddingVertical: '5%',
+        paddingLeft: '2.5%',
+        paddingTop: '5%',
+        justifyContent: 'space-between',
+    },
+    firstPart1: {
+        flexDirection: 'row',
+        // alignItems: 'center',
+        maxWidth: '100%',
+    },
+    detailCont4: {
+        width: '100%',
+        // marginLeft: '5%',
+        marginTop: '2%'
+    },
+       firstPart: {
         flexDirection: 'row',
         alignItems: 'center',
         maxWidth: '60%',
@@ -98,6 +121,13 @@ export const SubscriptionStyles = StyleSheet.create({
     detailCont: {
         width: '100%',
         marginLeft: '5%',
+    },
+    detailCont2: {
+        marginTop: "2%",
+        alignSelf: 'flex-end',
+        padding: '2%',
+        alignItems: 'center',
+        borderRadius: wp * 2.5 / 100,
     },
     iconStyle: {
         resizeMode: 'contain',
@@ -114,6 +144,12 @@ export const SubscriptionStyles = StyleSheet.create({
         fontFamily: Fonts.SemiBold,
         fontSize: ResponsiveFont(16),
         color: Colors.black,
+        textAlign: 'left'
+    },
+    expireName: {
+        fontFamily: Fonts.SemiBold,
+        fontSize: ResponsiveFont(15),
+        color: Colors.red,
         textAlign: 'left'
     },
     planDis: {

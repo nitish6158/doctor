@@ -467,7 +467,7 @@ const SubscriptionScreen = (props) => {
                         // trasactionData={props?.planData?.subscriptionEntityResponseList}
                         showApplicationPlan={showApplicationPlan}
                         setShowApplicationPlan={setShowApplicationPlan}
-                        loading={props.trasactionDataLoading}
+                        // loading={props.trasactionDataLoading}
                     />
                     :
                     <View style={SubscriptionStyles.bottomView}>
@@ -565,9 +565,7 @@ const SubscriptionScreen = (props) => {
                     type={"payment"}
                 />
 
-
-
-                {(props.loading || stripeLoading) && (
+                {(props.loading || stripeLoading || props.trasactionDataLoading)  && (
                     <View style={{
                         position: 'absolute',
                         top: 0,

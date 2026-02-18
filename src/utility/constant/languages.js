@@ -596,6 +596,17 @@ export const Languages = {
     AR: 'رقم الطلب',
     FN: 'ID de commande',
   },
+  expiresOn: {
+    EN: 'Expires on',
+    AR: 'تنتهي في',
+    FN: 'Expire le',
+  },
+
+  expiredOn: {
+    EN: 'Expired on',
+    AR: 'انتهت في',
+    FN: 'Expiré le',
+  },
 
   Self: {
     EN: 'Self',
