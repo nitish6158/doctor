@@ -77,6 +77,7 @@ const BottomTabNavigator = ({ navigation }) => {
     selectedClinicName,
     userData,
     permissions,
+    globalClinic,
   } = useSelector(state => state.authReducer);
 
   const allowAccess = name => {
@@ -149,7 +150,15 @@ const BottomTabNavigator = ({ navigation }) => {
                     setModalVisible(true);
                     return;
                   }
-                  if (userData?.suscribed) {
+                  if (route.name == 'MatchingScreen' || route.name == 'HomeScreen') {
+                    props.onPress();
+                  } else if (
+                    userData?.clinicResponseList?.length > 0
+                    && selectedClinicId 
+                    && selectedClinicId !== 0
+                    && globalClinic?.suscribed) {
+                    props.onPress();
+                  } else if (selectedClinicId === 0 && userData.isVerified === 1 && userData?.suscribed) {
                     props.onPress();
                   } else {
                     setSubHeading(t('UnlockWithSubscription'));

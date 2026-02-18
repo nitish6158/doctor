@@ -723,20 +723,23 @@ const AccountScreen = props => {
       SetIsVerified();
     }
 
-    const clinicCompleted =
-      props?.userData?.doctorClinicProfileCompleted === true &&
-      props.userData?.isContractSend == 1 &&
-      props.GlobalSelectedClinicId == 0;
-    const noLocation =
-      !props?.userData?.locationResponseList ||
-      props?.userData?.locationResponseList.length < 1;
+    const notExpertise = !props.getExpertiseData ||
+      props?.getExpertiseData.length < 1;
 
-    if (clinicCompleted && noLocation) {
+    const noLocation =
+      !props.userData.locationResponseList ||
+      props?.userData?.locationResponseList.length < 1 
+
+    if (notExpertise) {
       AutoAddNewExpertise();
-      AutoAddNewLocation();
-      ClearStatusLocation();
-      props.ClearExpertieseReducerAction();
     }
+
+    if (noLocation && props.userData?.doctorClinicProfileCompleted  ) {
+      AutoAddNewLocation();
+    }
+
+    ClearStatusLocation();
+    props.ClearExpertieseReducerAction();
 
     successModalTimer.current = setTimeout(() => {
       handleModalClose();
@@ -1008,15 +1011,6 @@ const AccountScreen = props => {
     await props.AddLocationAction(reqParam);
   };
 
-  // const AutoAddNewExpertise = async () => {
-  //   const payload = {
-  //     id: props?.userData?.id,
-  //     doctorId: props?.userData?.id,
-  //     languageType: appLanguage || 'en',
-  //     expertiseName: [expertise1, expertise2],
-  //   };
-  //   props.AddExpertiseAction(payload);
-  // };
 
   const AutoAddNewExpertise = async () => {
     const payload = {
@@ -1339,7 +1333,7 @@ const AccountScreen = props => {
                       }}
                       required={true}
                       width="95%"
-                      type = 'languages'
+                      type='languages'
                     />
                     <CustomTextInput
                       heading={t('ProfileDescription')}
@@ -1812,6 +1806,9 @@ const mapStateToProps = state => {
 
     profileImageUrl: state.authReducer.profileImageUrl,
     paymentMethod: state.authReducer.userData?.paymentMethod,
+
+    getExpertiseData:
+      state.expertiseReducer.getExpertiseData?.expertiseName || [],
 
   };
 };

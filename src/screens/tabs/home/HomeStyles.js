@@ -62,6 +62,11 @@ export const HomeStyles = StyleSheet.create({
     height: hp * 18 / 100,
     borderRadius: 40,
   },
+  doctorImageNewforSub: {
+    width: wp * 37 / 100,
+    height: hp * 15.5 / 100,
+    borderRadius: 40,
+  },
   iconStyle: {
     width: (wp * 6) / 100,
     height: (wp * 6) / 100,

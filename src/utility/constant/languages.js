@@ -289,7 +289,16 @@ export const Languages = {
     AR: 'تم تحميل الوصفة الطبية',
     FN: 'Ordonnance téléchargée',
   },
-
+  Or: {
+    EN: 'Or',
+    AR: 'أو',
+    FN: 'Ou',
+  },
+  orLookingForJob: {
+    EN: 'Or are you looking for a job?',
+    AR: 'أم أنك تبحث عن وظيفة؟',
+    FN: 'Ou êtes-vous à la recherche d’un emploi ?',
+  },
   SelectCountry: {
     EN: 'Select Country',
     AR: 'اختر الدولة',
@@ -452,9 +461,14 @@ export const Languages = {
     FN: 'Ajouter une expertise',
   },
   SubscriptionPrompt: {
-    EN: "You're Approved! Subscribe to unlock full access.",
-    AR: 'تمت الموافقة على ملفك الشخصي! اشترك للوصول الكامل.',
-    FN: 'Votre profil est approuvé ! Abonnez-vous pour un accès complet.',
+    EN: "You're Approved! Subscribe to unlock access.",
+    AR: 'تمت الموافقة على ملفك الشخصي! اشترك للوصول.',
+    FN: 'Votre profil est approuvé ! Abonnez-vous pour un accès.',
+  },
+  clinicSubscriptionExpiredMessage: {
+    EN: 'Your clinic’s subscription plan has expired. Please contact your clinic administrator for assistance.',
+    AR: 'انتهت صلاحية خطة اشتراك عيادتك. يرجى التواصل مع مسؤول العيادة للحصول على المساعدة.',
+    FN: "Le plan d'abonnement de votre clinique a expiré. Veuillez contacter l'administrateur de votre clinique pour obtenir de l'aide.",
   },
   ExpertiseAdded: {
     EN: 'Expertise Added',

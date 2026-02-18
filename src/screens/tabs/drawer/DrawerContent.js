@@ -19,7 +19,7 @@ import {
   SuccessFailModal,
 } from '../../../components/modal';
 import { useTranslation } from '../../../components/customhooks';
-import { connect } from 'react-redux';
+import { connect, useSelector } from 'react-redux';
 import {
   ClearMatchingReducer,
   ImageAction,
@@ -31,6 +31,7 @@ import { useMediaSelectorAndUploader } from '../../../components/customhooks';
 import { Cameragallery } from '../../../components/modal';
 
 const DrawerContent = props => {
+  const selectedClinicId = useSelector(state => state.authReducer.selectedClinicId);
   const insets = useSafeAreaInsets();
   const statusBarHeight = Platform.OS === 'android' ? insets.top : 0;
   const t = useTranslation();
@@ -263,7 +264,14 @@ const DrawerContent = props => {
                 setAlertModalVisible(true);
               }
             } else if (item.screenName != '') {
-              if (props?.userData?.suscribed) {
+              if (props?.userData?.clinicResponseList?.length > 0
+                && selectedClinicId
+                && props?.selectedClinicId !== 0
+                && props?.GlobalClinic?.suscribed) {
+                props.navigation.navigate(item.screenName);
+              } else if (selectedClinicId === 0
+                && props?.userData.isVerified === 1
+                && props?.userData?.suscribed) {
                 props.navigation.navigate(item.screenName);
               } else {
                 setSubHeading(t('UnlockWithSubscription'));
@@ -386,6 +394,8 @@ const mapStateToProps = state => {
     GlobalSelectedClinicId: state.authReducer.selectedClinicId,
     GlobalSelectedClinicName: state.authReducer.selectedClinicName,
     individual: state.authReducer.individual,
+    GlobalClinic: state.authReducer.globalClinic,
+
   };
 };
 

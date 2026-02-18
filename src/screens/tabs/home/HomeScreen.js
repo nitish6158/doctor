@@ -23,7 +23,7 @@ import {
 import { HomeStyles } from './HomeStyles';
 import { CustomButton } from '../../../components/button';
 import { FloatingBackgroundCard } from '../../../components/card';
-import { connect } from 'react-redux';
+import { connect, useSelector } from 'react-redux';
 import { useTranslation } from '../../../components/customhooks';
 import { useFocusEffect } from '@react-navigation/native';
 import { BankModal, CustomAlertModal, Loader } from '../../../components/modal';
@@ -51,6 +51,7 @@ import {
   capitalize,
 } from '../../../utility/Helperfunction';
 import { SubscriptionCase } from './components/SubscriptionCase';
+import { SubscriptionClinicCase } from './components/SubscriptionClinicCase';
 import firestore from '@react-native-firebase/firestore';
 import { useLanguage } from '../../../context/LanguageContext';
 const HomeScreen = props => {
@@ -71,7 +72,8 @@ const HomeScreen = props => {
       ? { uri: userProfilePicture }
       : Images.Thumbnail;
   const [menuVisible, setMenuVisible] = useState(false);
-  const selectedClinicId = props.GlobalSelectedClinicId;
+  // const selectedClinicId = props.GlobalSelectedClinicId;
+  const selectedClinicId = useSelector(state => state.authReducer.selectedClinicId);
   const selectedClinicName = props.GlobalSelectedClinicName || t('Self');
   const [modalVisible, setModalVisible] = useState(false);
   const [subHeading, setSubHeading] = useState(t('ProfileUnderReview'));
@@ -148,7 +150,7 @@ const HomeScreen = props => {
 
   useEffect(() => {
     // if (props?.userData?.clinicResponseList?.length > 0) {
-      getConsultationCounts(props.GlobalSelectedClinicId);
+    getConsultationCounts(props.GlobalSelectedClinicId);
     // }
     props.GetExpertiseAction({
       id: props.userData?.id,
@@ -170,48 +172,81 @@ const HomeScreen = props => {
     await getConsultationCounts(clinic.id);
     setMenuVisible(false);
   };
+  const isSubscriptionCaseVisible =
+    selectedClinicId === 0 &&
+    props.isVerified === 1 &&
+    !props?.userData?.suscribed;
 
   const renderBottomContent = () => {
     if (
-      (props.userData?.clinicResponseList?.length > 0 &&
+      (props.userData?.clinicResponseList?.length > 0 && selectedClinicId &&
         selectedClinicId !== 0) ||
       (selectedClinicId === 0 && props.isVerified === 1)
     ) {
       return (
         <>
-          {props?.userData?.suscribed ? (
-            <DashboardSection
-              countObject={props.countObject}
-              navigation={props.navigation}
-              t={t}
-              doctorStaff={props?.userData?.doctorStaff}
-              doctorStaffResponse={props?.userData?.doctorStaffResponse}
-              setModalVisible={setModalVisible}
-              setSubHeading={setSubHeading}
-              permissions={props.permissions}
-              chatDataLength={chatData?.length || 0}
-            />
-          ) : (
-            <SubscriptionCase
-              t={t}
-              image={Images.subscription}
-              massage={
-                props?.userData?.appSubscriptionToDate
-                  ? 'SubscriptionExpiredCombined'
-                  : 'SubscriptionPrompt'
-              }
-              buttonText={
-                props?.userData?.appSubscriptionToDate
-                  ? 'RenewNow'
-                  : 'SubscribeNow'
-              }
-              onpress={() => {
-                props?.navigation?.navigate('SubscriptionScreen', {
-                  hideCurrentSubscription: true,
-                });
-              }}
-            />
-          )}
+          {
+            (props.userData?.clinicResponseList?.length > 0 && selectedClinicId &&
+              selectedClinicId !== 0 )
+              ?
+              <>
+              {props?.GlobalClinic?.suscribed ?
+                <DashboardSection
+                  countObject={props.countObject}
+                  navigation={props.navigation}
+                  t={t}
+                  doctorStaff={props?.userData?.doctorStaff}
+                  doctorStaffResponse={props?.userData?.doctorStaffResponse}
+                  setModalVisible={setModalVisible}
+                  setSubHeading={setSubHeading}
+                  permissions={props.permissions}
+                  chatDataLength={chatData?.length || 0}
+                />
+                :
+                <SubscriptionClinicCase
+                  t={t}
+                  image={Images.subscription}
+                />}
+              </>
+              :
+              props?.userData?.suscribed ?
+                <DashboardSection
+                  countObject={props.countObject}
+                  navigation={props.navigation}
+                  t={t}
+                  doctorStaff={props?.userData?.doctorStaff}
+                  doctorStaffResponse={props?.userData?.doctorStaffResponse}
+                  setModalVisible={setModalVisible}
+                  setSubHeading={setSubHeading}
+                  permissions={props.permissions}
+                  chatDataLength={chatData?.length || 0}
+                />
+                :
+                <SubscriptionCase
+                  t={t}
+                  image={Images.subscription}
+                  massage={
+                    props?.userData?.appSubscriptionToDate
+                      ? 'SubscriptionExpiredCombined'
+                      : 'SubscriptionPrompt'
+                  }
+                  buttonText={
+                    props?.userData?.appSubscriptionToDate
+                      ? 'RenewNow'
+                      : 'SubscribeNow'
+                  }
+                  onpress={() => {
+                    props?.navigation?.navigate('SubscriptionScreen', {
+                      hideCurrentSubscription: true,
+                    });
+                  }}
+                  onpress2={() => {
+                    props?.navigation?.navigate('MatchingScreen', {
+                      hideCurrentSubscription: true,
+                    });
+                  }}
+                />
+          }
         </>
       );
     }
@@ -459,8 +494,8 @@ const HomeScreen = props => {
             refreshControl={
               <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
             }>
-            <View style={HomeStyles.textHeader}>
-              <Text style={HomeStyles.textHeaderContent}>
+            <View style={[HomeStyles.textHeader, { paddingVertical: isSubscriptionCaseVisible ? '1%' : '5%' }]}>
+              <Text style={[HomeStyles.textHeaderContent, { fontSize: isSubscriptionCaseVisible ? ResponsiveFont(26) : ResponsiveFont(35) },]}>
                 {t('HiGreeting')}{' '}
                 {props.userData?.doctorStaff
                   ? capitalize(props?.userData?.adminResponsePayload?.userName)
@@ -470,28 +505,19 @@ const HomeScreen = props => {
                 {t('HaveANiceDay')}
               </Text>
             </View>
-            <View style={HomeStyles.details}>
+
+            <View style={[HomeStyles.details, { paddingVertical: isSubscriptionCaseVisible ? '4%' : '10%' }]}>
               <View style={HomeStyles.imageArea}>
                 <View style={HomeStyles.curverHolder}>
-                  {/* <View style={HomeStyles.imageCurve}> */}
                   <Image
-                    // source={
-                    //   props?.userData?.image && props?.userData?.image != ''
-                    //     ? { uri: userProfilePicture }
-                    //     : Images.Thumbnail
-                    // }
                     source={imageSource}
-
-                    style={HomeStyles.doctorImageNew}
-
-
+                    style={[HomeStyles.doctorImageNew, isSubscriptionCaseVisible && HomeStyles.doctorImageNewforSub]}
                     onLoadEnd={() => {
                       setImageInProgress(false);
                     }}
                     onError={() => {
                       setImageError(true);
                     }}
-
                     resizeMode="cover"
                   />
 
@@ -520,7 +546,7 @@ const HomeScreen = props => {
               <View style={HomeStyles.textContainer}>
                 {props?.userData && (
                   <Text
-                    style={[HomeStyles.doctorName, { flexWrap: 'wrap', textAlign: 'left' }]}
+                    style={[HomeStyles.doctorName, { flexWrap: 'wrap', textAlign: 'left' }, { fontSize: isSubscriptionCaseVisible ? ResponsiveFont(22) : ResponsiveFont(25) }]}
                     numberOfLines={2}>
                     {`${t('DoctorTitle')} ${capitalize(
                       props?.userData?.firstName,
@@ -644,6 +670,7 @@ const mapStateToProps = state => {
     countObject: state.HomeReducer.data,
     countLoading: state.HomeReducer.loading,
     permissions: state.authReducer.permissions,
+    GlobalClinic: state.authReducer.globalClinic,
   };
 };
 

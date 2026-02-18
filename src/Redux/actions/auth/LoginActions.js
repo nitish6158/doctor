@@ -18,29 +18,29 @@ import {
 
 export const LogoutAction = data => {
   return async (dispatch, getState) => {
-    dispatch({type: AUTH.LOGOUT_USER});
-    dispatch({type: BANK.CLEAR_BANK_STATUS});
-    dispatch({type: CONTRACT.CLEAR_CONTRACT_STATUS});
-    dispatch({type: AVAILABILITY.CLEAR_ERROR_STATUS});
-    dispatch({type: MATCHING.CLEAR_REDUCER});
-    dispatch({type: LOCATION.CLEAR_LOCATION_STATUS});
-    dispatch({type: APPOINTMENT.STATUS_CLEAR});
-    dispatch({type: QUESTIONS.CLEAR_RESPONSE_STATUS});
-    dispatch({type: STAFF.CLEAR_STAFF_STATUS});
-    dispatch({type: PAYMENT.CLEAR_PAYMENT_STATUS});
-    dispatch({type: EXPERTISE.CLEAR});
+    dispatch({ type: AUTH.LOGOUT_USER });
+    dispatch({ type: BANK.CLEAR_BANK_STATUS });
+    dispatch({ type: CONTRACT.CLEAR_CONTRACT_STATUS });
+    dispatch({ type: AVAILABILITY.CLEAR_ERROR_STATUS });
+    dispatch({ type: MATCHING.CLEAR_REDUCER });
+    dispatch({ type: LOCATION.CLEAR_LOCATION_STATUS });
+    dispatch({ type: APPOINTMENT.STATUS_CLEAR });
+    dispatch({ type: QUESTIONS.CLEAR_RESPONSE_STATUS });
+    dispatch({ type: STAFF.CLEAR_STAFF_STATUS });
+    dispatch({ type: PAYMENT.CLEAR_PAYMENT_STATUS });
+    dispatch({ type: EXPERTISE.CLEAR });
   };
 };
 
 export const ClearErrorStatus = data => {
   return async (dispatch, getState) => {
-    dispatch({type: AUTH.CLEAR_ERROR_STATUS});
+    dispatch({ type: AUTH.CLEAR_ERROR_STATUS });
   };
 };
 
 export const LoginAction = data => {
   return async dispatch => {
-    dispatch({type: AUTH.LOGIN_REQUEST});
+    dispatch({ type: AUTH.LOGIN_REQUEST });
 
     const reqParam = {
       email: data.email,
@@ -90,42 +90,54 @@ export const LoginAction = data => {
           },
         });
       } else {
-        dispatch({type: AUTH.LOGIN_FAIL, payload: response.data});
+        dispatch({ type: AUTH.LOGIN_FAIL, payload: response.data });
       }
     } catch (err) {
       const errorPayload = err.response?.data || err;
-      dispatch({type: AUTH.LOGIN_FAIL, payload: errorPayload});
+      dispatch({ type: AUTH.LOGIN_FAIL, payload: errorPayload });
     }
   };
 };
 
 export const UpdateUserInfo = data => {
   return async (dispatch, getState) => {
-    dispatch({type: AUTH.UPDATE_ACCOUNT_REQUEST});
+    dispatch({ type: AUTH.UPDATE_ACCOUNT_REQUEST });
+    const { authReducer } = getState();
+    const currentGlobalClinic = authReducer?.globalClinic;
+    const id = currentGlobalClinic?.id;
+    console.log("TEST",id)
     const reqParam = {};
     const method = API_METHODS.GET;
     const endPoint = BASE_URL + END_POINT.getDoctorDetail(data);
     try {
-      const response = await ApiHandler({endPoint, method, reqParam});
+      const response = await ApiHandler({ endPoint, method, reqParam });
       if (response?.data?.status === 200) {
         if (response?.data?.data) {
-          console.log(response?.data?.data);
-
+          if (id) {
+            const clinicList = response.data.data.clinicResponseList || [];
+            const selectedClinic = clinicList.find(
+              clinic => clinic.id === id
+            );
+            dispatch({
+              type: AUTH.UPDATE_CLINIC_ID,
+              payload: selectedClinic,
+            });
+          }
           dispatch({
             type: AUTH.UPDATE_ACCOUNT_SUCCESS,
             payload: response.data,
           });
         } else {
-          dispatch({type: AUTH.UPDATE_ACCOUNT_FAIL, payload: response.data});
+          dispatch({ type: AUTH.UPDATE_ACCOUNT_FAIL, payload: response.data });
         }
       } else {
-        dispatch({type: AUTH.UPDATE_ACCOUNT_FAIL, payload: response.data});
+        dispatch({ type: AUTH.UPDATE_ACCOUNT_FAIL, payload: response.data });
       }
     } catch (err) {
       if (err.response?.status === 401) {
-        dispatch({type: AUTH.UPDATE_ACCOUNT_FAIL, payload: err.response.data});
+        dispatch({ type: AUTH.UPDATE_ACCOUNT_FAIL, payload: err.response.data });
       } else {
-        dispatch({type: AUTH.UPDATE_ACCOUNT_FAIL, payload: err});
+        dispatch({ type: AUTH.UPDATE_ACCOUNT_FAIL, payload: err });
       }
     }
   };
