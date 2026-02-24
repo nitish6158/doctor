@@ -8,7 +8,9 @@ import { name as appName } from './app.json'
 
 import messaging from '@react-native-firebase/messaging';
 import notifee, { AndroidImportance } from '@notifee/react-native';
-
+if (__DEV__) {
+  import('./ReactronConfig').then(() => console.log('Reactotron Configured'));
+}
 // ✅ Create channel during background (required if app is killed)
 const createNotificationChannel = async () => {
   await notifee.createChannel({

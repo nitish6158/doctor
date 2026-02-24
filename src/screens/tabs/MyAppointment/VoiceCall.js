@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useRef} from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   SafeAreaView,
   StyleSheet,
@@ -12,24 +12,31 @@ import {
   Image,
   BackHandler,
   AppState,
+  ImageBackground,
   Modal,
 } from 'react-native';
-import {OTSession, OTPublisher, OTSubscriber} from 'opentok-react-native';
-import {Colors, WindowWidth as wp, WindowHeight as hp} from '../../../assets';
-import {Images} from '../../../assets';
+import { OTSession, OTPublisher, OTSubscriber } from 'opentok-react-native';
+import { Colors, WindowWidth as wp, WindowHeight as hp } from '../../../assets';
+import { Images } from '../../../assets';
 
-import {horizontalScale, verticalScale} from '../../utils/DimensionConstant';
+import { horizontalScale, verticalScale } from '../../utils/DimensionConstant';
 import FloatingChatHeader from './SwipeHeader';
 import ChatScreen from './ChatScreen';
+import { CallCutWarning } from './callCutWarning';
+import AppWrapper from '../../../components/AppWrapper';
+import { FILE_BASE_URL } from '../../../Redux/config';
+import { useTranslation } from '../../../components/customhooks';
 var appId = '391d4ba5-97f1-4426-b14f-472a943182c7';
 var sessionId =
   '1_MX4xNmRjM2Y3Ni0zMGM1LTRkOGEtYWI0ZS1mM2NhMDIyZTgzNWN-fjE3NDY1MzIxMzg2Nzh-dThQVDU0ZVBGcFFnb1pqeXgxRlgwN0Frfn5-';
 var token =
   'eyJhbGciOiJSUzI1NiJ9.eyJhcHBsaWNhdGlvbl9pZCI6IjE2ZGMzZjc2LTMwYzUtNGQ4YS1hYjRlLWYzY2EwMjJlODM1YyIsImlhdCI6MTc0NjUzMjEzOSwianRpIjoiMTZkYzNmNzYtMzBjNS00ZDhhLWFiNGUtZjNjYTAyMmU4MzVjIiwic2NvcGUiOiJzZXNzaW9uLmNvbm5lY3QiLCJzZXNzaW9uX2lkIjoiMV9NWDR4Tm1Sak0yWTNOaTB6TUdNMUxUUmtPR0V0WVdJMFpTMW1NMk5oTURJeVpUZ3pOV04tZmpFM05EWTFNekl4TXpnMk56aC1kVGhRVkRVMFpWQkdjRkZuYjFwcWVYZ3hSbGd3TjBGcmZuNS0iLCJyb2xlIjoicHVibGlzaGVyIiwiaW5pdGlhbF9sYXlvdXRfY2xhc3NfbGlzdCI6IiJ9.i7C2DcGGPzoGrP0R7CDViXOWhGYU9q0zN6CyWpB0obqS4sfHOko40K2XDCWZr6dzv_JtGMuW8RN30WdSkbtz9N3wcZ8heE3IEWZJWEFKmFlB7Z50aRMjusKWvCEfN5wfnfZjhyBmgL3JRlJJRxvzBnkJUVodLhfBZC9EjsZhpNQ428xq7F9w4F5DFWrB1Qlak-_kLWCMQLYgiX9uaKQ8kA1y3exLZS5tjLUNUL4GVIceaOEy1b_hu8NMVcZ58xZFURYcORftzdVZAKTkLSYqjMeB1lmviP5IuRM55c0Z09RvrN_VMw0-ZsF7JIAAcsluwmXump5yVpNOHQ0A-Az1mw';
 const VoiceCall = props => {
-  const {session, completeAppointment} = props.route.params;
-
-  console.log('loggggg', session);
+  const t = useTranslation();
+  const { session, completeAppointment, appointmentData } = props.route.params;
+  const [sessionKey, setSessionKey] = useState(Date.now());
+  const [confirmModalOn, setConfirmModalOn] = useState(false);
+  console.log('VAISHANVI', appointmentData, session, completeAppointment);
   const [connected, setConnected] = useState(false);
   const [publishVideo, setPublishVideo] = useState(true);
   const [muted, setMuted] = useState(false);
@@ -53,8 +60,7 @@ const VoiceCall = props => {
   }, []);
   useEffect(() => {
     const handleBackPress = () => {
-      destroy();
-
+      setConfirmModalOn(true);
       return true;
     };
 
@@ -62,9 +68,8 @@ const VoiceCall = props => {
       'hardwareBackPress',
       handleBackPress,
     );
-
     return () => backHandler.remove();
-  }, [reversetimer]);
+  }, []);
   // useEffect(() => {
   //   const handleAppStateChange = async (nextAppState) => {
   //     if (nextAppState === 'background' || nextAppState === 'inactive') {
@@ -127,12 +132,12 @@ const VoiceCall = props => {
     //   time: timerRef.current,
     // };
     // await props.RemainigTime(data);
-    props.navigation.goBack();
+    setSessionKey(Date.now());
+    props.navigation.pop(2);
   };
   const sessionEventHandlers = {
     streamCreated: event => {
       console.log('Stream created!', event);
-      setSessionStream(true);
     },
     streamDestroyed: event => {
       console.log('Stream destroyed!', event);
@@ -162,12 +167,15 @@ const VoiceCall = props => {
   const subscriberEventHandlers = {
     connected: event => {
       console.log('Subscriber connected!', event);
-      setTimerstart(true);
-      setPublisherStrem(true);
+      // setTimerstart(true);
+      // setPublisherStrem(true);
+      setSessionStream(true);
     },
     disconnected: event => {
       console.log('Subscriber disconnected!', event);
-      setPublisherStrem(false);
+      // setPublisherStrem(false);
+      setSessionStream(false);
+
     },
     error: error => {
       console.log('Subscriber error:', error);
@@ -223,36 +231,47 @@ const VoiceCall = props => {
   // Placeholder function for screen sharing.
 
   return (
-    <SafeAreaView style={styles.container}>
-      {/* <OTSession apiKey={apiKey} sessionId={sessionId} token={token}>
+    <AppWrapper>
+      <SafeAreaView style={styles.safeArea}>
+        <ImageBackground
+          source={Images.login_background}
+          style={styles.background}
+          resizeMode="cover"
+        >
+          <View style={styles.container}>
+            {/* <OTSession apiKey={apiKey} sessionId={sessionId} token={token}>
         <OTPublisher style={styles.publisher} />
         <OTSubscriber style={styles.subscriber} />
       </OTSession> */}
+            <View style={StyleSheet.absoluteFill}>
 
-      <OTSession
-        apiKey={appId}
-        sessionId={session.sessionIdTokBox}
-        token={session.tokBoxTokenPublisher}
-        eventHandlers={sessionEventHandlers}>
-        <OTSubscriber
-          style={styles.subscriber}
-          eventHandlers={{
-            connected: subscriberEventHandlers.connected,
-            disconnected: subscriberEventHandlers.disconnected,
-            error: subscriberEventHandlers.error,
-          }}
-        />
-        <OTPublisher
-          style={styles.publisher}
-          eventHandlers={publisherEventHandlers}
-          properties={{
-            publishAudio: !muted,
-            publishVideo: false,
-            cameraPosition: cameraPosition,
-          }}
-        />
-      </OTSession>
-      {/* <OTSession
+              <OTSession
+                key={sessionKey}
+                apiKey={appId}
+                sessionId={session.sessionIdTokBox}
+                token={session.tokBoxTokenPublisher}
+                eventHandlers={sessionEventHandlers}>
+                <OTSubscriber
+                  style={{ width: 0, height: 0 }}
+                  subscribeToVideo={false}
+                  subscribeToAudio={true}
+                  eventHandlers={{
+                    connected: subscriberEventHandlers.connected,
+                    disconnected: subscriberEventHandlers.disconnected,
+                    error: subscriberEventHandlers.error,
+                  }}
+                />
+                <OTPublisher
+                  style={{ width: 0, height: 0 }}
+                  properties={{
+                    publishAudio: !muted,
+                    publishVideo: false,
+                  }}
+                  eventHandlers={publisherEventHandlers}
+                />
+              </OTSession>
+            </View>
+            {/* <OTSession
         apiKey={API_KEY}
         sessionId={session.sessionIdTokBox}
         token={session.tokBoxTokenPublisher}
@@ -277,74 +296,149 @@ const VoiceCall = props => {
           }}
         />
       </OTSession> */}
-      <View style={styles.buttonContainer}>
-        {/* {props.userType != 'user' && ( */}
-        <TouchableOpacity onPress={handleEndCall}>
-          <Image style={styles.icon} source={Images.cut} />
-        </TouchableOpacity>
-        {/* )} */}
+            <View style={styles.callInfoContainer}>
 
-        <TouchableOpacity onPress={handleMuteUnmute}>
-          {muted ? (
-            <Image style={styles.icon} source={Images.unmute} />
-          ) : (
-            <Image style={styles.icon} source={Images.mute} />
-          )}
-        </TouchableOpacity>
-        <TouchableOpacity onPress={() => setShowChat(true)}>
-          <Image style={styles.icon} source={Images.icon_chat2} />
-        </TouchableOpacity>
-        {/* <Button title="Share Screen" onPress={handleShareScreen} /> */}
-      </View>
-      {/* {Timerstart && (
-        <View style={styles.reversetimer}>
-          <View style={styles.reversecontainer}>
-            {reversetimer > 0 && (
-              <Text style={styles.timerText}>{formatTime(reversetimer)}</Text>
-            )}
-          </View>
-        </View>
-      )} */}
-      <Modal
-        visible={showChat}
-        animationType="slide"
-        transparent={true}
-        onRequestClose={() => setShowChat(false)}>
-        <>
-          <View style={styles.overlay}>
-            {/* Header */}
+              <Image
+                source={
+                  appointmentData?.patientResponse?.image
+                    ? { uri: FILE_BASE_URL + appointmentData?.patientResponse?.image }
+                    : appointmentData?.patientResponse?.gender?.toLowerCase() === 'male'
+                      ? Images.patientMale
+                      : Images.patientFeMale
+                }
+                style={styles.doctorImage}
+                resizeMode='stretch'
+              />
 
-            {/* Chat UI */}
-            <ChatScreen
-              route={{
-                params: {
-                  appointmentId: session.appointmentId,
-                  currentUserId: session.currentUserId,
-                  currentUserName: session.currentUserName,
-                  otherUserId: session.otherUserId,
-                  otherUserName: session.otherUserName,
-                  backHandller: () => setShowChat(false),
-                },
+              <Text style={styles.doctorName}>
+                {appointmentData?.patientResponse?.fullName ? appointmentData?.patientResponse?.fullName : t("patient")}
+              </Text>
+
+              <Text style={styles.callStatus}>
+                {sessionStream
+                  ? t("callStatusConnected")
+                  : t("waitingForPatientToJoin")}
+              </Text>
+
+            </View>
+
+            <View style={styles.buttonContainer}>
+              <TouchableOpacity onPress={() => {
+                setConfirmModalOn(true)
+              }}>
+                <Image style={styles.icon} source={Images.cut} />
+              </TouchableOpacity>
+
+              <TouchableOpacity onPress={handleMuteUnmute}>
+                {muted ? (
+                  <Image style={styles.icon} source={Images.unmute} />
+                ) : (
+                  <Image style={styles.icon} source={Images.mute} />
+                )}
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => setShowChat(true)}>
+                <Image style={styles.icon} source={Images.icon_chat2} />
+              </TouchableOpacity>
+            </View>
+            <Modal
+              visible={showChat}
+              animationType="slide"
+              transparent={true}
+              onRequestClose={() => setShowChat(false)}>
+              <>
+                <View style={styles.overlay}>
+                  {/* Header */}
+
+                  {/* Chat UI */}
+                  <ChatScreen
+                    route={{
+                      params: {
+                        appointmentId: session.appointmentId,
+                        currentUserId: session.currentUserId,
+                        currentUserName: session.currentUserName,
+                        otherUserId: session.otherUserId,
+                        otherUserName: session.otherUserName,
+                        backHandller: () => setShowChat(false),
+                      },
+                    }}
+                    embedded={true}
+                    onClose={() => setShowChat(false)}
+                  />
+                  <FloatingChatHeader
+                    otherUserName={session.otherUserName}
+                    onClose={() => setShowChat(false)}
+                  />
+                </View>
+              </>
+            </Modal>
+            <CallCutWarning
+              isModalOpen={confirmModalOn}
+              onClose={() => {
+                setConfirmModalOn(false);
               }}
-              embedded={true}
-              onClose={() => setShowChat(false)}
-            />
-            <FloatingChatHeader
-              otherUserName={session.otherUserName}
-              onClose={() => setShowChat(false)}
+              endCall={() => {
+                setConnected(false);
+                setPublishVideo(false);
+                setConfirmModalOn(false);
+                destroy();
+              }}
+              endCallwithComplete={() => {
+                setConnected(false);
+                setPublishVideo(false);
+                completeAppointment()
+                setConfirmModalOn(false);
+                destroy();
+              }}
             />
           </View>
-        </>
-      </Modal>
-    </SafeAreaView>
+        </ImageBackground>
+      </SafeAreaView>
+    </AppWrapper>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
+  safeArea: {
     flex: 1,
+    backgroundColor: '#0A0F1F',
+  },
+  callInfoContainer: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+
+  doctorImage: {
+    width: 140,
+    height: 140,
+    borderRadius: 70,
+    marginBottom: 20,
+    borderWidth: 3,
+    borderColor: '#fff',
+  },
+
+  doctorName: {
+    fontSize: 22,
+    fontWeight: '600',
+    color: Colors.blue,
+  },
+
+  callStatus: {
+    fontSize: 16,
+    color: Colors.black,
+    marginTop: 6,
+  },
+  background: {
+    flex: 1,
+    width: '100%',
+    height: '100%',
+  },
+  container: {
+    flex: 1,
   },
   reversecontainer: {
     justifyContent: 'center',
@@ -389,7 +483,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     position: 'absolute',
     bottom: Platform.OS == 'android' ? 40 : 40,
-    width: '70%',
+    width: '60%',
+    alignSelf: 'center'
   },
   icon: {
     width: (wp * 12) / 100,

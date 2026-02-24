@@ -352,25 +352,17 @@ const AppointmentDetail = props => {
       type: 'doctor',
     };
 
-    props.JoinSubmit(data, item, props.navigation, mode, completeAppointment, setIsSessionCompleted);
-
-    // const session = {
-    //   sessionIdTokBox: userdata?.sessionId,
-    //   tokBoxTokenPublisher: userdata?.token,
-    //   sessionRemainingTime: null,
-    // };
-    // props.navigation.navigate('VideoCall', session);
+    props.JoinSubmit(
+      data,
+      item,
+      props.navigation,
+      mode,
+      completeAppointment,
+      setIsSessionCompleted,
+    );
+ 
   };
-  // useEffect(() => {
-  //   if (props.joinSubmitData?.status == 200) {
-  //     const session = {
-  //       sessionIdTokBox: item?.sessionId,
-  //       tokBoxTokenPublisher: item?.token,
-  //       sessionRemainingTime: null,
-  //     };
-  //     props.navigation.navigate('VideoCall', session);
-  //   }
-  // }, [props.joinSubmitData]);
+
   return (
     <AppWrapper>
       <ImageBackground source={Images.backgroundImage} style={styles.bg}>
@@ -653,7 +645,7 @@ const AppointmentDetail = props => {
               ]}>
               {timerShow === false ? (
                 <>
-                  {item?.appointmentType == 'Offline' ? (
+                  {item?.appointmentType?.toLowerCase() == 'offline' ? (
                     <>
                       <TouchableOpacity
                         onPress={() => setIsFilterModalVisible(true)}
@@ -700,10 +692,17 @@ const AppointmentDetail = props => {
                               tokBoxTokenPublisher: item?.token,
                               sessionRemainingTime: null,
                             };
-                            props.navigation.navigate('VideoCall', {
-                              session,
-                              completeAppointment,
-                            });
+                            let target = item?.appointmentMode?.toLowerCase() == 'voice' ? 'VoiceCall' : item?.appointmentMode?.toLowerCase() === 'video' ? 'VideoCall' : 'ChatScreen'
+                            if (session && item) {
+                              // props.navigation.navigate(target, {
+                              //   session,
+                              //   completeAppointment,
+                              //   appointmentData:item
+                              // });
+                              JoinPatient();
+                            } else {
+                              Alert.alert('Error', 'error before joining')
+                            }
                           }}
                           style={[
                             styles.rescheduleButton,

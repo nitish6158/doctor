@@ -156,7 +156,6 @@ export const JoinSubmit = (
   completeAppointment = () => { },
   setIsSessionCompleted = () => { }, // default no-op
 ) => {
-  console.log('reqParam ', reqParam);
   return async (dispatch, getState) => {
     dispatch({ type: APPOINTMENT.JOIN_APPOINTMENT_REQUEST });
 
@@ -180,8 +179,9 @@ export const JoinSubmit = (
             currentUserName: data?.doctorResponse?.firstName,
             otherUserId: data?.patientResponse?.id,
             otherUserName: data?.patientResponse?.fullName,
+            appointmentData: data,
           };
-          if (data?.appointmentMode == 'Chat') {
+          if (data?.appointmentMode?.toLowerCase() == 'chat') {
             navigation.navigate('ChatHistory', {
               appointmentId: data?.id,
               currentUserId: data?.doctorResponse?.id,
@@ -189,22 +189,28 @@ export const JoinSubmit = (
               currentUserName: data?.doctorResponse?.firstName,
               otherUserId: data?.patientResponse?.id,
               otherUserName: data?.patientResponse?.fullName,
+              appointmentData: data,
               setIsSessionCompleted,
               completeAppointment,
             });
             return;
-          } else if (data?.appointmentMode == 'Video') {
+          } else if (data?.appointmentMode?.toLowerCase() == 'video') {
             navigation.navigate('VideoCall', {
               session,
               completeAppointment,
+              appointmentData: data,
             });
           } else {
-            navigation.navigate('VoiceCall', {
-              session,
-              completeAppointment,
-            });
+            if (session && data) {
+              navigation.navigate('VoiceCall', {
+                session,
+                completeAppointment,
+                appointmentData: data,
+              });
+            } else {
+              Alert.alert('Error', 'error while joining')
+            }
           }
-
         }
       } else {
         dispatch({

@@ -601,6 +601,42 @@ export const Languages = {
     AR: 'تنتهي في',
     FN: 'Expire le',
   },
+  endCall: {
+    EN: 'End Call',
+    AR: 'إنهاء المكالمة',
+    FN: "Terminer l'appel",
+  },
+  hangUpConfirmation: {
+    EN: 'Hang up?',
+    AR: 'إنهاء المكالمة؟',
+    FN: 'Raccrocher ?',
+  },
+  callStatusConnected: {
+    EN: 'Connected',
+    AR: 'متصل',
+    FN: 'Connecté',
+  },
+  patient: {
+    EN: 'Patient',
+    AR: 'المريض',
+    FN: 'Patient',
+  },
+cameraIsOff: {
+  EN: 'Camera is off',
+  AR: 'الكاميرا متوقفة',
+  FN: 'La caméra est désactivée',
+},
+  waitingForPatientToJoin: {
+    EN: 'Waiting for patient to join...',
+    AR: 'في انتظار انضمام المريض...',
+    FN: 'En attente de la connexion du patient...',
+  },
+
+  endCallAndCompleteSession: {
+    EN: 'End Call & Complete Session',
+    AR: 'إنهاء المكالمة وإكمال الجلسة',
+    FN: "Terminer l'appel et terminer la session",
+  },
 
   expiredOn: {
     EN: 'Expired on',

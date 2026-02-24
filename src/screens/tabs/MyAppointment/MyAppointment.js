@@ -49,6 +49,7 @@ import {
   JoinSubmit,
   PatientStatusChangeAction,
 } from '../../../Redux/actions/AppointmentAction';
+import { GetCountsAction } from '../../../Redux/actions';
 import { AddPrescription } from '../../../Redux/actions/AppointmentAction';
 import { APPOINTMENT, FILE_BASE_URL } from '../../../Redux/config';
 import HorizontalCalendar from '../../../components/input/HorizontalCalendar';
@@ -176,31 +177,7 @@ const MyAppointment = props => {
     // Disable button if current time is AFTER 15 minutes past booking time
     return now > fifteenMinutesAfterBooking;
   };
-  const handleJoinPress = (appointmentDate, appointmentTime) => {
-    // Combine date and time into one moment object
-    const bookingDateTime = moment(
-      `${appointmentDate} ${appointmentTime}`,
-      'YYYY-MM-DD HH:mm:ss',
-    );
-    const now = moment();
 
-    // Check if current time is after or equal to appointment start time
-    if (now.isSameOrAfter(bookingDateTime)) {
-      // Time is valid → call your function or navigate
-      const session = {
-        sessionIdTokBox: SESSION_ID,
-        tokBoxTokenPublisher: TOKEN,
-        sessionRemainingTime: null,
-      };
-      props.navigation.navigate('VideoCall', { session, completeAppointment });
-    } else {
-      // Too early → show alert
-      Alert.alert(
-        'Too Early',
-        `Session will start at ${bookingDateTime.format('hh:mm A')}`,
-      );
-    }
-  };
   useFocusEffect(
     useCallback(() => {
       getAllAppointment(selectedClinicId);
@@ -287,6 +264,15 @@ const MyAppointment = props => {
   //   props.AppointmentData(data);
   //   setRefreshing(false);
   // };
+  const getConsultationCounts = async (
+    clinicId = props.GlobalSelectedClinicId,
+  ) => {
+    await props.GetCountsAction({
+      clinicId: clinicId,
+      userId: props.userId,
+    });
+  };
+
   const RefreshControldetail = (status, clinicId = 0) => {
     const data = {
       pageIndex: 0,
@@ -303,6 +289,7 @@ const MyAppointment = props => {
     };
     console.log("SUBHASI", selectedClinicId)
     props.AppointmentData(data);
+    getConsultationCounts(props.GlobalSelectedClinicId)
     setRefreshing(false);
   };
   const CancelAndRefundToPatient = async reqParam => {
@@ -425,24 +412,9 @@ const MyAppointment = props => {
     );
 
     setAppointmentdata(userdata);
-    // const session = {
-    //   sessionIdTokBox: userdata?.sessionId,
-    //   tokBoxTokenPublisher: userdata?.token,
-    //   sessionRemainingTime: null,
-    // };
-    // props.navigation.navigate('VideoCall', session);
+ 
   };
-  // useEffect(() => {
-  //   if (props.joinSubmitData?.status == 200) {
-  //     const session = {
-  //       sessionIdTokBox: appointmentdata?.sessionId,
-  //       tokBoxTokenPublisher: appointmentdata?.token,
-  //       sessionRemainingTime: null,
-  //     };
-  //     props.navigation.navigate('VideoCall', session);
-  //     setAppointmentdata(null);
-  //   }
-  // }, [props.joinSubmitData]);
+
   const AppointmentDone = () => {
     if (props.appointmentStatusData?.data?.status == 200) {
       setTimeout(() => {
@@ -796,5 +768,6 @@ const mapDispatchToProps = {
   CancelAppointmentFromDoctor,
   ClearAppointmentReducer,
   PatientStatusChangeAction,
+  GetCountsAction
 };
 export default connect(mapStateToProps, mapDispatchToProps)(MyAppointment);

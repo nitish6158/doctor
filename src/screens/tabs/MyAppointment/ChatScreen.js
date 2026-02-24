@@ -11,6 +11,7 @@ import {
   StyleSheet,
   View,
   I18nManager,
+  BackHandler
 } from 'react-native';
 import { DocumentPicker } from '@react-native-documents/picker';
 import { launchImageLibrary } from 'react-native-image-picker';
@@ -122,7 +123,6 @@ const ChatScreen = props => {
       const result = await launchImageLibrary({ mediaType: 'photo' });
       const asset = result.assets?.[0];
       if (!asset) return;
-
       const fileUri =
         Platform.OS === 'ios' ? asset.uri.replace('file://', '') : asset.uri;
 
@@ -237,6 +237,24 @@ const ChatScreen = props => {
     // ✅ Render default text message bubble if no image/file
     return <Message {...props} />;
   };
+
+  useEffect(() => {
+    const handleBack = () => {
+      if (props?.embedded && props?.onClose) {
+        props.onClose();
+        return true; 
+      }
+      return false;
+    };
+
+    const subscription = BackHandler.addEventListener(
+      'hardwareBackPress',
+      handleBack
+    );
+
+    return () => subscription.remove();
+  }, []);
+
   return (
     <View style={styles.container}>
       {/* <GiftedChat
@@ -250,8 +268,13 @@ const ChatScreen = props => {
         <TouchableOpacity
           style={styles.backIconContainer}
           // onPress={() => props?.navigation.goBack()}
-          onPress={() => navigation.goBack()}
-
+          onPress={() => {
+            if (props?.embedded && props?.onClose) {
+              props.onClose();
+            } else {
+              navigation.goBack();
+            }
+          }}
         >
           <Image
             source={Images.back_Icon}

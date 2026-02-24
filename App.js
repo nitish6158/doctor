@@ -6,9 +6,7 @@ import { store, persistor } from './src/Redux/config';
 import { PersistGate } from 'redux-persist/integration/react';
 import { Provider } from 'react-redux';
 import CustomStatusBar from './src/components/status_bar/CustomStatusBar';
-if (__DEV__) {
-  import('./ReactronConfig').then(() => console.log('Reactotron Configured'));
-}
+
 import { firebapushnotification } from './src/components/firebase/FirebasePushNotification';
 import { configureCalendarLocales } from './src/utility/constant';
 
