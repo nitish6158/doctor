@@ -16,7 +16,7 @@ import {
 } from 'react-native';
 import { Loader } from '../../../components/modal';
 import AppWrapper from '../../../components/AppWrapper';
-import { Colors, Images } from '../../../assets'; // <-- import your image icons
+import { Colors, Fonts, Images, ResponsiveFont } from '../../../assets'; // <-- import your image icons
 import { capitalize } from '../../../utility/Helperfunction';
 import { WindowWidth as wp, WindowHeight as hp } from '../../../assets';
 import ImageViewing from 'react-native-image-viewing';
@@ -36,12 +36,31 @@ const ChatHistory = ({ route, navigation }) => {
     otherUserName,
     otherUserId,
     image,
+    appointmentData
   } = route.params;
+  console.log('VAISHANVI', route.params)
   const [selectedImage, setSelectedImage] = useState(null);
 
-  const chatId = String(appointmentId);
-  const [messages, setMessages] = useState([]);
+  const generateChatId = (id1, id2) => {
+    const sortedIds = [String(id1), String(id2)].sort();
+    return `${sortedIds[0]}_${sortedIds[1]}`;
+  };
+
+  const doctorName = appointmentData?.doctorResponse?.firstName + " " + appointmentData?.doctorResponse?.lastName;
+  const doctorId = String(appointmentData?.doctorResponse?.id);
+  const patientName =  appointmentData?.patientResponse?.fullName;
+  const patientId = String(appointmentData?.patientResponse?.id);
+
+  const chatId = generateChatId(doctorId, patientId); const [messages, setMessages] = useState([]);
   const t = useTranslation()
+  useEffect(() => {
+    console.log('=================================');
+    console.log('💬 CHAT SCREEN OPENED');
+    console.log('Generated Chat ID:', chatId);
+    console.log('Current User:', doctorId);
+    console.log('Other User:', patientId);
+    console.log('=================================');
+  }, []);
   useEffect(() => {
     const unsubscribe = firestore()
       .collection('chats')
@@ -49,7 +68,10 @@ const ChatHistory = ({ route, navigation }) => {
       .collection('messages')
       .orderBy('createdAt', 'desc')
       .onSnapshot(snapshot => {
+        console.log('📡 Listening on chatId:', chatId);
+        console.log('📡 Total messages fetched:', snapshot.docs.length);
         const msgs = snapshot.docs.map(doc => {
+          console.log('📩 Incoming Message ID:', doc.id);
           const data = doc.data();
           return {
             _id: doc.id,
@@ -73,7 +95,6 @@ const ChatHistory = ({ route, navigation }) => {
       {...props}
       options={{
         'Send Image': handlePickImage,
-        // 'Send File': handlePickFile,
         Cancel: () => { },
       }}
     />
@@ -81,18 +102,25 @@ const ChatHistory = ({ route, navigation }) => {
   const onSend = useCallback(
     (messages = []) => {
       const msg = messages[0];
+      console.log('======================');
+      console.log('📤 SENDING MESSAGE');
+      console.log('Chat ID:', chatId);
+      console.log('From User:', doctorId, doctorName);
+      console.log('To User:', patientId, patientName);
+      console.log('Raw Message Object:', msg);
+      console.log('======================');
       const messageData = {
         _id: msg._id,
         text: msg.text || '', // text may be empty
         image: msg.image || '', // image may be empty
         file: msg.file || null, // file may exist
-        createdAt: new Date(),
+        createdAt: firestore.FieldValue.serverTimestamp(),
         user: {
-          _id: String(currentUserId),
-          name: currentUserName,
+          _id: String(doctorId),
+          name: doctorName,
         },
       };
-
+      console.log('📦 Final Message Payload:', messageData);
       // Save chat summary
       firestore()
         .collection('chats')
@@ -100,7 +128,10 @@ const ChatHistory = ({ route, navigation }) => {
         .set(
           {
             appointmentId: chatId,
-            participants: [String(currentUserId), String(otherUserId)],
+            participants: {
+              [doctorId]: true,
+              [patientId]: true,
+            },
             lastMessage:
               messageData.text ||
               (messageData.image
@@ -109,10 +140,10 @@ const ChatHistory = ({ route, navigation }) => {
                   ? '📄 File'
                   : ''),
             lastMessageTime: messageData.createdAt,
-            doctorId: String(otherUserId),
-            doctorName: otherUserName,
-            patientId: String(currentUserId),
-            patientName: currentUserName,
+            doctorId: doctorId,
+            doctorName: doctorName,
+            patientId: patientId,
+            patientName: patientName,
           },
           { merge: true },
         );
@@ -127,7 +158,7 @@ const ChatHistory = ({ route, navigation }) => {
       // Immediately update UI
       setMessages(previous => GiftedChat.append(previous, [messageData]));
     },
-    [chatId],
+    [chatId, doctorName, doctorName, patientId, patientName],
   );
 
   const handlePickImage = async () => {
@@ -167,7 +198,7 @@ const ChatHistory = ({ route, navigation }) => {
       const imageMsg = {
         _id: `${Date.now()}`,
         createdAt: new Date(),
-        user: { _id: currentUserId, name: currentUserName },
+        user: { _id: doctorId, name: doctorName },
         image: base64String,
       };
       onSend([imageMsg]);
@@ -200,7 +231,7 @@ const ChatHistory = ({ route, navigation }) => {
       const fileMsg = {
         _id: `${Date.now()}`,
         createdAt: new Date(),
-        user: { _id: currentUserId, name: currentUserName },
+        user: { _id: doctorId, name: doctorName },
         file: {
           name: result.name,
           uri: base64String,
@@ -237,22 +268,16 @@ const ChatHistory = ({ route, navigation }) => {
             />
           </TouchableOpacity>
           <View style={styles.circle}>
-            <Image
-              // source={image ? image : Images.doctor3}
-              source={image ? image : Images.patientMale}
-              style={styles.profileImage}
-              resizeMode="contain"
-            />
+            <Text style={styles.profileImage}>{patientName?.trim()?.charAt(0)?.toUpperCase()}</Text>
           </View>
-
-          <Text style={styles.headerTitle}>{capitalize(otherUserName)}</Text>
+          <Text style={styles.headerTitle}>{capitalize(patientName)}</Text>
         </View>
 
         <GiftedChat
           messages={messages}
           user={{
-            _id: String(currentUserId),
-            name: currentUserName,
+            _id: doctorId,
+            name: doctorName,
           }}
           placeholder={t('TypeMessagePlaceholder')}
           isRTL={I18nManager.isRTL}
@@ -347,7 +372,6 @@ const ChatHistory = ({ route, navigation }) => {
             return <Message {...props} />;
           }}
         />
-        {/* Full-screen Image Modal */}
 
         {selectedImage && (
           <ImageViewing
@@ -372,16 +396,18 @@ const styles = StyleSheet.create({
   },
   circle: {
     marginLeft: 5,
-    padding: 5,
+    width: 40,
+    height: 40,
+    borderRadius: 30,
     borderWidth: 1,
     borderColor: Colors.white,
-    borderRadius: (wp * 50) / 100,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   },
   profileImage: {
-    width: (wp * 8) / 100,
-    height: (wp * 8) / 100,
+    color: Colors.white,
+    fontFamily: Fonts.Bold,
+    fontSize: ResponsiveFont(22)
   },
   header: {
     flexDirection: 'row',
