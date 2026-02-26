@@ -132,7 +132,7 @@ const ChatHistory = ({ route, navigation }) => {
         text: msg.text || '', // text may be empty
         image: msg.image || '', // image may be empty
         file: msg.file || null, // file may exist
-        createdAt: firestore.FieldValue.serverTimestamp(),
+        createdAt: new Date(),
         user: {
           _id: String(doctorId),
           name: doctorName,
