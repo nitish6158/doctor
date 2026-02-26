@@ -36,6 +36,7 @@ const ChatHistory = ({ route, navigation }) => {
     otherUserName,
     otherUserId,
     image,
+    backHandller,
     appointmentData
   } = route.params;
   console.log('VAISHANVI', route.params)
@@ -53,6 +54,23 @@ const ChatHistory = ({ route, navigation }) => {
 
   const chatId = generateChatId(doctorId, patientId); const [messages, setMessages] = useState([]);
   const t = useTranslation()
+    useEffect(() => {
+    const backAction = () => {
+      if (backHandller) backHandller();
+      else if (navigation?.canGoBack()) navigation.goBack();
+      return true;
+    };
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+    return () => backHandler.remove();
+  }, [backHandller, navigation]);
+
+  const handleBackPress = () => {
+    if (backHandller) backHandller();
+    else if (navigation?.canGoBack()) navigation.goBack();
+  };
   useEffect(() => {
     console.log('=================================');
     console.log('💬 CHAT SCREEN OPENED');
@@ -256,7 +274,7 @@ const ChatHistory = ({ route, navigation }) => {
         <View style={styles.header}>
           <TouchableOpacity
             style={styles.backIconContainer}
-            onPress={() => navigation.goBack()}>
+            onPress={() => handleBackPress()}>
             <Image
               source={Images.back_Icon}
               style={[
@@ -286,7 +304,6 @@ const ChatHistory = ({ route, navigation }) => {
             writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr',
           }}
           onSend={messages => onSend(messages)}
-          renderActions={renderActions}
           renderMessageImage={props => {
             const uri = props.currentMessage.image;
             return (

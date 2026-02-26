@@ -58,7 +58,7 @@ import {
 import {GetAllRatingAction} from './getAllRatingAction';
 import {ImageAction} from './auth/ImageAction';
 import {AppointmentData} from './AppointmentAction';
-import {GetCountsAction} from './HomeActions';
+import {GetCountsAction,GetPatientAction} from './HomeActions';
 import {AboutUsAction} from './AboutUsAction';
 import {
   ClearStaffStatus,
@@ -130,6 +130,7 @@ export {
   AddQuestionerAction,
   ClearStatusQuestion,
   GetCountsAction,
+  GetPatientAction,
   AboutUsAction,
   BlockStaffAction,
   ClearStaffStatus,

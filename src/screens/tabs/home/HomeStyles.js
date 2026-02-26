@@ -27,7 +27,7 @@ export const HomeStyles = StyleSheet.create({
     fontFamily: Fonts.SemiBold,
     fontSize: ResponsiveFont(35),
     color: Colors.white,
-    textAlign:'left'
+    textAlign: 'left'
   },
   buttonHeader: {
     justifyContent: 'center',
@@ -131,7 +131,7 @@ export const HomeStyles = StyleSheet.create({
     fontSize: ResponsiveFont(14),
     lineHeight: ResponsiveFont(16),
     color: Colors.white,
-    textAlign:'center'
+    textAlign: 'center'
   },
   speciality5: {
     fontFamily: Fonts.Bold,
@@ -202,7 +202,7 @@ export const HomeStyles = StyleSheet.create({
     fontSize: ResponsiveFont(18),
     lineHeight: ResponsiveFont(20),
     color: Colors.black,
-    textAlign:'left'
+    textAlign: 'left'
   },
   dashboardItemContainer: {
     width: '100%',
@@ -235,7 +235,6 @@ export const HomeStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-
   },
   totalArea: {
     justifyContent: 'center',

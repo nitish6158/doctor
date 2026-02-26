@@ -621,11 +621,11 @@ export const Languages = {
     AR: 'المريض',
     FN: 'Patient',
   },
-cameraIsOff: {
-  EN: 'Camera is off',
-  AR: 'الكاميرا متوقفة',
-  FN: 'La caméra est désactivée',
-},
+  cameraIsOff: {
+    EN: 'Camera is off',
+    AR: 'الكاميرا متوقفة',
+    FN: 'La caméra est désactivée',
+  },
   waitingForPatientToJoin: {
     EN: 'Waiting for patient to join...',
     AR: 'في انتظار انضمام المريض...',
@@ -2426,9 +2426,9 @@ cameraIsOff: {
   },
 
   EnterFees: {
-    EN: 'Enter Fees',
-    AR: 'أدخل الرسوم',
-    FN: 'Entrez les frais',
+    EN: 'Enter your fee (USD)',
+    AR: 'أدخل الرسوم بالدولار (USD)',
+    FN: 'Entrez vos honoraires (USD)',
   },
   EnterFeesForLocation: {
     EN: 'Please enter your fees for this location',
@@ -2556,16 +2556,20 @@ cameraIsOff: {
     FN: 'Frais',
   },
   EnterFees: {
-    EN: 'Enter Fees',
-    AR: 'أدخل الرسوم',
-    FN: 'Entrez les frais',
+    EN: 'Enter your fee (USD)',
+    AR: 'أدخل الرسوم بالدولار (USD)',
+    FN: 'Entrez vos honoraires (USD)',
   },
   Day: {
     EN: 'Day',
     AR: 'يوم',
     FN: 'Jour',
   },
-
+  dateOfBirth: {
+    EN: 'Date of Birth',
+    AR: 'تاريخ الميلاد',
+    FN: 'Date de naissance',
+  },
   Month: {
     EN: 'Month',
     AR: 'شهر',
@@ -3144,14 +3148,14 @@ cameraIsOff: {
     FN: "Raison de l'annulation",
   },
   timeOut: {
-    en: 'Time Out!',
-    ar: 'انتهى الوقت!',
-    fr: 'Temps écoulé!',
+    EN: 'Time Out!',
+    AR: 'انتهى الوقت!',
+    FN: 'Temps écoulé!',
   },
   rejoin: {
-    en: 'Rejoin',
-    ar: 'إعادة الانضمام',
-    fr: 'Rejoindre à nouveau',
+    EN: 'Rejoin',
+    AR: 'إعادة الانضمام',
+    FN: 'Rejoindre à nouveau',
   },
   MyPayment: {
     EN: 'My Payment',

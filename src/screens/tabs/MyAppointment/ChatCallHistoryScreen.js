@@ -78,13 +78,26 @@ const ChatCallHistoryScreen = (props) => {
     };
 
     const openChat = chat => {
+        let tempId = String(Date.now)
+        let appointmentData = {
+            "id": tempId,
+            "doctorResponse": props?.userData,
+            "patientResponse": {
+                "id": chat.patientId,
+                "fullName": chat.patientName,
+                "image": chat.image,
+            }
+        }
         props.navigation.navigate('ChatHistory', {
-            appointmentId: chat.appointmentId,
-            currentUserId: props?.userId,
-            image: chat.image,
-            currentUserName: chat.doctorName,
-            otherUserId: chat.patientId,
-            otherUserName: chat.patientName,
+            appointmentId: tempId,
+            currentUserId: props?.userData?.id,
+            image: chat?.image,
+            currentUserName: (props?.userData?.firstName + " " + props?.userData?.lastName),
+            otherUserId: chat?.id,
+            otherUserName: chat?.fullName,
+            appointmentData: appointmentData,
+            setIsSessionCompleted: () => { },
+            completeAppointment: () => { },
         });
     };
 

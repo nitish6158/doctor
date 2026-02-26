@@ -21,11 +21,11 @@ import { Images } from '../../../assets';
 
 import { horizontalScale, verticalScale } from '../../utils/DimensionConstant';
 import FloatingChatHeader from './SwipeHeader';
-import ChatScreen from './ChatScreen';
 import { CallCutWarning } from './callCutWarning';
 import AppWrapper from '../../../components/AppWrapper';
 import { FILE_BASE_URL } from '../../../Redux/config';
 import { useTranslation } from '../../../components/customhooks';
+import ChatHistory from './ChatHistory';
 var appId = '391d4ba5-97f1-4426-b14f-472a943182c7';
 var sessionId =
   '1_MX4xNmRjM2Y3Ni0zMGM1LTRkOGEtYWI0ZS1mM2NhMDIyZTgzNWN-fjE3NDY1MzIxMzg2Nzh-dThQVDU0ZVBGcFFnb1pqeXgxRlgwN0Frfn5-';
@@ -350,14 +350,18 @@ const VoiceCall = props => {
                   {/* Header */}
 
                   {/* Chat UI */}
-                  <ChatScreen
+                  <ChatHistory
                     route={{
                       params: {
-                        appointmentId: session.appointmentId,
-                        currentUserId: session.currentUserId,
-                        currentUserName: session.currentUserName,
-                        otherUserId: session.otherUserId,
-                        otherUserName: session.otherUserName,
+                        appointmentId: appointmentData?.id,
+                        currentUserId: appointmentData?.doctorResponse?.id,
+                        image: appointmentData?.doctorResponse?.image,
+                        currentUserName: (appointmentData?.doctorResponse?.firstName + " " + appointmentData?.doctorResponse?.lastName),
+                        otherUserId: appointmentData?.patientResponse?.id,
+                        otherUserName: appointmentData?.patientResponse?.fullName,
+                        appointmentData: appointmentData,
+                        setIsSessionCompleted: () => { },
+                        completeAppointment: () => { },
                         backHandller: () => setShowChat(false),
                       },
                     }}

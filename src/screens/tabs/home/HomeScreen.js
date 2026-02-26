@@ -34,6 +34,7 @@ import {
   GetCountsAction,
   ClearStatusOfRequestIndividual,
   GetExpertiseAction,
+  GetPatientAction,
 } from '../../../Redux/actions';
 import { FILE_BASE_URL } from '../../../Redux/config';
 import ClinicDropdownItem from './components/ClinicDropdownItem';
@@ -140,17 +141,32 @@ const HomeScreen = props => {
       userId: props.userId,
     });
   };
+    const fetchPatient = async () => {
+      const reqParam = {
+        "pageIndex": 0,
+        "pageSize": 500,
+        "searchText": "",
+        "direction": "desc",
+        "filterByFieldName": "",
+        "doctorId": props.userData?.id,
+        "patientId": 0,
+        "languageType": appLanguage || 'en',
+      }
+      await props.GetPatientAction(reqParam)
+    }
 
   const onRefresh = async () => {
     setRefreshing(true);
     await updateUserData();
     await getConsultationCounts(props.GlobalSelectedClinicId);
+    await fetchPatient()
     setRefreshing(false);
   };
 
   useEffect(() => {
     // if (props?.userData?.clinicResponseList?.length > 0) {
     getConsultationCounts(props.GlobalSelectedClinicId);
+    fetchPatient()
     // }
     props.GetExpertiseAction({
       id: props.userData?.id,
@@ -187,26 +203,26 @@ const HomeScreen = props => {
         <>
           {
             (props.userData?.clinicResponseList?.length > 0 && selectedClinicId &&
-              selectedClinicId !== 0 )
+              selectedClinicId !== 0)
               ?
               <>
-              {props?.GlobalClinic?.suscribed ?
-                <DashboardSection
-                  countObject={props.countObject}
-                  navigation={props.navigation}
-                  t={t}
-                  doctorStaff={props?.userData?.doctorStaff}
-                  doctorStaffResponse={props?.userData?.doctorStaffResponse}
-                  setModalVisible={setModalVisible}
-                  setSubHeading={setSubHeading}
-                  permissions={props.permissions}
-                  chatDataLength={chatData?.length || 0}
-                />
-                :
-                <SubscriptionClinicCase
-                  t={t}
-                  image={Images.subscription}
-                />}
+                {props?.GlobalClinic?.suscribed ?
+                  <DashboardSection
+                    countObject={props.countObject}
+                    navigation={props.navigation}
+                    t={t}
+                    doctorStaff={props?.userData?.doctorStaff}
+                    doctorStaffResponse={props?.userData?.doctorStaffResponse}
+                    setModalVisible={setModalVisible}
+                    setSubHeading={setSubHeading}
+                    permissions={props.permissions}
+                    chatDataLength={props?.patientsData?.patientResponseList?.length || 0}
+                  />
+                  :
+                  <SubscriptionClinicCase
+                    t={t}
+                    image={Images.subscription}
+                  />}
               </>
               :
               props?.userData?.suscribed ?
@@ -325,41 +341,41 @@ const HomeScreen = props => {
       />
     );
   };
-  useEffect(() => {
-    if (!props?.userId) return;
+  // useEffect(() => {
+    // if (!props?.userId) return;
 
-    const unsubscribe = firestore()
-      .collection('chats')
-      .where('participants', 'array-contains', String(props?.userId))
-      .orderBy('lastMessageTime', 'desc')
-      .onSnapshot(
-        snapshot => {
-          const chatList = snapshot.docs.map(doc => {
-            const data = doc.data();
-            return {
-              id: doc.id,
-              appointmentId: data.appointmentId,
-              doctorId: data.doctorId,
-              patientId: data.patientId,
-              doctorName: data.doctorName,
-              patientName: data.patientName,
-              lastMessage: data.lastMessage,
-              date: formatTimestamp(data.lastMessageTime),
-              image: Images.doctorImage,
-            };
-          });
+    // const unsubscribe = firestore()
+    //   .collection('chats')
+    //   .where('participants', 'array-contains', String(props?.userId))
+    //   .orderBy('lastMessageTime', 'desc')
+    //   .onSnapshot(
+    //     snapshot => {
+    //       const chatList = snapshot.docs.map(doc => {
+    //         const data = doc.data();
+    //         return {
+    //           id: doc.id,
+    //           appointmentId: data.appointmentId,
+    //           doctorId: data.doctorId,
+    //           patientId: data.patientId,
+    //           doctorName: data.doctorName,
+    //           patientName: data.patientName,
+    //           lastMessage: data.lastMessage,
+    //           date: formatTimestamp(data.lastMessageTime),
+    //           image: Images.doctorImage,
+    //         };
+    //       });
 
-          setChatData(chatList);
-          setChatLoading(false);
-        },
-        error => {
-          console.error('Firestore error:', error);
-          setChatLoading(false);
-        },
-      );
+    //       setChatData(chatList);
+    //       setChatLoading(false);
+    //     },
+    //     error => {
+    //       console.error('Firestore error:', error);
+    //       setChatLoading(false);
+    //     },
+    //   );
 
-    return () => unsubscribe();
-  }, [props?.userId]);
+    // return () => unsubscribe();
+  // }, [props?.userId]);
 
   const formatTimestamp = timestamp => {
     if (!timestamp?.seconds) return '';
@@ -671,6 +687,8 @@ const mapStateToProps = state => {
     countLoading: state.HomeReducer.loading,
     permissions: state.authReducer.permissions,
     GlobalClinic: state.authReducer.globalClinic,
+    patientsData: state.HomeReducer.patientsData,
+    loading: state.HomeReducer.loading,
   };
 };
 
@@ -681,5 +699,6 @@ const mapDispatchToProps = {
   GetCountsAction,
   ClearStatusOfRequestIndividual,
   GetExpertiseAction,
+  GetPatientAction,
 };
 export default connect(mapStateToProps, mapDispatchToProps)(HomeScreen);

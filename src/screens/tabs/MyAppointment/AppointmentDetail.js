@@ -692,7 +692,7 @@ const AppointmentDetail = props => {
                               tokBoxTokenPublisher: item?.token,
                               sessionRemainingTime: null,
                             };
-                            let target = item?.appointmentMode?.toLowerCase() == 'voice' ? 'VoiceCall' : item?.appointmentMode?.toLowerCase() === 'video' ? 'VideoCall' : 'ChatScreen'
+                            let target = item?.appointmentMode?.toLowerCase() == 'voice' ? 'VoiceCall' : item?.appointmentMode?.toLowerCase() === 'video' ? 'VideoCall' : 'ChatHistory'
                             if (session && item) {
                               // props.navigation.navigate(target, {
                               //   session,

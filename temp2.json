@@ -1,0 +1,271 @@
+import React, { useEffect, useState } from 'react';
+import {
+    View,
+    Text,
+    ImageBackground,
+    FlatList,
+    TouchableOpacity,
+    Image,
+    Pressable,
+    I18nManager
+} from 'react-native';
+import {
+    Images,
+} from '../../../assets';
+import { FloatingBackgroundCard, ListingCard } from '../../../components/card';
+import { ChatCallStyles } from './ChatCallStyles';
+import { useTranslation } from '../../../components/customhooks';
+import firestore from '@react-native-firebase/firestore';
+import moment from 'moment';
+import { UpdateUserInfo } from '../../../Redux/actions';
+import { connect } from 'react-redux';
+import { CallHistoryAction,  } from '../../../Redux/actions/AppointmentAction';
+import { GetPatientAction } from '../../../Redux/actions';
+import { Loader } from '../../../components/modal';
+import { FILE_BASE_URL } from '../../../Redux/config';
+import { useLanguage } from '../../../context/LanguageContext';
+import { formatNotificationDate } from '../../../utility/Helperfunction';
+const ChatCallHistoryScreen = (props) => {
+    const { appLanguage } = useLanguage();
+    const [activeTab, setActiveTab] = useState('Chat');
+    const [chatData, setChatData] = useState([]);
+    const [chatLoading, setChatLoading] = useState(true);
+    const t = useTranslation();
+    const [refreshingChat, setRefreshingChat] = useState(false);
+    const [refreshingCall, setRefreshingCall] = useState(false);
+    
+    const fetchPatient = async () => {
+        const reqParam = {
+            "pageIndex": 0,
+            "pageSize": 500,
+            "searchText": "",
+            "direction": "desc",
+            "filterByFieldName": "",
+            "doctorId": props.userData?.id,
+            "patientId": 0,
+            "languageType": appLanguage || 'en',
+        }
+        await props.GetPatientAction(reqParam)
+    }
+
+    const fetchCallHistory = async () => {
+        await props.CallHistoryAction(props.userId)
+    }
+
+    useEffect(() => {
+        fetchPatient()
+        fetchCallHistory()
+    }, [props?.userId]);
+
+
+    const openChat = data => {
+        let tempId = String(Date.now)
+        let appointmentData = {
+            "id": tempId,
+            "doctorResponse": props?.userData,
+            "patientResponse": data
+        }
+        props.navigation.navigate('ChatHistory', {
+            appointmentId: tempId,
+            currentUserId: props?.userData?.id,
+            image: data?.image,
+            currentUserName: (props?.userData?.firstName + " " + props?.userData?.lastName),
+            otherUserId: data?.id,
+            otherUserName: data?.fullName,
+            appointmentData: appointmentData,
+            setIsSessionCompleted: () => { },
+            completeAppointment: () => { },
+        });
+    };
+
+
+    const renderChatItem = ({ item }) => (
+        <ListingCard>
+            <Pressable
+                onPress={() => openChat(item)}>
+                <View style={ChatCallStyles.listItem}>
+                    <Image
+                        source={
+                            item?.image
+                                ? { uri: FILE_BASE_URL + item.image }
+                                : item?.gender?.toLowerCase() === 'male'
+                                    ? Images.patientMale
+                                    : Images.patientFeMale
+                        }
+                        style={ChatCallStyles.profileImage}
+                        resizeMode='contain'
+                    />
+                    <View style={ChatCallStyles.textContainer}>
+                        <Text style={ChatCallStyles.nameText}>{item.fullName}</Text>
+                        <Text numberOfLines={1} style={ChatCallStyles.subText}>
+                            {item.email}
+                        </Text>
+                        <Text style={ChatCallStyles.subText}>
+                            {t('dateOfBirth')} {" : "}{item.dateOfBirth}
+                        </Text>
+                    </View>
+                    <View style={ChatCallStyles.iconWrapper}>
+                        <Image
+                            source={Images.icon_chat2}
+                            style={ChatCallStyles.icon}
+                        />
+                    </View>
+                </View>
+            </Pressable>
+        </ListingCard>
+    );
+
+    const renderCallItem = ({ item }) => (
+        <ListingCard>
+            <View style={ChatCallStyles.listItem}>
+                <Image source={
+                    item?.image && item?.image != '' && item?.image?.toLowerCase() != 'string' ?
+                        { uri: FILE_BASE_URL + item?.image }
+                        :
+                        Images.patientIcon
+                } style={ChatCallStyles.profileImage} />
+                <View style={ChatCallStyles.textContainer}>
+                    <Text style={ChatCallStyles.nameText}>{item.name}</Text>
+                    <Text style={ChatCallStyles.subText}>{formatNotificationDate(item.dateTime)}</Text>
+                </View>
+                <TouchableOpacity style={ChatCallStyles.iconWrapper}>
+                    <Image
+                        source={
+                            item?.callMode?.toLowerCase() === 'video' ?
+                                Images.videoCall_Icon
+                                :
+                                Images.call_Icon
+                        }
+                        style={ChatCallStyles.icon}
+                    />
+
+                </TouchableOpacity>
+            </View>
+        </ListingCard>
+    );
+
+    const isChatTab = activeTab === 'Chat';
+    const isLoading = isChatTab ? chatLoading : props.loadingOfCall;
+    const currentData = isChatTab ? chatData || [] : props.callData || [];
+    const renderItem = isChatTab ? renderChatItem : renderCallItem;
+
+    const refreshChatHistory = () => {
+        setRefreshingChat(true);
+        setRefreshingChat(false);
+    };
+
+    const refreshCallHistory = () => {
+        setRefreshingCall(true);
+        props.CallHistoryAction(props.userId).finally(() => {
+            setRefreshingCall(false);
+        });
+    };
+
+    return (
+        <ImageBackground
+            source={Images.backgroundImage}
+            style={ChatCallStyles.background}
+            resizeMode="cover"
+        >
+            <View style={ChatCallStyles.topView}>
+                <TouchableOpacity
+                    style={ChatCallStyles.tabNameContainer1}
+                    onPress={() => props.navigation.goBack()}
+                >
+                    <Image source={Images.back_Icon} style={[ChatCallStyles.backIcon,
+                    {
+                        transform: [
+                            {
+                                scaleX: I18nManager.isRTL ? -1 : 1,
+                            },
+                        ],
+                    },
+                    ]} />
+                </TouchableOpacity>
+                <View style={ChatCallStyles.tabNameContainer}>
+                    <Text style={ChatCallStyles.tabName}>{t('MyHistory')}</Text>
+                </View>
+            </View>
+
+            <View style={ChatCallStyles.bottomView}>
+                <FloatingBackgroundCard>
+                    <View style={ChatCallStyles.tabRow}>
+                        <TouchableOpacity
+                            style={[ChatCallStyles.tabButton, isChatTab && ChatCallStyles.activeTab]}
+                            onPress={() => setActiveTab('Chat')}
+                        >
+                            <Text style={[
+                                ChatCallStyles.tabText,
+                                isChatTab && ChatCallStyles.activeTabText
+                            ]}>
+                                {t('Chat')}
+                            </Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity
+                            style={[ChatCallStyles.tabButton, !isChatTab && ChatCallStyles.activeTab]}
+                            onPress={() => setActiveTab('Call')}
+                        >
+                            <Text style={[
+                                ChatCallStyles.tabText,
+                                !isChatTab && ChatCallStyles.activeTabText
+                            ]}>{t('call')}</Text>
+                        </TouchableOpacity>
+                    </View>
+
+                    {props?.patientsData?.patientResponseList?.length > 0 && (
+                        <FlatList
+                            data={props?.patientsData?.patientResponseList}
+                            renderItem={renderItem}
+                            keyExtractor={(item, index) => item.id?.toString() ?? `key-${index}`}
+                            contentContainerStyle={{ alignItems: 'center' }}
+                            showsVerticalScrollIndicator={false}
+                            refreshing={isChatTab ? refreshingChat : refreshingCall}
+                            onRefresh={isChatTab ? refreshChatHistory : refreshCallHistory}
+                        />
+
+                    )}
+
+                    {!props?.loading && props?.patientsData?.patientResponseList?.length === 0 && (
+                        <View style={ChatCallStyles.NoDataFoundContainer}>
+                            <Image
+                                source={Images.nodatafound}
+                                style={ChatCallStyles.NoDataFound}
+                                resizeMode="contain"
+                            />
+
+                        </View>
+                    )}
+
+
+                </FloatingBackgroundCard>
+            </View>
+            <Loader
+                visible={props?.loading || props.loadingOfCall}
+            />
+        </ImageBackground>
+    );
+};
+
+
+const mapStateToProps = state => {
+    return {
+        userData: state.authReducer.userData,
+        GlobalSelectedClinicId: state.authReducer.selectedClinicId,
+        GlobalSelectedClinicName: state.authReducer.selectedClinicName,
+        userId: state.authReducer.userId,
+        callData: state.appointmentReducer.callData,
+        loadingOfCall: state.appointmentReducer.loading,
+        patientsData: state.HomeReducer.patientsData,
+        loading: state.HomeReducer.loading,
+    };
+};
+
+const mapDispatchToProps = {
+    UpdateUserInfo,
+    CallHistoryAction,
+    GetPatientAction,
+
+};
+export default connect(mapStateToProps, mapDispatchToProps)(ChatCallHistoryScreen);
+

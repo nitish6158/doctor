@@ -19,7 +19,7 @@ import { OTSession, OTPublisher, OTSubscriber } from 'opentok-react-native';
 import { Colors } from '../../../assets';
 import { Images } from '../../../assets';
 import { verticalScale, horizontalScale } from '../../../utility/DimensionConstant';
-import ChatScreen from './ChatScreen';
+import ChatHistory from './ChatHistory';
 import FloatingChatHeader from './SwipeHeader';
 import { CallCutWarning } from './callCutWarning';
 import AppWrapper from '../../../components/AppWrapper';
@@ -284,14 +284,19 @@ const VideoCall = props => {
               onRequestClose={() => setShowChat(false)}>
               <>
                 <View style={styles.overlay}>
-                  <ChatScreen
+                  <ChatHistory
                     route={{
-                      params: {
-                        appointmentId: session.appointmentId,
-                        currentUserId: session.currentUserId,
-                        currentUserName: session.currentUserName,
-                        otherUserId: session.otherUserId,
-                        otherUserName: session.otherUserName,
+                      params:
+                      {
+                        appointmentId: appointmentData?.id,
+                        currentUserId: appointmentData?.doctorResponse?.id,
+                        image: appointmentData?.doctorResponse?.image,
+                        currentUserName: (appointmentData?.doctorResponse?.firstName + " " + appointmentData?.doctorResponse?.lastName),
+                        otherUserId: appointmentData?.patientResponse?.id,
+                        otherUserName: appointmentData?.patientResponse?.fullName,
+                        appointmentData: appointmentData,
+                        setIsSessionCompleted: () => { },
+                        completeAppointment: () => { },
                         backHandller: () => setShowChat(false),
                       },
                     }}
@@ -433,8 +438,8 @@ const styles = StyleSheet.create({
     width: '80%',
     alignSelf: 'center',
 
-  zIndex: 5,        // 👈 ADD THIS
-  elevation: 5,   
+    zIndex: 5,        // 👈 ADD THIS
+    elevation: 5,
   },
   icon: {
     width: horizontalScale(56),

@@ -28,6 +28,7 @@ export const END_POINT = {
   getCountry: leng => `/doctor/get_country?type=${leng}`,
   getLanguages: '/doctor/getLanguages',
   bankform: '/doctor/addBankDetails',
+  getAllPatientByDoctorId:'/doctor/getAllPatientByDoctorId',
   getContractUrl: userId =>
     `/doctor/download_contract?doctorId=${userId}&type=${'DOCTOR'}`,
   // uploadContract: '/doctor/upload_contract_file',

@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -10,22 +10,24 @@ import {
   I18nManager
 } from 'react-native';
 
-import {Images} from '../../../../../assets';
+import { Images } from '../../../../../assets';
 import {
   FloatingBackgroundCard,
   ListingCard,
 } from '../../../../../components/card';
-import {PatientChatStyles} from './PatientChatStyles';
-import {useTranslation} from '../../../../../components/customhooks';
+import { PatientChatStyles } from './PatientChatStyles';
+import { useTranslation } from '../../../../../components/customhooks';
 import firestore from '@react-native-firebase/firestore';
 import moment from 'moment';
-import {UpdateUserInfo} from '../../../../../Redux/actions';
-import {connect} from 'react-redux';
-import {Loader} from '../../../../../components/modal';
-
+import { UpdateUserInfo, GetPatientAction } from '../../../../../Redux/actions';
+import { connect } from 'react-redux';
+import { Loader } from '../../../../../components/modal';
+import { useLanguage } from '../../../../../context/LanguageContext';
+import { FILE_BASE_URL } from '../../../../../Redux/config';
 const PatientChatScreen = props => {
+  const { appLanguage } = useLanguage();
   const [chatData, setChatData] = useState([]);
-  const [chatLoading, setChatLoading] = useState(true);
+  const [chatLoading, setChatLoading] = useState(false);
   const t = useTranslation();
   const [refreshingChat, setRefreshingChat] = useState(false);
   const formatTimestamp = timestamp => {
@@ -35,81 +37,73 @@ const PatientChatScreen = props => {
     );
     return moment(date).format('DD MMM YYYY, h:mm A');
   };
+  const fetchPatient = async () => {
+    const reqParam = {
+      "pageIndex": 0,
+      "pageSize": 500,
+      "searchText": "",
+      "direction": "desc",
+      "filterByFieldName": "",
+      "doctorId": props.userData?.id,
+      "patientId": 0,
+      "languageType": appLanguage || 'en',
+    }
+    await props.GetPatientAction(reqParam)
+  }
   useEffect(() => {
-    if (!props?.userId) return;
-
-    const unsubscribe = firestore()
-      .collection('chats')
-      .where('participants', 'array-contains', String(props?.userId))
-      .orderBy('lastMessageTime', 'desc')
-      .onSnapshot(
-        snapshot => {
-          const chatList = snapshot.docs.map(doc => {
-            const data = doc.data();
-            return {
-              id: doc.id,
-              appointmentId: data.appointmentId,
-              doctorId: data.doctorId,
-              patientId: data.patientId,
-              doctorName: data.doctorName,
-              patientName: data.patientName,
-              lastMessage: data.lastMessage,
-              date: formatTimestamp(data.lastMessageTime),
-              image: Images.doctorImage,
-            };
-          });
-
-          setChatData(chatList);
-          setChatLoading(false);
-        },
-        error => {
-          console.error('Firestore error:', error);
-          setChatLoading(false);
-        },
-      );
-
-    return () => unsubscribe();
+    fetchPatient()
   }, [props?.userId]);
 
-  const openChat = chat => {
-    const currentUserName =
-      chat.patientId === props.userId ? chat.patientName : chat.doctorName;
-    const otherUserName =
-      chat.patientId === props.userId ? chat.doctorName : chat.patientName;
-    const otherUserId =
-      chat.patientId === props.userId ? chat.doctorId : chat.patientId;
-
+  const openChat = data => {
+    let tempId = String(Date.now)
+    let appointmentData = {
+      "id": tempId,
+      "doctorResponse": props?.userData,
+      "patientResponse": data
+    }
     props.navigation.navigate('ChatHistory', {
-      appointmentId: chat.appointmentId,
-      currentUserId: props?.userId,
-      image: chat.image,
-      currentUserName,
-      otherUserId,
-      otherUserName,
+      appointmentId: tempId,
+      currentUserId: props?.userData?.id,
+      image: data?.image,
+      currentUserName: (props?.userData?.firstName + " " + props?.userData?.lastName),
+      otherUserId: data?.id,
+      otherUserName: data?.fullName,
+      appointmentData: appointmentData,
+      setIsSessionCompleted: () => { },
+      completeAppointment: () => { },
     });
   };
 
-  const renderChatItem = ({item}) => (
+  const renderChatItem = ({ item }) => (
     <ListingCard>
       <Pressable onPress={() => openChat(item)}>
         <View style={PatientChatStyles.listItem}>
           <Image
-            source={item.image}
+            source={
+              item?.image
+                ? { uri: FILE_BASE_URL + item.image }
+                : item?.gender?.toLowerCase() === 'male'
+                  ? Images.patientMale
+                  : Images.patientFeMale
+            }
             style={PatientChatStyles.profileImage}
             resizeMode="contain"
           />
           <View style={PatientChatStyles.textContainer}>
-            <Text style={PatientChatStyles.nameText}>{item.patientName}</Text>
+            <Text style={PatientChatStyles.nameText}>{item.fullName}</Text>
             <Text numberOfLines={1} style={PatientChatStyles.subText}>
-              {item.lastMessage}
+              {item.email}
+            </Text>
+            <Text numberOfLines={1} style={PatientChatStyles.subText}>
+              {t('dateOfBirth')} {" : "}{item.dateOfBirth}
             </Text>
             <Text style={PatientChatStyles.subText}>{item.date}</Text>
           </View>
-          <TouchableOpacity
+          <View
             style={PatientChatStyles.iconWrapper}
             onPress={() => openChat(item)}>
             <Image source={Images.icon_chat2} style={PatientChatStyles.icon} />
-          </TouchableOpacity>
+          </View>
         </View>
       </Pressable>
     </ListingCard>
@@ -117,37 +111,9 @@ const PatientChatScreen = props => {
 
   const refreshChatHistory = () => {
     setRefreshingChat(true);
-
-    firestore()
-      .collection('chats')
-      .where('participants', 'array-contains', String(props?.userId))
-      .orderBy('lastMessageTime', 'desc')
-      .get()
-      .then(snapshot => {
-        const chatList = snapshot.docs.map(doc => {
-          const data = doc.data();
-          return {
-            id: doc.id,
-            appointmentId: data.appointmentId,
-            doctorId: data.doctorId,
-            patientId: data.patientId,
-            doctorName: data.doctorName,
-            patientName: data.patientName,
-            lastMessage: data.lastMessage,
-            date: formatTimestamp(data.lastMessageTime),
-            image: Images.doctorImage,
-          };
-        });
-        setChatData(chatList);
-      })
-      .catch(error => {
-        console.error('Refresh chat error:', error);
-      })
-      .finally(() => {
-        setRefreshingChat(false);
-      });
+    setRefreshingChat(false);
   };
-
+  useEffect(() => { console.log(props?.patientsData?.patientResponseList) }, [props?.patientsData?.patientResponseList])
   return (
     <ImageBackground
       source={Images.backgroundImage}
@@ -158,13 +124,13 @@ const PatientChatScreen = props => {
           style={PatientChatStyles.tabNameContainer1}
           onPress={() => props.navigation.goBack()}>
           <Image source={Images.back_Icon} style={[PatientChatStyles.backIcon,
-             {
-                                transform: [
-                                  {
-                                    scaleX: I18nManager.isRTL ? -1 : 1,
-                                  },
-                                ],
-                              },
+          {
+            transform: [
+              {
+                scaleX: I18nManager.isRTL ? -1 : 1,
+              },
+            ],
+          },
           ]} />
         </TouchableOpacity>
         <View style={PatientChatStyles.tabNameContainer}>
@@ -174,21 +140,21 @@ const PatientChatScreen = props => {
 
       <View style={PatientChatStyles.bottomView}>
         <FloatingBackgroundCard>
-          {chatData?.length > 0 && (
+          {props?.patientsData?.patientResponseList?.length > 0 && (
             <FlatList
-              data={chatData}
+              data={props?.patientsData?.patientResponseList}
               renderItem={renderChatItem}
               keyExtractor={(item, index) =>
                 item.id?.toString() ?? `key-${index}`
               }
-              contentContainerStyle={{alignItems: 'center'}}
+              contentContainerStyle={{ alignItems: 'center' }}
               showsVerticalScrollIndicator={false}
               refreshing={refreshingChat}
               onRefresh={refreshChatHistory}
             />
           )}
 
-          {!chatLoading && chatData?.length === 0 && (
+          {!props?.loading && props?.patientsData?.patientResponseList?.length === 0 && (
             <View style={PatientChatStyles.NoDataFoundContainer}>
               <Image
                 source={Images.nodatafound}
@@ -199,7 +165,7 @@ const PatientChatScreen = props => {
           )}
         </FloatingBackgroundCard>
       </View>
-      <Loader visible={chatLoading} />
+      <Loader visible={props?.loading} />
     </ImageBackground>
   );
 };
@@ -210,11 +176,14 @@ const mapStateToProps = state => {
     GlobalSelectedClinicId: state.authReducer.selectedClinicId,
     GlobalSelectedClinicName: state.authReducer.selectedClinicName,
     userId: state.authReducer.userId,
+    patientsData: state.HomeReducer.patientsData,
+    loading: state.HomeReducer.loading,
   };
 };
 
 const mapDispatchToProps = {
   UpdateUserInfo,
+  GetPatientAction,
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(PatientChatScreen);

@@ -365,6 +365,24 @@ const AccountScreen = props => {
       return false;
     }
 
+    if (paypalEmail == '' || !paypalEmail) {
+      if (Number(props.paymentMethod) === 1) {
+        ToastMsg(t('EnterPayPalEmail'), 'bottom');
+      } else {
+        ToastMsg(t('EnterStripeEmail'), 'bottom');
+      }
+      return false;
+    }
+
+    if (!validateEmail(paypalEmail)) {
+      if (Number(props.paymentMethod) === 1) {
+        ToastMsg(t('ValidPayPalEmail'), 'bottom');
+      } else {
+        ToastMsg(t('ValidStripeEmail'), 'bottom');
+      }
+      return false;
+    }
+
     if (!validateEmail(email)) {
       ToastMsg(t('ValidEmailId'), 'bottom');
       return false;
@@ -492,96 +510,6 @@ const AccountScreen = props => {
     //   return false;
     // }
 
-    if (fullName == '' || !fullName) {
-      ToastMsg(t('EnterAccountHolderName'), 'bottom');
-      return false;
-    }
-
-    if (bankAccountNumber == '' || !bankAccountNumber) {
-      ToastMsg(t('EnterBankAccountNumber'), 'bottom');
-      return false;
-    }
-
-    if (paypalEmail == '' || !paypalEmail) {
-      if (Number(props.paymentMethod) === 1) {
-        ToastMsg(t('EnterPayPalEmail'), 'bottom');
-      } else {
-        ToastMsg(t('EnterStripeEmail'), 'bottom');
-      }
-      return false;
-    }
-    if (!validateEmail(paypalEmail)) {
-      if (Number(props.paymentMethod) === 1) {
-        ToastMsg(t('ValidPayPalEmail'), 'bottom');
-      } else {
-        ToastMsg(t('ValidStripeEmail'), 'bottom');
-      }
-      return false;
-    }
-
-    if (bankName == '' || !bankName) {
-      ToastMsg(t('EnterBankName'), 'bottom');
-      return false;
-    }
-
-    if (bankAccountType == '' || !bankAccountType) {
-      ToastMsg(t('SelectYourBankAccountType'), 'bottom');
-      return false;
-    }
-
-    if (
-      (bankAccountType === 'Other' ||
-        bankAccountType === 'أخرى' ||
-        bankAccountType === 'Autre') &&
-      bankAccountTypeOther == ''
-    ) {
-      ToastMsg(t('EnterBankAccountType'), 'bottom');
-      return false;
-    }
-
-    if (address == '' || !address) {
-      ToastMsg(t('EnterBankAddress'), 'bottom');
-      return false;
-    }
-
-    if (branchName == '' || !branchName) {
-      ToastMsg(t('EnterBranchName'), 'bottom');
-      return false;
-    }
-
-    if (showBankCode && !bankCode) {
-      ToastMsg(t('EnterBankCode'), 'bottom');
-      return false;
-    }
-
-    if (showNationalId && !nationalId) {
-      ToastMsg(t('EnterNationalIDNumber'), 'bottom');
-      return false;
-    }
-    // if (showNationalId && !validateNationalIDOrIqama(nationalId)) {
-    //   ToastMsg(t('InvalidNationalID'), 'bottom');
-    //   return false;
-    // }
-
-    if (showIban && !iban) {
-      ToastMsg(t('EnterIBAN'), 'bottom');
-      return false;
-    }
-
-    // if (showIban && !IBAN.isValid(iban)) {
-    //   ToastMsg(t('InvalidIBAN'), 'bottom');
-    //   return false;
-    // }
-
-    if (showSirenNo && !sirenNo) {
-      ToastMsg(t('EnterSirenNo'), 'bottom');
-      return false;
-    }
-
-    // if (showSirenNo && !validateSiren(sirenNo)) {
-    //   ToastMsg(t('InvalidSirenNo'), 'bottom');
-    //   return false;
-    // }
     handleActions();
   };
 
@@ -728,13 +656,13 @@ const AccountScreen = props => {
 
     const noLocation =
       !props.userData.locationResponseList ||
-      props?.userData?.locationResponseList.length < 1 
+      props?.userData?.locationResponseList.length < 1
 
     if (notExpertise) {
       AutoAddNewExpertise();
     }
 
-    if (noLocation && props.userData?.doctorClinicProfileCompleted  ) {
+    if (noLocation && props.userData?.doctorClinicProfileCompleted) {
       AutoAddNewLocation();
     }
 
@@ -884,6 +812,23 @@ const AccountScreen = props => {
         ToastMsg(t('ValidEmailId'), 'bottom');
         return false;
       }
+      if (paypalEmail == '' || !paypalEmail) {
+        if (Number(props.paymentMethod) === 1) {
+          ToastMsg(t('EnterPayPalEmail'), 'bottom');
+        } else {
+          ToastMsg(t('EnterStripeEmail'), 'bottom');
+        }
+        return false;
+      }
+
+      if (!validateEmail(paypalEmail)) {
+        if (Number(props.paymentMethod) === 1) {
+          ToastMsg(t('ValidPayPalEmail'), 'bottom');
+        } else {
+          ToastMsg(t('ValidStripeEmail'), 'bottom');
+        }
+        return false;
+      }
       if (!phone) {
         ToastMsg(t('PleaseMobileNumber'), 'bottom');
         return false;
@@ -966,7 +911,7 @@ const AccountScreen = props => {
       ) {
         setSelectedStep(t('Contract'));
       } else {
-        setSelectedStep(t('Bank'));
+        handleActions();
       }
     } else if (selectedStep == t('Contract')) {
       if (
@@ -977,7 +922,7 @@ const AccountScreen = props => {
         ToastMsg(t('UploadSignedContract'), 'bottom');
         return false;
       }
-      setSelectedStep(t('Bank'));
+      handleActions();
     }
   };
 
@@ -1030,11 +975,11 @@ const AccountScreen = props => {
     setDob(dob);
   };
 
-  useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTo({ y: 0, animated: false });
-    }
-  }, [selectedStep]);
+  // useEffect(() => {
+  //   if (scrollRef.current) {
+  //     scrollRef.current.scrollTo({ y: 0, animated: false });
+  //   }
+  // }, [selectedStep]);
 
   return (
     <AppWrapper>
@@ -1079,8 +1024,8 @@ const AccountScreen = props => {
                 steps={
                   props.userData?.doctorClinicProfileCompleted &&
                     props.userData?.isContractSend == 1
-                    ? [t('Personnal'), t('Professional'), t('Contract'), t('Bank')]
-                    : [t('Personnal'), t('Professional'), t('Bank')]
+                    ? [t('Personnal'), t('Professional'), t('Contract')]
+                    : [t('Personnal'), t('Professional')]
                 }
                 width="91%"
               />
@@ -1121,6 +1066,25 @@ const AccountScreen = props => {
                       editable={false}
                       required={true}
                       scrollRef={scrollRef}
+                      calledFrom='account'
+                    />
+                    <CustomTextInput
+                      heading={Number(props.paymentMethod) === 1 ? t('PayPalEmailAddress') : t('StripeEmailAddress')}
+                      placeholder={Number(props.paymentMethod) === 1 ? t('EnterPayPalEmail') : t('EnterStripeEmail')}
+                      value={paypalEmail}
+                      onChangeText={setPaypalEmail}
+                      type="email"
+                      width="95%"
+                      required={true}
+                      paypaltext={Number(props.paymentMethod) === 1 ? t('NeedPayPalAccount') : t('NeedStripeAccount')}
+                      isPaypal={Number(props.paymentMethod) === 1 ? true : false}
+                      onPressCreateAccount={() => {
+                        if (Number(props.paymentMethod) === 1) {
+                          Linking.openURL(PAYPAL_URL)
+                        } else {
+                          Linking.openURL(STRIPE_URL)
+                        }
+                      }}
                       calledFrom='account'
                     />
                     <MobileNumberInput
@@ -1466,205 +1430,11 @@ const AccountScreen = props => {
                   </>
                 )}
 
-                {selectedStep == t('Bank') && (
-                  <>
-                    <CustomTextInput
-                      heading={Number(props.paymentMethod) === 1 ? t('PayPalEmailAddress') : t('StripeEmailAddress')}
-                      placeholder={Number(props.paymentMethod) === 1 ? t('EnterPayPalEmail') : t('EnterStripeEmail')}
-                      value={paypalEmail}
-                      onChangeText={setPaypalEmail}
-                      type="email"
-                      width="95%"
-                      required={true}
-                      paypaltext={Number(props.paymentMethod) === 1 ? t('NeedPayPalAccount') : t('NeedStripeAccount')}
-                      isPaypal={Number(props.paymentMethod) === 1 ? true : false}
-                      onPressCreateAccount={() => {
-                        if (Number(props.paymentMethod) === 1) {
-                          Linking.openURL(PAYPAL_URL)
-                        } else {
-                          Linking.openURL(STRIPE_URL)
-                        }
-                      }}
-                      calledFrom='account'
-                    />
-
-                    <View style={[AccountStyle.saprator, { marginTop: props.paymentMethod === 1 ? 8 : 2 }]} />
-
-                    <View style={AccountStyle.cardContainer}>
-                      <Text style={AccountStyle.slotText}>
-                        {t('BankInformation')}
-                      </Text>
-                    </View>
-
-                    <CustomDropdown
-                      heading={t('SelectBankCountry')}
-                      placeholder={t('Select')}
-                      selectedValue={country}
-                      onValueChange={setCountry}
-                      options={countryArr}
-                      width="95%"
-                      type="country"
-                      required={true}
-                      containerstyle={{ marginTop: '2%' }}
-                    />
-                    <CustomTextInput
-                      heading={t('AccountHolderName')}
-                      placeholder={t('EnterAccountHolderName')}
-                      value={fullName}
-                      onChangeText={setFullName}
-                      type="text"
-                      width="95%"
-                      borderColor={Colors.borderColor2}
-                      required={true}
-                      scrollRef={scrollRef}
-                      calledFrom='account'
-                    />
-
-                    <CustomTextInput
-                      heading={t('AccountNumber')}
-                      placeholder={t('EnterAccountNumber')}
-                      value={bankAccountNumber}
-                      onChangeText={setBankAccountNumber}
-                      type="phone"
-                      width="95%"
-                      required={true}
-                      scrollRef={scrollRef}
-                      calledFrom='account'
-                    />
-
-                    <CustomTextInput
-                      heading={t('BankName')}
-                      placeholder={t('EnterBankName')}
-                      value={bankName}
-                      onChangeText={setBankName}
-                      type="text"
-                      width="95%"
-                      required={true}
-                      scrollRef={scrollRef}
-                      calledFrom='account'
-                    />
-                    <CustomDropdown
-                      heading={t('AccountType')}
-                      placeholder={t('Select')}
-                      selectedValue={bankAccountType}
-                      onValueChange={setBankAccountType}
-                      options={localizedAccountTypes}
-                      width="95%"
-                      type="profile"
-                      containerstyle={{
-                        marginTop: (wp * 2) / 100,
-                      }}
-                      required={true}
-                      scrollRef={scrollRef}
-                    />
-                    {(bankAccountType === 'Other' ||
-                      bankAccountType === 'أخرى' ||
-                      bankAccountType === 'Autre') && (
-                        <CustomTextInput
-                          heading={t('YourAccountType')}
-                          placeholder={t('EnterAccountType')}
-                          value={bankAccountTypeOther}
-                          onChangeText={setBankAccountTypeOther}
-                          type="text"
-                          width="95%"
-                          required={true}
-                          scrollRef={scrollRef}
-                          calledFrom='account'
-                        />
-                      )}
-
-                    <CustomTextInput
-                      heading={t('BankAddress')}
-                      placeholder={t('EnterBankAddress')}
-                      value={address}
-                      onChangeText={setAddress}
-                      width="95%"
-                      required={true}
-                      scrollRef={scrollRef}
-                      icon={false}
-                      calledFrom='account'
-                    />
-                    <CustomTextInput
-                      heading={t('BranchName')}
-                      placeholder={t('EnterBranchName')}
-                      value={branchName}
-                      onChangeText={setBranchName}
-                      type="text"
-                      width="95%"
-                      required={true}
-                      scrollRef={scrollRef}
-                      calledFrom='account'
-                    />
-                    <>
-                      {showBankCode && (
-                        <CustomTextInput
-                          heading={t('BankCode')}
-                          placeholder={t('EnterBankCode')}
-                          value={bankCode}
-                          onChangeText={setBankCode}
-                          type="text"
-                          width="95%"
-                          required={true}
-                          scrollRef={scrollRef}
-                          calledFrom='account'
-                        />
-                      )}
-                      {showNationalId && (
-                        <CustomTextInput
-                          heading={t('NationalID')}
-                          placeholder={t('EnterNationalIDNumber')}
-                          value={nationalId}
-                          onChangeText={setNationalId}
-                          type="phone"
-                          width="95%"
-                          required={true}
-                          scrollRef={scrollRef}
-                          calledFrom='account'
-                        />
-                      )}
-                      {showIban && (
-                        <CustomTextInput
-                          heading={t('IBAN')}
-                          placeholder={t('EnterIBAN')}
-                          value={iban}
-                          onChangeText={setIban}
-                          type="text"
-                          width="95%"
-                          maxLength={34}
-                          keyboardType="default"
-                          autoCapitalize="characters"
-                          autoCorrect={false}
-                          required={true}
-                          scrollRef={scrollRef}
-                          calledFrom='account'
-                        />
-                      )}
-                      {showSirenNo && (
-                        <CustomTextInput
-                          heading={t('SirenNo')}
-                          placeholder={t('EnterSirenNo')}
-                          value={sirenNo}
-                          onChangeText={setSirenNo}
-                          type="text"
-                          width="95%"
-                          keyboardType="number-pad"
-                          maxLength={9}
-                          autoCorrect={false}
-                          autoCapitalize="none"
-                          required={true}
-                          scrollRef={scrollRef}
-                          calledFrom='account'
-                        />
-                      )}
-                    </>
-                  </>
-                )}
               </KeyboardAwareWrapper>
 
               <View style={AccountStyle.buttonContainer}>
                 {selectedStep == t('Personnal') ||
-                  selectedStep == t('Professional') ||
-                  selectedStep == t('Contract') ? (
+                  selectedStep == t('Professional') ? (
                   <CustomButton
                     title={t('Next')}
                     onPress={() => handleNextPage()}
@@ -1675,7 +1445,7 @@ const AccountScreen = props => {
                     paddingVertical="0%"
                   />
                 ) : (
-                  selectedStep === t('Bank') && (
+                  selectedStep === t('Contract') && (
                     <CustomButton
                       title={t('FinishSetup')}
                       onPress={handleFinishSetup}

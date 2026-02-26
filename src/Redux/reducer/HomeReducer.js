@@ -4,6 +4,7 @@ const initialState = {
     errMsg: null,
     loading: false,
     data: null,
+    patientsData: null,
 }
 
 const HomeReducer = (state = initialState, action) => {
@@ -29,12 +30,28 @@ const HomeReducer = (state = initialState, action) => {
                 loading: false,
                 data: null,
             });
+        case COUNT.GET_PATIENT_REQUEST:
+            return Object.assign({}, state, {
+                errMsg: null,
+                loading: true,
+                patientsData: null,
+            });
+        case COUNT.GET_PATIENT_SUCCESS:
+            return Object.assign({}, state, {
+                errMsg: action?.payload?.message,
+                loading: false,
+                patientsData: action?.payload?.data,
+            });
+        case COUNT.GET_PATIENT_FAIL:
+            return Object.assign({}, state, {
+                errMsg: action?.payload?.message,
+                loading: false,
+                patientsData: null,
+            });
         default:
             return state;
     }
 };
 
 export default HomeReducer;
-
-
 

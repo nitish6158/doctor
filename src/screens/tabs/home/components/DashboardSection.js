@@ -1,9 +1,9 @@
 // DashboardSection.js
 import React from 'react';
-import {View, Text, Image} from 'react-native';
-import {CustomButton} from '../../../../components/button';
-import {Images} from '../../../../assets';
-import {HomeStyles} from '../HomeStyles';
+import { View, Text, Image } from 'react-native';
+import { CustomButton } from '../../../../components/button';
+import { Images } from '../../../../assets';
+import { HomeStyles } from '../HomeStyles';
 
 export const DashboardSection = ({
   countObject,
@@ -29,6 +29,7 @@ export const DashboardSection = ({
           subTotal: countObject?.completed || 0,
           subLabel: 'Completed',
           navigateTo: 'MyAppointment',
+          type: 'appointment',
           access:
             doctorStaff && doctorStaff === true
               ? permissions?.['appointment']?.view === true
@@ -40,7 +41,8 @@ export const DashboardSection = ({
           total: chatDataLength,
           subTotal: chatDataLength,
           subLabel: 'New',
-          navigateTo: 'ChatCallHistoryScreen',
+          navigateTo: 'PatientChatScreen',
+          type: 'chat',
           access:
             doctorStaff && doctorStaff === true
               ? permissions?.['mychatcallhistory']?.view === true
@@ -54,17 +56,31 @@ export const DashboardSection = ({
             </View>
             <Text style={HomeStyles.boxHeadingText}>{t(item.label)}</Text>
           </View>
-          <View style={HomeStyles.dashboardUnderBox}>
-            <View style={[HomeStyles.totalArea, {width: '39.5%'}]}>
-              <Text style={HomeStyles.totalText}>{t('Total')}</Text>
-              <Text style={HomeStyles.totalValue}>{item.total}</Text>
+          {item?.type == 'appointment' ?
+            <View style={HomeStyles.dashboardUnderBox}>
+              <View style={[HomeStyles.totalArea, { width: '39.5%' }]}>
+                <Text style={HomeStyles.totalText}>{t('Total')}</Text>
+                <Text style={HomeStyles.totalValue}>{item.total}</Text>
+              </View>
+              <View style={HomeStyles.column}></View>
+              <View style={[HomeStyles.totalArea, { width: '59.5%' }]}>
+                <Text style={HomeStyles.totalText}>{t(item.subLabel)}</Text>
+                <Text style={HomeStyles.totalValue}>{item.subTotal}</Text>
+              </View>
             </View>
-            <View style={HomeStyles.column}></View>
-            <View style={[HomeStyles.totalArea, {width: '59.5%'}]}>
-              <Text style={HomeStyles.totalText}>{t(item.subLabel)}</Text>
-              <Text style={HomeStyles.totalValue}>{item.subTotal}</Text>
+            :
+            <View style={HomeStyles.dashboardUnderBox}>
+              <View style={[HomeStyles.totalArea, { width: '39.5%' }]}>
+                <Text style={HomeStyles.totalText}>{t('Total')}</Text>
+                <Text style={HomeStyles.totalValue}>{item.total}</Text>
+              </View>
+              {/* <View style={HomeStyles.column}></View>
+              <View style={[HomeStyles.totalArea, { width: '59.5%' }]}>
+                <Text style={HomeStyles.totalText}>{t(item.subLabel)}</Text>
+                <Text style={HomeStyles.totalValue}>{item.subTotal}</Text>
+              </View> */}
             </View>
-          </View>
+          }
           <CustomButton
             title={t('ViewMore')}
             width="100%"
