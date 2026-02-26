@@ -15,6 +15,11 @@ export const Languages = {
     AR: 'كن طبيبًا، من أجل مستقبل أكثر صحة',
     FN: 'Devenez médecin, pour un avenir plus sain',
   },
+  patients: {
+    EN: 'Patients',
+    AR: 'المرضى',
+    FN: 'Patients',
+  },
   loginToYourAccount: {
     EN: 'Login To Your Account',
     AR: 'تسجيل الدخول إلى حسابك',

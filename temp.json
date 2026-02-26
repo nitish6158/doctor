@@ -45,3 +45,39 @@
     ]
   }
 }
+
+
+{
+  "firstName": "agon",
+  "lastName": "markram",
+  "password": "Test@123",
+  "email": "agon@mailinator.com",
+  "mobileNo": "9993421963",
+  "profile": "AUDIOLOGIST",
+  "cv": "/doctorandpatient/1587e701-35a4-4ae1-9c83-51af06b39bed.pdf",
+  "specialization": "Neurology",
+  "country": "France",
+  "address": "New address new area 12345",
+  "language": "en",
+  "gender": "Male",
+  "code": "+33",
+  "mrnDoc": "/doctorandpatient/54e68dde-ed37-4fe3-bab6-36d6a5aabf9c.pdf",
+  "mrnImage": "",
+  "sector": "Private",
+  "clinicId": 0,
+  "id": 0,
+  "experience": "",
+  "review": "",
+  "description": "",
+  "image": "",
+  "fees": "",
+  "clinicFees": "",
+  "dateOfBirth": "",
+  "knowLanguages": [],
+  "languageType": "en",
+  "doctorClinicProfileCompleted": true,
+  "deviceToken": "fuMTzMS2SoKu1072qvZH89:APA91bGDAjzsUyNCJf78V8oBzovBeAetc2Gf_uxUR4k5yeiLKbz5lTBv3umzIMqLyZ_9YeWCDAbQno6Xgs6D-N2GCPj14CQtbwkb_DGR9mdfoPLAJDEJJjc",
+  "deviceType": "android",
+  "city": "Paris"
+}
+

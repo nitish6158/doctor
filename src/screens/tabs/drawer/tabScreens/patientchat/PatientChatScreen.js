@@ -154,7 +154,7 @@ const PatientChatScreen = props => {
             />
           )}
 
-          {!props?.loading && props?.patientsData?.patientResponseList?.length === 0 && (
+          {!props?.loading && (!props.patientsData || props?.patientsData?.patientResponseList?.length === 0) && (
             <View style={PatientChatStyles.NoDataFoundContainer}>
               <Image
                 source={Images.nodatafound}

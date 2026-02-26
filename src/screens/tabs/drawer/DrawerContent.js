@@ -29,6 +29,7 @@ import { ToastMsg } from '../../../components/Toast';
 import { FILE_BASE_URL } from '../../../Redux/config';
 import { useMediaSelectorAndUploader } from '../../../components/customhooks';
 import { Cameragallery } from '../../../components/modal';
+import { capitalize } from '../../../utility/Helperfunction';
 
 const DrawerContent = props => {
   const selectedClinicId = useSelector(state => state.authReducer.selectedClinicId);
@@ -106,12 +107,12 @@ const DrawerContent = props => {
       screenName: 'ChangePasswordScreen',
       isProtected: false,
     },
-    {
-      icon: Images.icon_select_contry_active,
-      label: t('MyBankDetails'),
-      screenName: 'BankFormScreen',
-      isProtected: true,
-    },
+    // {
+    //   icon: Images.icon_select_contry_active,
+    //   label: t('MyBankDetails'),
+    //   screenName: 'BankFormScreen',
+    //   isProtected: true,
+    // },
     {
       icon: Images.icon_contract,
       label: t('MyContract'),
@@ -323,16 +324,11 @@ const DrawerContent = props => {
             </View>
           </ImageBackground>
           <View style={DrawerContentStyles.textContainer}>
+          
             <Text style={DrawerContentStyles.profileName}>
-              {t('DoctorTitle')}
-            </Text>
-            <Text style={DrawerContentStyles.profileName}>
-              {' '}
-              {props.firstName}
-            </Text>
-            <Text style={DrawerContentStyles.profileName}>
-              {' '}
-              {props.lastName}
+              {`${t('DoctorTitle')} ${capitalize(
+                props?.userData?.firstName,
+              )} ${capitalize(props?.userData?.lastName)}`}
             </Text>
           </View>
         </View>

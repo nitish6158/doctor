@@ -37,7 +37,7 @@ export const DashboardSection = ({
         },
         {
           icon: Images.icon_chat2,
-          label: 'Chat',
+          label: 'patients',
           total: chatDataLength,
           subTotal: chatDataLength,
           subLabel: 'New',
