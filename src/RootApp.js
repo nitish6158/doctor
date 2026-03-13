@@ -10,7 +10,8 @@ import CustomStatusBar from './components/status_bar/CustomStatusBar';
 import { StripeProvider } from '@stripe/stripe-react-native';
 import { useLanguage } from './context/LanguageContext';
 const RootApp = () => {
-  const publishableKey = 'pk_test_51SeuG5JCsGA4CzGbreokqhWBpjEHQI2Acv4p8SAbERl9jWg5H58gako0lEtFtZrbHc7uT9EtaIQdMgX5ZCZK6qS100Ow2k869H';
+  // const publishableKey = 'pk_test_51SeuG5JCsGA4CzGbreokqhWBpjEHQI2Acv4p8SAbERl9jWg5H58gako0lEtFtZrbHc7uT9EtaIQdMgX5ZCZK6qS100Ow2k869H';
+  const publishableKey = 'pk_test_51Scf8uJayIDGTJXLsuKbTQqAImDVnCR20ofxem1zTH23sbhdknyaZA0xlHE8xQ13ICeoZcw7jkGnQbJT3OEkI6ox003C3FV2hn';
 
   const { isReady } = useLanguage();
 

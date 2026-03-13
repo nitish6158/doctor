@@ -1,15 +1,18 @@
-import React, {useState, useEffect} from 'react';
-import {FlatList, TouchableOpacity, View, Text} from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { FlatList, TouchableOpacity, View, Text } from 'react-native';
 import moment from 'moment';
-import {Colors, Fonts} from '../../assets';
+import { Colors, Fonts } from '../../assets';
 import {
   fontScale,
   radiusScale,
   verticalScale,
   horizontalScale,
 } from '../../utility/DimensionConstant';
+import { Dimensions } from 'react-native';
 
-const HorizontalCalendar = ({onDateSelect}) => {
+const screenWidth = Dimensions.get('window').width;
+const HorizontalCalendar = ({ onDateSelect }) => {
+  const ITEM_WIDTH = screenWidth / 7;
   const [daysArray, setDaysArray] = useState([]);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
@@ -33,7 +36,7 @@ const HorizontalCalendar = ({onDateSelect}) => {
       showsHorizontalScrollIndicator={false}
       data={daysArray}
       keyExtractor={(item, index) => index.toString()}
-      renderItem={({item, index}) => {
+      renderItem={({ item, index }) => {
         const isSelected = index === selectedIndex;
         return (
           <TouchableOpacity
@@ -41,7 +44,10 @@ const HorizontalCalendar = ({onDateSelect}) => {
               setSelectedIndex(index);
               onDateSelect(item.apiDate);
             }}
-            style={{alignItems: 'center', marginRight: horizontalScale(12)}}>
+            style={{
+              width: ITEM_WIDTH,
+              alignItems: 'center',
+            }}>
             {/* Day name above the box */}
             <Text
               style={{
@@ -57,7 +63,7 @@ const HorizontalCalendar = ({onDateSelect}) => {
             <View
               style={[
                 {
-                  width: verticalScale(45),
+                  width: ITEM_WIDTH - horizontalScale(8),
                   height: verticalScale(45),
                   // borderRadius: radiusScale(10),
                   alignItems: 'center',
@@ -66,15 +72,15 @@ const HorizontalCalendar = ({onDateSelect}) => {
                 },
                 isSelected
                   ? {
-                      backgroundColor: Colors.font_blue,
-                      borderColor: Colors.font_blue,
-                      borderWidth: 1,
-                      borderRadius: radiusScale(10),
-                    }
+                    backgroundColor: Colors.font_blue,
+                    borderColor: Colors.font_blue,
+                    borderWidth: 1,
+                    borderRadius: radiusScale(10),
+                  }
                   : {
-                      backgroundColor: Colors.white,
-                      borderColor: Colors.light_gray,
-                    },
+                    backgroundColor: Colors.white,
+                    borderColor: Colors.light_gray,
+                  },
               ]}>
               <Text
                 style={{

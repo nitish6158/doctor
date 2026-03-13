@@ -55,6 +55,7 @@ import { APPOINTMENT, FILE_BASE_URL } from '../../../Redux/config';
 import HorizontalCalendar from '../../../components/input/HorizontalCalendar';
 import { WindowWidth as wp } from '../../../assets';
 import { RenderListAppointment } from './RenderListAppointment';
+import AppWrapper from '../../../components/AppWrapper';
 
 const SESSION_ID =
   '1_MX5hYjMyN2YyZS1hODZlLTRhMDQtYmZjZC0wYWM0MWM0MzFhZDJ-fjE3MjI5NDQ2Mjk4MDB-VDllWVdGOGRtUnZ2emlRcnhZMHhqcENWfn5-';
@@ -412,7 +413,7 @@ const MyAppointment = props => {
     );
 
     setAppointmentdata(userdata);
- 
+
   };
 
   const AppointmentDone = () => {
@@ -429,13 +430,14 @@ const MyAppointment = props => {
     AppointmentDone();
   }, [props.appointmentStatusData]);
   return (
+    <AppWrapper>
     <ImageBackground source={Images.backgroundImage} style={styles.bg}>
       <View style={styles.mainContainer}>
         {/* <View
           style={[styles.header, { justifyContent: 'center', width: '100%' }]}>
           <Text style={styles.headerTxt}>{t('MyAppointments')}</Text>
         </View> */}
-        <View
+        {/* <View
           style={[
             styles.header,
             {
@@ -460,8 +462,34 @@ const MyAppointment = props => {
               },]}
             />
           </TouchableOpacity>
-
           <Text style={[styles.headerTxt]}>{t('MyAppointments')}</Text>
+        </View> */}
+
+        <View style={styles.header123}>
+          <View style={styles.header5123}>
+            <TouchableOpacity
+              style={styles.backIconContainer123}
+              onPress={() => {
+                props.navigation.goBack();
+              }}>
+              <Image
+                source={Images.back_Icon}
+                style={[
+                  styles.backIcon123,
+                  {
+                    transform: [
+                      {
+                        scaleX: I18nManager.isRTL ? -1 : 1
+                      }
+                    ]
+                  }
+                ]}
+              />
+            </TouchableOpacity>
+            <View style={styles.centerContainer123}>
+              <Text style={styles.tabName123}>{t('MyAppointments')}</Text>
+            </View>
+          </View>
         </View>
 
         <View
@@ -469,7 +497,7 @@ const MyAppointment = props => {
 
           style={styles.subContainer}>
           <View style={styles.tabsContainer}>
-            <View style={{ marginTop: '1%' }}>
+            <View style={{ marginTop: '1%', width: '100%', }}>
               <HorizontalCalendar
                 onDateSelect={date => {
                   const formattedDate = moment(date).format('YYYY-MM-DD');
@@ -481,27 +509,29 @@ const MyAppointment = props => {
               />
             </View>
             <View style={[styles.midLine1, { width: '100%' }]} />
-            {tabs.map((tab, index) => (
-              <TouchableOpacity
-                key={tab.label}
-                style={
-                  selectedTab === tab.label
-                    ? styles.slectedTab
-                    : styles.unslectedTab
-                }
-                onPress={() => {
-                  setSelectedTab(tab.label);
-                  setSelectedStatus(tab.status); // new: store status
-                }}>
-                <Text
-                  style={[
-                    styles.tabs,
-                    selectedTab === tab.label && styles.activeTab,
-                  ]}>
-                  {tab.label}
-                </Text>
-              </TouchableOpacity>
-            ))}
+            <View style={styles.tabsContainer123} >
+              {tabs.map((tab, index) => (
+                <TouchableOpacity
+                  key={tab.label}
+                  style={
+                    selectedTab === tab.label
+                      ? styles.slectedTab
+                      : styles.unslectedTab
+                  }
+                  onPress={() => {
+                    setSelectedTab(tab.label);
+                    setSelectedStatus(tab.status); // new: store status
+                  }}>
+                  <Text
+                    style={[
+                      styles.tabs,
+                      selectedTab === tab.label && styles.activeTab,
+                    ]}>
+                    {tab.label}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
           </View>
 
           <FlatList
@@ -737,6 +767,7 @@ const MyAppointment = props => {
         </View>
       )}
     </ImageBackground>
+    </AppWrapper>
   );
 };
 

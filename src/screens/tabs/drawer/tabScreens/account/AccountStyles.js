@@ -66,7 +66,7 @@ export const AccountStyle = StyleSheet.create({
   },
   workingSpace: {
     width: '100%',
-    flex: 8.4,
+    flex: 7.4,
     alignItems: 'center',
     paddingVertical: wp * 2 / 100,
   },

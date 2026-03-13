@@ -137,6 +137,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#E5ECFF',
     marginVertical: verticalMarginScale(15),
   },
+  tabsContainer123: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    width: '100%',
+  },
   midLine1: {
     width: horizontalScale(450),
     height: verticalScale(1),
@@ -270,19 +275,23 @@ const styles = StyleSheet.create({
   },
   slectedTab: {
     backgroundColor: Colors.font_blue,
-    paddingVertical: 7,
+    paddingVertical: 10,
     paddingHorizontal: 25,
     borderRadius: radiusScale(25),
     marginTop: verticalScale(10),
     // width:'30%',
     // alignItems:'center'
+     marginRight: 5, // 👈 add this
+
   },
   unslectedTab: {
     backgroundColor: Colors.light_gray,
-    paddingVertical: 7,
+    paddingVertical: 10,
     paddingHorizontal: 25,
     borderRadius: radiusScale(25),
     marginTop: verticalScale(10),
+      marginRight: 5, // 👈 add this
+
     // width:'30%',
     // alignItems:'center'
   },
@@ -507,5 +516,39 @@ const styles = StyleSheet.create({
     fontSize: ResponsiveFont(22),
     color: Colors.white,
   },
+  
+
+
+   header123: {
+        // flex: 1,
+        // backgroundColor:"red"
+        paddingVertical:"5%"
+    },
+    header5123: {
+        position: 'relative',
+        justifyContent: 'center'
+    },
+    backIconContainer123: {
+        position: 'absolute',
+        left: 0,
+        paddingHorizontal: 16,
+        justifyContent: 'center',
+        alignItems: 'center',
+        zIndex: 10,
+    },
+    backIcon123: {
+        width: wp * 5 / 100,
+        height: wp * 5 / 100,
+        resizeMode: 'contain',
+    },
+    centerContainer123: {
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    tabName123: {
+        fontFamily: Fonts.Medium,
+        fontSize: ResponsiveFont(22),
+        color: Colors.white,
+    },
 });
 export default styles;

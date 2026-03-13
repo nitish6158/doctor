@@ -24,6 +24,7 @@ import { connect } from 'react-redux';
 import { Loader } from '../../../../../components/modal';
 import { useLanguage } from '../../../../../context/LanguageContext';
 import { FILE_BASE_URL } from '../../../../../Redux/config';
+import AppWrapper from '../../../../../components/AppWrapper';
 const PatientChatScreen = props => {
   const { appLanguage } = useLanguage();
   const [chatData, setChatData] = useState([]);
@@ -115,11 +116,13 @@ const PatientChatScreen = props => {
   };
   useEffect(() => { console.log(props?.patientsData?.patientResponseList) }, [props?.patientsData?.patientResponseList])
   return (
+    <AppWrapper>
     <ImageBackground
       source={Images.backgroundImage}
       style={PatientChatStyles.background}
       resizeMode="cover">
-      <View style={PatientChatStyles.topView}>
+
+      {/* <View style={PatientChatStyles.topView}>
         <TouchableOpacity
           style={PatientChatStyles.tabNameContainer1}
           onPress={() => props.navigation.goBack()}>
@@ -135,6 +138,32 @@ const PatientChatScreen = props => {
         </TouchableOpacity>
         <View style={PatientChatStyles.tabNameContainer}>
           <Text style={PatientChatStyles.tabName}>{t('MyPatient')}</Text>
+        </View>
+      </View> */}
+      <View style={PatientChatStyles.header123}>
+        <View style={PatientChatStyles.header5123}>
+          <TouchableOpacity
+            style={PatientChatStyles.backIconContainer123}
+            onPress={() => {
+              props.navigation.goBack();
+            }}>
+            <Image
+              source={Images.back_Icon}
+              style={[
+                PatientChatStyles.backIcon123,
+                {
+                  transform: [
+                    {
+                      scaleX: I18nManager.isRTL ? -1 : 1
+                    }
+                  ]
+                }
+              ]}
+            />
+          </TouchableOpacity>
+          <View style={PatientChatStyles.centerContainer123}>
+            <Text style={PatientChatStyles.tabName123}>{t('MyPatient')}</Text>
+          </View>
         </View>
       </View>
 
@@ -167,6 +196,7 @@ const PatientChatScreen = props => {
       </View>
       <Loader visible={props?.loading} />
     </ImageBackground>
+    </AppWrapper>
   );
 };
 

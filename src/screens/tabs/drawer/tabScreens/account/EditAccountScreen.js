@@ -79,7 +79,7 @@ const EditAccountScreen = props => {
   const genderOptions = [
     { label: t('Male'), icon: Images.male },
     { label: t('Female'), icon: Images.female },
-    { label: t('Other'), icon: Images.other },
+    // { label: t('Other'), icon: Images.other },
   ];
   const sectorOptions = [
     { label: 'Private', icon: Images.Online_Icon },

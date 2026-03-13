@@ -141,19 +141,19 @@ const HomeScreen = props => {
       userId: props.userId,
     });
   };
-    const fetchPatient = async () => {
-      const reqParam = {
-        "pageIndex": 0,
-        "pageSize": 500,
-        "searchText": "",
-        "direction": "desc",
-        "filterByFieldName": "",
-        "doctorId": props.userData?.id,
-        "patientId": 0,
-        "languageType": appLanguage || 'en',
-      }
-      await props.GetPatientAction(reqParam)
+  const fetchPatient = async () => {
+    const reqParam = {
+      "pageIndex": 0,
+      "pageSize": 500,
+      "searchText": "",
+      "direction": "desc",
+      "filterByFieldName": "",
+      "doctorId": props.userData?.id,
+      "patientId": 0,
+      "languageType": appLanguage || 'en',
     }
+    await props.GetPatientAction(reqParam)
+  }
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -342,39 +342,39 @@ const HomeScreen = props => {
     );
   };
   // useEffect(() => {
-    // if (!props?.userId) return;
+  // if (!props?.userId) return;
 
-    // const unsubscribe = firestore()
-    //   .collection('chats')
-    //   .where('participants', 'array-contains', String(props?.userId))
-    //   .orderBy('lastMessageTime', 'desc')
-    //   .onSnapshot(
-    //     snapshot => {
-    //       const chatList = snapshot.docs.map(doc => {
-    //         const data = doc.data();
-    //         return {
-    //           id: doc.id,
-    //           appointmentId: data.appointmentId,
-    //           doctorId: data.doctorId,
-    //           patientId: data.patientId,
-    //           doctorName: data.doctorName,
-    //           patientName: data.patientName,
-    //           lastMessage: data.lastMessage,
-    //           date: formatTimestamp(data.lastMessageTime),
-    //           image: Images.doctorImage,
-    //         };
-    //       });
+  // const unsubscribe = firestore()
+  //   .collection('chats')
+  //   .where('participants', 'array-contains', String(props?.userId))
+  //   .orderBy('lastMessageTime', 'desc')
+  //   .onSnapshot(
+  //     snapshot => {
+  //       const chatList = snapshot.docs.map(doc => {
+  //         const data = doc.data();
+  //         return {
+  //           id: doc.id,
+  //           appointmentId: data.appointmentId,
+  //           doctorId: data.doctorId,
+  //           patientId: data.patientId,
+  //           doctorName: data.doctorName,
+  //           patientName: data.patientName,
+  //           lastMessage: data.lastMessage,
+  //           date: formatTimestamp(data.lastMessageTime),
+  //           image: Images.doctorImage,
+  //         };
+  //       });
 
-    //       setChatData(chatList);
-    //       setChatLoading(false);
-    //     },
-    //     error => {
-    //       console.error('Firestore error:', error);
-    //       setChatLoading(false);
-    //     },
-    //   );
+  //       setChatData(chatList);
+  //       setChatLoading(false);
+  //     },
+  //     error => {
+  //       console.error('Firestore error:', error);
+  //       setChatLoading(false);
+  //     },
+  //   );
 
-    // return () => unsubscribe();
+  // return () => unsubscribe();
   // }, [props?.userId]);
 
   const formatTimestamp = timestamp => {
@@ -465,8 +465,8 @@ const HomeScreen = props => {
                   <TouchableOpacity
                     style={HomeStyles.notificationButtonContainer}
                     onPress={() => {
-                      if (!props?.userData?.suscribed)
-                        return (setSubHeading(t('UnlockWithSubscription')), setModalVisible(true));
+                      // if (!props?.userData?.suscribed)
+                      //   return (setSubHeading(t('UnlockWithSubscription')), setModalVisible(true));
 
                       if (props?.userData?.doctorStaff) {
                         if (
@@ -477,13 +477,38 @@ const HomeScreen = props => {
                           setSubHeading(t('NoPermissionForThisTab'));
                           setModalVisible(true);
                         }
-                      } else if (
-                        (props.userData?.clinicResponseList?.length > 0 &&
-                          selectedClinicId !== 0) ||
-                        (selectedClinicId === 0 && props.isVerified === 1)
-                      ) {
+                      }
+
+                      else if (props?.userData?.clinicResponseList?.length > 0
+                        && selectedClinicId
+                        && selectedClinicId !== 0
+                        && props?.GlobalClinic?.suscribed) {
                         props.navigation.navigate('NotificationScreen');
-                      } else {
+                      }
+
+                      else if (props?.userData?.clinicResponseList?.length > 0
+                        && selectedClinicId
+                        && selectedClinicId !== 0
+                        && !props.GlobalClinic.suscribed) {
+                        setSubHeading(t('UnlockWithSubscription'));
+                        setModalVisible(true);
+                      }
+
+                      else if (selectedClinicId === 0
+                        && props.isVerified === 1
+                        && !props.userData.suscribed) {
+                        setSubHeading(t('UnlockWithSubscription'));
+                        setModalVisible(true);
+                      }
+
+                      else if (selectedClinicId === 0
+                        && props.isVerified === 1
+                        && props?.userData?.suscribed) {
+                        props.navigation.navigate('NotificationScreen');
+                      }
+
+
+                      else {
                         setSubHeading(t('ProfileUnderReview'));
                         setModalVisible(true);
                       }

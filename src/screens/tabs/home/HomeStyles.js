@@ -41,6 +41,8 @@ export const HomeStyles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '100%',
+    alignItems: 'flex-start',
+
   },
   dropdownWrapper: {
     width: (wp * 55) / 100,
@@ -174,11 +176,13 @@ export const HomeStyles = StyleSheet.create({
   },
   notificationButtonContainer: {
     backgroundColor: Colors.white,
-    width: (wp * 12) / 100,
+    width: (wp * 10) / 100,
     justifyContent: 'center',
     alignItems: 'center',
     padding: (wp * 2.5) / 100,
     borderRadius: (wp * 3) / 100,
+    flexShrink: 0,
+    flexGrow: 0,
   },
   customStyles: {
     padding: '4%',

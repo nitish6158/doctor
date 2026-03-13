@@ -2,7 +2,7 @@ import { WindowWidth as wp, Colors, ResponsiveFont, Fonts } from '../../../../..
 import { StyleSheet } from 'react-native';
 
 export const PatientChatStyles = StyleSheet.create({
- background: {
+    background: {
         flex: 1,
         width: '100%',
         height: '100%',
@@ -52,7 +52,7 @@ export const PatientChatStyles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-around',
         marginVertical: wp * 3 / 100,
-        width:'95%'
+        width: '95%'
     },
     tabButton: {
         paddingVertical: wp * 3 / 100,
@@ -110,6 +110,36 @@ export const PatientChatStyles = StyleSheet.create({
     },
     customstyle: {
         alignContent: 'center'
-    }
+    },
 
+
+    header123: {
+        flex: 1,
+    },
+    header5123: {
+        position: 'relative',
+        justifyContent: 'center'
+    },
+    backIconContainer123: {
+        position: 'absolute',
+        left: 0,
+        paddingHorizontal: 16,
+        justifyContent: 'center',
+        alignItems: 'center',
+        zIndex: 10,
+    },
+    backIcon123: {
+        width: wp * 5 / 100,
+        height: wp * 5 / 100,
+        resizeMode: 'contain',
+    },
+    centerContainer123: {
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    tabName123: {
+        fontFamily: Fonts.Medium,
+        fontSize: ResponsiveFont(22),
+        color: Colors.white,
+    },
 });
