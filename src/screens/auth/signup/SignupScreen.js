@@ -147,23 +147,19 @@ const SignupScreen = props => {
     props.navigation.navigate(target);
   };
 
+
   useEffect(() => {
     const initializeFCM = async () => {
-      try {
-        await firebapushnotification.requestUserPermission();
-        await firebapushnotification.getFcmToken();
-        const token = await AsyncStorage.getItem('playerID');
-        if (token) {
-          setDeviceToken(token);
-        } else {
-          console.warn('Device token is null after fetching.');
-        }
-      } catch (error) {
-        console.error('Error initializing FCM:', error);
+      const token = await AsyncStorage.getItem("fcmToken");
+      if (token) {
+        setDeviceToken(token);
+      } else {
+        console.warn('Device token is null after fetching.');
       }
     };
     initializeFCM();
   }, []);
+
 
   const handleSubmit = async () => {
     Keyboard.dismiss();

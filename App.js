@@ -15,14 +15,11 @@ import RootApp from './src/RootApp';
 import { AUTH } from './src/Redux/config';
 import BootSplash from "react-native-bootsplash";
 import { LanguageProvider } from './src/context/LanguageContext';
+import { FirebaseService } from "./src/services/FirebaseNotificationService";
 const App = () => {
 
   useEffect(() => {
     const init = async () => {
-      configureCalendarLocales();
-      firebapushnotification.requestUserPermission();
-      firebapushnotification.NotificationsListener();
-
       if (Platform.OS === 'ios') {
         requestAnimationFrame(async () => {
           await BootSplash.hide({ fade: true });
@@ -34,6 +31,14 @@ const App = () => {
     init();
   }, []);
 
+  useEffect(() => {
+    const initFirebase = async () => {
+      await FirebaseService.requestUserPermission();
+      await FirebaseService.createNotificationChannel();
+      FirebaseService.notificationListener();
+    };
+    initFirebase();
+  }, []);
 
   return (
     <Provider store={store}>
@@ -45,7 +50,7 @@ const App = () => {
         }}
       >
         <LanguageProvider>
-          <RootApp/>           
+          <RootApp />
         </LanguageProvider>
       </PersistGate>
     </Provider>

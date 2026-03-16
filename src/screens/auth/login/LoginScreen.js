@@ -11,21 +11,21 @@ import { useTranslation } from '../../../components/customhooks';
 import { ToastMsg } from '../../../components/Toast';
 import { validateEmail, validatePassword } from '../../../utility/Validator';
 import * as Keychain from 'react-native-keychain';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { firebapushnotification } from '../../../components/firebase/FirebasePushNotification';
 import {
     LoginAction,
     ClearErrorStatus,
     UpdateClinicIdAction,
 } from '../../../Redux/actions';
 import { useLanguage } from '../../../context/LanguageContext';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
 const LogintextStyle = {
     fontSize: ResponsiveFont(18),
     // lineHeight: ResponsiveFont(49),
 }
 const LoginScreen = (props) => {
     const t = useTranslation();
-      const { appLanguage } = useLanguage();
+    const { appLanguage } = useLanguage();
 
     const autoDismissTimer = useRef(null);
     const [email, setEmail] = useState('');
@@ -46,17 +46,11 @@ const LoginScreen = (props) => {
 
     useEffect(() => {
         const initializeFCM = async () => {
-            try {
-                await firebapushnotification.requestUserPermission();
-                await firebapushnotification.getFcmToken();
-                const token = await AsyncStorage.getItem('playerID');
-                if (token) {
-                    setDeviceToken(token);
-                } else {
-                    console.warn('Device token is null after fetching.');
-                }
-            } catch (error) {
-                console.error('Error initializing FCM:', error);
+            const token = await AsyncStorage.getItem("fcmToken");
+            if (token) {
+                setDeviceToken(token);
+            } else {
+                console.warn('Device token is null after fetching.');
             }
         };
         initializeFCM();
@@ -101,8 +95,8 @@ const LoginScreen = (props) => {
         }
 
         const reqParams = {
-            email:email?.trim(),
-            password:password?.trim(),
+            email: email?.trim(),
+            password: password?.trim(),
             deviceToken,
             deviceType: Platform.OS,
             appLanguage: appLanguage?.toLowerCase(),
