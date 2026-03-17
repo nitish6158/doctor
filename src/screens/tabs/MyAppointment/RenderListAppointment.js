@@ -100,7 +100,7 @@ export const RenderListAppointment = ({
             </Text>
           </View>
         </View>
-        <View style={[styles.colorIndicatorCont, { borderColor,backgroundColor:borderColor }]} />
+        <View style={[styles.colorIndicatorCont, { borderColor, backgroundColor: borderColor }]} />
       </View>
       <TouchableOpacity
         activeOpacity={0.8}
@@ -412,13 +412,14 @@ export const RenderListAppointment = ({
                   {selectedStatus === 2 && (
                     <TouchableOpacity
                       onPress={() => {
-                        setmediamodal(true),
-                          setData({
-                            clinicId: item.clinicResponse?.id,
-                            doctorId: item?.doctorResponse?.id,
-                            patientId: item?.patientResponse?.id,
-                            appointmentId: item.id,
-                          });
+                        setData({
+                          clinicId: item.clinicResponse?.id,
+                          doctorId: item?.doctorResponse?.id,
+                          patientId: item?.patientResponse?.id,
+                          appointmentId: item.id,
+                        });
+                        setDetailModalVisible(false)
+                        setmediamodal(true)
                       }}
                       style={{
                         backgroundColor:

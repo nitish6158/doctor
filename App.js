@@ -1,16 +1,9 @@
 import 'react-native-gesture-handler';
-import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Platform, View } from 'react-native';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import React, { useEffect } from 'react';
+import { Platform } from 'react-native';
 import { store, persistor } from './src/Redux/config';
 import { PersistGate } from 'redux-persist/integration/react';
 import { Provider } from 'react-redux';
-import CustomStatusBar from './src/components/status_bar/CustomStatusBar';
-
-import { firebapushnotification } from './src/components/firebase/FirebasePushNotification';
-import { configureCalendarLocales } from './src/utility/constant';
-
-import { StripeProvider } from '@stripe/stripe-react-native';
 import RootApp from './src/RootApp';
 import { AUTH } from './src/Redux/config';
 import BootSplash from "react-native-bootsplash";
