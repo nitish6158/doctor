@@ -8,6 +8,7 @@ import {
   ImageBackground,
   Alert,
   Platform,
+  I18nManager,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DrawerContentStyles } from './DrawerContentStyles';
@@ -236,7 +237,14 @@ const DrawerContent = props => {
           <Text style={DrawerContentStyles.logoutText}>{t('Logout')}</Text>
           <Image
             source={item.icon}
-            style={DrawerContentStyles.logoutIconstyle}
+            style={[DrawerContentStyles.logoutIconstyle,
+            {
+              transform: [
+                {
+                  scaleX: I18nManager.isRTL ? -1 : 1
+                }
+              ]
+            }]}
           />
         </TouchableOpacity>
       </View>
@@ -324,7 +332,7 @@ const DrawerContent = props => {
             </View>
           </ImageBackground>
           <View style={DrawerContentStyles.textContainer}>
-          
+
             <Text style={DrawerContentStyles.profileName}>
               {`${t('DoctorTitle')} ${capitalize(
                 props?.userData?.firstName,

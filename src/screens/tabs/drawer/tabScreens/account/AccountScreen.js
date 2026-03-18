@@ -949,8 +949,8 @@ const AccountScreen = props => {
       fees: fees,
       appLanguage: appLanguage?.toLowerCase(),
       expertiseName: [
-        { expertiseName: expertise1?.trim(), color: '#000000' },
-        { expertiseName: expertise2?.trim(), color: '#000000' },
+        { expertiseName: expertise1?.trim(), color: Colors.blue  },
+        { expertiseName: expertise2?.trim(), color: Colors.red2 },
       ],
     };
     await props.AddLocationAction(reqParam);
