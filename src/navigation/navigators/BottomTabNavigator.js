@@ -24,7 +24,9 @@ import {
 import { useTranslation } from '../../components/customhooks';
 import { useDrawerStatus } from '@react-navigation/drawer';
 import { CustomAlertModal } from '../../components/modal';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 const Tab = createBottomTabNavigator();
+const BASE_TAB_HEIGHT = 55;
 const tabIcons = {
   HomeScreen: {
     active: Images.icon_home_enable,
@@ -56,8 +58,8 @@ const TabBarIcon = ({ routeName, focused, disabled }) => (
   <Image
     source={focused ? tabIcons[routeName].active : tabIcons[routeName].inactive}
     style={{
-      width: Platform.OS == 'ios' ? 42 : (wp * 9) / 100,
-      height: Platform.OS == 'ios' ? 42 : (hp * 4) / 100,
+      width: 34,
+      height: 34,
       resizeMode: 'contain',
       opacity: disabled ? 0.3 : 1,
     }}
@@ -66,6 +68,8 @@ const TabBarIcon = ({ routeName, focused, disabled }) => (
 
 const BottomTabNavigator = ({ navigation }) => {
   const t = useTranslation();
+  const insets = useSafeAreaInsets();
+  const bottomInset = Math.min(insets.bottom, 0);
   const isDrawerOpen = useDrawerStatus() === 'open';
   const [modalVisible, setModalVisible] = useState(false);
   const [subHeading, setSubHeading] = useState(t('ProfileUnderReview'));
@@ -113,11 +117,13 @@ const BottomTabNavigator = ({ navigation }) => {
           tabBarHideOnKeyboard: true,
 
           tabBarIcon: ({ focused }) => (
-            <TabBarIcon
-              routeName={route.name}
-              focused={route.name === 'DrawerScreen' ? isDrawerOpen : focused}
-              disabled={isDrawerOpen && route.name !== 'DrawerScreen'}
-            />
+            <View style={styles.iconContainer}>
+              <TabBarIcon
+                routeName={route.name}
+                focused={route.name === 'DrawerScreen' ? isDrawerOpen : focused}
+                disabled={isDrawerOpen && route.name !== 'DrawerScreen'}
+              />
+            </View>
           ),
 
           tabBarButton: props => {
@@ -154,7 +160,7 @@ const BottomTabNavigator = ({ navigation }) => {
                     props.onPress();
                   } else if (
                     userData?.clinicResponseList?.length > 0
-                    && selectedClinicId 
+                    && selectedClinicId
                     && selectedClinicId !== 0
                     && globalClinic?.suscribed) {
                     props.onPress();
@@ -173,7 +179,14 @@ const BottomTabNavigator = ({ navigation }) => {
               />
             );
           },
-          tabBarStyle: styles.tabBar,
+          tabBarStyle: [
+            styles.tabBar,
+            {
+              height: BASE_TAB_HEIGHT + bottomInset,
+              paddingBottom: bottomInset,
+              // paddingTop: 6,
+            },
+          ],
         })}>
         <Tab.Screen name="HomeScreen" component={HomeScreen} />
         <Tab.Screen name="MyAppointment" component={MyAppointment} />
@@ -214,11 +227,15 @@ const styles = StyleSheet.create({
   tabBar: {
     width: '100%',
     backgroundColor: Colors.white,
-    height: Platform.OS == 'ios' ? (hp * 9) / 100 : (hp * 7) / 100,
-    borderTopWidth: 0.3,
-    borderColor: Colors.lightblue7,
+    borderTopWidth: (wp * 0.5) / 100,
+    borderColor: Colors.light_blue2,
     elevation: 0,
     shadowOpacity: 0,
+  },
+  iconContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   tabButton: {
     flex: 1,

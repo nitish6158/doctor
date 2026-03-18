@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import {I18nManager} from 'react-native';
+import { I18nManager } from 'react-native';
 import { useNavigationContainerRef } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -40,8 +40,10 @@ import ExpertiseScreen from '../screens/tabs/drawer/tabScreens/expertise/Experti
 import SubscriptionScreen from '../screens/tabs/drawer/tabScreens/subscription/SubscriptionScreen';
 import PatientChatScreen from '../screens/tabs/drawer/tabScreens/patientchat/PatientChatScreen';
 import PatientChatHistoryScreen from '../screens/tabs/drawer/tabScreens/patientchat/PatientChatHistoryScreen';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 const Stack = createStackNavigator();
 const AppNavigator = () => {
+  const insets = useSafeAreaInsets();
   const loginStatus = useSelector(state => state.authReducer.loginStatus);
   const userStatus = useSelector(state => state.authReducer.status);
   const [initialRoute, setInitialRoute] = useState(null);
@@ -90,7 +92,10 @@ const AppNavigator = () => {
     >
       <Stack.Navigator screenOptions={{
         headerShown: false,
-        cardStyle: { backgroundColor: Colors.white },
+        cardStyle: {
+          backgroundColor: Colors.white,
+          paddingBottom: insets.bottom,
+        },
       }}
         initialRouteName={initialRoute}
       >
@@ -113,7 +118,7 @@ const AppNavigator = () => {
           component={AuthStack}
         />
         <Stack.Screen
-              key={I18nManager.isRTL ? 'rtl-nav' : 'ltr-nav'}
+          key={I18nManager.isRTL ? 'rtl-nav' : 'ltr-nav'}
 
           name="DrawerNavigator"
           component={DrawerNavigator}

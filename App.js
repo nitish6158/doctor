@@ -9,6 +9,7 @@ import { AUTH } from './src/Redux/config';
 import BootSplash from "react-native-bootsplash";
 import { LanguageProvider } from './src/context/LanguageContext';
 import { FirebaseService } from "./src/services/FirebaseNotificationService";
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 const App = () => {
 
   useEffect(() => {
@@ -34,19 +35,21 @@ const App = () => {
   }, []);
 
   return (
-    <Provider store={store}>
-      <PersistGate
-        loading={null}
-        persistor={persistor}
-        onBeforeLift={() => {
-          store.dispatch({ type: AUTH.APP_BOOT_END });
-        }}
-      >
-        <LanguageProvider>
-          <RootApp />
-        </LanguageProvider>
-      </PersistGate>
-    </Provider>
+    <SafeAreaProvider>
+      <Provider store={store}>
+        <PersistGate
+          loading={null}
+          persistor={persistor}
+          onBeforeLift={() => {
+            store.dispatch({ type: AUTH.APP_BOOT_END });
+          }}
+        >
+          <LanguageProvider>
+            <RootApp />
+          </LanguageProvider>
+        </PersistGate>
+      </Provider>
+    </SafeAreaProvider>
   );
 };
 
