@@ -447,6 +447,7 @@ const EditAccountScreen = props => {
         return false;
       }
       setSelectedStep(t('AccountTypeProfessional'));
+      scrollRef.current.scrollTo({ y: 0, animated: false });
     }
   };
 
@@ -499,11 +500,11 @@ const EditAccountScreen = props => {
     updateUserData();
   }, [props.updateUseResponseCode]);
 
-  useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTo({ y: 0, animated: false });
-    }
-  }, [selectedStep]);
+  // useEffect(() => {
+  //   if (scrollRef.current) {
+  //     scrollRef.current.scrollTo({ y: 0, animated: false });
+  //   }
+  // }, [selectedStep]);
 
   const handleDateSelected = dob => {
     console.log('Selected DOB:', dob);
@@ -549,11 +550,24 @@ const EditAccountScreen = props => {
             <View style={AccountStyle.workingSpace}>
               <MultiStepToggle
                 currentStep={selectedStep}
-                onToggle={index => setSelectedStep(index)}
+                onToggle={index => {
+                  setSelectedStep(index)
+                  scrollRef.current.scrollTo({ y: 0, animated: false });
+                }}
                 steps={[t('AccountTypePersonal'), t('AccountTypeProfessional')]}
                 width="91%"
               />
-              <KeyboardAwareWrapper scrollRef={scrollRef}>
+              <ScrollView
+                nestedScrollEnabled={true}
+                ref={scrollRef}
+                enableOnAndroid
+                extraScrollHeight={10}
+                keyboardOpeningTime={0}
+                keyboardShouldPersistTaps="handled"
+                showsVerticalScrollIndicator={false}
+                style={[{ flex: 1 }]}
+                contentContainerStyle={{ flexGrow: 1, paddingBottom: 20, alignItems: 'center' }}
+              >
                 {selectedStep == t('AccountTypePersonal') && (
                   <>
                     <CustomTextInput
@@ -562,7 +576,6 @@ const EditAccountScreen = props => {
                       value={firstName}
                       onChangeText={setFirstName}
                       type="text"
-                      scrollRef={scrollRef}
                       width="95%"
                       required={true}
                       editable={
@@ -570,7 +583,7 @@ const EditAccountScreen = props => {
                           ? props?.permissions?.['myaccount']?.update === true
                           : true
                       }
-                       calledFrom='account'
+                      calledFrom='account'
                     />
                     <CustomTextInput
                       heading={t('lastName')}
@@ -578,7 +591,6 @@ const EditAccountScreen = props => {
                       value={lastName}
                       onChangeText={setLastName}
                       type="text"
-                      scrollRef={scrollRef}
                       width="95%"
                       required={true}
                       editable={
@@ -586,7 +598,7 @@ const EditAccountScreen = props => {
                           ? props?.permissions?.['myaccount']?.update === true
                           : true
                       }
-                       calledFrom='account'
+                      calledFrom='account'
                     />
                     <CustomTextInput
                       heading={t('Email')}
@@ -594,11 +606,10 @@ const EditAccountScreen = props => {
                       value={email}
                       onChangeText={setEmail}
                       type="email"
-                      scrollRef={scrollRef}
                       width="95%"
                       editable={false}
                       required={true}
-                       calledFrom='account'
+                      calledFrom='account'
                     />
                     <CustomDropdown
                       heading={t('SelectCountry')}
@@ -606,7 +617,6 @@ const EditAccountScreen = props => {
                       selectedValue={country}
                       // onValueChange={setCountry}
                       options={countryArr}
-                      scrollRef={scrollRef}
                       width="95%"
                       type="country"
                       required={true}
@@ -644,7 +654,6 @@ const EditAccountScreen = props => {
                       containerstyle={{
                         marginVertical: '2%',
                       }}
-                      scrollRef={scrollRef}
                       editable={
                         props?.userData?.doctorStaff
                           ? props?.permissions?.['myaccount']?.update === true
@@ -703,7 +712,7 @@ const EditAccountScreen = props => {
                           <TouchableOpacity
                             key={index}
                             style={[
-                              SignupStyles.selectGender,
+                              SignupStyles.selectGender3,
                               selectedGender === option.label &&
                               SignupStyles.selectedGender,
                             ]}
@@ -730,7 +739,6 @@ const EditAccountScreen = props => {
                       placeholder={t('EnterAddress')}
                       value={address}
                       onChangeText={setAddress}
-                      scrollRef={scrollRef}
                       width="95%"
                       required={true}
                       icon={false}
@@ -739,7 +747,7 @@ const EditAccountScreen = props => {
                           ? props?.permissions?.['myaccount']?.update === true
                           : true
                       }
-                       calledFrom='account'
+                      calledFrom='account'
                     />
                   </>
                 )}
@@ -752,7 +760,6 @@ const EditAccountScreen = props => {
                       onValueChange={setProfile}
                       // options={profileArr}
                       options={[...(profileArr || []), t('other')]}
-                      scrollRef={scrollRef}
                       width="95%"
                       type="profile"
                       containerstyle={{
@@ -774,7 +781,6 @@ const EditAccountScreen = props => {
                           value={otherProfile}
                           onChangeText={setOtherProfile}
                           type="text"
-                          scrollRef={scrollRef}
                           width="95%"
                           required={true}
                           editable={
@@ -782,7 +788,7 @@ const EditAccountScreen = props => {
                               ? props?.permissions?.['myaccount']?.update === true
                               : true
                           }
-                           calledFrom='account'
+                          calledFrom='account'
                         />
                       )}
                     <CustomDropdown
@@ -832,7 +838,7 @@ const EditAccountScreen = props => {
                               ? props?.permissions?.['myaccount']?.update === true
                               : true
                           }
-                           calledFrom='account'
+                          calledFrom='account'
                         />
                       )}
                     {!(
@@ -845,7 +851,6 @@ const EditAccountScreen = props => {
                           value={fees}
                           onChangeText={setFees}
                           type="fees"
-                          scrollRef={scrollRef}
                           width="95%"
                           isEditable={false}
                           required={true}
@@ -854,7 +859,7 @@ const EditAccountScreen = props => {
                               ? props?.permissions?.['myaccount']?.update === true
                               : true
                           }
-                           calledFrom='account'
+                          calledFrom='account'
                         />
                       )}
                     <CustomTextInput
@@ -863,7 +868,6 @@ const EditAccountScreen = props => {
                       value={experience}
                       onChangeText={setExperience}
                       type="experience"
-                      scrollRef={scrollRef}
                       width="95%"
                       isEditable={false}
                       maxLength={5}
@@ -873,7 +877,7 @@ const EditAccountScreen = props => {
                           ? props?.permissions?.['myaccount']?.update === true
                           : true
                       }
-                       calledFrom='account'
+                      calledFrom='account'
                     />
                     <MultiSelectDropdown
                       heading={t('Languages')}
@@ -905,7 +909,7 @@ const EditAccountScreen = props => {
                           ? props?.permissions?.['myaccount']?.update === true
                           : true
                       }
-                       calledFrom='account'
+                      calledFrom='account'
                     />
                     <View style={AccountStyle.genderContainer}>
                       {sectorOptions.map((option, index) => (
@@ -946,7 +950,7 @@ const EditAccountScreen = props => {
                     />
                   </>
                 )}
-              </KeyboardAwareWrapper>
+              </ScrollView>
               <View style={AccountStyle.buttonContainer}>
                 {selectedStep == t('AccountTypePersonal') ? (
                   <CustomButton

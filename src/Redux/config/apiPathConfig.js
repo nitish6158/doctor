@@ -110,6 +110,8 @@ export const END_POINT = {
   getExpertise: data =>
     `/doctor/doctorExpertiseByDoctorId?doctorId=${data.id}&languageType=${data.appLanguage}`,
   appRating: '/clinic/addAppRating',
+
+  onlineConsult: data => `/doctor/send_online_Verification_contract?doctorId=${data.userId}&contract=${data.contract}`
 };
 
 // staff add :

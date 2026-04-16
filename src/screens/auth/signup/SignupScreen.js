@@ -624,7 +624,7 @@ const SignupScreen = props => {
                       <TouchableOpacity
                         key={index}
                         style={[
-                          SignupStyles.selectGender,
+                          SignupStyles.selectGender3,
                           selectedGender === option.label &&
                           SignupStyles.selectedGender,
                         ]}

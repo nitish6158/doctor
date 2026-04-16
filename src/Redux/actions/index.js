@@ -82,6 +82,7 @@ import {
 } from './ExpertiseAction';
 import { AppRatingAction } from './AppRatingAction';
 import { ResendOtpAction ,VerifyOtpAction} from './auth/OTPAction';
+import { UploadDocumentForOnlineAccess ,ClearHomeReducer} from './HomeActions';
 export {
   LanguageAction,
   UpdateIsVerifiedAction,
@@ -149,5 +150,7 @@ export {
   AddExpertiseAction,
   GetExpertiseAction,
   ClearExpertieseReducerAction,
-  AppRatingAction
+  AppRatingAction,
+  UploadDocumentForOnlineAccess,
+  ClearHomeReducer
 };

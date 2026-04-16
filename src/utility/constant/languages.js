@@ -1194,6 +1194,42 @@ export const Languages = {
     AR: 'يرجى تحميل العقد الموقع الخاص بك',
     FN: 'Veuillez télécharger votre contrat signé',
   },
+  uploadDocumentsForVerification: {
+    EN: 'Upload your legal authority approval letter',
+    AR: 'قم بتحميل خطاب الموافقة من الجهة القانونية',
+    FN: "Téléchargez votre lettre d'approbation des autorités légales",
+  },
+  upload: {
+    EN: 'Upload',
+    AR: 'تحميل',
+    FN: 'Télécharger',
+  },
+  verifyYourProfile: {
+    EN: 'Verify Your Profile',
+    AR: 'تحقق من ملفك الشخصي',
+    FN: 'Vérifiez votre profil',
+  },
+  submitNow: {
+    EN: 'Submit Now',
+    AR: 'إرسال الآن',
+    FN: 'Soumettre maintenant',
+  },
+
+  verificationSubmittedModalheading: {
+    EN: 'Documents Submitted Successfully',
+    AR: 'تم إرسال المستندات بنجاح',
+    FN: 'Documents soumis avec succès',
+  },
+  verificationSubmittedModalsubheading: {
+    EN: 'Your documents are under review. Once approved, you will be able to offer online consultations.',
+    AR: 'مستنداتك قيد المراجعة. بمجرد الموافقة، ستتمكن من تقديم الاستشارات عبر الإنترنت.',
+    FN: 'Vos documents sont en cours de vérification. Une fois approuvés, vous pourrez proposer des consultations en ligne.',
+  },
+  verificationNotApproved: {
+    EN: 'Verification Not Approved',
+    AR: 'لم تتم الموافقة على التحقق',
+    FN: 'Vérification non approuvée',
+  },
   ValidMobileNumber: {
     EN: 'Please Enter Valid Mobile Number',
     AR: 'يرجى إدخال رقم هاتف محمول صالح',
@@ -3089,6 +3125,26 @@ export const Languages = {
     EN: 'Prescription',
     AR: 'وصفة طبية',
     FN: 'Ordonnance',
+  },
+  onlineConsultationApproval: {
+    EN: 'Online Consultation Approval',
+    AR: 'الموافقة على الاستشارة عبر الإنترنت',
+    FN: "Approbation de la consultation en ligne",
+  },
+  onlinemodalheading: {
+    EN: 'Enable Online Consultations',
+    AR: 'تفعيل الاستشارات عبر الإنترنت',
+    FN: 'Activer les consultations en ligne',
+  },
+  onlinemodalsubheading: {
+    EN: 'To offer online consultations, please complete the verification process by submitting the required documents.',
+    AR: 'لتقديم الاستشارات عبر الإنترنت، يرجى إكمال عملية التحقق من خلال تقديم المستندات المطلوبة.',
+    FN: 'Pour proposer des consultations en ligne, veuillez compléter le processus de vérification en soumettant les documents requis.',
+  },
+  onlinemodalbutton: {
+    EN: 'Start Verification',
+    AR: 'بدء التحقق',
+    FN: 'Commencer la vérification',
   },
   OTPVerification: {
     EN: 'OTP Verification',

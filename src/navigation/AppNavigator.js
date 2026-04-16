@@ -41,6 +41,7 @@ import SubscriptionScreen from '../screens/tabs/drawer/tabScreens/subscription/S
 import PatientChatScreen from '../screens/tabs/drawer/tabScreens/patientchat/PatientChatScreen';
 import PatientChatHistoryScreen from '../screens/tabs/drawer/tabScreens/patientchat/PatientChatHistoryScreen';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import OnlineAccess from '../screens/onlineAccess/OnlineAccess';
 const Stack = createStackNavigator();
 const AppNavigator = () => {
   const insets = useSafeAreaInsets();
@@ -122,6 +123,11 @@ const AppNavigator = () => {
 
           name="DrawerNavigator"
           component={DrawerNavigator}
+        />
+
+        <Stack.Screen
+          name="OnlineAccess"
+          component={OnlineAccess}
         />
 
         {/* // container flow screens */}

@@ -35,6 +35,7 @@ import {
   LocationWarningModal,
   CustomAlertModal,
   QuestionWarningModal,
+  OnlineConsultWarningModal,
 } from '../../../components/modal';
 
 import { useTranslation } from '../../../components/customhooks';
@@ -75,14 +76,16 @@ const MyAgenda = props => {
   const [autoFillStartTime, setAutoFillStartTime] = useState('');
   const [fillSlotTime, setFillSlotTime] = useState('15');
   const [autoFillEndTime, setAutoFillEndTime] = useState('');
-  const [autoFillType, setAutoFillType] = useState('online');
+  const [autoFillType, setAutoFillType] = useState('offline');
   const [autoFillLocation, setAutoFillLocation] = useState('');
   const [autoFillLocationId, setAutoFillLocationId] = useState('');
   const [showAutoFillCard, setShowAutoFillCard] = useState(false);
 
   const [isLocationModalVisible, setIsLocationModalVisible] = useState(false);
   const [isExpertiseModalVisible, setIsExpertiseModalVisible] = useState(false);
-
+  const [isOnlineConsultWarningModalVisible, setIsOnlineConsultWarningModalVisible] = useState(false);
+  const [headingForOnlineModal, setHeadingForOnlineModal] = useState('');
+  const [subHeadingForOnlineModal, setSubHeadingForOnlineModal] = useState('');
   const [isQuestionModalVisible, setIsQuestionModalVisible] = useState(false);
   const [isMyAvailabilityTabActive, setIsMyAvailabilityTabActive] =
     useState(true);
@@ -144,7 +147,7 @@ const MyAgenda = props => {
     {
       fromTime: '',
       toTime: '',
-      type: 'online',
+      type: 'offline',
       location: '',
       locationId: 0,
       bookingLimit: 1,
@@ -272,7 +275,7 @@ const MyAgenda = props => {
     setAddAvailabilityInProgress(false);
     setIsRepeat(1);
     setSlots([
-      { fromTime: '', toTime: '', type: 'online', location: '', locationId: 0 },
+      { fromTime: '', toTime: '', type: 'offline', location: '', locationId: 0 },
     ]);
     setReason('');
     if (selectedExpertise?.length) {
@@ -378,7 +381,7 @@ const MyAgenda = props => {
       setSelectedBlockStartDate(formatDateDDMMYYYY(today));
       setSelectedBlockEndDate(formatDateDDMMYYYY(today));
       setSlots([
-        { fromTime: '', toTime: '', type: 'online', location: '', locationId: 0 },
+        { fromTime: '', toTime: '', type: 'offline', location: '', locationId: 0 },
       ]);
 
       setModalVisible(false);
@@ -517,6 +520,12 @@ const MyAgenda = props => {
                       locationArr={props.userData?.locationResponseList || []}
                       setIsLocationModalVisible={setIsLocationModalVisible}
                       setIsExpertiseModalVisible={setIsExpertiseModalVisible}
+                      isOnlineConsultWarningModalVisible={isOnlineConsultWarningModalVisible}
+                      setIsOnlineConsultWarningModalVisible={setIsOnlineConsultWarningModalVisible}
+                      headingForOnlineModal={headingForOnlineModal}
+                      setHeadingForOnlineModal={setHeadingForOnlineModal}
+                      subHeadingForOnlineModal={subHeadingForOnlineModal}
+                      setSubHeadingForOnlineModal={setSubHeadingForOnlineModal}
                       GlobalSelectedClinicId={props.GlobalSelectedClinicId}
                       GlobalClinic={props.GlobalClinic}
                       addAvailabilitySelectedDate={addAvailabilitySelectedDate}
@@ -940,7 +949,19 @@ const MyAgenda = props => {
             setIsExpertiseModalVisible(false);
           }}
         />
-
+        <OnlineConsultWarningModal
+          userData={props?.userData}
+          heading={headingForOnlineModal}
+          subheading={subHeadingForOnlineModal}
+          isModalOpen={isOnlineConsultWarningModalVisible}
+          onClose={() => {
+            setIsOnlineConsultWarningModalVisible(false);
+          }}
+          onConfirm={() => {
+            props?.navigation?.navigate('OnlineAccess');
+            setIsOnlineConsultWarningModalVisible(false);
+          }}
+        />
         <QuestionWarningModal
           isModalOpen={isQuestionModalVisible}
           // isModalOpen={true}

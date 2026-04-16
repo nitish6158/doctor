@@ -21,6 +21,7 @@ import { TransactionFilterModal } from "./TransactionFilterModal";
 import { CustomAlertModal } from "./CustomAlertModal";
 import { BlockUserModal } from "./BlockUserModal";
 import { QuestionWarningModal } from "./QuestionWarningModal";
+import { OnlineConsultWarningModal } from "./OnlineConsultWarningModal";
 export {
     SuccessModal,
     LogoutModal,
@@ -44,5 +45,6 @@ export {
     TransactionFilterModal,
     CustomAlertModal,
     BlockUserModal,
-    QuestionWarningModal
+    QuestionWarningModal,
+    OnlineConsultWarningModal
 }

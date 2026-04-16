@@ -216,7 +216,7 @@ const HomeScreen = props => {
                     setModalVisible={setModalVisible}
                     setSubHeading={setSubHeading}
                     permissions={props.permissions}
-                    chatDataLength={props?.patientsData?.patientResponseList?.length || 0}
+                    chatDataLength={props?.patientsData?.totalElement || 0}
                   />
                   :
                   <SubscriptionClinicCase

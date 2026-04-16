@@ -104,6 +104,18 @@ export const SignupStyles = StyleSheet.create({
         backgroundColor: Colors.light_gray,
 
     },
+    selectGender3: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        // paddingHorizontal: '5%',
+        width:'48%',
+        alignItems:'center',
+        justifyContent:'center',
+        paddingVertical: '3%',
+        borderRadius: wp * 4 / 100,
+        backgroundColor: Colors.light_gray,
+
+    },
     selectedGender: {
         backgroundColor: Colors.lightblue5,
         fontFamily: Fonts.Bold,

@@ -5,6 +5,7 @@ const initialState = {
     loading: false,
     data: null,
     patientsData: null,
+    responseCodeStatus: null,
 }
 
 const HomeReducer = (state = initialState, action) => {
@@ -47,6 +48,29 @@ const HomeReducer = (state = initialState, action) => {
                 errMsg: action?.payload?.message,
                 loading: false,
                 patientsData: null,
+            });
+        case COUNT.DOC_REQUEST:
+            return Object.assign({}, state, {
+                errMsg: null,
+                loading: true,
+                responseCodeStatus: null,
+            });
+        case COUNT.DOC_SUCCESS:
+            return Object.assign({}, state, {
+                errMsg: action?.payload?.message,
+                loading: false,
+                responseCodeStatus: action?.payload?.status,
+            });
+        case COUNT.DOC_FAIL:
+            return Object.assign({}, state, {
+                errMsg: action?.payload?.message,
+                loading: false,
+                responseCodeStatus: null,
+            });
+        case COUNT.CLEAR:
+            return Object.assign({}, state, {
+                responseCodeStatus: null,
+                 errMsg: null,
             });
         default:
             return state;

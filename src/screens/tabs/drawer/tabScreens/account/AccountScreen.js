@@ -7,6 +7,7 @@ import {
   Image,
   ActivityIndicator,
   Linking,
+  ScrollView
 } from 'react-native';
 import { I18nManager } from 'react-native';
 import { Images } from '../../../../../assets';
@@ -854,6 +855,7 @@ const AccountScreen = props => {
         return false;
       }
       setSelectedStep(t('Professional'));
+      scrollRef?.current?.scrollTo({ y: 0, animated: false });
     } else if (selectedStep == t('Professional')) {
       if (profileImage == '' || !profileImage) {
         ToastMsg(t('UploadYourPicture'), 'bottom');
@@ -910,6 +912,7 @@ const AccountScreen = props => {
         props.userData?.isContractSend == 1
       ) {
         setSelectedStep(t('Contract'));
+        scrollRef?.current?.scrollTo({ y: 0, animated: false });
       } else {
         handleActions();
       }
@@ -949,7 +952,7 @@ const AccountScreen = props => {
       fees: fees,
       appLanguage: appLanguage?.toLowerCase(),
       expertiseName: [
-        { expertiseName: expertise1?.trim(), color: Colors.blue  },
+        { expertiseName: expertise1?.trim(), color: Colors.blue },
         { expertiseName: expertise2?.trim(), color: Colors.red2 },
       ],
     };
@@ -1020,7 +1023,10 @@ const AccountScreen = props => {
             <View style={AccountStyle.workingSpace}>
               <MultiStepToggle
                 currentStep={selectedStep}
-                onToggle={index => setSelectedStep(index)}
+                onToggle={index => {
+                  setSelectedStep(index)
+                  scrollRef?.current?.scrollTo({ y: 0, animated: false });
+                }}
                 steps={
                   props.userData?.doctorClinicProfileCompleted &&
                     props.userData?.isContractSend == 1
@@ -1029,7 +1035,17 @@ const AccountScreen = props => {
                 }
                 width="91%"
               />
-              <KeyboardAwareWrapper scrollRef={scrollRef}>
+              <ScrollView
+                nestedScrollEnabled={true}
+                ref={scrollRef}
+                enableOnAndroid
+                extraScrollHeight={10}
+                keyboardOpeningTime={0}
+                keyboardShouldPersistTaps="handled"
+                showsVerticalScrollIndicator={false}
+                style={[{ flex: 1 }]}
+                contentContainerStyle={{ flexGrow: 1, paddingBottom: 20, alignItems: 'center' }}
+              >
                 {selectedStep == t('Personnal') && (
                   <>
                     <CustomTextInput
@@ -1040,8 +1056,6 @@ const AccountScreen = props => {
                       type="text"
                       width="95%"
                       required={true}
-                      scrollRef={scrollRef}
-
                       calledFrom='account'
                     />
                     <CustomTextInput
@@ -1052,7 +1066,6 @@ const AccountScreen = props => {
                       type="text"
                       width="95%"
                       required={true}
-                      scrollRef={scrollRef}
                       marginVertical="0%"
                       calledFrom='account'
                     />
@@ -1065,7 +1078,6 @@ const AccountScreen = props => {
                       width="95%"
                       editable={false}
                       required={true}
-                      scrollRef={scrollRef}
                       calledFrom='account'
                     />
                     <CustomTextInput
@@ -1099,7 +1111,6 @@ const AccountScreen = props => {
                       dropdown={true}
                       required={true}
                       width="95%"
-                      scrollRef={scrollRef}
                       customStyles={{
                         marginVertical: '1%',
                       }}
@@ -1122,7 +1133,6 @@ const AccountScreen = props => {
                       width="95%"
                       autocapitalize="sentence"
                       required={true}
-                      scrollRef={scrollRef}
                       containerstyle={{
                         marginVertical: '2%',
                       }}
@@ -1139,7 +1149,6 @@ const AccountScreen = props => {
                           width="95%"
                           autocapitalize="sentence"
                           required={true}
-                          scrollRef={scrollRef}
                           icon={false}
                           marginVertical="0%"
                           calledFrom='account'
@@ -1167,7 +1176,7 @@ const AccountScreen = props => {
                           <TouchableOpacity
                             key={index}
                             style={[
-                              SignupStyles.selectGender,
+                              SignupStyles.selectGender3,
                               selectedGender === option.label &&
                               SignupStyles.selectedGender,
                             ]}
@@ -1199,7 +1208,6 @@ const AccountScreen = props => {
                         marginTop: (wp * 2) / 100,
                       }}
                       required={true}
-                      scrollRef={scrollRef}
                     />
                     {(profile === 'Other' ||
                       profile === 'أخرى' ||
@@ -1212,7 +1220,6 @@ const AccountScreen = props => {
                           type="text"
                           width="95%"
                           required={true}
-                          scrollRef={scrollRef}
                           calledFrom='account'
                         />
                       )}
@@ -1270,7 +1277,6 @@ const AccountScreen = props => {
                           width="95%"
                           isEditable={false}
                           required={true}
-                          scrollRef={scrollRef}
                           calledFrom='account'
                         />
                       )}
@@ -1284,7 +1290,6 @@ const AccountScreen = props => {
                       isEditable={false}
                       maxLength={5}
                       required={true}
-                      scrollRef={scrollRef}
                       calledFrom='account'
                     />
                     <MultiSelectDropdown
@@ -1307,7 +1312,6 @@ const AccountScreen = props => {
                       width="95%"
                       autocapitalize="sentence"
                       required={true}
-                      scrollRef={scrollRef}
                       icon={false}
                       calledFrom='account'
                     />
@@ -1346,7 +1350,6 @@ const AccountScreen = props => {
                       width="95%"
                       autocapitalize="sentence"
                       required={true}
-                      scrollRef={scrollRef}
                       icon={false}
                       calledFrom='account'
                     />
@@ -1358,7 +1361,6 @@ const AccountScreen = props => {
                       width="95%"
                       autocapitalize="sentence"
                       required={true}
-                      scrollRef={scrollRef}
                       icon={false}
                       calledFrom='account'
                     />
@@ -1430,7 +1432,7 @@ const AccountScreen = props => {
                   </>
                 )}
 
-              </KeyboardAwareWrapper>
+              </ScrollView>
 
               <View style={AccountStyle.buttonContainer}>
                 {selectedStep == t('Personnal') ||
@@ -1543,7 +1545,7 @@ const AccountScreen = props => {
           onClose={handleModalClose}
         />
       </ImageBackground>
-    </AppWrapper>
+    </AppWrapper >
   );
 };
 const mapStateToProps = state => {

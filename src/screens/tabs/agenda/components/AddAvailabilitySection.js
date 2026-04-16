@@ -28,6 +28,12 @@ const AddAvailabilitySection = ({
   addAvailabilitySelectedDate,
   autoFillStartTime,
   setIsExpertiseModalVisible,
+  isOnlineConsultWarningModalVisible,
+  setIsOnlineConsultWarningModalVisible,
+  headingForOnlineModal,
+  setHeadingForOnlineModal,
+  subHeadingForOnlineModal,
+  setSubHeadingForOnlineModal,
   inputRef,
   fillSlotTime,
   setFillSlotTime,
@@ -393,7 +399,7 @@ const AddAvailabilitySection = ({
           <ListingCard customStyles={{ width: '95%', alignSelf: 'center' }}>
             <View style={AgendaStyles.cardContainer}>
               <View style={AgendaStyles.modeContainer}>
-                {['online', 'offline'].map(type => (
+                {['offline', 'online'].map(type => (
                   <TouchableOpacity
                     key={type}
                     style={[
@@ -404,25 +410,39 @@ const AddAvailabilitySection = ({
                       },
                     ]}
                     onPress={() => {
-                      if (
-                        type == 'offline' &&
-                        GlobalSelectedClinicId == 0 &&
-                        (!locationArr || locationArr?.length == 0)
-                      ) {
-                        setIsLocationModalVisible(true);
-                        return;
-                      } else if (
-                        type == 'offline' &&
-                        GlobalSelectedClinicId !== 0
-                      ) {
+                      if (userData?.isOnlineVerified == 0) {
+                        setHeadingForOnlineModal(t('onlinemodalheading'));
+                        setSubHeadingForOnlineModal(t('onlinemodalsubheading'));
+                        setIsOnlineConsultWarningModalVisible(true)
+                      } else if (userData?.isOnlineVerified == 1) {
+                        setHeadingForOnlineModal(t('verificationSubmittedModalheading'));
+                        setSubHeadingForOnlineModal(t('verificationSubmittedModalsubheading'));
+                        setIsOnlineConsultWarningModalVisible(true)
+                      } else if (userData?.isOnlineVerified == 3) {
+                        setHeadingForOnlineModal(t('verificationNotApproved'));
+                        setSubHeadingForOnlineModal(userData?.onlineVerificationRemark);
+                        setIsOnlineConsultWarningModalVisible(true)
+                      } else {
+                        if (
+                          type == 'offline' &&
+                          GlobalSelectedClinicId == 0 &&
+                          (!locationArr || locationArr?.length == 0)
+                        ) {
+                          setIsLocationModalVisible(true);
+                          return;
+                        } else if (
+                          type == 'offline' &&
+                          GlobalSelectedClinicId !== 0
+                        ) {
+                          setAutoFillType(type);
+                          setAutoFillLocation(GlobalClinic?.address);
+                          setAutoFillLocationId(0);
+                          return;
+                        }
                         setAutoFillType(type);
-                        setAutoFillLocation(GlobalClinic?.address);
+                        setAutoFillLocation('');
                         setAutoFillLocationId(0);
-                        return;
                       }
-                      setAutoFillType(type);
-                      setAutoFillLocation('');
-                      setAutoFillLocationId(0);
                     }}>
                     <Text
                       style={[
@@ -520,7 +540,7 @@ const AddAvailabilitySection = ({
                   {
                     fromTime: '',
                     toTime: '',
-                    type: 'online',
+                    type: 'offline',
                     location: '',
                     locationId: 0,
                   },
@@ -551,7 +571,7 @@ const AddAvailabilitySection = ({
                   </View>
 
                   <View style={AgendaStyles.modeContainer}>
-                    {['online', 'offline'].map(type => (
+                    {['offline', 'online'].map(type => (
                       <TouchableOpacity
                         key={type}
                         style={[
@@ -560,36 +580,51 @@ const AddAvailabilitySection = ({
                             backgroundColor:
                               slot.type === type ? Colors.blue : Colors.white,
                           },
-                          type === 'online' && { marginHorizontal: 0 },
+                          type === 'offline' && { marginHorizontal: 0 },
                         ]}
                         onPress={() => {
-                          if (
-                            type == 'offline' &&
-                            GlobalSelectedClinicId == 0 &&
-                            (!locationArr || locationArr?.length == 0)
-                          ) {
-                            setIsLocationModalVisible(true);
-                            return;
-                          } else if (
-                            type == 'offline' &&
-                            GlobalSelectedClinicId !== 0
-                          ) {
+
+                          if (userData?.isOnlineVerified == 0) {
+                            setHeadingForOnlineModal(t('onlinemodalheading'));
+                            setSubHeadingForOnlineModal(t('onlinemodalsubheading'));
+                            setIsOnlineConsultWarningModalVisible(true)
+                          } else if (userData?.isOnlineVerified == 1) {
+                            setHeadingForOnlineModal(t('verificationSubmittedModalheading'));
+                            setSubHeadingForOnlineModal(t('verificationSubmittedModalsubheading'));
+                            setIsOnlineConsultWarningModalVisible(true)
+                          } else if (userData?.isOnlineVerified == 3) {
+                            setHeadingForOnlineModal(t('verificationNotApproved'));
+                            setSubHeadingForOnlineModal(userData?.onlineVerificationRemark);
+                            setIsOnlineConsultWarningModalVisible(true)
+                          } else {
+                            if (
+                              type == 'offline' &&
+                              GlobalSelectedClinicId == 0 &&
+                              (!locationArr || locationArr?.length == 0)
+                            ) {
+                              setIsLocationModalVisible(true);
+                              return;
+                            } else if (
+                              type == 'offline' &&
+                              GlobalSelectedClinicId !== 0
+                            ) {
+                              updateSlot(index, 'type', type);
+                              updateSlot(index, 'location', {
+                                id: 0,
+                                locationName: '',
+                                buildingName: '',
+                                address: GlobalClinic?.address,
+                              });
+                              return;
+                            }
                             updateSlot(index, 'type', type);
                             updateSlot(index, 'location', {
                               id: 0,
                               locationName: '',
                               buildingName: '',
-                              address: GlobalClinic?.address,
+                              address: '',
                             });
-                            return;
                           }
-                          updateSlot(index, 'type', type);
-                          updateSlot(index, 'location', {
-                            id: 0,
-                            locationName: '',
-                            buildingName: '',
-                            address: '',
-                          });
                         }}>
                         <Text
                           style={[
