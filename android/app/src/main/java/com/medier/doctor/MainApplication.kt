@@ -1,4 +1,4 @@
-package com.doctor
+package com.medier.doctor
 
 import android.app.Application
 import com.facebook.react.PackageList

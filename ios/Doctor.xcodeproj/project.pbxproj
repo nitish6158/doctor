@@ -331,7 +331,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.development.doctor;
+				PRODUCT_BUNDLE_IDENTIFIER = com.medier.doctor;
 				PRODUCT_NAME = Doctor;
 				SWIFT_OBJC_BRIDGING_HEADER = "";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -362,7 +362,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.development.doctor;
+				PRODUCT_BUNDLE_IDENTIFIER = com.medier.doctor;
 				PRODUCT_NAME = Doctor;
 				SWIFT_OBJC_BRIDGING_HEADER = "";
 				SWIFT_VERSION = 5.0;

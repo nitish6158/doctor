@@ -9,7 +9,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.development.doctor</string>
+	<string>com.medier.doctor</string>
 	<key>PROJECT_ID</key>
 	<string>medier-c0cd5</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,7 +25,7 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:534474703131:ios:cf206a7a9fe0aec50853be</string>
+	<string>1:534474703131:ios:03adb552a1145eaf0853be</string>
 	<key>DATABASE_URL</key>
 	<string>https://medier-c0cd5-default-rtdb.firebaseio.com</string>
 </dict>

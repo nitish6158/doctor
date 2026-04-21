@@ -1,4 +1,4 @@
-package com.doctor
+package com.medier.doctor
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
