@@ -34,49 +34,13 @@ const requestCameraPermission = async () => {
   }
 };
 
-// Request storage permission for Android
-const requestStoragePermission = async () => {
-  if (Platform.OS === 'android') {
-    let permission;
-    if (Platform.Version >= 33) {
-      permission = await request(PERMISSIONS.ANDROID.READ_MEDIA_IMAGES);
-    } else if (Platform.Version >= 30) {
-      permission = await request(PERMISSIONS.ANDROID.MANAGE_EXTERNAL_STORAGE);
-    } else {
-      permission = await PermissionsAndroid.request(
-        PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE
-      );
-    }
-
-    if (permission === 'granted' || permission === PermissionsAndroid.RESULTS.GRANTED) {
-      return true;
-    } else if (permission === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) {
-      Alert.alert(
-        'Permission Required',
-        'Storage permission is required to select images. Please enable it from Settings.',
-        [
-          { text: 'Cancel', style: 'cancel' },
-          {
-            text: 'Open Settings',
-            onPress: () => Linking.openSettings(),
-          },
-        ]
-      );
-      return false;
-    }
-    return false;
-  }
-  return true; // iOS does not need storage permission
-};
-
 export const handleMediaSelection = async (fromCamera, type) => {
   let permissionGranted = true;
 
-  // Request appropriate permissions based on type
+  // Gallery selection uses the Android/iOS system picker and does not need
+  // shared photo/video storage permissions.
   if (fromCamera) {
     permissionGranted = await requestCameraPermission();
-  } else {
-    permissionGranted = await requestStoragePermission();
   }
 
   if (!permissionGranted) {

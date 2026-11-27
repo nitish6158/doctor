@@ -202,7 +202,7 @@ const MyAgenda = props => {
       if (!slot.fromTime || !slot.toTime) {
         return showToastModal(t('CompleteTimeSlotsFirst'));
       }
-      if (slotTypeUpper === 'OFFLINE' && !slot.location) {
+      if (slotTypeUpper === 'OFFLINE' && !slot.location && props.GlobalSelectedClinicId==0) {
         return showToastModal(t('PleaseSelectLocationForOffline'));
       }
       let bookingLimit = 1;
@@ -221,7 +221,7 @@ const MyAgenda = props => {
         fromTime: slot.fromTime,
         toTime: slot.toTime,
         type: slotTypeUpper,
-        location: slotTypeUpper === 'OFFLINE' ? slot.location : '',
+        location: slotTypeUpper === 'OFFLINE' && props.GlobalSelectedClinicId  ? props.globalClinic?.address : slotTypeUpper === 'OFFLINE' && props.GlobalSelectedClinicId ==0 ? slot.location : '',
         locationId: slotTypeUpper === 'OFFLINE' ? slot.locationId : 0,
         bookingLimit,
       });
@@ -671,9 +671,11 @@ const MyAgenda = props => {
                             toTime: toTime.format('HH:mm'),
                             type: autoFillType,
                             location:
-                              autoFillType === 'offline'
-                                ? autoFillLocation
-                                : '',
+                              autoFillType === 'offline' && props.GlobalSelectedClinicId
+                                ? props.GlobalClinic?.address
+                                : autoFillType === 'offline' && props.GlobalSelectedClinicId == 0
+                                  ? autoFillLocation
+                                  : '',
                             locationId:
                               autoFillType === 'offline'
                                 ? autoFillLocationId

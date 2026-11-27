@@ -685,21 +685,23 @@ const AddAvailabilitySection = ({
                         maxLength={2}
                         keyboardType="number-pad"
                       />
-                      <CustomDropdown
-                        heading={t('Address')}
-                        placeholder={t('Select')}
-                        selectedValue={slot.location}
-                        onValueChange={item =>
-                          updateSlot(index, 'location', item)
-                        }
-                        // options={filteredLocations} // ✅ filtered list
-                        options={locationArr} // ✅ filtered list
-                        width="100%"
-                        type="location"
-                        required={true}
-                        iconInable={GlobalSelectedClinicId == 0}
-                        editable={GlobalSelectedClinicId == 0}
-                      />
+                      { GlobalSelectedClinicId == 0 && 
+                        <CustomDropdown
+                          heading={t('Address')}
+                          placeholder={t('Select')}
+                          selectedValue={slot.location}
+                          onValueChange={item =>
+                            updateSlot(index, 'location', item)
+                          }
+                          // options={filteredLocations} // ✅ filtered list
+                          options={locationArr} // ✅ filtered list
+                          width="100%"
+                          type="location"
+                          required={true}
+                          iconInable={GlobalSelectedClinicId == 0}
+                          editable={GlobalSelectedClinicId == 0}
+                        />
+                      }
                     </View>
                   )}
                 </View>
