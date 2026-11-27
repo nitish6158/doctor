@@ -3,6 +3,7 @@ export const Images = {
   doctorImage: require('./images/doctor.png'),
   login_background_scroll: require('./images/login_background_scroll.png'),
   login_background: require('./images/login_background.png'),
+  login_background2: require('./images/login_background2.png'),
   language_convert: require('./images/languageConvert.png'),
   medicine: require('./images/medicine.png'),
   english: require('./images/english.png'),
@@ -22,50 +23,77 @@ export const Images = {
   location_Added: require('./images/location_Added.png'),
   location_Updated: require('./images/location_Updated.png'),
   makepayment: require('./images/makepayment.png'),
+  otpVerification: require('./images/otpVerification.png'),
+  appointmentNotFound: require('./images/appointmentNotFound.png'),
+  subscription: require('./images/subscription.png'),
+  expertise: require('./images/expertise.png'),
+  patientMale: require('./images/patientMale.png'),
+  patientFeMale: require('./images/patientFeMale.png'),
+  blueTelephoneIcon: require('./images/ion_call.png'),
+  cut: require('./images/cut.png'),
+
   back_Icon: require('./icons/Back_Icon.png'),
+  locatiion123: require('./icons/locatiion123.png'),
   // icons
+  blockuser: require('./icons/blockuser.png'),
+  unblockuser: require('./icons/image.png'),
   NoAvailability: require('./icons/NoAvailability.png'),
+  cut: require('./icons/cut.png'),
+  switchcamera: require('./icons/switchcamera.png'),
+  unmute: require('./icons/unmute.png'),
+  mute: require('./icons/mute.png'),
+  onvideo: require('./icons/onvideo.png'),
+  offvideo: require('./icons/offvideo.png'),
+  startTimer: require('./icons/startTimer.png'),
+  ResumeTimer: require('./icons/ResumeTimer.png'),
+  endTimer: require('./icons/endTimer.png'),
   icon_copy: require('./icons/icon_copy.png'),
   icon_arrow_back: require('./icons/arrow_back.png'),
   icon_checkbox: require('./icons/checkbox.png'),
   icon_checkbox_enable: require('./icons/checkBoxEnable.png'),
-
   icon_email_active: require('./icons/email_active.png'),
   icon_email_deactive: require('./icons/email_deactive.png'),
-
   icon_language_active: require('./icons/language_active.png'),
   icon_language_deactive: require('./icons/language_deactive.png'),
-
   icon_lock_active: require('./icons/lock_active.png'),
   icon_lock_deactive: require('./icons/lock_deactive.png'),
-
   icon_mobile_active: require('./icons/mobile_active.png'),
   icon_mobile_deactive: require('./icons/mobile_deactive.png'),
-
   icon_select_contry_active: require('./icons/select_contry_active.png'),
   icon_select_contry_deactive: require('./icons/select_contry_deactive.png'),
-
   icon_success: require('./icons/success.png'),
-
   icon_user_doctor_active: require('./icons/user_doctor_active.png'),
   icon_user_doctor_deactive: require('./icons/user_doctor_deactive.png'),
-
   user_icon_active: require('./icons/user_icon_active.png'),
   user_icon_deactive: require('./icons/user_icon_deactive.png'),
-
   icon_upload: require('./icons/upload.png'),
   icon_dropdown: require('./icons/dropdown.png'),
   icon_dropdown2: require('./icons/dropdown2.png'),
   icon_dropdown3: require('./icons/dropdown3.png'),
-
   icon_eye_open: require('./icons/eye_open.png'),
   icon_eye_close: require('./icons/eye_close.png'),
-
   right_arrow: require('./icons/right_arrow.png'),
   light_right_arrow: require('./icons/light_right_arrow.png'),
-
   icon_done: require('./icons/done.png'),
+  icon_rolemanagement: require('./icons/RoleManagement.png'),
   icon_profileBackground: require('./images/profileBackground.png'),
+  icon_question: require('./icons/Question.png'),
+  icon_question_add: require('./icons/questionAdd.png'),
+  sucessQuestion: require('./icons/sucessQuestion.png'),
+  access_Icon: require('./icons/access.png'),
+  rightArrow: require('./icons/rightArrow.png'),
+  rightArrow: require('./icons/rightArrow.png'),
+  blueArrowhorizontol: require('./icons/blueArrowhorizontol.png'),
+  crossIcon: require('./icons/Frame758531022.png'),
+  cancelImage: require('./icons/cancelImage.png'),
+  doctorrating: require('./icons/doctorrating.png'),
+  arrow_red: require('./icons/arrow_red.png'),
+  arrow_green: require('./icons/arrow_green.png'),
+  walletIcon: require('./icons/wallet_Icon.png'),
+  filterIcon: require('./icons/filterIcon.png'),
+  arrowRightGray: require('./icons/arrowRightGray.png'),
+  alert: require('./icons/alert.png'),
+
 
 
   //bottom tab icons
@@ -96,6 +124,8 @@ export const Images = {
   icon_contract: require('./icons/contract.png'),
   icon_payment: require('./icons/payment.png'),
   icon_language: require('./icons/language.png'),
+  subscription_icon: require('./icons/subscription_icon.png'),
+  expertise_icon: require('./icons/expertise_icon.png'),
   icon_lock: require('./icons/lock.png'),
   icon_about: require('./icons/about.png'),
   icon_profile_background: require('./icons/profile_background.png'),
@@ -109,6 +139,7 @@ export const Images = {
   icon_time: require('./icons/time.png'),
   icon_plus: require('./icons/plus.png'),
   icon_delete: require('./icons/delete.png'),
+  deleteCover: require('./icons/deleteCover.png'),
   icon_cross: require('./icons/cross.png'),
   cross_icon: require('./icons/cross_icon.png'),
   icon_celender: require('./icons/Calendar.png'),
@@ -145,4 +176,16 @@ export const Images = {
   call_Icon: require('./icons/call.png'),
   checked: require('./icons/checked.png'),
   unchecked: require('./icons/unchecked.png'),
+  Address: require('./icons/Frame.png'),
+  pdfIcon: require('./icons/pdfIcon.png'),
+  patientIcon: require('./icons/patientIcon.png'),
+  adder: require('./icons/adder.png'),
+  contactPhone: require('./icons/contactPhone.png'),
+  contactEmail: require('./icons/contactEmail.png'),
+
+  penAccess: require('./icons/penAccess.png'),
+  plusAccess: require('./icons/plusAccess.png'),
+  statusAccess: require('./icons/statusAccess.png'),
+  viewAccess: require('./icons/viewAccess.png'),
+
 };

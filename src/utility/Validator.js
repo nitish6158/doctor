@@ -1,18 +1,18 @@
 export const validateSpace = /^\S*$/; // a string consisting only of non-whitespaces
 
 export const validateUserName = userName => {
-    const re = /^([a-zA-Z]+\s?)*$/; //NOSONAR
-    return re.test(userName);
+  const re = /^([a-zA-Z]+\s?)*$/; //NOSONAR
+  return re.test(userName);
 };
 
-export const validateFirstName = firstName => {
-    const re = /^[A-Za-z'-]{2,50}$/;
-    return re.test(String(firstName).trim());
+export const validateFirstName = (firstName) => {
+  const re = /^[\p{L}'-]{2,50}$/u;
+  return re.test(String(firstName).trim());
 };
 
-export const validateLastName = lastName => {
-    const re = /^[A-Za-z'-]{2,50}$/;
-    return re.test(String(lastName).trim());
+export const validateLastName = (name) => {
+  const re = /^[\p{L}]+(?:[ '-][\p{L}]+)*$/u;
+  return re.test(String(name).trim()) && name.length >= 2 && name.length <= 50;
 };
 
 
@@ -48,32 +48,68 @@ export const validatePhoneNumber = (code, phoneNumber) => {
 };
 
 export const validatePin = pin => {
-    const re = /^([1-9]{1}[0-9]{5}|[1-9]{1}[0-9]{3}\\s[0-9]{3})*$/; //NOSONAR
-    return re.test(pin);
+  const re = /^([1-9]{1}[0-9]{5}|[1-9]{1}[0-9]{3}\\s[0-9]{3})*$/; //NOSONAR
+  return re.test(pin);
 };
 
 
 export const validateEmail = email => {
-    const re =
-        /^(([^<>()[\]\\.,;:!\s@\"]+(\.[^<>()[\]\\.,;:!\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/; //NOSONAR
-    return re.test(String(email).toLowerCase());
+  const re =
+    /^(([^<>()[\]\\.,;:!\s@\"]+(\.[^<>()[\]\\.,;:!\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/; //NOSONAR
+  return re.test(String(email).toLowerCase());
+};
+export const validateSiren = siren => {
+  const cleaned = String(siren).replace(/\s+/g, '');
+
+  // Must be exactly 9 digits
+  const re = /^\d{9}$/;
+  if (!re.test(cleaned)) return false;
+
+  // Luhn algorithm check
+  let sum = 0;
+  for (let i = 0; i < 9; i++) {
+    let digit = parseInt(cleaned.charAt(i), 10);
+    if (i % 2 === 1) {
+      digit *= 2;
+      if (digit > 9) digit -= 9;
+    }
+    sum += digit;
+  }
+  return sum % 10 === 0;
 };
 
+export const validateNationalIDOrIqama = id => {
+  if (!id) return false;
+
+  const cleaned = String(id).trim().replace(/[^a-zA-Z0-9]/g, '');
+
+  // Saudi Iqama check: 10 digits, starts with 1 or 2
+  if (/^[12]\d{9}$/.test(cleaned)) return true;
+
+  // General National ID: 6–20 alphanumeric characters
+  if (/^[A-Z0-9]{6,20}$/i.test(cleaned)) return true;
+
+  return false;
+};
+
+
 export const validatePassword = password => {
-    const re = /^(?=.{8,})(?=.*[a-z])(?=.*[A-Z])(?=.*[.@#$%^&+=]).*$/; //NOSONAR
-    return re.test(password);
+  const re = /^(?=.{8,})(?=.*[a-z])(?=.*[A-Z])(?=.*[.@#$%^&+=]).*$/; //NOSONAR
+  return re.test(password);
 };
 
 
 export const isTrimmed = s => {
-    return !/(^\s)|(\s$)/.test(s); //NOSONAR
+  return !/(^\s)|(\s$)/.test(s); //NOSONAR
 };
 
 export const arrayValidator = productItems => {
-    let isArray =
-        productItems && Array.isArray(productItems) && productItems.length > 0;
-    return isArray;
+  let isArray =
+    productItems && Array.isArray(productItems) && productItems.length > 0;
+  return isArray;
 };
+
+export const htmlparse = /(<[^>]+>)|(&amp;|&lt;|&gt;|&quot;|&apos;)/gi;
 
 
 

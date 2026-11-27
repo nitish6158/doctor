@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Modal, Image, } from 'react-native';
 import { Images, Colors, WindowWidth as wp, WindowHeight as hp, Fonts, ResponsiveFont } from '../../assets';
 import { ToastMsg } from '../Toast';
@@ -6,21 +6,20 @@ import { ListingCard } from '../card';
 import { CustomTimeInput, AddressInput, TimePicker } from '../input';
 import { CustomButton } from '../button';
 import { useTranslation } from '../customhooks';
+
 export const EditSlotModal = ({
   visible,
   onClose,
   selectedSlot,
   onPressUpdateSlot,
-  editMode,
-  setEditMode,
-  editStartTime,
-  setEditStartTime,
-  editEndTime,
-  setEditEndTime,
-  editLocation,
-  setEditLocation,
+  allSlots, // ✅ needed for overlap check
 }) => {
-  const t=useTranslation()
+  const t = useTranslation()
+
+  const [editStartTime, setEditStartTime] = useState('');
+  const [editEndTime, setEditEndTime] = useState('');
+  const [editMode, setEditMode] = useState('online');
+  const [editLocation, setEditLocation] = useState('');
 
   const add15Minutes = (time) => {
     if (!time || !time.includes(":")) return "";
@@ -30,12 +29,21 @@ export const EditSlotModal = ({
 
     const start = new Date();
     start.setHours(hour);
-    start.setMinutes(minute + 15); // Add 15 mins
+    start.setMinutes(minute + 15);
 
     const hh = String(start.getHours()).padStart(2, "0");
     const mm = String(start.getMinutes()).padStart(2, "0");
     return `${hh}:${mm}`;
   };
+
+  useEffect(() => {
+    if (visible && selectedSlot) {
+      setEditStartTime(selectedSlot.startTime || '');
+      setEditEndTime(selectedSlot.endTime || '');
+      setEditMode(selectedSlot.mode || 'online');
+      setEditLocation(selectedSlot.location || '');
+    }
+  }, [visible, selectedSlot]);
 
   return (
     <Modal
@@ -43,9 +51,10 @@ export const EditSlotModal = ({
       transparent
       visible={visible}
       onRequestClose={onClose}
+      presentationStyle="overFullScreen"
+      statusBarTranslucent={true}
     >
       <View style={styles.overlay}>
-
         <TouchableOpacity style={styles.closeButton} onPress={onClose}>
           <Image source={Images.icon_cross} style={styles.iconClose} />
         </TouchableOpacity>
@@ -81,13 +90,15 @@ export const EditSlotModal = ({
               <View
                 style={[styles.modeButton, {
                   marginHorizontal: '0%',
-                  backgroundColor:  Colors.blue 
+                  backgroundColor: Colors.blue
                 }]}
               >
-                <Text style={[styles.modeText,
-                { color:  Colors.white  }]}>{editMode}</Text>
+                <Text style={[styles.modeText, { color: Colors.white }]}>
+                  {selectedSlot?.mode}
+                </Text>
               </View>
             </View>
+
             <View style={styles.slotContainer}>
               {/* <CustomTimeInput
                 placeholder={"From HH:MM"}
@@ -114,40 +125,68 @@ export const EditSlotModal = ({
                   const calculatedToTime = add15Minutes(time);
                   setEditEndTime(calculatedToTime)
                 }}
-                label={t('FromDate')}
+                label={t('StartTime')}
               />
               <TimePicker
                 value={editEndTime}
                 onChange={(time) => {
-                  // updateSlot(index, 'toTime', time)
                   setEditEndTime(time)
                 }}
-                label={t('ToDate')}
+                label={t('EndTime')}
                 minTime={editStartTime}
               />
             </View>
 
-            {editMode === 'offline' && (
-              <View style={styles.addressContainer4}>
-                <AddressInput
-                  heading={t('SelectLocation')}
-                  placeholder={t('SelectLocation')}
-                  value={editLocation}
-                  onChangeText={(setEditLocation)}
-                  width='100%'
-                />
-              </View>
-            )}
+
           </ListingCard>
+
           <CustomButton
             title={t('UpdateSlot')}
             width={wp * 90 / 100}
             marginVertical='1.5%'
             onPress={() => {
+              // ✅ 1. Check required
               if (!editStartTime || !editEndTime) {
                 ToastMsg(t('StartEndTimeRequired'), "bottom");
                 return;
               }
+
+              const start = new Date(`1970-01-01T${editStartTime}:00`);
+              const end = new Date(`1970-01-01T${editEndTime}:00`);
+
+              // ✅ 2. End must be after start
+              if (end <= start) {
+                ToastMsg(t('EndTimeAfterStartTime'), "bottom");
+                return;
+              }
+
+              // ✅ 3. Minimum 15 minutes
+              // const diffInMs = end - start;
+              // const diffInMins = diffInMs / (1000 * 60);
+              // if (diffInMins < 15) {
+              //   ToastMsg(t('Minimum15Minutes'), 'bottom');
+              //   return;
+              // }
+
+              // ✅ 4. Overlap check
+              // const isOverlapping = allSlots?.some(slot => {
+              //   if (slot.id === selectedSlot.id) return false;
+
+              //   const slotStart = new Date(`1970-01-01T${slot.startTime}:00`);
+              //   const slotEnd = new Date(`1970-01-01T${slot.endTime}:00`);
+
+              //   return (
+              //     (start >= slotStart && start < slotEnd) ||
+              //     (end > slotStart && end <= slotEnd) ||
+              //     (start <= slotStart && end >= slotEnd)
+              //   );
+              // });
+
+              // if (isOverlapping) {
+              //   ToastMsg(t('SlotOverlapping'), 'bottom');
+              //   return;
+              // }
+
               const updatedData = {
                 ...selectedSlot,
                 startTime: editStartTime,
@@ -155,17 +194,29 @@ export const EditSlotModal = ({
                 location: editLocation,
                 mode: editMode,
               };
+
+              // const updatedData2 = {
+              //   ...selectedSlot, // ✅ Keep all existing values
+              //   startTime: editStartTime,
+              //   endTime: editEndTime,
+              //   // ✅ Do NOT override location or mode unless user is allowed to edit them in future
+              // };
+
+
+
+
               onPressUpdateSlot(updatedData);
-              onClose(); // optionally close modal here
+              onClose();
+              // console.log(updatedData ,updatedData2);
             }}
           />
-
         </View>
       </View>
     </Modal>
   );
 };
 
+// ✅ Styles remain unchanged
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
@@ -178,7 +229,6 @@ const styles = StyleSheet.create({
     borderTopRightRadius: '8%',
     padding: '8%',
     alignItems: 'center'
-
   },
   closeButton: {
     alignSelf: 'center',
@@ -186,7 +236,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     padding: '4%',
     borderRadius: '50%',
-
   },
   iconClose: {
     width: wp * 5 / 100,
@@ -256,11 +305,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   addressContainer4: {
-    // flexDirection: 'row',
-    // backgroundColor:'red'
     marginVertical: '3%',
     width: '100%'
   },
-
 });
-

@@ -21,6 +21,8 @@ export const CustomButton = ({
   marginVertical = '0%'
 }) => {
   const [isProcessing, setIsProcessing] = useState(false);
+  const [isPressed, setIsPressed] = useState(false);
+
   const handlePress = async () => {
     if (isProcessing) return;
 
@@ -52,6 +54,8 @@ export const CustomButton = ({
       onPress={handlePress}
       activeOpacity={opacityOfButton}
       disabled={disabled}
+      onPressIn={() => setIsPressed(true)}
+      onPressOut={() => setIsPressed(false)}
     >
       <Text style={[styles.buttonText,
       {
@@ -63,7 +67,7 @@ export const CustomButton = ({
         {title}
       </Text>
 
-      {type === 'home' &&
+      {type === 'home' && isPressed &&
         <Image
           source={Images.icon_arrow_Right}
           style={styles.iconstyle}

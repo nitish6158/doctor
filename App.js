@@ -1,44 +1,56 @@
+import 'react-native-gesture-handler';
 import React, { useEffect } from 'react';
-import AppNavigator from './src/navigation/AppNavigator';
-import { View } from 'react-native';
+import { Platform } from 'react-native';
 import { store, persistor } from './src/Redux/config';
 import { PersistGate } from 'redux-persist/integration/react';
 import { Provider } from 'react-redux';
-import CustomStatusBar from './src/components/status_bar/CustomStatusBar';
-if (__DEV__) {
-  import('./ReactronConfig').then(() => console.log('Reactotron Configured'));
-}
-
-import SplashScreen from 'react-native-splash-screen';
-import { StripeProvider } from '@stripe/stripe-react-native';
-
-const SP_KEY="YOUR_KEY"
-const SECRET_KEY="YOUR_SECRET_KEY"
-
+import RootApp from './src/RootApp';
+import { AUTH } from './src/Redux/config';
+import BootSplash from "react-native-bootsplash";
+import { LanguageProvider } from './src/context/LanguageContext';
+import { FirebaseService } from "./src/services/FirebaseNotificationService";
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 const App = () => {
+
   useEffect(() => {
-    SplashScreen.hide();
-    console.log("splash")
+    const init = async () => {
+      if (Platform.OS === 'ios') {
+        requestAnimationFrame(async () => {
+          await BootSplash.hide({ fade: true });
+        });
+      } else {
+        await BootSplash.hide({ fade: true });
+      }
+    };
+    init();
   }, []);
 
-  //console
+  useEffect(() => {
+    const initFirebase = async () => {
+      await FirebaseService.requestUserPermission();
+      await FirebaseService.createNotificationChannel();
+      FirebaseService.notificationListener();
+    };
+    initFirebase();
+  }, []);
 
   return (
-    <StripeProvider
-      publishableKey={SP_KEY}
-      merchantIdentifier="merchant.identifier" // required for Apple Pay
-      urlScheme="your-url-scheme" // required for 3D Secure and bank redirects
-    >
+    <SafeAreaProvider>
       <Provider store={store}>
-        <PersistGate loading={null} persistor={persistor}>
-          <CustomStatusBar />
-          <View style={{ flex: 1 }}>
-            <AppNavigator />
-          </View>
+        <PersistGate
+          loading={null}
+          persistor={persistor}
+          onBeforeLift={() => {
+            store.dispatch({ type: AUTH.APP_BOOT_END });
+          }}
+        >
+          <LanguageProvider>
+            <RootApp />
+          </LanguageProvider>
         </PersistGate>
       </Provider>
-    </StripeProvider>
-  )
+    </SafeAreaProvider>
+  );
 };
 
 export default App;

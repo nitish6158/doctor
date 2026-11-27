@@ -19,6 +19,8 @@ export const BankModal = ({
             onRequestClose={
                 onClose
             }
+            presentationStyle="overFullScreen"
+            statusBarTranslucent={true}
         >
             <View style={{
                 flex: 1,

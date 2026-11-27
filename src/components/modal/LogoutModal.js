@@ -8,7 +8,7 @@ export const LogoutModal = ({
   onClose,
   onLogout
 }) => {
-  const t=useTranslation();
+  const t = useTranslation();
   return (
     <Modal
       visible={isModalOpen}
@@ -17,21 +17,22 @@ export const LogoutModal = ({
       onRequestClose={
         onClose
       }
+      presentationStyle="overFullScreen"
+      statusBarTranslucent={true}
     >
       <View style={styles.container}>
         <View style={styles.modalarea}
           onPress={onClose}
         >
-          <View style={styles.logoutContainer}>
-            <View style={styles.logoutButton}>
-              <Text style={styles.logoutText}>{t('Logout')}</Text>
-            </View>
+          {/* <View style={styles.logoutContainer}> */}
             <Image
               source={Images.icon_logout2}
               style={styles.logoutIconstyle}
             />
-          </View>
-          <Text style={styles.headingcontainer}>{t('LogoutConfirmation')}</Text>
+          {/* </View> */}
+          {/* <View style={styles.logoutContainer2}> */}
+            <Text style={styles.headingcontainer}>{t('LogoutConfirmation')}</Text>
+          {/* </View> */}
 
           <View style={styles.buttonContainer}>
             <CustomButton
@@ -42,8 +43,6 @@ export const LogoutModal = ({
               textColor={Colors.light_blue}
               fontSize={13}
               marginVertical='2%'
-
-
             />
             <CustomButton
               title={t('Logout')}
@@ -53,8 +52,6 @@ export const LogoutModal = ({
               textColor={Colors.red2}
               fontSize={13}
               marginVertical='2%'
-
-
             />
           </View>
         </View>
@@ -72,16 +69,18 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.shadow
   },
   logoutIconstyle: {
-    width: wp * 9 / 100,
-    height: (wp * 9) / 100,
-    resizeMode: 'contain'
+    width: wp * 15 / 100,
+    height: (wp * 15) / 100,
+    resizeMode: 'contain',
+    alignSelf:'center',
+    // marginTop:wp*2/100,
   },
   modalarea: {
-    width: '75%',
+    width: '95%',
     backgroundColor: Colors.white,
     borderRadius: (wp * 8) / 100,
-    alignItems: 'center',
-    paddingVertical: (wp * 15) / 100
+    // alignItems: 'center',
+    paddingVertical: (wp * 5) / 100
   },
   imagecontainer: {
     backgroundColor: Colors.shadowBlue,
@@ -93,16 +92,18 @@ const styles = StyleSheet.create({
   },
   headingcontainer: {
     fontSize: ResponsiveFont(20),
-    lineHeight: ResponsiveFont(25),
+    lineHeight: ResponsiveFont(34),
     color: Colors.black,
     fontFamily: Fonts.Bold,
-    marginVertical: (wp * 2) / 100
+    marginVertical: (wp * 2) / 100,
+    textAlign:'center'
   },
   iconstyles: { width: (wp * 18) / 100 },
   buttonContainer: {
     flexDirection: 'row',
     width: '100%',
     justifyContent: 'space-around',
+    marginVertical:wp*3/100,
   },
   buttonStyles: {
     width: '40%',
@@ -111,7 +112,13 @@ const styles = StyleSheet.create({
   },
   logoutContainer: {
     width: "100%",
-    alignItems: 'center'
+    alignItems: 'center',
+  },
+  logoutContainer2: {
+    width: "100%",
+    alignItems: 'center',
+    // backgroundColor: "green",
+    marginVertical:wp*3/100,
   },
   logoutButton: {
     // flexDirection: 'row',

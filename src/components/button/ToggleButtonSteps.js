@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { ResponsiveFont, Colors, Fonts, WindowWidth as wp } from '../../assets';
 
 export const MultiStepToggle = ({
-    currentStep = 0, // Index of selected step
+    currentStep = "Personnal",
     onToggle = () => { },
     steps = ["Step 1", "Step 2", "Step 3", "Step 4"],
     width = '100%',
@@ -13,18 +13,18 @@ export const MultiStepToggle = ({
             {steps.map((label, index) => (
                 <Pressable
                     key={index}
-                    onPress={() => currentStep !== index && onToggle(index)}
+                    onPress={() => currentStep !== index && onToggle(label)}
                     style={[
                         styles.button,
                         {
-                            backgroundColor: currentStep === index ? Colors.blue : Colors.white,
+                            backgroundColor: currentStep === label ? Colors.blue : Colors.white,
                             flex: 1 / steps.length,
                         }
                     ]}
                 >
                     <Text style={[
                         styles.text,
-                        { color: currentStep === index ? Colors.white : Colors.black }
+                        { color: currentStep === label ? Colors.white : Colors.black }
                     ]}>
                         {label}
                     </Text>

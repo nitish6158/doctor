@@ -3,7 +3,7 @@ export const Colors = {
   light_black: '#323232',
   light_black2: '#090909',
   light_black3: '#262626',
-
+  drawerFont: '#434343',
   white: '#FFFFFF',
   gray: '#9E9E9F',
   gray2: '#474747',
@@ -15,14 +15,20 @@ export const Colors = {
   shadowBlue: "#EDF8FF",
   borderColor: '#B3D4F5',
   borderColor2: '#C6D3E7',
+  contact:'#8A8A8A',
   blue: '#0099FF',
+  hideBlue: '#0099FFCC',
   light_blue: '#39AEFA',
   light_blue2: '#E1F3FF',
   lightblue3: '#C2E7FF',
   lightblue4: '#19A3FF',
   lightblue5: '#CEEBFF',
   lightblue6: '#C8E9FF',
-
+  lightblue7: '#9AD7FF',
+  green: '#2BBB4B',
+  colom: '#C7E9FF',
+  saprator:'#949494',
+  line:'#45B5FF',
   upload_background: '#F8FBFB',
 
   font_blue: '#0099FF',
@@ -32,9 +38,12 @@ export const Colors = {
   red2: '#A30014',
   red3: "#FD4755",
   red4: "#FFF7F5",
-  red5:'#FF5533',
-  red6:'#FFE8E7',
-  primary:'#1A73E8',
+  red5: '#FF5533',
+  red6: '#FFE8E7',
+  primary: '#1A73E8',
+  boxBack:"#E4F4FF",
+  disable:'#B2B2B2',
+  time:'#ADADAD',
 };
 
 

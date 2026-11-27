@@ -6,9 +6,11 @@ import {
     ResponsiveFont,
     WindowHeight as hp,
     WindowWidth as wp,
-    Images
+    Images,
 } from '../../assets';
+import { I18nManager } from 'react-native';
 import { CustomDropdown } from '../dropdown';
+import { FILE_BASE_URL } from '../../Redux/config';
 export const MobileNumberInput = ({
     heading,
     value,
@@ -17,9 +19,14 @@ export const MobileNumberInput = ({
     onChangeCode,
     countries = [],
     required = false,
-    editable=true,
-    codeDisable=false
-
+    editable = true,
+    editableForStaff = true,
+    codeDisable = false,
+    dropdown = false,
+    dropdownHeading = 'Select',
+    inboxPlaceHolder = 'Enter Number',
+    width = '100%',
+    customStyles = {}
 }) => {
     const [isFocused, setIsFocused] = useState(false);
     const getMaxLength = () => {
@@ -35,36 +42,97 @@ export const MobileNumberInput = ({
     };
 
     return (
-        <View style={{ marginVertical: '2%' }}>
+        <View style={[{ marginVertical: '2%', width }, customStyles]}>
             <View style={{ flexDirection: "row", alignItems: 'center' }}>
-                <Text style={styles.heading}>{heading}</Text>
-                {required &&
-                    <Text style={styles.heading2}>*</Text>
-
-                }
+                <Text style={styles.heading}>{heading}{required && <Text style={styles.heading2}>*</Text>}</Text>
             </View>
             <View style={[styles.container, {
                 borderColor: isFocused ? Colors.blue : Colors.borderColor2,
+
             }]}>
-                {/* Country Code Dropdown */}
-                <View style={{ width: '35%', alignItems: 'center', justifyContent: 'center', }}>
-                    <CustomDropdown
-                        heading={''}
-                        placeholder={"Select"}
-                        options={countries}
-                        selectedValue={selectedCode}
-                        onValueChange={(newVal) => {
-                            onChangeCode(newVal);
-                        }}
-                        type="phone"
-                        width="100%"
-                        borderRadius={10}
-                        // style={{ borderRightWidth: 1, borderColor: Colors.borderColor2 }}
-                        textStyle={{ fontSize: ResponsiveFont(14) }}
-                        containerstyle={{ marginBottom: 1 }}
-                        editable={!codeDisable}
-                    />
-                </View>
+
+                {
+                    dropdown ?
+                        <View style={{
+                            width: '25%',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            flexDirection: "row",
+                        }}>
+                            <CustomDropdown
+                                headingLine={false}
+                                heading={''}
+                                placeholder={"+1"}
+                                options={countries}
+                                selectedValue={selectedCode}
+                                onValueChange={(newVal) => {
+                                    onChangeCode(newVal);
+                                }}
+                                type="phone"
+                                width="100%"
+                                // borderRadius={10}
+                                // style={{ borderRightWidth: 1, borderColor: Colors.borderColor2 }}
+                                // textStyle={{ fontSize: ResponsiveFont(14) }}
+                                // containerstyle={{ marginBottom: 1 }}
+                                editable={!codeDisable && editableForStaff}
+                                borderRadius={0}
+                                borderWidth={0}
+                                extraStyle={{
+                                    width: '100%',
+                                    // borderRightWidth: 1,
+                                    // borderRightColor: Colors.black,
+                                    paddingVertical: wp * 0.5 / 100,
+
+                                }}
+                            />
+
+                        </View>
+                        :
+                        <View style={{
+                            width: '25%',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            flexDirection: "row",
+                            padding: wp * 3 / 100,
+
+                        }}>
+                            {selectedCode?.sortName ?
+                                <View style={styles.flagContainer}>
+                                    <Text
+                                        style={styles.dropdownText}
+                                        numberOfLines={1}
+                                        ellipsizeMode="tail"
+                                    >{selectedCode?.sortName || '0'}</Text>
+                                </View>
+                                :
+                                <Image
+                                    source={Images.icon_select_contry_deactive}
+                                    style={styles.flag2}
+                                />
+                            }
+                            <>
+                                {selectedCode ?
+                                    <Text style={styles.dropdownText}>
+                                        {selectedCode?.code || dropdownHeading}
+                                    </Text>
+                                    :
+                                    <Text style={styles.placeholderText}>{dropdownHeading}</Text>
+                                }
+                            </>
+
+                        </View>
+                }
+
+
+                <View
+                    style={{
+                        borderColor: Colors.saprator,
+                        backgroundColor: Colors.saprator,
+                        borderWidth: 0.5,
+                        height: '60%',
+                        marginLeft: '2%',
+                    }}
+                />
 
                 {/* Mobile Number Input */}
                 <View style={styles.inputContainer}>
@@ -73,16 +141,22 @@ export const MobileNumberInput = ({
                         style={styles.icon}
                     />
                     <TextInput
-                        style={styles.input}
-                        placeholder="Enter Number"
+                        style={[
+                            styles.input,
+                            {
+                                textAlign: I18nManager.isRTL ? 'right' : 'left',
+                                writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr', // 👈 This is the key!
+                            }
+                        ]}
+                        placeholder={inboxPlaceHolder}
                         placeholderTextColor={Colors.placeholder_color}
                         value={value}
                         onChangeText={onChangePhone}
                         keyboardType="phone-pad"
                         onFocus={() => setIsFocused(true)}
                         onBlur={() => setIsFocused(false)}
-                        maxLength={getMaxLength()}
-                        editable={editable}
+                        maxLength={15}
+                        editable={editable && editableForStaff}
                     />
                 </View>
             </View>
@@ -110,6 +184,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         paddingHorizontal: wp * 2 / 100,
         flex: 1,
+
     },
     input: {
         flex: 1,
@@ -129,5 +204,27 @@ const styles = StyleSheet.create({
         lineHeight: ResponsiveFont(17.5),
         color: Colors.red2
     },
+    flagContainer: {
+        width: (wp * 8) / 100,
+    },
+    flag: {
+        width: (wp * 8) / 100,
+        height: (wp * 8) / 100,
+        borderRadius: wp * 30 / 100,
+    },
+    flag2: {
+        width: (wp * 5) / 100,
+        height: (wp * 5) / 100,
+    },
+    dropdownText: {
+        fontFamily: Fonts.Bold,
+        fontSize: ResponsiveFont(16),
+        marginLeft: '7%',
+        color: Colors.black,
+        // width: wp * 15 / 100,
+    },
+    placeholderText: {
+        color: Colors.placeholder_color,
+    }
 });
 

@@ -20,7 +20,11 @@ import { connect } from 'react-redux';
 
 import { LanguageAction } from '../../Redux/actions';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useLanguage } from '../../context/LanguageContext';
+
 const OnboardingLanguageScreen = (props) => {
+    const { appLanguage, changeLanguage } = useLanguage();
+
     const [english, setEnglish] = useState('');
     const [franch, setFrance] = useState('');
     const [arabic, setArabic] = useState('');
@@ -31,17 +35,19 @@ const OnboardingLanguageScreen = (props) => {
     }
 
     const selectlanguage = async (target) => {
-        if (target !== props.appLanguage) {
-            await props.LanguageAction(target);
+        if (target !== appLanguage) {
+              changeLanguage(target);
         }
         await AsyncStorage.setItem('onboardingCompleted', 'true');
-        props.navigation.navigate("OnboardingScreen")
+        // props.navigation.navigate("OnboardingScreen")
+        props.navigation.navigate('OnboardingScreen', { fromLanguageScreen: true });
+
 
     }
 
     useEffect(() => {
-        console.log(props.appLanguage, 'laguageeeeeee')
-    }, [props.appLanguage])
+        console.log(appLanguage, 'laguageeeeeee')
+    }, [appLanguage])
 
     useFocusEffect(
         React.useCallback(() => {
@@ -141,7 +147,6 @@ const mapStateToProps = state => {
         loading: state.authReducer.loading,
         errMsg: state.authReducer.errMsg,
         responseCode: state.authReducer.responseCode,
-        appLanguage: state.authReducer.appLanguage,
     };
 };
 

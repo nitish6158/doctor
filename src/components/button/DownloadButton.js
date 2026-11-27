@@ -6,7 +6,7 @@ export const DownloadButton = ({
   onPress,
   backgroundColor = Colors.shadowBlue,
   textColor = Colors.black,
-  fontSize = ResponsiveFont(20),
+  fontSize = ResponsiveFont(14),
   disabled = false,
   style = {},
   textStyle = {},
@@ -17,10 +17,11 @@ export const DownloadButton = ({
   borderRadius = 16,
   isborder = true,
   borderColor = Colors.blue,
-  heading = ''
+  heading = '',
+  editable = true,
 }) => {
   return (
-    <View  style={{marginVertical:'2%'}}>
+    <View style={{ width, }}>
       <Text style={styles.heading}>{heading}</Text>
       <TouchableOpacity
         style={[
@@ -31,14 +32,16 @@ export const DownloadButton = ({
             borderColor,
             paddingVertical,
             paddingHorizontal,
-            width,
+            width: '100%',
             height,
             borderWidth: isborder ? 1 : 0
           },
           disabled && styles.disabledButton,
           style,
         ]}
-        onPress={onPress}
+        // onPress={onPress}
+        onPress={editable ? onPress : undefined}
+
         activeOpacity={opacityOfButton}
         disabled={disabled}
       >
@@ -52,14 +55,18 @@ export const DownloadButton = ({
             color: textColor,
             fontSize: fontSize
           },
-            textStyle
+            textStyle,
+          {
+            color: disabled ? Colors.white : textColor,
+            fontSize: fontSize
+          },
           ]}>
             {title}
           </Text>
         </View>
         <Image
-            source={Images.icon_download}
-            style={styles.iconStyle}
+          source={Images.icon_download}
+          style={styles.iconStyle}
         />
       </TouchableOpacity>
     </View>
@@ -72,8 +79,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     // marginVertical: 5,
-    flexDirection:'row',
-    justifyContent:'space-between',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
   buttonText: {
     color: Colors.white,
@@ -100,6 +107,7 @@ const styles = StyleSheet.create({
     fontSize: ResponsiveFont(16),
     lineHeight: ResponsiveFont(18),
     color: Colors.black,
-    marginVertical:wp*3/100,
+    marginVertical: wp * 3 / 100,
+    textAlign:'left'
   }
 });

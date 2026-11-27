@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, TouchableOpacity, Pressable, StyleSheet, Modal, Image, View } from 'react-native';
+import { Text, TouchableOpacity, Pressable, StyleSheet, Modal, Image, View, Alert } from 'react-native';
 import { Colors, Fonts, Images, WindowWidth as wp, ResponsiveFont, WindowHeight as hp, opacityOfButton } from '../../assets';
 
 export const AvailabilityModal = ({
@@ -18,6 +18,8 @@ export const AvailabilityModal = ({
       onRequestClose={
         onClose
       }
+      presentationStyle="overFullScreen"
+      statusBarTranslucent={true}
     >
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: Colors.shadow }}>
         <Pressable style={{
@@ -43,20 +45,38 @@ export const AvailabilityModal = ({
                 type == "matching" ?
                   Images.MatchingAdd
                   :
-                  type == "blockImage" ?
-                    Images.AvailabilityBlocked
+                  type == "questionerAdded" ?
+                    Images.sucessQuestion
                     :
-                  type == "locationAdd" ?
-                    Images.location_Added
-                    :
-                  type == "locationUpdate" ?
-                    Images.location_Updated
-                    :
-                    Images.icon_availability
+                    type == "questionerUpdated"
+                      ? Images.sucessQuestion
+                      :
+                      type == "questionerDelete" ?
+                        Images.icon_delete
+                        :
+                        type == "accessAdded" ?
+                          Images.access_Icon
+                          :
+                          type == "blockImage" ?
+                            Images.AvailabilityBlocked
+                            :
+                            type == "locationAdd" ?
+                              Images.location_Added
+                              :
+                              type == "locationUpdate" ?
+                                Images.location_Updated
+                                :
+                                type == "payment" ?
+                                  Images.sucessQuestion
+                                  :
+                                  type == "expertise" ?
+                                    Images.sucessQuestion
+                                    :
+                                    Images.icon_availability
 
               } style={{
-                width: (wp * 25) / 100,
-                height: (wp * 25) / 100,
+                width: (wp * 22) / 100,
+                height: (wp * 22) / 100,
                 resizeMode: 'contain'
               }} />
 

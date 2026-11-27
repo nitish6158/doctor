@@ -1,3 +1,4 @@
+
 # Resolve react_native_pods.rb with node to allow for hoisting
 require Pod::Executable.execute_command('node', ['-p',
   'require.resolve(
@@ -5,6 +6,7 @@ require Pod::Executable.execute_command('node', ['-p',
     {paths: [process.argv[1]]},
   )', __dir__]).strip
 
+# Xcode 27 requires a minimum supported deployment target of iOS 15.0.
 platform :ios, min_ios_version_supported
 prepare_react_native_project!
 
@@ -17,19 +19,62 @@ end
 target 'Doctor' do
   config = use_native_modules!
 
+  use_frameworks! :linkage => :static
+  $RNFirebaseAsStaticFramework = true
+
   use_react_native!(
     :path => config[:reactNativePath],
-    # An absolute path to your application root.
+    :hermes_enabled => true,
+    :fabric_enabled => false,
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
-  post_install do |installer|
-    # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
-    react_native_post_install(
-      installer,
-      config[:reactNativePath],
-      :mac_catalyst_enabled => false,
-      # :ccache_enabled => true
-    )
+post_install do |installer|
+  react_native_post_install(
+    installer,
+    config[:reactNativePath],
+    :mac_catalyst_enabled => false
+  )
+  # Xcode 26+ fix for stripe-react-native enum mismatch
+stripe_header = File.join(__dir__, '..', 'node_modules', '@stripe', 'stripe-react-native', 'ios', 'StripeSwiftInterop.h')
+if File.exist?(stripe_header)
+  content = File.read(stripe_header)
+  patched = content.gsub('NS_ENUM(NSUInteger, STPPaymentStatus)', 'NS_ENUM(NSInteger, STPPaymentStatus)')
+  File.write(stripe_header, patched) if patched != content
+end
+
+  min_target = Gem::Version.new('15.1') # same as your app target
+
+  # Project-level default
+  installer.pods_project.build_configurations.each do |bc|
+    bc.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1'
   end
+
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |bc|
+      # Raise any pod below 15.1
+      current = bc.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+      if current.nil? || Gem::Version.new(current.to_s) < min_target
+        bc.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1'
+      end
+
+      # fmt / RCT-Folly workaround (kept from your file)
+      if ['fmt', 'RCT-Folly'].include?(target.name)
+        bc.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++17'
+        defs = bc.build_settings['GCC_PREPROCESSOR_DEFINITIONS']
+        defs = ['$(inherited)'] unless defs.is_a?(Array)
+        defs << 'FMT_USE_CONSTEVAL=0' unless defs.include?('FMT_USE_CONSTEVAL=0')
+        bc.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = defs
+      end
+    end
+
+    # Silence "will be run during every build" for pod script phases
+    target.build_phases.each do |phase|
+      next unless phase.is_a?(Xcodeproj::Project::Object::PBXShellScriptBuildPhase)
+if (phase.output_paths || []).empty? && (phase.output_file_list_paths || []).empty?
+  phase.always_out_of_date = '1'
+end
+    end
+  end
+end
 end

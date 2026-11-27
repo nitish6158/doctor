@@ -7,18 +7,21 @@ import {
   TouchableOpacity,
   Text,
 } from 'react-native';
-import { Colors, Fonts , ResponsiveFont, WindowWidth} from '../../assets';
+import { Colors, Fonts, ResponsiveFont, WindowWidth } from '../../assets';
 import { useTranslation } from '../customhooks';
 const screenWidth = Math.round(Dimensions.get('window').width);
 
 export const Cameragallery = props => {
-  const t=useTranslation();
+  const t = useTranslation();
   return (
     <Modal
-      animationType="slide"
+      animationType="fade"
       transparent={true}
       visible={props.mediamodal}
-      onRequestClose={() => {}}>
+      onRequestClose={() => { }}
+      presentationStyle="overFullScreen"
+      statusBarTranslucent={true}
+    >
       <View style={styles.cameraAlignment}>
         <View style={styles.cameraButton}>
           <View style={styles.cameraWH}>
@@ -45,7 +48,7 @@ export const Cameragallery = props => {
           </View>
           <View style={styles.cancelButton}>
             <TouchableOpacity
-                activeOpacity={0.9}
+              activeOpacity={0.9}
               onPress={() => {
                 props.Canclemedia();
               }}

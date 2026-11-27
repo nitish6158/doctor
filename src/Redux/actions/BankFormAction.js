@@ -19,7 +19,6 @@ export const BankFormAction = data => {
       "nationalId": data.nationalId,
       "branchName": data.branchName,
       "bankCode": data.bankCode,
-      "languageType": data.languageType,
       "doctorId": data.doctorId,
       "doctorName": data.doctorName,
       "email": data.email,
@@ -28,6 +27,7 @@ export const BankFormAction = data => {
       "iban": data.iban,
       "swiftBicCode": data.swiftBicCode,
       "sirenNo": data.sirenNo,
+        "languageType": data.appLanguage,
     };
 
     const method = API_METHODS.POST;

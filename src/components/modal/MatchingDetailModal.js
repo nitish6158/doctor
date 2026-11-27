@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Modal, Image,  } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Modal, Image, Pressable,  } from 'react-native';
 import { Images, Colors, WindowWidth as wp, WindowHeight as hp, Fonts, ResponsiveFont } from '../../assets';
 import { ToastMsg } from '../Toast';
 import Clipboard from '@react-native-clipboard/clipboard';
@@ -13,14 +13,22 @@ export const MatchingDetailModal = ({ visible, onClose,mobileNumber,email }) => 
 
   return (
     <Modal
-      animationType="slide"
       transparent
       visible={visible}
-      onRequestClose={onClose}
-    >
-      <View style={styles.overlay}>
+      presentationStyle="overFullScreen"
+      statusBarTranslucent={true}
 
-        <TouchableOpacity style={styles.closeButton} onPress={onClose}>
+      animationType='fade'
+      onRequestClose={() => {}} // disables back button
+      hardwareAccelerated={true}
+      onDismiss={() => {}}
+      supportedOrientations={['portrait']}
+    >
+      <Pressable 
+      onPress={onClose}
+      style={styles.overlay}>
+
+        <TouchableOpacity style={styles.closeButton} onPress={onClose} >
           <Image source={Images.icon_cross} style={styles.iconClose} />
         </TouchableOpacity>
 
@@ -43,7 +51,7 @@ export const MatchingDetailModal = ({ visible, onClose,mobileNumber,email }) => 
             </TouchableOpacity>
           </View>
         </View>
-      </View>
+      </Pressable>
     </Modal>
   );
 };
@@ -100,6 +108,7 @@ const styles = StyleSheet.create({
     marginLeft: 10,
     fontSize: 16,
     color: '#333',
+    textAlign:'left'
   },
 });
 

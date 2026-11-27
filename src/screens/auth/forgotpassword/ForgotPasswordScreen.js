@@ -1,6 +1,6 @@
 //import liraries
 import React, { useEffect, useState } from 'react';
-import { View, Text, ImageBackground, Image, KeyboardAvoidingView, ScrollView, Platform, TouchableOpacity } from 'react-native';
+import { View, Text, ImageBackground, Image,I18nManager, KeyboardAvoidingView, ScrollView, Platform, TouchableOpacity } from 'react-native';
 import { Images, Colors, ResponsiveFont } from '../../../assets';
 import { CustomButton } from '../../../components/button';
 import { CustomTextInput } from '../../../components/input';
@@ -31,15 +31,15 @@ const ForgotPasswordScreen = (props) => {
         props.navigation.goBack();
     }
     const handleGetLink = async () => {
-        if (!email) {
+        if (!email?.trim()) {
             ToastMsg(t('PleaseEmailId'), 'bottom');
             return false;
         }
-        if (!validateEmail(email)) {
+        if (!validateEmail(email?.trim())) {
             ToastMsg(t('ValidEmailId'), 'bottom');
             return false;
         }
-        await props.ForgotPasswordAction(email);
+        await props.ForgotPasswordAction(email?.trim());
     }
 
     const ClearReducer = async () => {
@@ -54,7 +54,7 @@ const ForgotPasswordScreen = (props) => {
                 setIsSuccessModalVisible(false);
                 props.navigation.navigate("LoginScreen")
                 setEmail("")
-            }, 1500)
+            }, 3500)
         }
         else {
             if (props.errMsg !== null) {
@@ -86,7 +86,11 @@ const ForgotPasswordScreen = (props) => {
                         <TouchableOpacity onPress={() => { handleGoBack() }} style={LoginStyles.arrowContainer} >
                             <Image
                                 source={Images.icon_arrow_back}
-                                style={LoginStyles.backArrow}
+                                style={[LoginStyles.backArrow,
+                                     {
+                                                      transform: [{ scaleX: I18nManager.isRTL ? -1 : 1 }],
+                                                    },
+                                ]}
                             />
                         </TouchableOpacity>
                         <View style={LoginStyles.textContainer}>
@@ -105,6 +109,7 @@ const ForgotPasswordScreen = (props) => {
                             onChangeText={setEmail}
                             type="email"
                             width='100%'
+                            required = {true}
                         />
 
                         <CustomButton

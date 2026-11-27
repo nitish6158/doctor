@@ -1,4 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { I18nManager } from 'react-native';
+import { useNavigationContainerRef } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Colors } from '../assets';
@@ -10,32 +12,51 @@ import AuthStack from './AuthStack';
 //onboarding
 import OnboardingScreen from '../screens/onboarding/OnboardingScreen';
 import OnboardingLanguageScreen from '../screens/onboarding/OnboardingLanguageScreen';
-import BottomTabNavigator from './bottomtab/BottomTabNavigator';
+import DrawerNavigator from './navigators/DrawerNavigator';
 // container flow screens
-import ChatCallHistoryScreen from '../screens/container/history/ChatCallHistoryScreen';
-// profile tab flow screen
-import LocationScreen from '../screens/tabs/profile/tabScreens/location/LocationScreen';
-import ContractScreen from '../screens/tabs/profile/tabScreens/contract/ContractScreen';
-import BankFormScreen from '../screens/tabs/profile/tabScreens/bankDetailsForm/BankFormScreen';
-import AccountScreen from '../screens/tabs/profile/tabScreens/account/AccountScreen';
-import RatingScreen from '../screens/tabs/profile/tabScreens/rating/RatingScreen';
-import NotificationScreen from '../screens/tabs/profile/tabScreens/notification/NotificationScreen';
-import ChangePasswordScreen from '../screens/tabs/profile/tabScreens/changepassword/ChangePasswordScreen';
-import LanguageScreen from '../screens/tabs/profile/tabScreens/language/LanguageScreen';
-import AboutScreen from '../screens/tabs/profile/tabScreens/about/AboutScreen';
-import PaymentScreen from '../screens/tabs/profile/tabScreens/payment/PaymentScreen';
-
+import ChatCallHistoryScreen from '../screens/tabs/MyAppointment/ChatCallHistoryScreen';
+// drawer tab flow screen
+import LocationScreen from '../screens/tabs/drawer/tabScreens/location/LocationScreen';
+import ContractScreen from '../screens/tabs/drawer/tabScreens/contract/ContractScreen';
+import BankFormScreen from '../screens/tabs/drawer/tabScreens/bankDetailsForm/BankFormScreen';
+import AccountScreen from '../screens/tabs/drawer/tabScreens/account/AccountScreen';
+import RatingScreen from '../screens/tabs/drawer/tabScreens/rating/RatingScreen';
+import NotificationScreen from '../screens/tabs/drawer/tabScreens/notification/NotificationScreen';
+import ChangePasswordScreen from '../screens/tabs/drawer/tabScreens/changepassword/ChangePasswordScreen';
+import LanguageScreen from '../screens/tabs/drawer/tabScreens/language/LanguageScreen';
+import AboutScreen from '../screens/tabs/drawer/tabScreens/about/AboutScreen';
+import PolicyScreen from '../screens/tabs/drawer/tabScreens/policy/PolicyScreen';
+import PaymentScreen from '../screens/tabs/drawer/tabScreens/payment/PaymentScreen';
+import MyquestionsScreen from '../screens/tabs/drawer/tabScreens/questions/MyquestionsScreen';
+import AccessScreen from '../screens/tabs/drawer/tabScreens/access/AccessScreen';
+import AppointmentDetail from '../screens/tabs/MyAppointment/AppointmentDetail';
+import EditAccountScreen from '../screens/tabs/drawer/tabScreens/account/EditAccountScreen';
+import VideoCall from '../screens/tabs/MyAppointment/VideoCall';
+import ChatScreen from '../screens/tabs/MyAppointment/ChatScreen';
+import VoiceCall from '../screens/tabs/MyAppointment/VoiceCall';
+import FloatingChatHeader from '../screens/tabs/MyAppointment/SwipeHeader';
+import ChatHistory from '../screens/tabs/MyAppointment/ChatHistory';
+import ExpertiseScreen from '../screens/tabs/drawer/tabScreens/expertise/ExpertiseScreen';
+import SubscriptionScreen from '../screens/tabs/drawer/tabScreens/subscription/SubscriptionScreen';
+import PatientChatScreen from '../screens/tabs/drawer/tabScreens/patientchat/PatientChatScreen';
+import PatientChatHistoryScreen from '../screens/tabs/drawer/tabScreens/patientchat/PatientChatHistoryScreen';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import OnlineAccess from '../screens/onlineAccess/OnlineAccess';
 const Stack = createStackNavigator();
 const AppNavigator = () => {
+  const insets = useSafeAreaInsets();
   const loginStatus = useSelector(state => state.authReducer.loginStatus);
+  const userStatus = useSelector(state => state.authReducer.status);
   const [initialRoute, setInitialRoute] = useState(null);
+  const navigationRef = useNavigationContainerRef();
+  const isNavigationReady = useRef(false);
 
   useEffect(() => {
     const checkOnboardingStatus = async () => {
       try {
         const onboardingCompleted = await AsyncStorage.getItem('onboardingCompleted');
         if (loginStatus) {
-          setInitialRoute('BottomTabNavigator');
+          setInitialRoute('DrawerNavigator');
         } else if (onboardingCompleted === 'true') {
           setInitialRoute('OnboardingScreen');
         } else {
@@ -50,13 +71,32 @@ const AppNavigator = () => {
     checkOnboardingStatus();
   }, [loginStatus]);
 
+  useEffect(() => {
+    if ((isNavigationReady.current && loginStatus === false) || userStatus === 0) {
+      navigationRef.reset({
+        index: 0,
+        routes: [{ name: 'OnboardingScreen' }],
+      });
+    }
+  }, [loginStatus, userStatus]);
+
+
   if (!initialRoute) return null;
 
   return (
-    <NavigationContainer>
+    <NavigationContainer
+      key={I18nManager.isRTL ? 'rtl-nav' : 'ltr-nav'}
+      ref={navigationRef}
+      onReady={() => {
+        isNavigationReady.current = true;
+      }}
+    >
       <Stack.Navigator screenOptions={{
         headerShown: false,
-        cardStyle: { backgroundColor: Colors.white },
+        cardStyle: {
+          backgroundColor: Colors.white,
+          paddingBottom: insets.bottom,
+        },
       }}
         initialRouteName={initialRoute}
       >
@@ -70,17 +110,24 @@ const AppNavigator = () => {
         <Stack.Screen
           name="OnboardingScreen"
           component={OnboardingScreen}
-          options={{
-            gestureEnabled: false
-          }}
+          options={({ route }) => ({
+            gestureEnabled: route?.params?.fromLanguageScreen === true
+          })}
         />
         <Stack.Screen
           name="AuthStack"
           component={AuthStack}
         />
         <Stack.Screen
-          name="BottomTabNavigator"
-          component={BottomTabNavigator}
+          key={I18nManager.isRTL ? 'rtl-nav' : 'ltr-nav'}
+
+          name="DrawerNavigator"
+          component={DrawerNavigator}
+        />
+
+        <Stack.Screen
+          name="OnlineAccess"
+          component={OnlineAccess}
         />
 
         {/* // container flow screens */}
@@ -100,10 +147,14 @@ const AppNavigator = () => {
           component={ChatCallHistoryScreen}
         />
 
-        {/* // profile tab flow screen */}
+        {/* // drawer tab flow screen */}
         <Stack.Screen
           name="AccountScreen"
           component={AccountScreen}
+        />
+        <Stack.Screen
+          name="EditAccountScreen"
+          component={EditAccountScreen}
         />
         <Stack.Screen
           name="LocationScreen"
@@ -130,10 +181,70 @@ const AppNavigator = () => {
           component={AboutScreen}
         />
         <Stack.Screen
+          name="PolicyScreen"
+          component={PolicyScreen}
+        />
+        <Stack.Screen
           name="PaymentScreen"
           component={PaymentScreen}
         />
-      
+        <Stack.Screen
+          name="MyquestionsScreen"
+          component={MyquestionsScreen}
+        />
+        <Stack.Screen
+          name="AccessScreen"
+          component={AccessScreen}
+        />
+        <Stack.Screen
+          name="AppointmentDetail"
+          component={AppointmentDetail}
+        />
+        <Stack.Screen
+          name="VideoCall"
+          component={VideoCall}
+        />
+        <Stack.Screen
+          name="ChatScreen"
+          component={ChatScreen}
+        />
+        <Stack.Screen
+          name="VoiceCall"
+          component={VoiceCall}
+        />
+        <Stack.Screen
+          name="FloatingChatHeader"
+          component={FloatingChatHeader}
+        />
+
+        <Stack.Screen
+          name="ChatHistory"
+          component={ChatHistory}
+          options={{ headerShown: false }}
+
+        />
+        <Stack.Screen
+          name="ExpertiseScreen"
+          component={ExpertiseScreen}
+        />
+        <Stack.Screen
+          name="PatientChatScreen"
+          component={PatientChatScreen}
+        />
+        <Stack.Screen
+          name="PatientChatHistoryScreen"
+          component={PatientChatHistoryScreen}
+        />
+
+        <Stack.Screen
+          name="SubscriptionScreen"
+          component={SubscriptionScreen}
+          options={{ headerShown: false }}
+
+        />
+
+
+
       </Stack.Navigator>
     </NavigationContainer>
   );

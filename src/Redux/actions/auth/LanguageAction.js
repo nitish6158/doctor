@@ -2,14 +2,17 @@ import {
   AUTH,
 } from '../../config';
 
-export const LanguageAction = data => {
-  return async (dispatch, getState) => {
+
+
+export const LanguageAction = (lang) => {
+  return dispatch => {
     dispatch({
-        type: AUTH.SET_LANGUAGE,
-        payload: data,
-      });
+      type: AUTH.SET_LANGUAGE,
+      payload: lang,
+    });
   };
 };
+
 
 export const UpdateIsVerifiedAction = data => {
   return async (dispatch, getState) => {

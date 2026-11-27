@@ -4,6 +4,7 @@ import { AgendaStyles } from './AgendaStyles';
 import { Colors, Images } from '../../../assets';
 import { ListingCard } from '../../../components/card';
 import { useTranslation } from '../../../components/customhooks';
+import { FILE_BASE_URL } from '../../../Redux/config';
 const DoctorCard = ({ item }) => {
     const t=useTranslation();
     return (
@@ -13,7 +14,7 @@ const DoctorCard = ({ item }) => {
                     <Image
                         source={
                             item?.profilePicture ?
-                                { uri: item.image }
+                                { uri: FILE_BASE_URL+ item.profilePicture }
                                 :
                                 Images.icon_user_doctor_active
                         }
@@ -47,9 +48,12 @@ const DoctorCard = ({ item }) => {
                 <View style={AgendaStyles.tabContainer3}>
                     {item?.slotResponseList?.map((slot) => (
                         <View key={slot.timeSlotId} style={[AgendaStyles.tabButton5, {
-                            borderColor: slot.type == 'online' ? Colors.blue : Colors.light_gray2
+                            borderColor: slot.type?.toLowerCase() == 'online' ? Colors.blue : Colors.light_gray2,
+                            backgroundColor: slot.type?.toLowerCase() == 'online' ? Colors.shadowBlue : Colors.gray,
                         }]}>
-                            <Text style={AgendaStyles.tabText}>{slot.fromTime + "-" + slot.toTime}</Text>
+                            <Text style={[AgendaStyles.tabText,{
+                                color :  slot.type?.toLowerCase() == 'online' ? Colors.blue : Colors.shadowBlue
+                            }]}>{slot.fromTime} - {slot.toTime}</Text>
                         </View>
                     ))}
                 </View>

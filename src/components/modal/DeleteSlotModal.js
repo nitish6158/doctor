@@ -18,6 +18,8 @@ export const DeleteSlotModal = ({
       onRequestClose={
         onClose
       }
+      presentationStyle="overFullScreen"
+      statusBarTranslucent={true}
     >
       <View style={styles.container}>
         <View style={styles.modalarea}

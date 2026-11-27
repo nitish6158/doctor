@@ -1,6 +1,6 @@
 //import liraries
-import React, { useState, useEffect } from 'react';
-import { View, Text, ImageBackground, Image, KeyboardAvoidingView, ScrollView, Platform, Button, TouchableOpacity } from 'react-native';
+import React, { useState, useEffect, useRef } from 'react';
+import { View, Text, ImageBackground, Image, KeyboardAvoidingView, ScrollView, Platform, Button, TouchableOpacity, Keyboard } from 'react-native';
 import { LoginStyles } from './LoginStyles';
 import { Images, Colors, ResponsiveFont } from '../../../assets';
 import { CustomTextInput } from '../../../components/input';
@@ -11,12 +11,13 @@ import { useTranslation } from '../../../components/customhooks';
 import { ToastMsg } from '../../../components/Toast';
 import { validateEmail, validatePassword } from '../../../utility/Validator';
 import * as Keychain from 'react-native-keychain';
-
-// import { LoginAction, ClearErrorStatus } from '../../../Redux/actions/auth';
 import {
     LoginAction,
     ClearErrorStatus,
+    UpdateClinicIdAction,
 } from '../../../Redux/actions';
+import { useLanguage } from '../../../context/LanguageContext';
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const LogintextStyle = {
     fontSize: ResponsiveFont(18),
@@ -24,11 +25,15 @@ const LogintextStyle = {
 }
 const LoginScreen = (props) => {
     const t = useTranslation();
+    const { appLanguage } = useLanguage();
+
+    const autoDismissTimer = useRef(null);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [isModal, setIsmodal] = useState(false);
     const [isInvalidCredentails, setIsInvalidCredentails] = useState(false);
     const [rememberMe, setRememberMe] = useState(false);
+    const [deviceToken, setDeviceToken] = useState('');
 
     const handleGoBack = () => {
         props.navigation.goBack();
@@ -38,12 +43,26 @@ const LoginScreen = (props) => {
         loadCredentials();
     }, []);
 
+
+    useEffect(() => {
+        const initializeFCM = async () => {
+            const token = await AsyncStorage.getItem("fcmToken");
+            if (token) {
+                setDeviceToken(token);
+            } else {
+                console.warn('Device token is null after fetching.');
+            }
+        };
+        initializeFCM();
+    }, []);
+
+
     const loadCredentials = async () => {
         try {
             const credentials = await Keychain.getGenericPassword();
             if (credentials) {
-                setEmail(credentials.username);
-                setPassword(credentials.password);
+                setEmail(credentials.username?.trim());
+                setPassword(credentials.password?.trim());
                 setRememberMe(true);
                 console.log('Credentials loaded');
             }
@@ -53,21 +72,22 @@ const LoginScreen = (props) => {
     };
 
     const handleLogin = async () => {
-        if (!email) {
+        Keyboard.dismiss()
+        if (!email?.trim()) {
             ToastMsg(t('PleaseEmailId'), 'bottom');
             return false;
         }
-        if (!validateEmail(email)) {
+        if (!validateEmail(email?.trim())) {
             ToastMsg(t('ValidEmailId'), 'bottom');
             return false;
         }
-        if (!password) {
+        if (!password?.trim()) {
             ToastMsg(t('PleasePassword'), 'bottom');
             return false;
         }
 
         if (rememberMe) {
-            await Keychain.setGenericPassword(email, password);
+            await Keychain.setGenericPassword(email?.trim(), password?.trim());
             console.log('Credentials saved');
         } else {
             await Keychain.resetGenericPassword();
@@ -75,10 +95,14 @@ const LoginScreen = (props) => {
         }
 
         const reqParams = {
-            email,
-            password,
-        };
+            email: email?.trim(),
+            password: password?.trim(),
+            deviceToken,
+            deviceType: Platform.OS,
+            appLanguage: appLanguage?.toLowerCase(),
 
+        };
+        console.log(reqParams)
         await props.LoginAction(reqParams);
     };
 
@@ -108,26 +132,31 @@ const LoginScreen = (props) => {
         props.navigation.navigate(target)
     }
 
+    const handleSuccessNavigation = () => {
+        props.navigation.reset({
+            index: 0,
+            routes: [{ name: 'DrawerNavigator' }],
+        });
+    }
+
     const ClearReducer = async () => {
         await props.ClearErrorStatus()
     }
-
+    const setGlobalClinicId = async (obj) => {
+        await props.UpdateClinicIdAction(obj);
+    }
     useEffect(() => {
         if (props.responseCode === 200) {
-            setIsmodal(true)
-            setTimeout(() => {
-                setIsmodal(false)
-            }, 2500)
-            handleNavigation('BottomTabNavigator');
-        }
-        else {
-            if (props.errMsg !== null) {
-                ToastMsg(props.errMsg, 'bottom')
+            if (props?.userData?.clinicResponseList?.length > 0) {
+                setGlobalClinicId(props?.userData?.clinicResponseList?.[0])
             }
+            handleLoginSuccess();
         }
-        if (props.errMsg !== null) {
-            ClearReducer();
+        else if (props.errMsg !== null) {
+            ToastMsg(props.errMsg, 'bottom'),
+                ClearReducer();
         }
+
     }, [props.responseCode])
 
     useEffect(() => {
@@ -135,6 +164,21 @@ const LoginScreen = (props) => {
             setIsInvalidCredentails(true);
         }
     }, [props.responseCode])
+
+
+    const handleLoginSuccess = () => {
+        setIsmodal(true);
+        autoDismissTimer.current = setTimeout(() => {
+            handleLoginModalClose();
+        }, 1500);
+    };
+
+    const handleLoginModalClose = () => {
+        setIsmodal(false);
+        clearTimeout(autoDismissTimer.current);
+        handleSuccessNavigation();
+        ClearReducer();
+    };
 
     return (
         <ImageBackground
@@ -198,8 +242,9 @@ const LoginScreen = (props) => {
                                     source={rememberMe ? Images.checked : Images.unchecked}
                                     style={{ width: 20, height: 20, marginRight: 8 }}
                                 />
-                                <Text style={{ color: Colors.blue, fontWeight: 'bold' }}>Remember me</Text>
+                                <Text style={{ color: Colors.blue, fontWeight: 'bold' }}>{t('rememberMe')}</Text>
                             </TouchableOpacity>
+
                             <TouchableOpacity onPress={() => handleNavigation('ForgotPasswordScreen')}>
                                 <Text style={{ color: Colors.blue, fontWeight: 'bold' }}>{t('forgetPassword')}</Text>
                             </TouchableOpacity>
@@ -241,9 +286,7 @@ const LoginScreen = (props) => {
                         heading={t('loginSuccessful')}
                         subHeading={t('welcomeToMedicineApp')}
                         isModalOpen={isModal}
-                        onClose={() => {
-                            setIsmodal(false)
-                        }}
+                        onClose={handleLoginModalClose}
                     />
                     <Loader
                         visible={props.loading}
@@ -260,11 +303,13 @@ const mapStateToProps = state => {
         loading: state.authReducer.loading,
         errMsg: state.authReducer.errMsg,
         responseCode: state.authReducer.responseCodeLogin,
+        userData: state.authReducer.userData,
     };
 };
 
 const mapDispatchToProps = {
     LoginAction,
-    ClearErrorStatus
+    ClearErrorStatus,
+    UpdateClinicIdAction
 };
 export default connect(mapStateToProps, mapDispatchToProps)(LoginScreen);

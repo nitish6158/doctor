@@ -50,8 +50,8 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         backgroundColor: Colors.white,
         borderRadius: 15,
-        borderWidth: 0.8,
-        borderColor: Colors.blue,
+        borderWidth: 2,
+        borderColor: Colors.light_blue2,
         paddingVertical: wp * 0.9 / 100,
 
     },

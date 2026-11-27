@@ -1,17 +1,35 @@
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Modal, Image, FlatList } from 'react-native';
-import { Colors, Fonts, ResponsiveFont, WindowWidth as wp, WindowHeight as hp, opacityOfButton, Images } from '../../assets';
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  Modal,
+  Image,
+  FlatList,
+} from 'react-native';
+import {
+  Colors,
+  Fonts,
+  ResponsiveFont,
+  WindowWidth as wp,
+  WindowHeight as hp,
+  opacityOfButton,
+  Images,
+} from '../../assets';
 
 export const LanguageSelectionButton = ({
-  heading = "",
-  placeholder = "Select",
+  heading = '',
+  placeholder = 'Select',
   selectedValue,
   onValueChange,
   textColor = Colors.light_black3,
   style = {},
   textStyle = {},
   type = 'english',
-  onPress
+  onPress,
+  isSelected = false,
+  width='95%'
 }) => {
   const [isPressed, setIsPressed] = useState(false);
 
@@ -34,27 +52,29 @@ export const LanguageSelectionButton = ({
       <TouchableOpacity
         style={[
           styles.dropdownButton,
-          {  
-            backgroundColor:isPressed ? Colors.shadowBlue:Colors.white
-           },
+          {
+            backgroundColor:
+              isSelected || isPressed ? Colors.shadowBlue : Colors.white,
+          },
           style,
+          {
+            width: width
+          }
         ]}
         onPress={onPress}
         onPressIn={() => setIsPressed(true)}
         onPressOut={() => setIsPressed(false)}
-        activeOpacity={opacityOfButton}
-      >
+        activeOpacity={opacityOfButton}>
         <View style={styles.dropsownTextContainer}>
           <Image source={getIcons()} style={styles.icon} />
-          <Text style={[styles.dropdownText, { color: textColor }, textStyle]}>
+          <Text style={[styles.dropdownText, {color: textColor}, textStyle]}>
             {selectedValue || placeholder}
           </Text>
         </View>
-        <Image source={
-          isPressed?
-          Images.right_arrow:
-          Images.light_right_arrow
-          } style={styles.icon} />
+        <Image
+          source={isPressed ? Images.right_arrow : Images.light_right_arrow}
+          style={styles.icon}
+        />
       </TouchableOpacity>
     </View>
   );
@@ -66,24 +86,23 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     borderWidth: 1,
-    paddingHorizontal: wp * 2.5 / 100,
-    marginVertical: hp * 0.5 / 100,
-    backgroundColor :Colors.white,
-    width : '95%',
-    height :hp * 0.07,
-    borderRadius:16,
-    borderColor:Colors.light_gray4
-
+    paddingHorizontal: (wp * 2.5) / 100,
+    marginVertical: (hp * 0.5) / 100,
+    backgroundColor: Colors.white,
+    width: '95%',
+    height: hp * 0.07,
+    borderRadius: 16,
+    borderColor: Colors.light_gray4,
   },
   dropsownTextContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    width: '60%'
+    width: '60%',
   },
   dropdownText: {
     fontFamily: Fonts.SemiBold,
     fontSize: ResponsiveFont(16),
-    marginLeft: '7%'
+    marginLeft: '7%',
   },
   modalContainer: {
     flex: 1,
@@ -91,16 +110,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: Colors.shadow,
   },
- 
+
   heading: {
     fontFamily: Fonts.Bold,
     fontSize: ResponsiveFont(14),
     lineHeight: ResponsiveFont(17.5),
-    color: Colors.black
+    color: Colors.black,
   },
-  icon:{
-    width: wp*10/100,
-    height:wp*10/100,
-    resizeMode:'contain'
-  }
+  icon: {
+    width: (wp * 10) / 100,
+    height: (wp * 10) / 100,
+    resizeMode: 'contain',
+  },
 });
